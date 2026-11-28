@@ -38,12 +38,32 @@ if(cfg&&cfg.databaseURL&&!sim){
     const comId=o=>UID?Object.assign({},o,{u:UID}):o; // marca o que este aparelho grava (as regras conferem)
     let OFF=0;d.onValue(R('.info/serverTimeOffset'),x=>{OFF=Number(x.val())||0});
     d.onValue(R('.info/connected'),s=>{REAL=!!s.val();conta()}); // diferença entre o relógio do aparelho e o do servidor
+    // No celular, com a tela apagada, em outro app ou trocando de Wi-Fi para dados, a conexão pode morrer sem avisar:
+    // o aparelho acha que está conectado, mas nada chega nem sai. Dentro de uma sala, a cada 25 s (e ao voltar para o site)
+    // faz uma leitura mínima no servidor; se não vier resposta, derruba e refaz a conexão (a sala volta a receber tudo).
+    let SALA=null,TESTANDO=false,ULT_TESTE=0;
+    const reconecta=()=>{if(!LIGADO)return;console.warn('Conexão com a sala parada: reconectando');d.goOffline(db);d.goOnline(db)};
+    const testa=async lim=>{
+      if(!SALA||!LIGADO||TESTANDO||document.hidden)return;
+      TESTANDO=true;ULT_TESTE=Date.now();
+      try{
+        const ok=await Promise.race([
+          d.get(R('salas/'+SALA+'/vivo')).then(()=>true,e=>!/offline/i.test(String(e&&e.message))), // outro erro: o servidor respondeu
+          new Promise(r=>setTimeout(()=>r(false),lim))]);
+        if(!ok&&SALA)reconecta();
+      }finally{TESTANDO=false}
+    };
+    setInterval(()=>testa(8000),25000);
+    let VOLTA_T=null;
+    const volta=()=>{if(document.hidden||VOLTA_T||Date.now()-ULT_TESTE<4000)return;VOLTA_T=setTimeout(()=>{VOLTA_T=null;testa(5000)},300)};
+    document.addEventListener('visibilitychange',volta);
+    ['online','pageshow','focus'].forEach(ev=>addEventListener(ev,volta));
     window.NET_IMPL={
       agora(){return Date.now()+OFF},
       estado(){return {uso:USO,ligado:LIGADO,conectado:REAL}}, // para conferir se está ocupando vaga no banco
       async exists(code){return op(async()=>(await d.get(R('salas/'+code+'/meta'))).exists())},
       watch(code,h){
-        liga();let solto=false;
+        liga();let solto=false;SALA=code;
         const u=[d.onValue(R('salas/'+code+'/meta'),s=>h.onMeta(s.val())),
                  d.onValue(R('salas/'+code+'/titulos'),s=>h.onTitulos&&h.onTitulos(s.val()||{})),
                  d.onValue(R('salas/'+code+'/respostas'),s=>h.onRespostas&&h.onRespostas(s.val()||{})),
@@ -51,8 +71,9 @@ if(cfg&&cfg.databaseURL&&!sim){
                  d.onValue(R('salas/'+code+'/estado'),s=>h.onState(s.val())),
                  d.onValue(R('salas/'+code+'/votos'),s=>h.onVotes&&h.onVotes(s.val()||{})),
                  d.onValue(d.query(R('salas/'+code+'/chat'),d.limitToLast(60)),s=>{const a=[];s.forEach(c=>{const v=c.val();if(v&&typeof v==='object')a.push(Object.assign({},v,{id:c.key}))});h.onChat&&h.onChat(a)})];
-        return ()=>{u.forEach(f=>f());if(!solto){solto=true;solta()}};
+        return ()=>{u.forEach(f=>f());if(!solto){solto=true;if(SALA===code)SALA=null;solta()}};
       },
+      reconecta(){volta()}, // um pedido ao servidor falhou: confere a conexão da sala também
       async setMe(code,dev,obj){return op(async()=>{
         await ANON;
         const r=R('salas/'+code+'/jogadores/'+dev);

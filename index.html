@@ -2860,8 +2860,16 @@ const LOCALSIM=URLP.get('net')==='local';
 async function servidorSala(acao,body){ // criar, entrar, jogada e votar: quem grava na sala é o servidor, depois de conferir
   const corpo=Object.assign({dev:MYDEV,chave:MYKEY},body,LOCALSIM?{lobby:LOBBY}:{});
   if((acao==='criar'||acao==='entrar')&&NET&&NET.anonToken){try{const t=await NET.anonToken();if(t)corpo.anon=t}catch(e){}}
-  const r=await fetch('/api/salas?acao='+acao,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo)});
-  let j=null;try{j=await r.json()}catch(e){}
+  // no celular a internet pode travar no meio (resposta que nunca chega): desiste em 15 s em vez de ficar esperando para sempre
+  const ctl=typeof AbortController==='function'?new AbortController():null,lim=setTimeout(()=>{if(ctl)ctl.abort()},15000);
+  let r,j=null;
+  try{
+    r=await fetch('/api/salas?acao='+acao,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),signal:ctl?ctl.signal:undefined});
+    try{j=await r.json()}catch(e){if(e&&e.name==='AbortError')throw e}
+  }catch(e){
+    if(NET&&NET.reconecta)NET.reconecta(); // a conexão da sala provavelmente parou junto
+    const x=new Error(e&&e.name==='AbortError'?'O servidor não respondeu. Confira a internet e tente de novo.':'Sem conexão com o servidor. Confira a internet e tente de novo.');x.status=0;throw x;
+  }finally{clearTimeout(lim)}
   if(!r.ok){const e=new Error((j&&j.erro)||('Erro '+r.status));e.status=r.status;e.estado=j&&j.estado;e.senha=!!(j&&j.senha);throw e}
   return j||{};
 }
