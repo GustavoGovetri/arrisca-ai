@@ -78,7 +78,7 @@ async function lista(u, q) {
     Promise.all(chaves(amigos).map(x => publico(x, true))),
     Promise.all(chaves(pedidos).map(x => publico(x).then(o => o && Object.assign(o, { quando: (pedidos[x] || {}).quando || null })))),
     Promise.all(chaves(enviados).map(x => publico(x))),
-    Promise.all(conv.map(([x, v]) => publico(x).then(o => o && Object.assign(o, { sala: v.sala, quando: +v.quando || 0 }))))
+    Promise.all(conv.map(([x, v]) => publico(x).then(o => o && Object.assign(o, { sala: v.sala, quando: +v.quando || 0 }, typeof v.senha === 'string' && /^[A-Za-z0-9]{4,20}$/.test(v.senha) ? { senha: v.senha } : {}))))
   ]);
   const ok = a => a.filter(o => o && o.id);
   return {
@@ -144,8 +144,10 @@ async function convidar(u, body) {
   const [amigo, meta] = await Promise.all([ler('usuarios/' + u.uid + '/amigos/' + alvo), ler('salas/' + sala + '/meta')]);
   if (!amigo) throw falha(403, 'Só dá para chamar quem é seu amigo.');
   if (!meta && !process.env.ARRISCA_DEV_SALAS) throw falha(404, 'Essa sala não existe mais.');
-  await gravaVarios({ ['usuarios/' + alvo + '/convites/' + u.uid]: { sala, quando: Date.now() } });
-  await notifica(u.uid, alvo, 'c', nome => ({ titulo: '🎮 Bora jogar?', corpo: nome + ' te chamou para a sala ' + sala + '. Toque para entrar.', url: '/?sala=' + sala, tag: 'convite-' + u.uid }), CONVITE / 1000);
+  // sala privada: o convite leva a senha (só o amigo chamado lê), para ele entrar direto
+  const senha = typeof body.senha === 'string' && /^[A-Za-z0-9]{4,20}$/.test(body.senha) ? body.senha : null;
+  await gravaVarios({ ['usuarios/' + alvo + '/convites/' + u.uid]: Object.assign({ sala, quando: Date.now() }, senha ? { senha } : {}) });
+  await notifica(u.uid, alvo, 'c', nome => ({ titulo: '🎮 Bora jogar?', corpo: nome + ' te chamou para a sala ' + sala + '. Toque para entrar.', url: '/?sala=' + sala + (senha ? '&s=' + senha : ''), tag: 'convite-' + u.uid }), CONVITE / 1000);
   return { ok: true };
 }
 // notificação no aparelho do amigo (se ele ligou). Freio: no máximo uma a cada 2 minutos da mesma pessoa, por tipo.

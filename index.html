@@ -1306,6 +1306,14 @@ span.eqpill{cursor:default}
 .eqmemb{font-size:12.5px;color:var(--suave);margin-top:2px;line-height:1.35}
 .eqmemb .vez{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .chatabas{margin:8px 12px 0;flex:none}
+/* sala privada com senha */
+.senharow{display:flex;gap:8px;margin:10px 0 6px;width:100%;max-width:420px}.senharow input{flex:1;min-width:0}
+.entrando .senharow{margin:14px auto 8px}
+.entrando .contaerro{max-width:420px;margin:8px auto}
+.tvsenha{font-size:20px!important;margin-top:4px}.tvsenha b{font-family:'Fredoka',sans-serif;font-size:30px;letter-spacing:2px;color:#fff3de}
+.lobsenha{margin-top:4px;font-size:14px!important}.lobsenha b{font-family:'Fredoka',sans-serif;font-size:18px;letter-spacing:1px;color:#fff3de}
+.hm-criar{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:14px;border-radius:16px;background:rgba(255,243,222,.06);border:1px solid rgba(255,243,222,.14)}
+.hm-criar>b{font:700 16px 'Fredoka',sans-serif}.hm-criar small{color:var(--suave);font-size:12.5px}.hm-criar .row{gap:8px;align-items:center}
 /* Desafio do dia: dias anteriores */
 .dsfarqtxt{margin:4px 0 12px;font-size:14px}
 .dsfdias{display:flex;flex-direction:column;gap:8px}
@@ -1395,7 +1403,7 @@ body.sobrev .wrap>.ringwrap{display:none}
         <li>Na última casa, os outros votam no tema. Acertou a pergunta final, venceu.</li>
         <li><b>Modos:</b> 🎲 Tradicional; ⭐ Bônus (difícil +1 casa, impossível +2); 🔥 Arriscado (na difícil e na impossível dá para apostar o dobro; se errar, volta o valor da ficha e joga o tema da casa nova).</li>
         <li><b>Em equipes:</b> de 2 a 4 times. Cada time anda junto no tabuleiro, com as mesmas fichas, e os membros respondem um de cada vez. Na votação da resposta e do tema final, só os outros times votam.</li>
-        <li><b>👪 Turma:</b> perguntas que você mesmo escreve em Conta → Perguntas (ex.: "Em que cidade a vó nasceu?"). Quem criou a sala liga o tema e elas caem no tabuleiro como os outros. Só em sala com código, e não valem ranking.</li>
+        <li><b>👪 Turma:</b> perguntas que você mesmo escreve em Conta → Perguntas (ex.: "Em que cidade a vó nasceu?"). Quem criou a sala liga o tema e elas caem no tabuleiro como os outros. Só em sala privada, e não valem ranking.</li>
         <li><b>Desafio do dia:</b> 10 perguntas de múltipla escolha, as mesmas para todo mundo. Em <b>Dias anteriores</b> dá para jogar os desafios que já passaram (não contam para a sequência).</li>
         <li><b>Modo TV:</b> na TV (ou num computador ligado nela), abra o site, digite o código da sala e toque em <b>Abrir como TV</b>. Ela mostra o tabuleiro, a pergunta, o tempo e o placar em tela grande, e na sala de espera um QR code para o pessoal entrar. A TV não conta como jogador.</li>
         <li><b>Sobrevivência relâmpago</b> (só online): todo mundo responde a mesma pergunta de múltipla escolha em 15 segundos. Errou ou não respondeu, perde uma vida; cada um tem 3. As perguntas vão ficando mais difíceis, e quem sobrar por último ganha. Se todo mundo que sobrou errar junto, ninguém sai naquela rodada.</li>
@@ -1424,7 +1432,7 @@ body.sobrev .wrap>.ringwrap{display:none}
 </div>
 <div id="toast"></div>
 <div id="chatprev" class="chatprev" style="display:none" onclick="chatAbre()"></div>
-<div id="salasbox" class="chatbox histbox salasbox" style="display:none"><div class="chathead"><b>🌍 Salas abertas</b><div class="row"><button class="small" onclick="carregaSalas()">↻ Atualizar</button><button class="small" aria-label="Fechar" title="Fechar" onclick="fechaSalas()">✕</button></div></div><div id="salascorpo" class="histcorpo"></div><div class="salaspe"><button class="primary" onclick="fechaSalas();createRoom(true)">＋ Criar sala aberta</button></div></div>
+<div id="salasbox" class="chatbox histbox salasbox" style="display:none"><div class="chathead"><b>🌍 Salas</b><div class="row"><button class="small" onclick="carregaSalas()">↻ Atualizar</button><button class="small" aria-label="Fechar" title="Fechar" onclick="fechaSalas()">✕</button></div></div><div id="salascorpo" class="histcorpo"></div><div class="salaspe"><button class="primary" onclick="fechaSalas();createRoom(true)">＋ Criar sala aberta</button></div></div>
 <div id="avisoaba" class="avisofundo" style="display:none" onclick="if(event.target===this)abaFecha()"><div class="avisocard" role="dialog" aria-modal="true" aria-labelledby="avisotit">
   <div class="avisoico">👀</div><h3 id="avisotit">Ei, você saiu da aba!</h3><p id="avisotxt"></p>
   <p class="muted avisodica">Dica: deixe o Arrisca Aí aberto na tela durante a partida.</p>
@@ -2167,7 +2175,7 @@ function turmaEscolhaHtml(){
   if(BAR.lista===null){if(!BAR.carregando&&!BAR.erro)setTimeout(baralhoCarrega,0);return ''}
   const n=BAR.lista.length,on=G.selThemes.includes('F')&&turmaPode();
   if(!n)return `<div class="turmabox"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>Escreva perguntas que só a sua turma sabe e jogue com elas como um tema.</small></div><button type="button" class="small" onclick="contaAbre('perg')">Escrever</button></div>`;
-  if(online()&&G.publica)return `<div class="turmabox"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>Só em sala com código: numa sala aberta a todos, qualquer pessoa veria as perguntas.</small></div></div>`;
+  if(online()&&G.publica)return `<div class="turmabox"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>Só em sala privada: numa sala aberta a todos, qualquer pessoa veria as perguntas.</small></div></div>`;
   return `<div class="turmabox${on?' on':''}"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>${n} ${n===1?'pergunta sua':'perguntas suas'}. Não valem ranking. <button type="button" class="linkbtn" onclick="contaAbre('perg')">Editar</button></small></div><button type="button" class="small${on?' primary':''}" onclick="toggleTheme('F')" aria-pressed="${on}">${on?'✓ Incluído':'＋ Incluir'}</button></div>`;
 }
 function turmaPrepara(){ // na hora de começar: o tema só fica se dá para usar, e todo mundo fica sabendo quantas perguntas tem
@@ -2177,7 +2185,7 @@ function turmaPrepara(){ // na hora de começar: o tema só fica se dá para usa
 function baralhoHtml(){
   if(BAR.lista===null){if(!BAR.carregando)setTimeout(baralhoCarrega,0);return BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div><button class="small" onclick="BAR.erro='';baralhoCarrega()">Tentar de novo</button>`:'<p class="pvazio">Carregando suas perguntas…</p>'}
   const ed=BAR.ed||{q:'',a:'',e:['','',''],nv:2},dis=BAR.ocupado?'disabled':'';
-  let h=`<p class="ctdica">Escreva perguntas que só a sua turma sabe responder (família, amigos, viagens, apelidos). Na sala com código, quem criou a sala liga o tema <b style="color:${T.F.c}">👪 Turma</b> e elas caem no tabuleiro como os outros temas. Não valem pontos no ranking.</p>
+  let h=`<p class="ctdica">Escreva perguntas que só a sua turma sabe responder (família, amigos, viagens, apelidos). Na sala privada, quem criou a sala liga o tema <b style="color:${T.F.c}">👪 Turma</b> e elas caem no tabuleiro como os outros temas. Não valem pontos no ranking.</p>
   <form class="ctform bform" onsubmit="event.preventDefault();baralhoSalva()">
     <h4 class="ctsub" style="margin-top:4px">${ed.id?'Editar pergunta':'Nova pergunta'}</h4>
     <label for="bq">Pergunta</label><textarea id="bq" maxlength="200" rows="2" placeholder="Ex.: Em que cidade a vó Maria nasceu?" oninput="baralhoCampo('q',this.value)">${esc(ed.q)}</textarea>
@@ -2605,7 +2613,7 @@ function niveisHtml(contar){
 let AV_ABERTO=false; // fica fora do G: é só desta tela, não vai para a sala
 function resumoNiveis(){const s=niveisSel();if(s.length===4)return 'todas as dificuldades';const n=s.map(l=>LEVELS[l].toLowerCase());return n.length===1?'só '+n[0]:n.slice(0,-1).join(', ')+' e '+n[n.length-1]}
 function resumoTemas(){const a=G.selThemes||[],todos=temasEscolha();if(a.length===todos.length&&todos.every(k=>a.includes(k)))return 'todos os temas';if(a.length===CLASSIC.length&&CLASSIC.every(k=>a.includes(k)))return '6 temas clássicos';return a.length+(a.length===1?' tema':' temas')}
-function resumoPartida(sala){return [sala?(G.publica?'🌍 aberta a todos':'🔒 só com código'):'',resumoTemas(),...(sala&&G.sv?[]:[(SIZES[G.size]||SIZES.normal).n+' casas',NF()+' fichas',resumoNiveis()])].filter(Boolean).join(' · ')}
+function resumoPartida(sala){return [sala?(G.publica?'🌍 aberta a todos':'🔒 privada'):'',resumoTemas(),...(sala&&G.sv?[]:[(SIZES[G.size]||SIZES.normal).n+' casas',NF()+' fichas',resumoNiveis()])].filter(Boolean).join(' · ')}
 function temasHtml(soma){
   const lista=temasEscolha();
   return `<h3 class="avtit">Temas da partida <span class="muted">(${G.selThemes.length} de ${lista.length})</span></h3><div class="tsel">${lista.map(k=>{const on=G.selThemes.includes(k);return `<button class="tchip${on?' on':''}" style="--c:${T[k].c}" onclick="toggleTheme('${k}')" title="${esc(T[k].n+': '+T[k].d+(chipInfo(k,G.selThemes,soma)?' ('+chipInfo(k,G.selThemes,soma)+')':''))}"><span class="tdot"></span><span class="tnome">${ic(k)} ${T[k].n}</span><small>${chipConta(k,G.selThemes,soma)}</small></button>`}).join('')}</div>
@@ -2806,12 +2814,30 @@ const G_DEFAULT=JSON.stringify(G);
 let TITULOS={},MODE=null,ROOM=null,HOST=null,LOBBY={},RV=0,LASTSYNC='',APPLYING=false,HOSTALL=false,NET=null,NETREADY=false,QREADY=false,PENDING_ROOM=null,UNWATCH=null,CREATING=false,CONNECTED=true;
 const URLP=new URLSearchParams(location.search);
 PENDING_ROOM=(URLP.get('sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')||null;
+// sala privada: a senha vem no link de convite (?s=), e fica guardada neste aparelho para mostrar e mandar no convite
+const SENHA_OK=/^[A-Za-z0-9]{4,20}$/,PENDING_SENHA=SENHA_OK.test(URLP.get('s')||'')?URLP.get('s'):null;
+function senhaDe(code){try{const m=JSON.parse(localStorage.getItem('arrisca-senhas')||'{}')||{};return SENHA_OK.test(m[code]||'')?m[code]:null}catch(e){return null}}
+function senhaGuarda(code,v){try{const m=JSON.parse(localStorage.getItem('arrisca-senhas')||'{}')||{};if(v)m[code]=v;else delete m[code];const k=Object.keys(m);k.slice(0,Math.max(0,k.length-30)).forEach(x=>delete m[x]);localStorage.setItem('arrisca-senhas',JSON.stringify(m))}catch(e){}}
+var SENHA_UI={txt:null,edita:false,ocupado:false},CRIAR={aberto:false,tipo:'privada',senha:''};
 if(URLP.get('desafio')!==null&&!PENDING_ROOM)setTimeout(()=>desafioAbre(),700); // link do resultado compartilhado
 // voltando para uma sala (link ou página recarregada): mostra "Entrando na sala…" até chegar o estado da partida,
 // em vez de piscar a tela inicial e a sala de espera
 let ENTRANDO=PENDING_ROOM?{code:PENDING_ROOM}:null,ENTRANDO_T=null;
 function entrandoFim(){if(!ENTRANDO)return;ENTRANDO=null;clearTimeout(ENTRANDO_T);render()}
-function entrandoHtml(){return `<div class="entrando"><div class="entrgira">🎡</div><h3>Entrando na sala <b>${esc(ENTRANDO.code)}</b>…</h3><p class="muted">Só um instante.</p><button class="small" onclick="entrandoCancela()">Cancelar</button></div>`}
+function entrandoHtml(){
+  if(ENTRANDO.pedeSenha)return `<div class="entrando"><div class="entrgira">🔒</div><h3>A sala <b>${esc(ENTRANDO.code)}</b> tem senha</h3><p class="muted">Peça a senha para quem criou a sala.</p>
+    <form class="senharow" onsubmit="event.preventDefault();senhaEnvia()"><input id="senhain" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Senha" aria-label="Senha da sala"><button class="primary">Entrar</button></form>
+    ${ENTRANDO.erro?`<p class="contaerro">${esc(ENTRANDO.erro)}</p>`:''}<button class="small" onclick="entrandoCancela()">Cancelar</button></div>`;
+  return `<div class="entrando"><div class="entrgira">🎡</div><h3>Entrando na sala <b>${esc(ENTRANDO.code)}</b>…</h3><p class="muted">Só um instante.</p><button class="small" onclick="entrandoCancela()">Cancelar</button></div>`}
+function senhaPede(code,erro,tv){ // a sala tem senha: volta para fora da sala e pede
+  clearTimeout(ENTRANDO_T);ENTRANDO={code,pedeSenha:true,erro:erro||'',tv:!!tv};render();
+  setTimeout(()=>{const i=document.getElementById('senhain');if(i)i.focus()},60);
+}
+function senhaEnvia(){
+  const i=document.getElementById('senhain'),v=((i&&i.value)||'').trim();if(!ENTRANDO)return;
+  if(!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');return}
+  const code=ENTRANDO.code;if(ENTRANDO.tv)tvEntra(code,v);else enterRoom(code,false,false,v);
+}
 function entrandoCancela(){PENDING_ROOM=null;ENTRANDO=null;clearTimeout(ENTRANDO_T);try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(e){}if(online())leaveRoom();else{MODE=null;render()}}
 // chave secreta deste aparelho: prova para o servidor que a jogada veio mesmo daqui (nunca aparece na sala)
 // teste local (?net=local&eu=ana): cada aba vira um aparelho diferente, com a chave tirada do nome
@@ -2836,7 +2862,7 @@ async function servidorSala(acao,body){ // criar, entrar, jogada e votar: quem g
   if((acao==='criar'||acao==='entrar')&&NET&&NET.anonToken){try{const t=await NET.anonToken();if(t)corpo.anon=t}catch(e){}}
   const r=await fetch('/api/salas?acao='+acao,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo)});
   let j=null;try{j=await r.json()}catch(e){}
-  if(!r.ok){const e=new Error((j&&j.erro)||('Erro '+r.status));e.status=r.status;e.estado=j&&j.estado;throw e}
+  if(!r.ok){const e=new Error((j&&j.erro)||('Erro '+r.status));e.status=r.status;e.estado=j&&j.estado;e.senha=!!(j&&j.senha);throw e}
   return j||{};
 }
 function myName(){try{return localStorage.getItem('arrisca-nome')||''}catch(e){return ''}}
@@ -3088,20 +3114,23 @@ function tvAbre(){ // botão da tela inicial: usa o código digitado
   if(v.length<4){toast('Digite o código da sala e toque em Abrir como TV');const el=document.getElementById('joincode');if(el)el.focus();return}
   tvEntra(v);
 }
-async function tvEntra(code){
+async function tvEntra(code,senha){
   code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!SENHA_OK.test(senha||''))senha=senhaDe(code)||(code===PENDING_TV?PENDING_SENHA:null);
   if(!NET){toast('O modo online não está disponível agora.');return}
   ENTRANDO={code};clearTimeout(ENTRANDO_T);ENTRANDO_T=setTimeout(entrandoFim,9000);render();
   try{
     if(NET.anonToken)await NET.anonToken();
     if(!(await NET.exists(code))){ENTRANDO=null;toast('Sala '+code+' não encontrada');MODE=null;try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(e){}render();return}
+    // sala privada: a TV também precisa da senha (o QR dela leva a senha para os celulares)
+    try{await servidorSala('entrar',{sala:code,senha:senha||undefined});if(senha)senhaGuarda(code,senha)}
+    catch(e){if(e&&e.senha){senhaPede(code,senha?e.message:'',true);return}}
     if(UNWATCH){UNWATCH();UNWATCH=null}
     stopTimer();
     if(!TV){NET_REAL=NET;NET=tvNet(NET)}TV=true;
     MODE='online';ROOM=code;RV=0;LASTSYNC='';UNDO=[];HOST=null;LOBBY={};TITULOS={};LOBBY_N=0;LOBBY_VISTOS=null;HOSTALL=false;
     G=JSON.parse(G_DEFAULT);G.ordem=[];
     try{history.replaceState(null,'','?tv='+code+(URLP.get('net')?'&net='+URLP.get('net'):''))}catch(e){}
-    try{await servidorSala('entrar',{sala:code})}catch(e){} // registra o aparelho na sala (sem entrar na lista de jogadores)
     VOTES={};chatZera();
     UNWATCH=NET.watch(code,{onMeta:m=>{HOST=(m&&m.host)||null;render()},onLobby:l=>{LOBBY=limpaLobby(l);lobbyChanged()},onState:applyRemote,onVotes:v=>{VOTES=v||{};render()},onChat:chatRecebido,onTitulos:t=>{TITULOS=limpaTitulos(t);render()},onRespostas:recebeRespostas});
     tvAcordada();render();
@@ -3113,7 +3142,7 @@ document.addEventListener('visibilitychange',()=>{if(TV&&document.visibilityStat
 function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem já entrou
   const ord=lobbyOrder(),hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
   const jog=ord.map(d=>{const l=LOBBY[d]||{};return `<div class="tvj${l.on===false?' off':''}${NOVOS[d]?' novo':''}">${bolinha(fotoDe(d),l.cor||'#3a4054','pawn','span')}<b>${esc((l.nome||'').trim()||'Sem nome')}</b>${d===HOST?'<small>criou a sala</small>':l.pronto?'<small class="ok">pronto</small>':''}</div>`}).join('');
-  return `<div class="tvlob"><div class="tventra"><div class="tvqr">${QR.svg(linkSala())}</div><div class="tvcod"><small>Aponte a câmera do celular para o QR code, ou entre em</small><b class="tvsite">${esc(location.host)}</b><small>e digite o código da sala</small><b class="tvcodigo">${esc(ROOM)}</b></div></div>
+  return `<div class="tvlob"><div class="tventra"><div class="tvqr">${QR.svg(linkSala())}</div><div class="tvcod"><small>Aponte a câmera do celular para o QR code, ou entre em</small><b class="tvsite">${esc(location.host)}</b><small>e digite o código da sala${!G.publica&&senhaDe(ROOM)?' e a senha':''}</small><b class="tvcodigo">${esc(ROOM)}</b>${!G.publica&&senhaDe(ROOM)?`<small class="tvsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div></div>
   <h2>Jogadores <span class="muted">(${ord.length})</span></h2>${jog?`<div class="tvjog">${jog}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}
   <p class="muted tvinfo">${G.sv?'Jogo: <b>Sobrevivência relâmpago</b>':`Modo: <b>${MODOS[modo()].n}</b>${G.equipes?' · em equipes':''}`} · ${esc(resumoTemas())}</p>
   <p class="wait">Esperando ${hn} começar a partida…</p><div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
@@ -3322,9 +3351,9 @@ function homeHtml(){
     ${natalAtivo()?`<div class="homenatal">🎄 <b>Chegou o Natal!</b> Dá para incluir o tema de Natal na hora de criar a sala.${eventoNatalAtivo()?` Jogue ${EVENTO_NATAL.alvo} partidas online com conta até 31/12 e ganhe o título exclusivo <span class="titulo tn8">${EVENTO_NATAL.e} ${EVENTO_NATAL.ti}</span>.`:''}</div>`:''}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-sec">
-      <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="createRoom(false)">${ICO.mais}Criar sala</button>
+      <button class="hm-btn ouro${CRIAR.aberto?' on':''}" ${ok?'':'disabled'} onclick="criarAbre()" aria-expanded="${CRIAR.aberto}">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>
+    </div>${CRIAR.aberto&&ok?criarHtml():''}
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     <button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
@@ -3332,7 +3361,7 @@ function homeHtml(){
   <aside class="hm-lado">
     <button class="hm-desafio" onclick="desafioAbre()"><span class="hm-dico">${ICO.desafio}</span><span class="hm-dtxt"><b>Desafio do dia</b><small id="dsfsub">${dsfResumo()}</small></span>${ICO.seta}</button>
     <div id="homeconta" class="homecards">${contaCartoesHtml()}</div>
-    <div class="hm-salas"><div class="hm-tit"><b>Salas abertas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
+    <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
     <details class="hm-como"><summary>Como jogar</summary>${comoHtml()}</details>
   </aside>
   </div>`;
@@ -3342,29 +3371,42 @@ var HOME_SALAS={t:0,lista:null,timer:null};
 function homeSalasHtml(){
   const l=typeof HOME_SALAS==='object'&&HOME_SALAS?HOME_SALAS.lista:null;
   if(l===null)return '<p class="hm-vazio">Procurando salas…</p>';
-  if(!l.length)return `<p class="hm-vazio">Nenhuma sala aberta agora. Crie uma e chame a turma!</p>`;
+  if(!l.length)return `<p class="hm-vazio">Nenhuma sala agora. Crie uma e chame a turma!</p>`;
   const gente=l.reduce((n,x)=>n+(+x.n||0),0);
-  return `<p class="hm-aovivo"><i></i>${gente} ${gente===1?'pessoa jogando':'pessoas jogando'} agora</p>`+l.slice(0,3).map(x=>`<button class="hm-sala" onclick="entraSala('${sSala(x.sala)}')"><span class="avatar mini" style="--c:${/^#[0-9a-f]{6}$/i.test(x.cor||'')?x.cor:'#ffd23f'}"></span><span class="hm-stxt"><b>Sala de ${esc(x.dono||'alguém')}</b><small>${esc(infoSala(x))}</small></span><span class="hm-sn">${+x.n||0}/${+x.max||0}</span><span class="hm-sent">Entrar</span></button>`).join('');
+  return `<p class="hm-aovivo"><i></i>${gente} ${gente===1?'pessoa jogando':'pessoas jogando'} agora</p>`+l.slice(0,3).map(x=>`<button class="hm-sala" onclick="entraSala('${sSala(x.sala)}')"><span class="avatar mini" style="--c:${/^#[0-9a-f]{6}$/i.test(x.cor||'')?x.cor:'#ffd23f'}"></span><span class="hm-stxt"><b>${x.privada?'🔒 ':''}Sala de ${esc(x.dono||'alguém')}</b><small>${esc(infoSala(x))}</small></span><span class="hm-sn">${+x.n||0}/${+x.max||0}</span><span class="hm-sent">Entrar</span></button>`).join('');
 }
 async function homeSalasCarrega(forca){
   if(MODE||ENTRANDO||document.hidden)return;
   if(!forca&&Date.now()-HOME_SALAS.t<25000){const el=document.getElementById('homesalas');if(el)el.innerHTML=homeSalasHtml();return}
   HOME_SALAS.t=Date.now();
-  try{const j=await apiSalas('lista');HOME_SALAS.lista=((j&&j.salas)||[]).filter(x=>x.n<x.max)}catch(e){if(HOME_SALAS.lista===null)HOME_SALAS.lista=[]}
+  try{const j=await apiSalas('lista');HOME_SALAS.lista=(j&&j.salas)||[]}catch(e){if(HOME_SALAS.lista===null)HOME_SALAS.lista=[]}
   const el=document.getElementById('homesalas');if(el)el.innerHTML=homeSalasHtml();
 }
 setInterval(()=>{if(!MODE&&!ENTRANDO&&!document.hidden)homeSalasCarrega(true)},30000);
+function criarAbre(){if(!precisaNome())return;CRIAR.aberto=!CRIAR.aberto;render();if(CRIAR.aberto&&CRIAR.tipo==='privada')setTimeout(()=>{const i=document.getElementById('criarsenha');if(i)i.focus()},60)}
+function criarHtml(){
+  const priv=CRIAR.tipo==='privada';
+  return `<form class="hm-criar" onsubmit="event.preventDefault();criarConfirma()"><b>Quem pode entrar?</b>
+    <div class="visib"><button type="button" class="${priv?'on':''}" aria-pressed="${priv}" onclick="CRIAR.tipo='privada';render();setTimeout(()=>{const i=document.getElementById('criarsenha');if(i)i.focus()},60)">🔒 Privada, com senha</button><button type="button" class="${priv?'':'on'}" aria-pressed="${!priv}" onclick="CRIAR.tipo='aberta';render()">🌍 Aberta a todos</button></div>
+    ${priv?`<input id="criarsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(CRIAR.senha)}" oninput="CRIAR.senha=this.value" placeholder="Senha (4 a 20 letras ou números)" aria-label="Senha da sala"><small>O link de convite já leva a senha. Em Salas ela aparece com cadeado: quem tocar ou digitar só o código vai precisar dela.</small>`:'<small>A sala aparece em Salas para qualquer pessoa entrar.</small>'}
+    <div class="row"><button class="primary">Criar sala</button><button type="button" class="small" onclick="CRIAR.aberto=false;render()">Cancelar</button></div></form>`;
+}
+function criarConfirma(){
+  const priv=CRIAR.tipo==='privada',v=String(CRIAR.senha||'').trim();
+  if(priv&&!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');const i=document.getElementById('criarsenha');if(i)i.focus();return}
+  CRIAR.aberto=false;CRIAR.senha='';createRoom(!priv,priv?v:null);
+}
 function joinFromInput(){if(!precisaNome())return;const v=((document.getElementById('joincode')||{}).value||'').trim();if(v.length<4){toast('Digite o código da sala');return}enterRoom(v,false)}
 function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[rndInt(A.length)];return s} // 6 letras e números (sem I, O, 0 e 1 para não confundir): mais de 1 bilhão de códigos; salas antigas de 4 continuam valendo
-async function createRoom(publica){
+async function createRoom(publica,senha){
   if(!NET)return;
   if(!precisaNome())return;
   try{let code,tries=0;do{code=newCode();tries++}while(tries<8&&await NET.exists(code));
     CREATING=true;
-    await enterRoom(code,true,!!publica);
+    await enterRoom(code,true,!!publica,publica?null:senha);
   }catch(e){console.error(e);CREATING=false;toast('Não consegui criar a sala. Tente de novo.')}
 }
-async function enterRoom(code,created,publica){
+async function enterRoom(code,created,publica,senha){
   code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(!NET){PENDING_ROOM=code;return}
   if(!created){ENTRANDO={code};clearTimeout(ENTRANDO_T);ENTRANDO_T=setTimeout(entrandoFim,9000);render()}else ENTRANDO=null;
@@ -3375,15 +3417,22 @@ async function enterRoom(code,created,publica){
     MODE='online';ROOM=code;RV=0;LASTSYNC='';UNDO=[];HOST=created?MYDEV:null;LOBBY={};TITULOS={};LOBBY_N=0;LOBBY_VISTOS=null;HOSTALL=false;
     G=JSON.parse(G_DEFAULT);G.ordem=created?[MYDEV]:[];G.publica=!!(created&&publica);ANUNCIO.foi=false;ANUNCIO.k='';SALAS_ABERTO=false;
     try{history.replaceState(null,'','?sala='+code+(URLP.get('net')?'&net='+URLP.get('net'):''))}catch(e){}
-    if(created){const j=syncJson();await servidorSala('criar',{sala:code,g:j});if(NET.espelha){NET.espelha('salas/'+code+'/meta',{host:MYDEV,criada:Date.now()});NET.espelha('salas/'+code+'/estado',{v:1,g:j,por:MYDEV,ts:Date.now()})}RV=Math.max(RV,1);LASTSYNC=j;CREATING=false}
-    else await servidorSala('entrar',{sala:code});
+    if(!SENHA_OK.test(senha||''))senha=created?null:senhaDe(code);
+    if(created){const j=syncJson();await servidorSala('criar',{sala:code,g:j,senha:senha||undefined});senhaGuarda(code,senha);if(NET.espelha){NET.espelha('salas/'+code+'/meta',{host:MYDEV,criada:Date.now()});NET.espelha('salas/'+code+'/estado',{v:1,g:j,por:MYDEV,ts:Date.now()})}RV=Math.max(RV,1);LASTSYNC=j;CREATING=false}
+    else{await servidorSala('entrar',{sala:code,senha:senha||undefined});if(senha)senhaGuarda(code,senha)}
     VOTES={};chatZera();
     UNWATCH=NET.watch(code,{onMeta:m=>{HOST=(m&&m.host)||null;render()},onLobby:l=>{LOBBY=limpaLobby(l);lobbyChanged()},onState:applyRemote,onVotes:v=>{VOTES=v||{};render()},onChat:chatRecebido,onTitulos:t=>{TITULOS=limpaTitulos(t);render()},onRespostas:recebeRespostas});
     await NET.setMe(code,MYDEV,{nome:myName(),cor:myColor(),on:true,fora:false,pronto:false,ts:Date.now()});
     SALA_USADAS={};mandaUsadasSala().then(carregaUsadasSala);
     tituloSala();amigosCarrega(true);
     render();
-  }catch(e){console.error(e);CREATING=false;ENTRANDO=null;toast(e&&e.status&&e.status!==500?e.message:'Sem conexão com a sala. Tente de novo.');if(e&&e.status===404||e&&e.status===403){if(UNWATCH){UNWATCH();UNWATCH=null}MODE=null;ROOM=null;render()}}
+  }catch(e){
+    if(e&&e.senha&&!created){ // sala privada: pede a senha (sem entrar na sala)
+      if(UNWATCH){UNWATCH();UNWATCH=null}MODE=null;ROOM=null;CREATING=false;
+      try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(x){}
+      senhaPede(code,senha?e.message:'');return;
+    }
+    console.error(e);CREATING=false;ENTRANDO=null;toast(e&&e.status&&e.status!==500?e.message:'Sem conexão com a sala. Tente de novo.');if(e&&e.status===404||e&&e.status===403){if(UNWATCH){UNWATCH();UNWATCH=null}MODE=null;ROOM=null;render()}}
 }
 // sair da sala pede um segundo toque (igual ao Novo jogo), para ninguém sair sem querer
 var SAIR_T=0;
@@ -3415,12 +3464,11 @@ function devSala(){ // só no simulador local (?net=local), em que o servidor n�
   return {meta:{host:HOST},g:{publica:!!G.publica,phase:G.phase,selThemes:G.selThemes,modo:G.modo,level:G.level,sv:!!G.sv},jog:LOBBY};
 }
 function anuncia(){
-  if(!online()||!amHost()||!ROOM)return;
-  if(!G.publica&&!ANUNCIO.foi)return; // nunca esteve na lista: nada a fazer
+  if(!online()||!amHost()||!ROOM)return; // toda sala aparece em Salas (a privada com cadeado; entrar pede a senha)
   const on=Object.keys(LOBBY).filter(d=>LOBBY[d]&&LOBBY[d].on!==false).length;
-  const k=JSON.stringify([ROOM,!!G.publica,G.phase==='setup',on,G.modo,!!G.sv,(G.selThemes||[]).join(),G.level,(LOBBY[MYDEV]||{}).nome,(LOBBY[MYDEV]||{}).cor]);
+  const k=JSON.stringify([ROOM,!!G.publica,G.phase,on,G.modo,!!G.sv,(G.selThemes||[]).join(),G.level,(LOBBY[MYDEV]||{}).nome,(LOBBY[MYDEV]||{}).cor]);
   if(k===ANUNCIO.k&&Date.now()-ANUNCIO.t<60000)return;
-  ANUNCIO.k=k;ANUNCIO.t=Date.now();if(G.publica)ANUNCIO.foi=true;
+  ANUNCIO.k=k;ANUNCIO.t=Date.now();ANUNCIO.foi=true;
   const sala=ROOM;clearTimeout(ANUNCIO.timer);
   ANUNCIO.timer=setTimeout(()=>{if(ROOM===sala)apiSalas('anunciar',{sala,dev:devSala()}).catch(()=>{ANUNCIO.k=''})},1200);
 }
@@ -3443,6 +3491,10 @@ function abreSalas(){
 }
 function fechaSalas(){SALAS_ABERTO=false;clearInterval(SALAS_TIMER);const b=document.getElementById('salasbox');if(b)b.style.display='none'}
 function infoSala(s){
+  const pre=(s.privada?'Privada, com senha · ':'')+(s.jogando?'Em partida · ':'');
+  return pre+infoSalaJogo(s);
+}
+function infoSalaJogo(s){
   const m=MODOS[s.modo]||MODOS.classico;
   if(s.sv)return `Sobrevivência relâmpago · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
   const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas';
@@ -3453,8 +3505,8 @@ function renderSalas(){
   const el=document.getElementById('salascorpo');if(!el)return;
   let h='';
   if(SALAS===null)h='<p class="muted salavazia"><span class="dots">Procurando salas</span></p>';
-  else if(!SALAS.length)h=`<div class="salavazia"><div class="salaicone">🎭</div><b>Nenhuma sala aberta agora.</b><p class="muted">Crie uma sala aberta e espere a turma chegar, ou chame alguém pelo link.</p><button class="primary" onclick="fechaSalas();createRoom(true)">Criar sala aberta</button></div>`;
-  else h=SALAS.map(s=>`<div class="salarow"><span class="avatar mini" style="--c:${s.cor}"></span><div class="salainfo"><b>Sala de ${esc(s.dono)}</b><div class="muted">${infoSala(s)}</div></div><div class="salan"><b>${s.n}</b>/${s.max}</div><button class="small primary" onclick="entraSala('${s.sala}')">Entrar</button></div>`).join('');
+  else if(!SALAS.length)h=`<div class="salavazia"><div class="salaicone">🎭</div><b>Nenhuma sala agora.</b><p class="muted">Crie uma sala aberta e espere a turma chegar, ou chame alguém pelo link.</p><button class="primary" onclick="fechaSalas();createRoom(true)">Criar sala aberta</button></div>`;
+  else h=SALAS.map(s=>`<div class="salarow"><span class="avatar mini" style="--c:${s.cor}"></span><div class="salainfo"><b>${s.privada?'🔒 ':''}Sala de ${esc(s.dono)}</b><div class="muted">${infoSala(s)}</div></div><div class="salan"><b>${s.n}</b>/${s.max}</div><button class="small primary" onclick="entraSala('${s.sala}')">Entrar</button></div>`).join('');
   if(SALAS_ERRO)h+=`<p class="muted" style="margin-top:10px">Não consegui atualizar a lista agora (${esc(SALAS_ERRO)}).</p>`;
   el.innerHTML=h;
 }
@@ -3464,10 +3516,10 @@ async function jogarRapido(){
   if(!precisaNome())return;
   toast('Procurando uma sala aberta…');
   const lista=await carregaSalas();
-  const livre=(lista||[]).filter(s=>s.n<s.max)[0];
+  const livre=(lista||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando)[0];
   if(livre){enterRoom(livre.sala,false);return}
   await createRoom(true);
-  if(online())toast('Nenhuma sala aberta agora: abrimos uma para você. É só esperar a turma chegar!');
+  if(online())toast('Nenhuma sala aberta esperando gente: abrimos uma para você. É só esperar a turma chegar!');
 }
 // ----- reportar bug: vai para /api/bugs (guardado no Firebase, fechado para o público) -----
 const BUG_TIPOS=[['travou','😵 Travou ou não carregou'],['visual','🎨 Tela estranha'],['online','🌐 Sala online'],['som','🔊 Som'],['outro','💬 Outra coisa']];
@@ -3796,18 +3848,18 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function amigosAvisos(d){(d.convites||[]).forEach(c=>{const k=c.id+'|'+c.sala+'|'+c.quando;if(AMIGOS.vistos.has(k))return;AMIGOS.vistos.add(k);if(ROOM!==c.sala)conviteMostra(c)})}
 function conviteMostra(c){
   const el=document.getElementById('convite');if(!el)return;
-  el.innerHTML=`<div class="convcard">${bolinha(c.f,c.cor||'#b0b8c4','convfoto')}<div class="convtxt"><b>${esc(c.nome)}</b> te chamou para jogar<small>Sala ${esc(sSala(c.sala))}</small></div><div class="convbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}')">Entrar</button><button class="small" onclick="conviteFecha('${idAm(c.id)}')">Agora não</button></div></div>`;
+  el.innerHTML=`<div class="convcard">${bolinha(c.f,c.cor||'#b0b8c4','convfoto')}<div class="convtxt"><b>${esc(c.nome)}</b> te chamou para jogar<small>Sala ${esc(sSala(c.sala))}</small></div><div class="convbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" onclick="conviteFecha('${idAm(c.id)}')">Agora não</button></div></div>`;
   el.style.display='';SFX.join&&SFX.join();
 }
 function conviteEsconde(){const el=document.getElementById('convite');if(el){el.style.display='none';el.innerHTML=''}}
 function conviteFecha(id){conviteEsconde();amigosApi('POST',{acao:'dispensar',id}).then(()=>amigosCarrega(true)).catch(()=>{})}
-function conviteEntra(id,sala){
+function conviteEntra(id,sala,senha){
   conviteEsconde();amigosApi('POST',{acao:'dispensar',id}).catch(()=>{});
   if(amigosAberto())amigosFecha();
   if(ROOM===sala)return;
   if(!precisaNome())return;
   if(ROOM)leaveRoom();
-  enterRoom(sala,false);
+  enterRoom(sala,false,false,senha||null);
 }
 function amigosAbre(){AMIGOS.erro='';AMIGOS.ok='';AMIGOS.ver=null;AMIGOS.remover=null;amigosRender();modalAbre('amigosbox');amigosCarrega()}
 function amigosFecha(){modalFecha('amigosbox')}
@@ -3832,7 +3884,7 @@ function amigosHtml(){
   let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">📋 Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">🔗 Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">📤 Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
   if(!d)return h+(AMIGOS.erro?'':`<p class="pvazio">Carregando…</p>`);
-  if(d.convites.length)h+=`<h4 class="ctsub">🎮 Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
+  if(d.convites.length)h+=`<h4 class="ctsub">🎮 Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
   if(d.pedidos.length)h+=`<h4 class="ctsub">📨 Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
   const a=AMIGOS.achado;
   h+=`<h4 class="ctsub">➕ Adicionar amigo</h4>
@@ -3861,7 +3913,7 @@ async function amigoFaz(acao,id){
 }
 async function amigoChama(id){
   if(!online()||!ROOM)return;
-  try{await amigosApi('POST',{acao:'convidar',id,sala:ROOM});toast('📣 Convite enviado! Vai aparecer um aviso na tela do seu amigo.')}catch(e){toast(e.message)}
+  try{await amigosApi('POST',{acao:'convidar',id,sala:ROOM,senha:!G.publica&&senhaDe(ROOM)||undefined});toast('📣 Convite enviado! Vai aparecer um aviso na tela do seu amigo.')}catch(e){toast(e.message)}
 }
 async function amigoVer(id){
   AMIGOS.ver=id;AMIGOS.perfil=null;AMIGOS.ptab='perfil';AMIGOS.erro='';AMIGOS.ok='';AMIGOS.remover=null;amigosRender();
@@ -3955,7 +4007,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
   let u;try{u=new URL(d.url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
   const sala=sSala(u.searchParams.get('sala')||'');
   if(sala&&sala===ROOM)return;
-  if(!ROOM&&MODE==null){if(sala)enterRoom(sala,false);else if(CONTA.user)amigosAbre();return}
+  if(!ROOM&&MODE==null){if(sala)enterRoom(sala,false,false,SENHA_OK.test(u.searchParams.get('s')||'')?u.searchParams.get('s'):null);else if(CONTA.user)amigosAbre();return}
   if(CONTA.user)amigosAbre(); // no meio de outra partida: mostra o convite em vez de tirar a pessoa do jogo
 });
 // ----- histórico de perguntas na conta: o mesmo em qualquer aparelho em que a pessoa entrar -----
@@ -4286,7 +4338,7 @@ function trocaEfeitos(){
   pintaEfx();toast(l?'🍃 Efeitos leves ligados.':'✨ Todos os efeitos ligados.');
 }
 pintaEfx();
-function tryAutoJoin(){if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false);else toast('O modo online não está disponível agora.')}}
+function tryAutoJoin(){if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
 const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','sv','so','nF'];
@@ -4474,14 +4526,39 @@ function lobbyChanged(){
 
 // ----- sala de espera -----
 function lobbyOrder(){const ord=(G.ordem||[]).filter(d=>LOBBY[d]);Object.keys(LOBBY).forEach(d=>{if(!ord.includes(d))ord.push(d)});return ord}
+function quemEntraHtml(){ // quem criou a sala: privada (com senha) ou aberta a todos
+  const s=senhaDe(ROOM),priv=!G.publica,mostra=priv||SENHA_UI.edita;
+  let h=`<h3 class="avtit" style="margin-top:0">Quem pode entrar</h3><div class="visib"><button class="${priv?'on':''}" onclick="salaPrivadaAbre()">🔒 Privada, com senha</button><button class="${priv?'':'on'}" onclick="salaAberta()">🌍 Aberta a todos</button></div>`;
+  if(mostra)h+=`<form class="senharow" onsubmit="event.preventDefault();salaPrivada()"><input id="lobsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(SENHA_UI.txt!=null?SENHA_UI.txt:(s||''))}" oninput="SENHA_UI.txt=this.value" placeholder="Senha (4 a 20 letras ou números)" aria-label="Senha da sala"><button class="small primary" ${SENHA_UI.ocupado?'disabled':''}>${priv&&s?'Trocar':'Salvar'}</button></form><p class="muted">${priv&&s?'O link de convite já leva a senha. Em Salas ela aparece com cadeado: quem tocar ou digitar só o código vai precisar da senha.':priv?'Esta sala ainda não tem senha: quem tiver o código entra. Ponha uma senha para fechar.':'Escolha a senha e toque em Salvar.'}</p>`;
+  else h+=`<p class="muted">A sala aparece em <b>Salas</b> para qualquer pessoa entrar.</p>`;
+  return h;
+}
+function salaPrivadaAbre(){if(!G.publica)return;const s=senhaDe(ROOM);if(s){SENHA_UI.txt=s;salaPrivada();return}SENHA_UI.edita=true;render();setTimeout(()=>{const i=document.getElementById('lobsenha');if(i)i.focus()},60)}
+async function salaPrivada(){
+  if(!amHost()||SENHA_UI.ocupado)return;
+  const i=document.getElementById('lobsenha'),v=String(SENHA_UI.txt!=null?SENHA_UI.txt:(i&&i.value)||'').trim();
+  if(!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');return}
+  SENHA_UI.ocupado=true;render();
+  try{await servidorSala('senha',{sala:ROOM,senha:v});senhaGuarda(ROOM,v);G.publica=false;SENHA_UI={txt:null,edita:false,ocupado:false};toast('🔒 Senha salva. O link de convite já leva ela.')}
+  catch(e){SENHA_UI.ocupado=false;toast('⚠️ '+e.message)}
+  render();
+}
+async function salaAberta(){
+  if(!amHost()||SENHA_UI.ocupado)return;
+  if(G.publica){SENHA_UI.edita=false;render();return}
+  SENHA_UI.ocupado=true;render();
+  try{await servidorSala('senha',{sala:ROOM,senha:null});senhaGuarda(ROOM,null);G.publica=true;SENHA_UI={txt:null,edita:false,ocupado:false}}
+  catch(e){SENHA_UI.ocupado=false;toast('⚠️ '+e.message)}
+  render();
+}
 function lobbyHtml(){
   const link=location.origin+location.pathname+'?sala='+ROOM;
   const ord=lobbyOrder();
   const me=LOBBY[MYDEV]||{};
   const usadas=ord.filter(d=>d!==MYDEV).map(d=>LOBBY[d].cor).filter(Boolean);
-  let h=`${amHost()?'<div class="prepgrid"><div class="pcol">':''}<div class="lobtopo"><div class="lobcod"><small>Código da sala</small><b>${ROOM}</b></div><button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button></div>
+  let h=`${amHost()?'<div class="prepgrid"><div class="pcol">':''}<div class="lobtopo"><div class="lobcod"><small>Código da sala</small><b>${ROOM}</b>${!G.publica&&senhaDe(ROOM)?`<small class="lobsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div><button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button></div>
   ${amHost()?'':(G.publica?'<p class="muted">🌍 Sala aberta a todos.</p>':'')}
-  <p class="muted">Mande o link ou o código para quem vai jogar. Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
+  <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
   ${amHost()?`<p class="muted tvdica">${ICO.tv}<span>Tem TV? Abra o site nela, digite o código <b>${ROOM}</b> e toque em <b>Abrir como TV</b>.</span></p>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button>${CONTA.user?`<button class="lobac" onclick="amigosAbre()">${ICO.chamar}Chamar amigo</button>`:''}</div>
   <h2 style="margin-top:16px">Você</h2>
   <div class="setup-row"><button class="swatch${me.cor?'':' vazio'}" style="background:${me.cor||'#3a4054'}" title="Escolher a cor" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()"></button><input id="meunome" aria-label="Seu nome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Seu nome" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></div>
@@ -4494,9 +4571,9 @@ function lobbyHtml(){
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
     h+=`${ord.length>1&&!G.equipes&&!G.sv?'<p class="muted" style="margin:-2px 0 4px">Quem está em 1º começa.</p>':''}</div><div class="pcol">${tipoJogoHtml()}${G.sv?'':modosHtml(true)}${natalEscolhaHtml()}${turmaEscolhaHtml()}${G.sv?avancadoHtml(`
-    <h3 class="avtit" style="margin-top:0">Quem pode entrar</h3><div class="visib"><button class="${G.publica?'':'on'}" onclick="G.publica=false;render()">🔒 Só com código</button><button class="${G.publica?'on':''}" onclick="G.publica=true;render()">🌍 Aberta a todos</button></div><p class="muted">${G.publica?'A sala aparece em <b>Salas</b> para qualquer pessoa entrar enquanto vocês esperam. Quando a partida começa, ela sai da lista.':'Só entra quem tiver o link ou o código.'}</p>
+    ${quemEntraHtml()}
     ${temasHtml(false)}`,true):avancadoHtml(`
-    <h3 class="avtit" style="margin-top:0">Quem pode entrar</h3><div class="visib"><button class="${G.publica?'':'on'}" onclick="G.publica=false;render()">🔒 Só com código</button><button class="${G.publica?'on':''}" onclick="G.publica=true;render()">🌍 Aberta a todos</button></div><p class="muted">${G.publica?'A sala aparece em <b>Salas</b> para qualquer pessoa entrar enquanto vocês esperam. Quando a partida começa, ela sai da lista.':'Só entra quem tiver o link ou o código.'}</p>
+    ${quemEntraHtml()}
     <h3 class="avtit">Partida</h3>
     <div class="row" style="margin:0 0 10px"><button class="small" onclick="shuffleLobby()">🔀 Sortear a ordem</button><span class="muted" style="align-self:center">${ordemToque()?'ou toque no ⠿ de um e depois no lugar dele':'ou arraste pelo ⠿ na lista'}</span></div>
     <div class="setup-row"><label style="flex:none">Fichas:</label><select aria-label="Fichas por jogador" onchange="G.fichas=+this.value;render()">${[5,6,7].map(n=>`<option value="${n}" ${n===NF()?'selected':''}>${n}</option>`).join('')}</select></div>
@@ -4517,8 +4594,8 @@ function setMyColor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}G.pic
 function kick(d){if(!amHost()||!NET)return;NET.removePlayer(ROOM,d).catch(()=>{});G.ordem=(G.ordem||[]).filter(x=>x!==d);render()}
 function shuffleLobby(){const a=lobbyOrder();for(let i=a.length-1;i>0;i--){const j=rndInt(i+1);[a[i],a[j]]=[a[j],a[i]]}G.ordem=a;render();toast('🔀 Ordem sorteada')}
 // convite pronto para mandar: o texto já vai junto do link (o link vai dentro do texto, para não sair repetido no WhatsApp)
-function linkSala(){return location.origin+location.pathname+'?sala='+ROOM}
-function textoSala(){return `Bora jogar Arrisca Aí? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site.`}
+function linkSala(){const s=!G.publica&&senhaDe(ROOM);return location.origin+location.pathname+'?sala='+ROOM+(s?'&s='+s:'')}
+function textoSala(){const s=!G.publica&&senhaDe(ROOM);return `Bora jogar Arrisca Aí? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site${s?` e a senha ${s}`:''}.`}
 function shareRoom(){const t=textoSala();if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(()=>{});else copyText(t)}
 function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg||'📋 Convite copiado com o link. É só colar na conversa!'),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
 function lobbyPlayers(){ // no modo equipes, as peças são os times (cada um com os seus membros)

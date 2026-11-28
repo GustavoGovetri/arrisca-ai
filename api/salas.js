@@ -1,10 +1,9 @@
-// Lista de salas públicas do Arrisca Aí (função da Vercel).
-//   GET  /api/salas?acao=lista       salas abertas esperando jogadores
+// Lista de salas do Arrisca Aí (função da Vercel).
+//   GET  /api/salas?acao=lista       salas com quem criou conectado (abertas, privadas com cadeado e em partida)
 //   POST /api/salas?acao=anunciar    {sala} confere a sala no Firebase e põe (ou tira) da lista
 //
-// Quem decide se a sala aparece é o servidor, lendo a própria sala: ela precisa estar marcada como
-// aberta pelo dono, ainda na sala de espera, com o dono presente e com vaga. O índice fica em /publicas,
-// que só esta função lê e escreve (fechado para o público).
+// Quem decide se a sala aparece é o servidor, lendo a própria sala: o dono precisa estar presente (privada aparece
+// com cadeado; entrar pede a senha). O índice fica em /publicas, que só esta função lê e escreve (fechado para o público).
 const { dbGet, dbReq } = require('./_fb');
 const { limpa: semPalavrao } = require('./_palavrao');
 const crypto = require('crypto');
@@ -12,7 +11,7 @@ const ST = require('./_store');
 const juiz = require('./_juiz');
 const STATS = require('./_stats');
 const { freia } = require('./_limite');
-const FREIO = { criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400 };
+const FREIO = { criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400, senha: 100 };
 
 const MAX = 10;              // jogadores por partida
 const VIVA = 3 * 60 * 1000;  // sem notícia do dono por 3 minutos, a sala sai da lista
@@ -24,13 +23,14 @@ const CLASSICO = ['M', 'AL', 'S', 'CT', 'ES', 'V'];
 const DEV = !!process.env.ARRISCA_DEV_SALAS;
 const MEM = {};
 
-function resumo(meta, g, jog) {
-  if (!meta || !g || !g.publica || g.phase !== 'setup') return null;
+// toda sala com quem criou conectado aparece na lista: as privadas com cadeado (entrar pede a senha) e as que estão em partida
+function resumo(meta, g, jog, comSenha) {
+  if (!meta || !g) return null;
   const lista = Object.entries(jog || {}).filter(([, p]) => p && p.on !== false);
   const dono = (jog || {})[meta.host];
   if (!dono || dono.on === false) return null;
   const n = lista.length;
-  if (n < 1 || n >= MAX) return null;
+  if (n < 1) return null;
   const temas = Array.isArray(g.selThemes) ? g.selThemes.filter(t => typeof t === 'string').slice(0, 20) : [];
   return {
     dono: semPalavrao(String(dono.nome || '').trim().slice(0, 16)) || 'Sem nome',
@@ -41,20 +41,22 @@ function resumo(meta, g, jog) {
     classico: temas.length === CLASSICO.length && CLASSICO.every(t => temas.includes(t)),
     nivel: String(g.level || 'misto').slice(0, 6),
     sv: !!g.sv, // Sobrevivência relâmpago
+    privada: !g.publica, senha: !!comSenha, jogando: g.phase !== 'setup',
     ts: Date.now()
   };
 }
 
 async function leSala(code) {
-  const [meta, estado, jog] = await Promise.all([dbGet('salas/' + code + '/meta'), dbGet('salas/' + code + '/estado'), dbGet('salas/' + code + '/jogadores')]);
+  const [meta, estado, jog, hs] = await Promise.all([dbGet('salas/' + code + '/meta'), dbGet('salas/' + code + '/estado'), dbGet('salas/' + code + '/jogadores'), ST.ler('srv/senhas/' + code)]);
   let g = null;
   try { g = estado && estado.g ? JSON.parse(estado.g) : null } catch (e) { g = null }
-  return resumo(meta, g, jog);
+  return resumo(meta, g, jog, !!hs);
 }
 
 // ---------------------------------------------------------------- estado da partida: quem grava é o servidor
 //   POST criar   {sala, dev, chave, g}        cria a sala (meta e estado inicial); quem cria vira o dono
-//   POST entrar  {sala, dev, chave}           registra o aparelho na sala (a chave fica guardada só como hash)
+//   POST entrar  {sala, dev, chave, senha?}   registra o aparelho na sala (a chave fica guardada só como hash); sala privada pede a senha
+//   POST senha   {sala, dev, chave, senha}    quem criou põe, troca ou tira (null) a senha da sala
 //   POST jogada  {sala, dev, chave, base, g}  confere a jogada com o juiz e grava a versão base+1
 //   POST votar   {sala, dev, chave, id, voto} voto na resposta (id = dev) ou no desfazer (id = dev_u)
 //   POST sv      {sala, dev, chave, op, ...}   Sobrevivência relâmpago (mais abaixo)
@@ -74,8 +76,15 @@ function quem(body) {
   if (/^k[0-9a-f]{16}$/.test(dev) && dev !== 'k' + h.slice(0, 16)) throw erro(400, 'Aparelho inválido');
   return { dev, h };
 }
-async function confereChave(code, q, guardada) {
-  if (guardada == null) { await ST.grava('PUT', 'srv/chaves/' + code + '/' + q.dev, q.h); return }
+// sala privada: a senha fica só como hash em srv/senhas/<sala> (fechado). Letras e números, de 4 a 20, sem diferença de maiúscula.
+const SENHA_RE = /^[A-Za-z0-9]{4,20}$/;
+const hashSenha = (code, s) => hash('senha|' + code + '|' + String(s).toLowerCase());
+async function confereChave(code, q, guardada, liberado) {
+  if (guardada == null) {
+    // aparelho novo na sala com senha: só entra pela ação "entrar", com a senha certa
+    if (!liberado && await ST.ler('srv/senhas/' + code)) throw erro(403, 'Essa sala tem senha. Entre de novo pelo código.', { senha: true });
+    await ST.grava('PUT', 'srv/chaves/' + code + '/' + q.dev, q.h); return;
+  }
   if (guardada !== q.h) throw erro(403, 'Este aparelho não confere com o que entrou na sala. Saia e entre de novo.');
 }
 function estadoG(e) { try { return e && e.g ? JSON.parse(e.g) : null } catch (x) { return null } }
@@ -94,20 +103,33 @@ async function criar(body) {
   const r = await juiz.confere({ prev: null, next: g, dev: q.dev, host: q.dev, lobby: {}, votos: {}, hist: [], sala: code, agora: Date.now(), perg: perg() });
   if (!r.ok) throw erro(403, r.motivo);
   const agora = Date.now();
-  await ST.gravaVarios({
+  const senha = !g.publica && typeof body.senha === 'string' ? body.senha.trim() : '';
+  if (senha && !SENHA_RE.test(senha)) throw erro(400, 'A senha precisa ter de 4 a 20 letras ou números.');
+  await ST.gravaVarios(Object.assign({
     ['salas/' + code + '/meta']: { host: q.dev, criada: agora },
     ['salas/' + code + '/estado']: { v: 1, g: body.g, por: q.dev, ts: agora },
     ['srv/chaves/' + code + '/' + q.dev]: q.h
-  });
+  }, senha ? { ['srv/senhas/' + code]: hashSenha(code, senha) } : {}));
   const uid = await donoAnon(body);
   if (uid) await ST.grava('PUT', 'srv/donos/' + code + '/' + q.dev, uid);
   return { v: 1 };
 }
 async function entrar(body) {
   const code = codigo(body.sala), q = quem(body);
-  const [meta, guardada] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
+  const [meta, guardada, hs] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/senhas/' + code)]);
   if (!meta) throw erro(404, 'Sala não encontrada');
-  await confereChave(code, q, guardada);
+  // sala privada: quem chega pela primeira vez precisa da senha (quem já entrou volta sem pedir de novo)
+  if (hs && guardada == null && q.dev !== meta.host) {
+    const senha = typeof body.senha === 'string' ? body.senha.trim() : '';
+    if (!senha) throw erro(403, 'Essa sala tem senha.', { senha: true });
+    const agora = Date.now(), t = (await ST.ler('srv/tentativas/' + code)) || {}, janela = agora - (+t.desde || 0) < 600e3;
+    if (janela && (+t.n || 0) >= 20) throw erro(429, 'Muitas senhas erradas nessa sala. Espere uns minutos.', { senha: true });
+    if (!SENHA_RE.test(senha) || hashSenha(code, senha) !== hs) {
+      await ST.grava('PUT', 'srv/tentativas/' + code, janela ? { n: (+t.n || 0) + 1, desde: +t.desde } : { n: 1, desde: agora });
+      throw erro(403, 'Senha errada.', { senha: true });
+    }
+  }
+  await confereChave(code, q, guardada, true);
   const uid = await donoAnon(body);
   if (uid) await ST.grava('PUT', 'srv/donos/' + code + '/' + q.dev, uid);
   return { host: meta.host || null };
@@ -334,6 +356,21 @@ async function sobrev(body) {
   throw erro(400, 'Ação inválida');
 }
 
+// ---------------------------------------------------------------- sala privada: quem criou põe, troca ou tira a senha
+//   POST senha {sala, dev, chave, senha}   senha = texto (sala privada) ou null (sala aberta a todos)
+async function senhaSala(body) {
+  const code = codigo(body.sala), q = quem(body);
+  const [meta, guardada] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
+  if (!meta) throw erro(404, 'Sala não encontrada');
+  await confereChave(code, q, guardada);
+  if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala muda a senha');
+  if (body.senha === null || body.senha === '') { await ST.grava('PUT', 'srv/senhas/' + code, null); return { senha: false } }
+  const senha = String(body.senha || '').trim();
+  if (!SENHA_RE.test(senha)) throw erro(400, 'A senha precisa ter de 4 a 20 letras ou números.');
+  await ST.gravaVarios({ ['srv/senhas/' + code]: hashSenha(code, senha), ['srv/tentativas/' + code]: null });
+  return { senha: true };
+}
+
 // ---------------------------------------------------------------- chat do time (modo equipes)
 //   POST chaveTime {sala, dev, chave} → a chave do chat do time deste aparelho, nesta partida
 // As mensagens do time vão no chat da sala, cifradas (AES-GCM) com essa chave: quem é de outro time recebe só o texto embaralhado.
@@ -355,9 +392,15 @@ async function chaveTime(body) {
   return { eq: p.dev, jogo: g.jogo, k };
 }
 
+// sala com todo mundo desconectado há 10 minutos sai do banco (varredura no máximo uma vez por minuto, aproveitando quem
+// abre a lista de salas, cria ou entra numa sala). No simulador local fica desligada (o servidor não vê quem está conectado).
+async function varre() { if (DEV && !process.env.ARRISCA_VARRE) return; try { await require('./_limpeza').varreVazias() } catch (e) { console.warn('varredura:', e.message) } }
+
 async function handle(acao, body) {
+  if (['lista', 'anunciar', 'criar', 'entrar'].includes(acao)) await varre();
   if (acao === 'sv') return sobrev(body);
   if (acao === 'chaveTime') return chaveTime(body);
+  if (acao === 'senha') return senhaSala(body);
   if (acao === 'criar') return criar(body);
   if (acao === 'entrar') return entrar(body);
   if (acao === 'jogada') return jogada(body);
@@ -369,20 +412,21 @@ async function handle(acao, body) {
     const agora = Date.now(), out = [], velhas = [];
     for (const [code, s] of Object.entries(todas)) {
       if (!s || !CODIGO.test(code) || agora - (s.ts || 0) > VIVA) { velhas.push(code); continue }
-      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv });
+      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando });
     }
     if (velhas.length) { // limpa as que ninguém atualizou
       if (DEV) velhas.forEach(c => delete MEM[c]);
       else dbReq('PATCH', 'publicas', Object.fromEntries(velhas.map(c => [c, null]))).catch(() => {});
     }
-    out.sort((a, b) => b.n - a.n || a.sala.localeCompare(b.sala));
+    // primeiro as abertas esperando gente, depois as privadas e as que já estão jogando
+    out.sort((a, b) => (a.privada || a.jogando) - (b.privada || b.jogando) || b.n - a.n || a.sala.localeCompare(b.sala));
     return { salas: out.slice(0, 50) };
   }
   if (acao === 'anunciar') {
     const code = String(body.sala || '').toUpperCase();
     if (!CODIGO.test(code)) throw Object.assign(new Error('Sala inválida'), { status: 400 });
     let r;
-    if (DEV) { const i = body.dev || {}; r = resumo(i.meta, i.g, i.jog) }
+    if (DEV) { const i = body.dev || {}; r = resumo(i.meta, i.g, i.jog, !!(await ST.ler('srv/senhas/' + code))) }
     else r = await leSala(code);
     if (DEV) { if (r) MEM[code] = r; else delete MEM[code] }
     else if (r) await dbReq('PUT', 'publicas/' + code, r);
@@ -403,7 +447,7 @@ module.exports = async (req, res) => {
     res.status(200).json(out);
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
-    res.status(e.status || 500).json(Object.assign({ erro: e.message || 'Erro' }, e.estado !== undefined ? { estado: e.estado } : {}));
+    res.status(e.status || 500).json(Object.assign({ erro: e.message || 'Erro' }, e.estado !== undefined ? { estado: e.estado } : {}, e.senha ? { senha: true } : {}));
   }
 };
 module.exports._handle = handle;
