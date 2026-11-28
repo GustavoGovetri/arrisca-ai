@@ -316,15 +316,18 @@ function plano(B, fx, n, temas) {
 }
 
 // monta o desafio de um dia: [{t, id, q, o: [4 alternativas], c: índice da certa, nv}]
-function monta(B, fx, dia, temas) {
+// evitar: ids que já saíram nos dias guardados (até 90 dias antes). Quando o banco ganha perguntas, a fila muda de ordem
+// e a pergunta da vez pode ser uma que já saiu: aí pula para outra mais adiante, como na resposta repetida.
+function monta(B, fx, dia, temas, evitar) {
   const n = diaN(dia), sem = 'dia|' + dia;
   const itens = [], respostas = new Set();
   for (const [t, nvP, pos] of plano(B, fx, n, temas)) {
     const P = t === 'N' ? doTema(B, fx, 'N') : pool(B, fx, t, nvP);
     // no mesmo dia, nada de duas perguntas com a mesma resposta (pula para outra mais adiante na fila)
+    const pula = i => respostas.has(respostaDe(B, fx, t, i)) || !!(evitar && evitar.has(B.temas[t].ids[i]));
     let i = P[pos];
-    for (let k = 1; k < P.length && respostas.has(respostaDe(B, fx, t, i)); k++) i = P[(pos + k * 13) % P.length];
-    if (respostas.has(respostaDe(B, fx, t, i))) continue;
+    for (let k = 1; k < P.length && pula(i); k++) i = P[(pos + k * 13) % P.length];
+    if (pula(i)) continue;
     respostas.add(respostaDe(B, fx, t, i));
     const q = B.temas[t].items[i], id = B.temas[t].ids[i], nv = fx.qDiff(t, q);
     let certa, ops;

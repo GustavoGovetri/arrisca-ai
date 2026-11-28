@@ -202,8 +202,17 @@ async function desafioDoDia(B, pedido) {
   let d = await ST.ler('desafio2/' + dia).catch(() => null); // desafio2: alternativas só de perguntas do mesmo molde
   if (!d || !Array.isArray(d.itens) || !d.itens.length) {
     const temas = ORDER.filter(t => t !== 'N').concat(dia.slice(5, 7) === '12' ? ['N'] : []);
-    d = DSF.monta(B, FX, dia, temas);
-    await ST.grava('PUT', 'desafio2/' + dia, d).catch(() => {});
+    // nada que já saiu nos 90 dias anteriores (o banco pode ter ganhado perguntas e mudado a ordem da fila)
+    const guardados = (await ST.ler('desafio2').catch(() => null)) || {}, desde = DSF.diaDe(DSF.diaN(dia) - 90), evitar = new Set();
+    Object.entries(guardados).forEach(([k, v]) => { if (k < dia && k >= desde && v && Array.isArray(v.itens)) v.itens.forEach(x => { if (x && x.id) evitar.add(String(x.id)) }) });
+    d = DSF.monta(B, FX, dia, temas, evitar);
+    // guarda só se ninguém guardou no meio: dois servidores calculando o mesmo dia ficam com o mesmo desafio
+    const atual = await ST.lerEtag('desafio2/' + dia).catch(() => null);
+    if (atual && atual.v && Array.isArray(atual.v.itens) && atual.v.itens.length) d = atual.v;
+    else if (atual && !(await ST.gravaSe('desafio2/' + dia, d, atual.etag).catch(() => false))) {
+      const x = await ST.ler('desafio2/' + dia).catch(() => null);
+      if (x && Array.isArray(x.itens) && x.itens.length) d = x;
+    }
   }
   if (DSF_MEM.size > 60) DSF_MEM.clear();
   DSF_MEM.set(k, d);
