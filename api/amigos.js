@@ -3,6 +3,7 @@
 //   GET  ?acao=lista[&sala=XXXX]   amigos (com quem está online), pedidos, enviados e convites; também marca "estou online"
 //   POST {acao:'quem', id}          nome e foto de um ID (para confirmar antes de mandar o pedido)
 //   POST {acao:'pedir', id}         manda pedido de amizade (se a pessoa já tinha pedido, viram amigos na hora)
+//   POST {acao:'pedir', sala, dev}  o mesmo para quem está na sala com você (a conta do aparelho fica em srv/contas, gravada ao entrar)
 //   POST {acao:'aceitar'|'recusar'|'cancelar'|'remover', id}
 //   POST {acao:'convidar', id, sala} chama um amigo para a sala
 //   POST {acao:'dispensar', id}     tira o aviso de convite
@@ -21,7 +22,7 @@ const PUSH = require('./_push');
 
 const MAX_AMIGOS = 200, MAX_ENVIADOS = 30, MAX_PEDIDOS = 100;
 const ONLINE = 90 * 1000, CONVITE = 15 * 60 * 1000;
-const ID_RE = /^\d{8}$/, SALA_RE = /^[A-Z0-9]{4,6}$/, UID_RE = /^[-A-Za-z0-9_]{1,128}$/;
+const ID_RE = /^\d{8}$/, SALA_RE = /^[A-Z0-9]{4,6}$/, UID_RE = /^[-A-Za-z0-9_]{1,128}$/, DEV_RE = /^[-A-Za-z0-9_]{1,64}$/;
 const falha = (status, m) => Object.assign(new Error(m), { status });
 const emailOk = u => !!u && (u.verificado || u.provedor === 'google.com');
 const fotoMini = f => typeof f === 'string' && f.length <= 12000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(f) ? f : null;
@@ -48,6 +49,16 @@ async function uidDoId(id) {
   if (!uid || typeof uid !== 'string') throw falha(404, 'Não achei ninguém com esse ID. Confira os números.');
   return uid;
 }
+// conta de quem está na sala (pelo aparelho); só vale para quem também está nela com a conta
+async function uidDaSala(u, body) {
+  const sala = String(body.sala || '').toUpperCase(), dev = String(body.dev || '');
+  if (!SALA_RE.test(sala) || !DEV_RE.test(dev)) throw falha(400, 'Jogador inválido.');
+  const contas = await ler('srv/contas/' + sala);
+  if (!contas || !Object.values(contas).includes(u.uid)) throw falha(403, 'Entre na sala com a sua conta para adicionar quem está nela.');
+  const alvo = contas[dev];
+  if (typeof alvo !== 'string' || !UID_RE.test(alvo)) throw falha(404, 'Essa pessoa está jogando sem conta.');
+  return alvo;
+}
 // o que os amigos veem de uma conta (nunca o e-mail)
 async function publico(uid, comVisto) {
   const [p, st, visto] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler('usuarios/' + uid + '/stats'), comVisto ? ler('usuarios/' + uid + '/visto') : null]);
@@ -64,12 +75,19 @@ async function publico(uid, comVisto) {
 
 async function lista(u, q) {
   const base = 'usuarios/' + u.uid;
-  const [perfil, amigos, pedidos, enviados, convites] = await Promise.all([
-    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites')]);
+  const sala = SALA_RE.test(String(q.sala || '')) ? q.sala : null;
+  const [perfil, amigos, pedidos, enviados, convites, contas] = await Promise.all([
+    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null]);
   if (!perfil) throw falha(404, 'Conta não encontrada. Entre de novo.');
   const id = await garanteId(u.uid, perfil);
+  // quem está na sala com conta (por aparelho): amigo, pedido enviado, pedido recebido ou livre. Só para quem está nela com a conta.
+  let naSala;
+  if (contas && typeof contas === 'object' && Object.values(contas).includes(u.uid)) {
+    naSala = {};
+    for (const [dev, x] of Object.entries(contas)) if (DEV_RE.test(dev) && typeof x === 'string' && UID_RE.test(x) && x !== u.uid)
+      naSala[dev] = (amigos || {})[x] ? 'amigo' : (enviados || {})[x] ? 'enviado' : (pedidos || {})[x] ? 'recebido' : 'livre';
+  }
   // "estou online" (e em qual sala, para os amigos poderem entrar)
-  const sala = SALA_RE.test(String(q.sala || '')) ? q.sala : null;
   const agora = Date.now(), mapa = { [base + '/visto']: { ts: agora, sala } };
   const conv = Object.entries(convites || {}).filter(([k, v]) => UID_RE.test(k) && v && agora - (+v.quando || 0) < CONVITE && SALA_RE.test(v.sala || ''));
   Object.keys(convites || {}).forEach(k => { if (!conv.some(([c]) => c === k)) mapa[base + '/convites/' + k] = null }); // convites vencidos
@@ -84,7 +102,7 @@ async function lista(u, q) {
   return {
     id,
     amigos: ok(la).sort((a, b) => (b.on - a.on) || (!!b.sala - !!a.sala) || a.nome.localeCompare(b.nome)),
-    pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando)
+    pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando), naSala
   };
 }
 
@@ -107,8 +125,8 @@ async function viramAmigos(a, b) {
 }
 
 async function pedir(u, body) {
-  const alvo = await uidDoId(body.id);
-  if (alvo === u.uid) throw falha(400, 'Esse é o seu próprio ID. Peça o ID do seu amigo.');
+  const alvo = body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id);
+  if (alvo === u.uid) throw falha(400, body.dev != null ? 'Esse aparelho está com a sua própria conta.' : 'Esse é o seu próprio ID. Peça o ID do seu amigo.');
   const eu = 'usuarios/' + u.uid, ele = 'usuarios/' + alvo;
   const [perfilAlvo, ja, recebi, meus, enviados, pedidosDele] = await Promise.all([
     ler(ele + '/perfil'), ler(eu + '/amigos/' + alvo), ler(eu + '/pedidos/' + alvo), ler(eu + '/amigos'), ler(eu + '/enviados'), ler(ele + '/pedidos')]);

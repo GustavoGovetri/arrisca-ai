@@ -1006,6 +1006,8 @@ html.leve .ring svg.lampadas,html.leve .letreiro::after,html.leve #fundo .ficha,
 .lname .lico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;margin:0;border-radius:50%;border:none}
 .lname .lico svg{width:15px;height:15px}
 .lname .host.lico{background:#8a6a10;color:#ffe08a}
+.lob .lobamg{display:inline-flex;align-items:center;gap:4px;flex:none;padding:4px 9px;font-size:13px}.lob .lobamg svg.traco{width:15px;height:15px}.lob .lobamgtx{flex:none;font-size:12px;opacity:.75;white-space:nowrap}
+@media (max-width:420px){.lob .lobamg{padding:4px 7px;font-size:12px}.lob .lobamgtx{font-size:11px}}
 button.pronto{display:block;width:100%;margin:14px 0 6px;padding:14px 16px;font-size:20px;font-family:'Lilita One',sans-serif;font-weight:400;background:linear-gradient(180deg,#ffd23f,#ffb300);color:#2a0410;border-radius:16px}
 button.pronto.on{background:linear-gradient(180deg,#3ad07a,#1f9a52);color:#fff}
 button.pronto small{display:block;font-family:inherit;font-size:12px;opacity:.85}
@@ -3478,7 +3480,7 @@ async function enterRoom(code,created,publica,senha){
     UNWATCH=NET.watch(code,{onMeta:m=>{HOST=(m&&m.host)||null;render()},onLobby:l=>{LOBBY=limpaLobby(l);lobbyChanged()},onState:applyRemote,onVotes:v=>{VOTES=v||{};render()},onChat:chatRecebido,onTitulos:t=>{TITULOS=limpaTitulos(t);render()},onRespostas:recebeRespostas});
     await NET.setMe(code,MYDEV,{nome:myName(),cor:myColor(),on:true,fora:false,pronto:false,ts:Date.now()});
     SALA_USADAS={};mandaUsadasSala().then(carregaUsadasSala);
-    tituloSala();amigosCarrega(true);
+    tituloSala().then(()=>amigosCarrega(true));
     render();
   }catch(e){
     if(e&&e.senha&&!created){ // sala privada: pede a senha (sem entrar na sala)
@@ -3682,7 +3684,7 @@ function contaInicia(){
     if(u){
       try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin}
       catch(e){console.warn(e);CONTA_UI.erro='Você entrou, mas não consegui carregar o perfil agora: '+e.message}
-      contaResumo();contaHistInicia();if(ROOM)tituloSala();amigosCarrega(true).then(amigoLinkAbre).then(notifLinkAbre);dsfConta().catch(e=>console.warn(e));
+      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre);dsfConta().catch(e=>console.warn(e));
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }
@@ -3890,7 +3892,7 @@ function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({t
 function amigosAberto(){const b=document.getElementById('amigosbox');return !!b&&b.style.display!=='none'}
 async function amigosCarrega(silencioso){
   if(!CONTA.user||!contaEmailOk())return;
-  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});AMIGOS.dados=j;AMIGOS.erro='';amigosAvisos(j)}
+  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);AMIGOS.dados=j;if(ns&&ROOM)render();AMIGOS.erro='';amigosAvisos(j)}
   catch(e){if(!silencioso)AMIGOS.erro=e.message}
   amigosBadge();
   const digitando=document.activeElement&&document.activeElement.id==='amgid';
@@ -3978,6 +3980,22 @@ async function amigoFaz(acao,id){
   try{const j=await amigosApi('POST',{acao,id});AMIGOS.ok=j&&j.estado==='amigos'?AMIGO_MSG.aceitar:AMIGO_MSG[acao]||'';if(acao==='pedir'||acao==='aceitar'){AMIGOS.achado=null;AMIGOS.busca=''}if(acao==='remover'){AMIGOS.ver=null;AMIGOS.remover=null}}
   catch(e){AMIGOS.erro=e.message}
   AMIGOS.ocupado=false;await amigosCarrega();amigosRender();
+}
+// sala de espera: adicionar como amigo quem está na sala com conta
+function amigoSalaBt(d){
+  const e=d!==MYDEV&&CONTA.user&&AMIGOS.dados&&AMIGOS.dados.naSala?AMIGOS.dados.naSala[d]:null;
+  if(e==='livre')return `<button class="small lobamg" title="Mandar pedido de amizade" onclick="amigoPedeSala('${d}')">${ICO.chamar}<span>Adicionar</span></button>`;
+  if(e==='recebido')return `<button class="small primary lobamg" title="Essa pessoa te mandou um pedido de amizade" onclick="amigoPedeSala('${d}')">${ICO.chamar}<span>Aceitar</span></button>`;
+  if(e==='espera')return `<button class="small lobamg" disabled>${ICO.chamar}<span>…</span></button>`;
+  if(e==='enviado')return '<small class="lobamgtx">pedido enviado</small>';
+  return '';
+}
+async function amigoPedeSala(d){
+  const ns=AMIGOS.dados&&AMIGOS.dados.naSala;if(!ns||!ROOM||!ns[d])return;
+  const antes=ns[d];ns[d]='espera';render();
+  try{const j=await amigosApi('POST',{acao:'pedir',sala:ROOM,dev:d});ns[d]=j.estado==='amigos'?'amigo':'enviado';toast(j.estado==='amigos'?'🎉 Agora vocês são amigos!':'Pedido de amizade enviado. Quando a pessoa aceitar, ela aparece nos seus amigos.');amigosCarrega(true)}
+  catch(e){ns[d]=antes;toast(e.message)}
+  render();
 }
 async function amigoChama(id){
   if(!online()||!ROOM)return;
@@ -4562,6 +4580,8 @@ function lobbyChanged(){
   // este aparelho estava na lista e sumiu dela (quem criou tirou, saiu por outra aba ou a sala foi apagada): volta para o início
   if(LOBBY[MYDEV])ESTAVA_SALA=ROOM;
   else if(ESTAVA_SALA&&ESTAVA_SALA===ROOM&&online()&&!TV){ESTAVA_SALA=null;toast('Você não está mais nesta sala.');leaveRoom();return}
+  // chegou ou saiu gente: pergunta de novo quem dá para adicionar como amigo (alguns segundos depois, quando a conta de quem chegou já foi registrada)
+  if(CONTA.user&&online()&&ROOM){const k=ROOM+':'+Object.keys(LOBBY).sort().join(',');if(k!==AMIGOS.salaChave){AMIGOS.salaChave=k;clearTimeout(AMIGOS.salaT);AMIGOS.salaT=setTimeout(()=>{if(ROOM)amigosCarrega(true)},4000)}}
   const devs=Object.keys(LOBBY).sort().join(',');if(devs!==lobbyChanged.devs){lobbyChanged.devs=devs;carregaUsadasDepois()} // entrou alguém: pega o histórico da pessoa
   // alguém saiu ou voltou para a aba durante a partida: todo mundo fica sabendo
   // (cada aviso pode ser desligado em 🔊 Sons e avisos; desligado, o som dele também não toca)
@@ -4638,7 +4658,7 @@ function lobbyHtml(){
   ${!(me.nome||'').trim()?'<p class="note2" style="background:#3a2a12;color:#ffd79a">Digite seu nome para entrar na partida.</p>':''}
   <h2 style="margin-top:16px">Jogadores <span class="muted">(${ord.length})</span></h2><div class="plist">`;
   const eqL=G.equipes&&!G.sv,tl=eqL?timesLobby():{};
-  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.coroa}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
+  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.coroa}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
   h+='</div>'+(G.sv?'':equipesHtml(false,amHost()));
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
