@@ -832,6 +832,7 @@ html.parado .silhmapa i{animation:none}
 .convtxt{flex:1;min-width:0;font-size:15px;line-height:1.25}.convtxt small{display:block;opacity:.85;font-size:13px}
 .convbts{display:flex;flex-direction:column;gap:6px;flex:none}
 @media (max-width:420px){.amg{flex-wrap:wrap}.amgbts{width:100%;justify-content:flex-end}.amg.clica .amgbts:empty{display:none}}
+.amgchamado{display:flex;align-items:center;gap:4px;font-weight:700;color:#8fe3a8}.amgchamado svg.traco{width:15px;height:15px}
 .ctpainel{width:100%;margin-top:14px}
 .conqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .conq{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -3869,7 +3870,7 @@ function rankingHtml(){
   return h+`<p class="rkregra">Só contam as partidas <b>online</b> de quem tem conta. Fácil 1 ponto · Médio 2 · Difícil 3 · Impossível 5 · Vitória +10.</p>`;
 }
 // ----- amigos: ID de 8 números, pedidos com aceite, convites para a sala, quem está online, ranking e perfil -----
-const AMIGOS={dados:null,erro:'',ok:'',ocupado:false,busca:'',achado:null,ver:null,perfil:null,ptab:'perfil',remover:null,vistos:new Set()};
+const AMIGOS={dados:null,erro:'',ok:'',ocupado:false,busca:'',achado:null,ver:null,perfil:null,ptab:'perfil',remover:null,vistos:new Set(),modo:null,chamados:new Set()};
 const AMIGO_LINK=(URLP.get('amigo')||'').replace(/\D/g,'').slice(0,8);
 const fmtId=id=>{const d=String(id||'').replace(/\D/g,'').slice(0,8);return d.length>4?d.slice(0,4)+' '+d.slice(4):d};
 const idAm=id=>String(id||'').replace(/\D/g,'').slice(0,8),sSala=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
@@ -3915,9 +3916,21 @@ function conviteEntra(id,sala,senha){
   if(ROOM)leaveRoom();
   enterRoom(sala,false,false,senha||null);
 }
-function amigosAbre(){AMIGOS.erro='';AMIGOS.ok='';AMIGOS.ver=null;AMIGOS.remover=null;amigosRender();modalAbre('amigosbox');amigosCarrega()}
+function amigosAbre(){AMIGOS.modo=null;AMIGOS.erro='';AMIGOS.ok='';AMIGOS.ver=null;AMIGOS.remover=null;amigosRender();modalAbre('amigosbox');amigosCarrega()}
 function amigosFecha(){modalFecha('amigosbox')}
-function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;el.innerHTML=amigosHtml();const t=document.getElementById('amigostit');tituloSet(t,'amigos',AMIGOS.ver?'Perfil do amigo':'Amigos')}
+// sala de espera → "Chamar amigos": a mesma janela, só com a lista e o botão Chamar
+function chamarAbre(){amigosAbre();AMIGOS.modo='chamar';amigosRender()}
+function chamarHtml(){
+  const d=AMIGOS.dados,todos=()=>`<button class="small" onclick="AMIGOS.modo=null;amigosRender()">${d&&d.amigos.length?'Ver amigos e adicionar':'Adicionar amigo'}</button>`;
+  if(!d)return amigosMsgs()+(AMIGOS.erro?'':`<p class="pvazio">Carregando…</p>`);
+  if(!d.amigos.length)return amigosMsgs()+`<p class="pvazio">Você ainda não tem amigos na sua conta. Adicione pelo ID de 8 números de cada um e depois chame daqui.</p><div class="row" style="justify-content:center">${todos()}</div>`;
+  const ordem=a=>a.sala===ROOM?3:a.on&&!a.sala?0:a.sala?1:2;
+  const lista=d.amigos.slice().sort((x,y)=>ordem(x)-ordem(y)||String(x.nome).localeCompare(String(y.nome)));
+  return amigosMsgs()+`<p class="amgdica" style="margin:0 0 10px">Quem você chamar recebe um aviso na tela para entrar ${G.publica?'':'(já com a senha) '}e, se ligou os avisos, no celular também.</p>`+lista.map(a=>{
+    const id=idAm(a.id),bt=a.sala===ROOM?'<small>Já está aqui</small>':AMIGOS.chamados.has(ROOM+'|'+id)?`<small class="amgchamado">${ICO.ok}Chamado</small>`:`<button class="small primary" onclick="amigoChama('${id}')">Chamar</button>`;
+    return `<div class="amg">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b>${amigoStatus(a)}</div><div class="amgbts">${bt}</div></div>`}).join('')+`<div class="row" style="justify-content:center;margin-top:10px">${todos()}</div>`;
+}
+function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;el.innerHTML=amigosHtml();const t=document.getElementById('amigostit');tituloSet(t,'amigos',AMIGOS.ver?'Perfil do amigo':AMIGOS.modo==='chamar'&&online()&&ROOM?'Chamar amigos':'Amigos')}
 function amigosMsgs(){return (AMIGOS.erro?`<div class="contaerro">${esc(AMIGOS.erro)}</div>`:'')+(AMIGOS.ok?`<div class="contaok">${esc(AMIGOS.ok)}</div>`:'')}
 function vistoTxt(ts){if(!ts)return 'Offline';const m=Math.round((Date.now()-ts)/60000);if(m<60)return 'Visto há '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'Visto há '+h+' h';const d=Math.round(h/24);return 'Visto há '+d+(d===1?' dia':' dias')}
 function amigoStatus(a){
@@ -3934,6 +3947,7 @@ function amigosHtml(){
   if(!CONTA.user)return `<div class="cthero"><div class="ctlogo">👥</div><h3>Jogue com seus amigos</h3><p>Com uma conta você ganha um <b>ID de 8 números</b> para adicionar amigos, ver quem está online e chamar a turma para a sua sala.</p></div><button class="primary" style="width:100%" onclick="contaAbre()">👤 Entrar ou criar conta</button>`;
   if(!contaEmailOk())return `<div class="contaerro">📩 Confirme seu e-mail para usar os amigos.</div>`;
   if(AMIGOS.ver)return amigoPerfilHtml();
+  if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
   const d=AMIGOS.dados,dis=AMIGOS.ocupado?'disabled':'',id=meuIdAmigo();
   let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">📋 Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">🔗 Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">📤 Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
@@ -3967,7 +3981,7 @@ async function amigoFaz(acao,id){
 }
 async function amigoChama(id){
   if(!online()||!ROOM)return;
-  try{await amigosApi('POST',{acao:'convidar',id,sala:ROOM,senha:!G.publica&&senhaDe(ROOM)||undefined});toast('📣 Convite enviado! Vai aparecer um aviso na tela do seu amigo.')}catch(e){toast(e.message)}
+  try{await amigosApi('POST',{acao:'convidar',id,sala:ROOM,senha:!G.publica&&senhaDe(ROOM)||undefined});AMIGOS.chamados.add(ROOM+'|'+idAm(id));if(amigosAberto())amigosRender();toast('📣 Convite enviado! Vai aparecer um aviso na tela do seu amigo.')}catch(e){toast(e.message)}
 }
 async function amigoVer(id){
   AMIGOS.ver=id;AMIGOS.perfil=null;AMIGOS.ptab='perfil';AMIGOS.erro='';AMIGOS.ok='';AMIGOS.remover=null;amigosRender();
@@ -4617,7 +4631,7 @@ function lobbyHtml(){
   let h=`${amHost()?'<div class="prepgrid"><div class="pcol">':''}<div class="lobtopo"><div class="lobcod"><small>Código da sala</small><b>${ROOM}</b>${!G.publica&&senhaDe(ROOM)?`<small class="lobsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div><button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button></div>
   ${amHost()?'':(G.publica?'<p class="muted">🌍 Sala aberta a todos.</p>':'')}
   <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
-  ${amHost()?`<p class="muted tvdica">${ICO.tv}<span>Tem TV? Abra o site nela, digite o código <b>${ROOM}</b> e toque em <b>Abrir como TV</b>.</span></p>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button>${CONTA.user?`<button class="lobac" onclick="amigosAbre()">${ICO.chamar}Chamar amigo</button>`:''}</div>
+  ${amHost()?`<p class="muted tvdica">${ICO.tv}<span>Tem TV? Abra o site nela, digite o código <b>${ROOM}</b> e toque em <b>Abrir como TV</b>.</span></p>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button><button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
   <h2 style="margin-top:16px">Você</h2>
   <div class="setup-row"><button class="swatch${me.cor?'':' vazio'}" style="background:${me.cor||'#3a4054'}" title="Escolher a cor" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()"></button><input id="meunome" aria-label="Seu nome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Seu nome" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></div>
   ${G.pickColor==='me'||(!me.cor&&(me.nome||'').trim())?`<div class="pal-wrap"><span class="muted">Escolha sua cor:</span><div class="palette">${PALETA.map(([c,n])=>{const tomada=usadas.includes(c);return `<button class="swatch${c===me.cor?' on':''}${tomada?' taken':''}" style="background:${c}" title="${n}${tomada?' (já escolhida)':''}" ${tomada?'disabled':''} onclick="setMyColor('${c}')"></button>`}).join('')}</div></div>`:''}
