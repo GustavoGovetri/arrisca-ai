@@ -1719,7 +1719,8 @@ function silhuetaHtml(rev){
   if(!f||(!f.d&&!f.img)){buscaForma();return `<div class="silhbox"><div class="silh carr"><span>Carregando o desenho…</span></div></div>`}
   const m=rev?MAPAS[id]:null;
   if(f.img)return `<div class="silhbox"><div class="bandeira"><img src="${f.img}" width="260" height="173" alt="Bandeira de um país"></div>${mapaHtml(m)}</div>`;
-  return `<div class="silhbox"><div class="silh${rev?' rev':''}" style="--c:${T.M.c}"><svg viewBox="0 0 100 100" role="img" aria-label="${rev?'O lugar no mapa':'Silhueta'}"><path d="${f.d}" fill-rule="evenodd"/></svg></div>${mapaHtml(m)}</div>`;
+  const tq=T[G.qt||G.theme]||T.M; // países (Mundo) e personagens (Games e Geek): a cor do tema na resposta
+  return `<div class="silhbox"><div class="silh${rev?' rev':''}" style="--c:${tq.c}"><svg viewBox="0 0 100 100" role="img" aria-label="${rev&&m?'O lugar no mapa':'Silhueta'}"><path d="${f.d}" fill-rule="evenodd"/></svg></div>${mapaHtml(m)}</div>`;
 }
 function respostaTxt(){return G.qid?ANS[G.qid]:undefined}
 function ehMC(){return !!(G.q&&Array.isArray(G.q[1]))} // múltipla escolha: Variedades, ou pergunta da turma com alternativas
@@ -3316,7 +3317,7 @@ const COMO=[
   {i:'🎡',t:'Monte a roda',d:'Escolham os temas, o tamanho do tabuleiro e o modo de jogo. Online, todo mundo toca em “Estou pronto” e a partida começa no 3, 2, 1.'},
   {i:'fichas',t:'Aposte uma ficha',d:'Na sua vez, escolha uma ficha antes de ver a pergunta. O número dela é quanto você anda se acertar.'},
   {i:'❓',t:'Responda',d:'A pergunta é do tema da sua casa. Online, você tem 30 segundos para digitar a resposta e o pessoal vota se vale.'},
-  {i:'🗺️',t:'Adivinhe o país',d:'Em Mundo podem cair silhuetas: descubra o país só pelo contorno. Na resposta, ele aparece no mapa.'},
+  {i:'🗺️',t:'Adivinhe pela silhueta',d:'Em Mundo podem cair silhuetas de países: na resposta, o país aparece no mapa. Em Games e Geek, de personagens e objetos famosos.'},
   {i:'✔️',t:'Acertou ou errou?',d:'Acertou, anda as casas da ficha. Errou, perde a ficha e responde o mesmo tema na próxima vez.'},
   {i:'⭐',t:'Arrisque nas difíceis',d:'Nos modos com bônus, difícil e impossível valem casas a mais e estrelas.'},
   {i:'🏅',t:'Ganhe títulos',d:'Com conta, as partidas online valem pontos no ranking e conquistas. Coloque sua foto e mostre um título ao lado do nome.'},
