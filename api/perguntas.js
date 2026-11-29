@@ -445,16 +445,20 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
   const B = await banco(), ev = new Set((evitar || []).map(String));
   try { (await idsDesafios(B)).forEach(id => ev.add(id)) } catch (e) {} // nada que já saiu num Desafio do dia (a certa está no arquivo)
   const lista = [...new Set(temas || [])].filter(t => B.temas[t] && B.temas[t].items.length);
+  const livres = (t, n) => n < 1 || n > 4 ? [] : DSF.pool(B, FX, t, n).filter(i => !ev.has(B.temas[t].ids[i]));
   for (const alt of [nv, nv - 1, nv + 1, nv - 2, nv + 2, nv - 3, nv + 3]) {
     if (alt < 1 || alt > 4) continue;
-    const cands = lista.map(t => [t, DSF.pool(B, FX, t, alt).filter(i => !ev.has(B.temas[t].ids[i]))]).filter(x => x[1].length);
+    // tema com poucas perguntas de múltipla escolha nesse nível (as de resposta digitada nem sempre ganham alternativas):
+    // completa com o nível seguinte, para não repetir sempre as mesmas
+    // (metade das vezes ainda sai do nível certo, se houver)
+    const cands = lista.map(t => { const l = livres(t, alt); return [t, l, l.length < 30 ? livres(t, alt + 1) : []] }).filter(x => x[1].length || x[2].length);
     for (let tent = 0; tent < 6 && cands.length; tent++) {
-      // o tema pesa pela raiz de quantas perguntas ele tem nesse nível (os pequenos também aparecem)
-      const w = cands.map(x => Math.sqrt(x[1].length)), tot = w.reduce((a, b) => a + b, 0);
+      // cada tema escolhido tem a mesma chance (antes pesava pelo tamanho, e Variedades, com as alternativas prontas, quase sempre ganhava)
+      const w = cands.map(() => 1), tot = w.reduce((a, b) => a + b, 0);
       let r = rnd(1e9) / 1e9 * tot, k = 0;
       while (k < cands.length - 1 && r >= w[k]) { r -= w[k]; k++ }
-      const [t, l] = cands[k], i = l[rnd(l.length)], o = DSF.opcoes(B, FX, t, i);
-      if (!o) { l.splice(l.indexOf(i), 1); if (!l.length) cands.splice(k, 1); continue }
+      const [t, l1, l2] = cands[k], l = l1.length && (!l2.length || rnd(2) === 0) ? l1 : l2, i = l[rnd(l.length)], o = DSF.opcoes(B, FX, t, i);
+      if (!o) { l.splice(l.indexOf(i), 1); if (!l1.length && !l2.length) cands.splice(k, 1); continue }
       const q = B.temas[t].items[i], ops = shuffle(o.ops.slice());
       return { qid: B.temas[t].ids[i], t, q: textoQ(q[0]), o: ops, c: ops.indexOf(o.certa), nv: Math.min(4, Math.max(1, +qDiff(t, q) || 2)) };
     }
