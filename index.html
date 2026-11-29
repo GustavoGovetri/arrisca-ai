@@ -3423,7 +3423,7 @@ async function enterRoom(code,created,publica,senha){
     if(!created&&!(await NET.exists(code))){ENTRANDO=null;toast('Sala '+code+' não encontrada');if(!online()){MODE=null;try{history.replaceState(null,'',location.pathname)}catch(e){}render()}return}
     if(UNWATCH){UNWATCH();UNWATCH=null}
     stopTimer();
-    MODE='online';ROOM=code;RV=0;LASTSYNC='';UNDO=[];HOST=created?MYDEV:null;LOBBY={};TITULOS={};LOBBY_N=0;LOBBY_VISTOS=null;HOSTALL=false;
+    MODE='online';ROOM=code;ESTAVA_SALA=null;RV=0;LASTSYNC='';UNDO=[];HOST=created?MYDEV:null;LOBBY={};TITULOS={};LOBBY_N=0;LOBBY_VISTOS=null;HOSTALL=false;
     G=JSON.parse(G_DEFAULT);G.ordem=created?[MYDEV]:[];G.publica=!!(created&&publica);ANUNCIO.foi=false;ANUNCIO.k='';SALAS_ABERTO=false;
     try{history.replaceState(null,'','?sala='+code+(URLP.get('net')?'&net='+URLP.get('net'):''))}catch(e){}
     if(!SENHA_OK.test(senha||''))senha=created?null:senhaDe(code);
@@ -3468,6 +3468,7 @@ function leaveRoom(){
 }
 // ----- sala aberta a todos: o aparelho de quem criou avisa o servidor, que confere a sala e põe na lista -----
 const ANUNCIO={k:'',t:0,foi:false,timer:null};
+var ESTAVA_SALA=null; // sala em que este aparelho já apareceu na lista de jogadores (se sumir dela, volta para o início)
 function devSala(){ // só no simulador local (?net=local), em que o servidor não enxerga a sala
   if(URLP.get('net')!=='local')return undefined;
   return {meta:{host:HOST},g:{publica:!!G.publica,phase:G.phase,selThemes:G.selThemes,modo:G.modo,level:G.level,sv:!!G.sv},jog:LOBBY};
@@ -4461,7 +4462,8 @@ function limpaEstado(o){
 }
 function limpaLobby(l){ // nomes e cores de quem está na sala
   const out={};if(!l||typeof l!=='object')return out;
-  Object.keys(l).slice(0,40).forEach(d=>{if(!sId(d))return;const x=l[d]||{};out[d]={nome:semPalavrao(sStr(x.nome,16)),cor:COR_OK.test(String(x.cor||''))?x.cor:'',on:x.on!==false,ts:Number(x.ts)||0,fora:!!x.fora,pronto:!!x.pronto,quer:Number(x.quer)||0,rec:Number(x.rec)||0}});
+  // entrada sem a hora de entrada não é gente: é um aparelho que saiu (ou foi tirado) e só regravou "on" ao reconectar
+  Object.keys(l).slice(0,40).forEach(d=>{if(!sId(d))return;const x=l[d]||{};if(!(Number(x.ts)>0))return;out[d]={nome:semPalavrao(sStr(x.nome,16)),cor:COR_OK.test(String(x.cor||''))?x.cor:'',on:x.on!==false,ts:Number(x.ts)||0,fora:!!x.fora,pronto:!!x.pronto,quer:Number(x.quer)||0,rec:Number(x.rec)||0}});
   return out;
 }
 function applyRemote(d){
@@ -4499,6 +4501,9 @@ function avisoFora(d){setTimeout(()=>{const l=LOBBY[d];if(!l||l.on===false||!l.f
   const p=(G.players||[]).find(x=>x.dev===d);AVISOU_FORA[d]=true;toast('👀 '+((p&&p.name)||(l.nome||'').trim()||'Alguém')+' saiu da aba');SFX.fora()},1500)}
 function avisoSaida(n,saiu){if(!PREF.avisoSaiu)return;toast(saiu?'🚪 '+n+' saiu do jogo':'↩ '+n+' voltou para o jogo');if(saiu)SFX.saiu()}
 function lobbyChanged(){
+  // este aparelho estava na lista e sumiu dela (quem criou tirou, saiu por outra aba ou a sala foi apagada): volta para o início
+  if(LOBBY[MYDEV])ESTAVA_SALA=ROOM;
+  else if(ESTAVA_SALA&&ESTAVA_SALA===ROOM&&online()&&!TV){ESTAVA_SALA=null;toast('Você não está mais nesta sala.');leaveRoom();return}
   const devs=Object.keys(LOBBY).sort().join(',');if(devs!==lobbyChanged.devs){lobbyChanged.devs=devs;carregaUsadasDepois()} // entrou alguém: pega o histórico da pessoa
   // alguém saiu ou voltou para a aba durante a partida: todo mundo fica sabendo
   // (cada aviso pode ser desligado em 🔊 Sons e avisos; desligado, o som dele também não toca)
@@ -4676,7 +4681,8 @@ function netReady(){
   NET=URLP.get('net')==='local'?localNet():(window.NET_IMPL||null);
   // o Firebase diz "desconectado" logo ao abrir, antes de ligar: só avisa se continuar sem conexão por uns segundos
   let semRede=null,jaConectou=false;
-  if(NET&&NET.onConnected)NET.onConnected(ok=>{const mudou=ok!==CONNECTED;CONNECTED=ok;if(ok)jaConectou=true;if(ok&&ROOM)NET.setMe(ROOM,MYDEV,{on:true}).catch(()=>{});clearTimeout(semRede);if(!ok)semRede=setTimeout(()=>{if(!CONNECTED)toast('Sem conexão com a internet…')},jaConectou?3000:8000);if(mudou)render()});
+  // reconectou: marca "on" uma vez (fora da chamada, para nunca entrar em laço com o aviso de conexão)
+  if(NET&&NET.onConnected)NET.onConnected(ok=>{const mudou=ok!==CONNECTED;CONNECTED=ok;if(ok)jaConectou=true;if(ok&&mudou&&ROOM)setTimeout(()=>{if(ROOM&&LOBBY[MYDEV])NET.setMe(ROOM,MYDEV,{on:true}).catch(()=>{})},0);clearTimeout(semRede);if(!ok)semRede=setTimeout(()=>{if(!CONNECTED)toast('Sem conexão com a internet…')},jaConectou?3000:8000);if(mudou)render()});
   reenviaFila();
   render();
   tryAutoJoin();

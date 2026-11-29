@@ -26,7 +26,7 @@ const MEM = {};
 // toda sala com quem criou conectado aparece na lista: as privadas com cadeado (entrar pede a senha) e as que estão em partida
 function resumo(meta, g, jog, comSenha) {
   if (!meta || !g) return null;
-  const lista = Object.entries(jog || {}).filter(([, p]) => p && p.on !== false);
+  const lista = Object.entries(jog || {}).filter(([, p]) => p && p.on !== false && +p.ts > 0); // sem a hora de entrada não conta
   const dono = (jog || {})[meta.host];
   if (!dono || dono.on === false) return null;
   const n = lista.length;

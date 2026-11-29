@@ -9,7 +9,7 @@ const CODIGO = /^[A-Z0-9]{4,6}$/;
 const PREFIXOS = ['salas/', 'publicas/', 'srv/chaves/', 'srv/hist/', 'srv/resp/', 'srv/palp/', 'srv/reg/', 'srv/regv/', 'srv/regs/', 'srv/sv/', 'srv/svresp/', 'srv/svreg/', 'srv/svfim/', 'srv/fq/', 'srv/senhas/', 'srv/tentativas/', 'srv/vazia/', 'srv/contas/', 'srv/donos/'];
 function mapaApaga(codes) { const m = {}; for (const c of codes) for (const p of PREFIXOS) m[p + c] = null; return m }
 // alguém conectado: o Firebase marca on=false sozinho quando a conexão do aparelho cai
-const temGente = j => Object.values(j && typeof j === 'object' ? j : {}).some(x => x && typeof x === 'object' && x.on !== false);
+const temGente = j => Object.values(j && typeof j === 'object' ? j : {}).some(x => x && typeof x === 'object' && x.on !== false && +x.ts > 0); // sem a hora de entrada não é gente
 
 // sala em que todo mundo está desconectado há 10 minutos: o servidor anota em srv/vazia/<sala> quando viu a sala vazia pela
 // primeira vez (some a anotação se alguém voltar) e apaga a sala quando a anotação passa de 10 minutos.

@@ -26,7 +26,7 @@ function jogadores(lobby, ordem, limpaNome) {
   const usadas = new Set(), out = [];
   for (const d of devs) {
     const l = lobby[d] || {};
-    if (!ID.test(d) || l.on === false) continue;
+    if (!ID.test(d) || l.on === false || !(+l.ts > 0)) continue; // sem a hora de entrada: aparelho que saiu e só regravou "on"
     let c = COR.test(String(l.cor || '')) && !usadas.has(l.cor.toLowerCase()) ? l.cor.toLowerCase() : PALETA.find(x => !usadas.has(x)) || '#ffffff';
     usadas.add(c);
     const nome = (limpaNome || (x => x))(String(l.nome || '').trim().slice(0, 16));
