@@ -1372,6 +1372,7 @@ body.sobrev .wrap>.ringwrap{display:none}
 .svquem{display:flex;flex-wrap:wrap;gap:4px}
 .svquem i{font-style:normal;font:600 12.5px 'Fredoka',sans-serif;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.35));border:1px solid var(--c);color:#fff}
 .svmsg{text-align:center;line-height:1.5}
+.fimbox .svultima{margin:4px 0 14px;text-align:left}.svultima .svmarcou{font-size:13px;margin-top:6px;color:#a3263a}
 .svprepara{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 12px 26px;text-align:center}
 .svprepara b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:36px;color:#ffd23f;letter-spacing:.5px}
 .svok{color:#55e08a}.sverr{color:#ff8a8a}
@@ -3050,8 +3051,11 @@ function svColocacao(){ // vencedores, depois quem ficou até o fim (por vidas e
 }
 function svFimHtml(){
   const W=G.so.fim||[],nomes=W.map(d=>esc(svNome(d)));
+  // a última pergunta e a certa (antes o fim aparecia direto e não dava para saber qual era a resposta)
+  const so=G.so,certa=so.c!=null&&so.o&&so.o[so.c]!=null?so.o[so.c]:null,minha=so.esc?so.esc[MYDEV]:undefined;
+  const ult=certa==null?'':`<div class="answer svultima"><div class="muted">Última pergunta: ${esc(so.q)}</div>${'ABCD'[so.c]}) ${esc(certa)}${minha!=null&&minha>=0&&minha!==so.c&&so.o[minha]!=null?`<div class="muted svmarcou">Você marcou ${'ABCD'[minha]}) ${esc(so.o[minha])}</div>`:''}</div>`;
   const lista=svColocacao().map(({p,lugar})=>`<div class="svfimpl${lugar===1?' ouro':''}"><span class="svlugar">${lugar}º</span>${bolinha(fotoDe(p.dev),p.color,'pawn','span')}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`).join('');
-  return `<div class="fimbox"><div class="win">${W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo'}</div><p class="msg" style="text-align:center">${W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`}</p><div class="svfim">${lista}</div><div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div></div>`;
+  return `<div class="fimbox"><div class="win">${W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo'}</div><p class="msg" style="text-align:center">${W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`}</p>${ult}<div class="svfim">${lista}</div><div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div></div>`;
 }
 function svPlacarHtml(){
   const so=G.so,P=G.players||[],vivos=P.filter(p=>p.vidas>0).length;
