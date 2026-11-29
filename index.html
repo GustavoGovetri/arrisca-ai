@@ -998,6 +998,13 @@ html.leve .ring svg.lampadas,html.leve .letreiro::after,html.leve #fundo .ficha,
 /* ===== confirmação de todos e largada ===== */
 .lname .pronto,.lname .espera{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-weight:700;border:2px solid var(--k)}
 .lname .pronto{background:#2fbf63;color:#fff}.lname .espera{background:#5a2a3a;color:#ffd79a}
+/* sala de espera: nome numa linha só (com "…" se não couber); pronto, confirmando e quem criou viram um símbolo redondo */
+.lob .lname{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.lob .lname .lnm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lob .lname>span:not(.lnm){flex:none}
+.lname .lico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;margin:0;border-radius:50%;border:none}
+.lname .lico svg{width:15px;height:15px}
+.lname .host.lico{background:#8a6a10;color:#ffe08a}
 button.pronto{display:block;width:100%;margin:14px 0 6px;padding:14px 16px;font-size:20px;font-family:'Lilita One',sans-serif;font-weight:400;background:linear-gradient(180deg,#ffd23f,#ffb300);color:#2a0410;border-radius:16px}
 button.pronto.on{background:linear-gradient(180deg,#3ad07a,#1f9a52);color:#fff}
 button.pronto small{display:block;font-family:inherit;font-size:12px;opacity:.85}
@@ -1365,6 +1372,8 @@ body.sobrev .wrap>.ringwrap{display:none}
 .svquem{display:flex;flex-wrap:wrap;gap:4px}
 .svquem i{font-style:normal;font:600 12.5px 'Fredoka',sans-serif;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.35));border:1px solid var(--c);color:#fff}
 .svmsg{text-align:center;line-height:1.5}
+.svprepara{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 12px 26px;text-align:center}
+.svprepara b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:36px;color:#ffd23f;letter-spacing:.5px}
 .svok{color:#55e08a}.sverr{color:#ff8a8a}
 .svvidas{display:inline-flex;gap:3px;flex:none}
 .svvidas svg{width:18px;height:18px;fill:none;stroke:rgba(255,243,222,.35);stroke-width:2}
@@ -1372,8 +1381,14 @@ body.sobrev .wrap>.ringwrap{display:none}
 .svpl{align-items:center}
 .svpl .nm{flex:1;min-width:0}
 .svpl.fora{opacity:.5}
-.svst{flex:none;font:600 12.5px 'Fredoka',sans-serif;color:var(--suave);margin-right:6px}
-.svst.ok{color:#55e08a}.svst.err{color:#ff8a8a}
+.svst{flex:none;font:600 12.5px 'Fredoka',sans-serif;color:var(--suave);margin-right:8px}
+/* situação de cada um na rodada: pílulas com fundo suave (o .ok geral dos botões pintava o fundo de verde e sumia o texto) */
+.svst{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;line-height:1.2;border:1px solid rgba(255,243,222,.16);background:rgba(255,243,222,.06)!important;box-shadow:none!important}
+.svst svg{width:12px;height:12px}
+.svst.ok{background:rgba(47,191,99,.18)!important;border-color:rgba(85,224,138,.5);color:#8dffbb}
+.svst.feito{background:rgba(255,201,60,.14)!important;border-color:rgba(255,201,60,.45);color:#ffe08a}
+.svst.err{background:rgba(255,77,109,.16)!important;border-color:rgba(255,77,109,.5);color:#ffa3b1}
+.svst.fora{opacity:.7}
 .svfim{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .svfimpl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,243,222,.05)}
 .svfimpl.ouro{background:color-mix(in srgb,var(--amarelo) 14%,transparent);box-shadow:inset 0 0 0 2px var(--amarelo)}
@@ -1520,7 +1535,10 @@ const ICO={
   ferramenta:TRACO('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>'),
   bug:TRACO('<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2M12 12v8"/>'),
   perfil:TRACO('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
-  tv:TRACO('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>')
+  tv:TRACO('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+  ok:TRACO('<path d="M5 12.5l4.5 4.5L19 7.5"/>','  stroke-width="3.2"'),
+  ampulheta:TRACO('<path d="M7 3h10M7 21h10M8 3c0 4.5 8 5 8 9s-8 4.5-8 9M16 3c0 4.5-8 5-8 9s8 4.5 8 9"/>','  stroke-width="2.4"'),
+  coroa:TRACO('<path d="M3.5 8.5l4.5 4L12 5l4 7.5 4.5-4L18.5 19h-13z"/>','  stroke-width="2.4"')
 };
 // títulos das janelas: ícone de traço no lugar do emoji
 const JANELA_ICO={visualbox:'visual',rankbox:'ranking',contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
@@ -2896,7 +2914,7 @@ function svEu(){return (G.players||[]).find(p=>p.dev===MYDEV)||null}
 function svLimpa(so){ // o que chega da sala passa por aqui (qualquer um com o código consegue escrever lá)
   if(!so||typeof so!=='object')return null;
   const o={n:sInt(so.n,1,999,1),nv:sInt(so.nv,1,4,1),t:sTema(so.t),qid:sId(so.qid),q:semPalavrao(sStr(so.q,500)),o:Array.isArray(so.o)?so.o.slice(0,4).map(x=>sStr(x,200)):[],
-    ate:Number.isFinite(+so.ate)?+so.ate:0,prox:Number.isFinite(+so.prox)?+so.prox:0,c:so.c==null?null:sInt(so.c,0,3,null),esc:null,fim:null,
+    ini:Number.isFinite(+so.ini)?+so.ini:0,ate:Number.isFinite(+so.ate)?+so.ate:0,prox:Number.isFinite(+so.prox)?+so.prox:0,c:so.c==null?null:sInt(so.c,0,3,null),esc:null,fim:null,
     el:Array.isArray(so.el)?so.el.slice(0,12).map(g=>Array.isArray(g)?g.map(sId).filter(Boolean).slice(0,10):[]):[]};
   if(so.esc&&typeof so.esc==='object'){o.esc={};Object.keys(so.esc).slice(0,12).forEach(d=>{if(sId(d))o.esc[d]=sInt(so.esc[d],-1,3,-1)})}
   if(Array.isArray(so.fim))o.fim=so.fim.map(sId).filter(Boolean).slice(0,10);
@@ -2943,9 +2961,29 @@ function svRelogio(){
   if(!SV_TICK)SV_TICK=setInterval(svPasso,250);
   svPasso();
 }
+// 3, 2, 1, Valendo! antes de cada pergunta, no relógio do servidor (todo mundo vê junto); o mesmo visual da largada do tabuleiro
+var SV_ETAPA='',SV_CONTA_TXT='';
+function svContaFim(){SV_CONTA_TXT='';document.querySelectorAll('.largada.svconta').forEach(e=>e.remove())}
+function svContagem(t){
+  const so=G.so;
+  if(!svOn()||G.phase!=='svq'||!so||!so.ini){svContaFim();return}
+  const falta=so.ini-t;
+  if(falta>4200||falta<=-700){svContaFim();return}
+  const txt=falta>3000?'3':falta>2000?'2':falta>1000?'1':'Valendo!';
+  if(txt===SV_CONTA_TXT)return;
+  SV_CONTA_TXT=txt;
+  let fora=document.querySelector('.largada.svconta');
+  if(!fora){fora=document.createElement('div');fora.className='largada svconta';fora.innerHTML='<div class="lc"></div>';document.body.appendChild(fora)}
+  const el=fora.querySelector('.lc');
+  if(txt==='Valendo!'){el.innerHTML='<b class="vale">Valendo!</b>';SFX.start&&SFX.start();vib([60,40,60])}
+  else{el.innerHTML=`<b>${txt}</b>`;SFX.chip&&SFX.chip()}
+}
 function svPasso(){
-  if(!svOn()){clearInterval(SV_TICK);SV_TICK=null;return}
+  if(!svOn()){clearInterval(SV_TICK);SV_TICK=null;svContaFim();return}
   const so=G.so,t=agora(),eu=svEu();
+  const etapa=so.qid+'|'+G.phase+'|'+(G.phase==='svq'&&t<(so.ini||0)?'conta':'vale'); // a pergunta aparece quando a contagem acaba
+  if(etapa!==SV_ETAPA){const virou=SV_ETAPA.startsWith(so.qid+'|svq|conta')&&etapa.endsWith('|vale');SV_ETAPA=etapa;if(virou){forcePanel();render();return}}
+  svContagem(t);
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
     if(el){el.textContent=r;el.className='timer'+(r===0?' done':r<=5?' low':'')}
@@ -2989,6 +3027,8 @@ function svHtml(){
   const head=`<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Sobrevivência <span class="muted">· rodada ${so.n}</span></h2><div class="row">${headBtns()}</div></div>`;
   if(G.phase==='svfim')return head+svFimHtml();
   let h=head+`<div class="svbadges"><span class="badge" style="background:${tm.c}">${ic(so.t)} ${esc(tm.n)}</span> <span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span></div>`;
+  if(G.phase==='svq'&&agora()<(so.ini||0)) // contagem antes da pergunta: só o tema e o nível, a pergunta vem depois do Valendo!
+    return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">A pergunta ${so.n===1?'':'da rodada '+so.n+' '}aparece depois do Valendo.</span></div>`+`<p class="msg svmsg">${svMsg()}</p>`;
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),pct=Math.max(0,Math.min(100,(so.ate-agora())/150));
     h+=`<div class="timerbox tempo"><div id="svseg" class="timer${r===0?' done':r<=5?' low':''}">${r}</div><div class="tempoinfo"><span class="muted">segundos para responder</span><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${pct}%"></i></div></div></div>`;
@@ -3018,8 +3058,8 @@ function svPlacarHtml(){
   return `<h2 style="margin:0">Jogadores <span class="muted">· ${vivos} no jogo</span></h2><div class="players svplayers" style="margin-top:8px">${P.map(p=>{
     let st='';
     if(!(p.vidas>0))st='<span class="svst fora">saiu</span>';
-    else if(G.phase==='svq')st=svRespondeu(p.dev)?'<span class="svst ok">respondeu</span>':'<span class="svst">pensando…</span>';
-    else if(G.phase==='svr'&&so.esc&&p.dev in so.esc)st=so.esc[p.dev]===so.c?'<span class="svst ok">acertou</span>':'<span class="svst err">−1 vida</span>';
+    else if(G.phase==='svq')st=svRespondeu(p.dev)?'<span class="svst feito">respondeu</span>':'<span class="svst">pensando…</span>';
+    else if(G.phase==='svr'&&so.esc&&p.dev in so.esc)st=so.esc[p.dev]===so.c?`<span class="svst ok">${ICO.ok}acertou</span>`:'<span class="svst err">−1 vida</span>';
     return `<div class="pl svpl${p.vidas>0?'':' fora'}">${bolinha(fotoDe(p.dev),p.color,'pawn','div')}<div class="nm">${esc(p.name)}${tituloChip(TITULOS[p.dev])}${plTag(p)}<div class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</div></div>${st}${svVidas(p)}</div>`}).join('')}</div>`;
 }
 function svFx(){ // sons e efeitos quando a rodada muda
@@ -4580,7 +4620,7 @@ function lobbyHtml(){
   ${!(me.nome||'').trim()?'<p class="note2" style="background:#3a2a12;color:#ffd79a">Digite seu nome para entrar na partida.</p>':''}
   <h2 style="margin-top:16px">Jogadores <span class="muted">(${ord.length})</span></h2><div class="plist">`;
   const eqL=G.equipes&&!G.sv,tl=eqL?timesLobby():{};
-  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname">${esc((l.nome||'').trim()||'(sem nome)')}${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?' <span class="host">criou a sala</span>':l.pronto?' <span class="pronto">✅ pronto</span>':' <span class="espera">⏳ confirmando</span>'}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
+  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.coroa}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
   h+='</div>'+(G.sv?'':equipesHtml(false,amHost()));
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());

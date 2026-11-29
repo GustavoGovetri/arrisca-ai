@@ -6,6 +6,7 @@
 
 const VIDAS = 3;
 const DUR = 15000;          // tempo para responder
+const CONTA = 4000;         // antes de cada pergunta, a tela conta 3, 2, 1, Valendo! (um segundo cada)
 const CARGA = 1000;         // a pergunta leva um instante para chegar em todos os aparelhos
 const FOLGA = 1500;         // resposta que saiu no último segundo ainda chega
 const MOSTRA = 6000;        // quanto tempo o resultado da rodada fica na tela
@@ -35,9 +36,10 @@ function jogadores(lobby, ordem, limpaNome) {
   return out;
 }
 
-// estado de uma rodada nova: a pergunta sem a certa, com o prazo para responder
+// estado de uma rodada nova: a pergunta sem a certa, com o prazo para responder.
+// ini: quando a pergunta aparece (depois da contagem); o tempo para responder continua o mesmo, contado dali.
 function rodada(g, x, agora, n) {
-  const so = { n, nv: x.nv, t: x.t, qid: x.qid, q: x.q, o: x.o, ate: agora + CARGA + DUR, el: (g.so && Array.isArray(g.so.el)) ? g.so.el : [] };
+  const so = { n, nv: x.nv, t: x.t, qid: x.qid, q: x.q, o: x.o, ini: agora + CONTA, ate: agora + CONTA + CARGA + DUR, el: (g.so && Array.isArray(g.so.el)) ? g.so.el : [] };
   return Object.assign({}, g, { phase: 'svq', round: n, so, seen: (Array.isArray(g.seen) ? g.seen : []).concat([[x.t, x.qid]]).slice(-200) });
 }
 
@@ -78,6 +80,7 @@ function fecha(g, resp, certa, agora) {
 function respostaOk(g, dev, qid, o, agora) {
   if (!g || g.phase !== 'svq' || !g.so || g.so.qid !== qid) return 'Essa pergunta já fechou';
   if (agora > g.so.ate + FOLGA) return 'O tempo acabou';
+  if (agora < (+g.so.ini || 0) - 300) return 'A pergunta ainda não apareceu';
   const eu = (g.players || []).find(p => p.dev === dev);
   if (!eu) return 'Só quem está na partida responde';
   if (!emJogo(eu)) return 'Você já saiu desta partida';
@@ -85,4 +88,4 @@ function respostaOk(g, dev, qid, o, agora) {
   return null;
 }
 
-module.exports = { VIDAS, DUR, CARGA, FOLGA, MOSTRA, MAX_RODADAS, FASES, nivelDa, jogadores, rodada, podeFechar, fecha, respostaOk };
+module.exports = { VIDAS, CONTA, DUR, CARGA, FOLGA, MOSTRA, MAX_RODADAS, FASES, nivelDa, jogadores, rodada, podeFechar, fecha, respostaOk };
