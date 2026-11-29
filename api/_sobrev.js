@@ -37,9 +37,12 @@ function jogadores(lobby, ordem, limpaNome) {
 }
 
 // estado de uma rodada nova: a pergunta sem a certa, com o prazo para responder.
-// ini: quando a pergunta aparece (depois da contagem); o tempo para responder continua o mesmo, contado dali.
+// Só a primeira pergunta da partida tem a contagem 3, 2, 1, Valendo! (ini: quando ela aparece); o tempo para responder
+// continua o mesmo, contado dali. Nas outras, a pergunta aparece logo depois do resultado.
 function rodada(g, x, agora, n) {
-  const so = { n, nv: x.nv, t: x.t, qid: x.qid, q: x.q, o: x.o, ini: agora + CONTA, ate: agora + CONTA + CARGA + DUR, el: (g.so && Array.isArray(g.so.el)) ? g.so.el : [] };
+  const conta = n === 1 ? CONTA : 0;
+  const so = { n, nv: x.nv, t: x.t, qid: x.qid, q: x.q, o: x.o, ate: agora + conta + CARGA + DUR, el: (g.so && Array.isArray(g.so.el)) ? g.so.el : [] };
+  if (conta) so.ini = agora + conta;
   return Object.assign({}, g, { phase: 'svq', round: n, so, seen: (Array.isArray(g.seen) ? g.seen : []).concat([[x.t, x.qid]]).slice(-200) });
 }
 
