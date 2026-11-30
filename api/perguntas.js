@@ -465,6 +465,22 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
   }
   return null;
 };
+// Sobrevivência: das perguntas que o grupo já viu (histórico dos aparelhos, partidas anteriores da sala), só as que
+// podem cair na Sobrevivência destes temas. Assim a lista guardada na sala fica pequena. Mantém a ordem (mais recentes no fim).
+let SV_IDS = null;
+module.exports._svFiltra = async (temas, ids) => {
+  const B = await banco();
+  if (!SV_IDS || SV_IDS.B !== B) SV_IDS = { B, t: {} };
+  const ok = new Set();
+  for (const t of new Set(temas || [])) {
+    if (!B.temas[t]) continue;
+    if (!SV_IDS.t[t]) { const s = new Set(); for (let n = 1; n <= 4; n++) DSF.pool(B, FX, t, n).forEach(i => s.add(B.temas[t].ids[i])); SV_IDS.t[t] = s }
+    SV_IDS.t[t].forEach(id => ok.add(id));
+  }
+  const out = [], vistos = new Set();
+  for (let k = (ids || []).length - 1; k >= 0; k--) { const id = String(ids[k]); if (ok.has(id) && !vistos.has(id)) { vistos.add(id); out.push(id) } }
+  return out.reverse();
+};
 // para o painel do dono: texto, resposta e nível de uma pergunta pelo tema e id
 module.exports._pergId = async (t, id) => {
   const B = await banco(), T = B.temas[t];

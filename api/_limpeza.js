@@ -6,7 +6,7 @@
 const ST = require('./_store');
 const DIAS = 7, VAZIA_H = 12, POR_VEZ = 300, LOTE = 25, VAZIA_MIN = 10;
 const CODIGO = /^[A-Z0-9]{4,6}$/;
-const PREFIXOS = ['salas/', 'publicas/', 'srv/chaves/', 'srv/hist/', 'srv/resp/', 'srv/palp/', 'srv/reg/', 'srv/regv/', 'srv/regs/', 'srv/sv/', 'srv/svresp/', 'srv/svreg/', 'srv/svfim/', 'srv/fq/', 'srv/senhas/', 'srv/tentativas/', 'srv/vazia/', 'srv/contas/', 'srv/donos/'];
+const PREFIXOS = ['salas/', 'publicas/', 'srv/chaves/', 'srv/hist/', 'srv/resp/', 'srv/palp/', 'srv/reg/', 'srv/regv/', 'srv/regs/', 'srv/sv/', 'srv/svresp/', 'srv/svreg/', 'srv/svfim/', 'srv/svhist/', 'srv/fq/', 'srv/senhas/', 'srv/tentativas/', 'srv/vazia/', 'srv/contas/', 'srv/donos/'];
 function mapaApaga(codes) { const m = {}; for (const c of codes) for (const p of PREFIXOS) m[p + c] = null; return m }
 // alguém conectado: o Firebase marca on=false sozinho quando a conexão do aparelho cai
 const temGente = j => Object.values(j && typeof j === 'object' ? j : {}).some(x => x && typeof x === 'object' && x.on !== false && +x.ts > 0); // sem a hora de entrada não é gente

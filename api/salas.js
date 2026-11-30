@@ -280,6 +280,28 @@ async function votar(body) {
 const SV = require('./_sobrev');
 let SV_SORTEIA = null;
 function svSorteia(temas, nv, evitar) { if (!SV_SORTEIA) SV_SORTEIA = require('./perguntas.js')._svSorteia; return SV_SORTEIA(temas, nv, evitar) }
+// Perguntas que não devem voltar: as que a sala já usou em partidas anteriores (srv/svhist/<sala>, montado no "comeca")
+// e as da partida atual. Se isso não deixar nenhuma pergunta, sorteia evitando só as da partida.
+const SV_HIST = 3000;
+async function svSorteiaSemRepetir(code, g, nv, hist) {
+  const seen = (g.seen || []).map(s => s && s[1]).filter(Boolean);
+  if (hist === undefined) { const h = await ST.ler('srv/svhist/' + code).catch(() => null); hist = typeof h === 'string' && h ? h.split(' ') : [] }
+  return (hist.length && await svSorteia(svTemas(g), nv, hist.concat(seen))) || svSorteia(svTemas(g), nv, seen);
+}
+// no começo de cada partida: junta o que a sala já guardava, a partida que acabou e o histórico de cada aparelho que vai jogar
+async function svMontaHist(code, g, P) {
+  const [h, us] = await Promise.all([ST.ler('srv/svhist/' + code).catch(() => null), ST.ler('salas/' + code + '/usadas').catch(() => null)]);
+  const temas = svTemas(g), devs = new Set(P.map(p => p.dev)), ids = [];
+  if (us && typeof us === 'object') for (const [d, o] of Object.entries(us)) {
+    if (!devs.has(d) || !o || typeof o !== 'object') continue;
+    for (const t of temas) if (typeof o[t] === 'string') ids.push(...o[t].split(' ').slice(-6000));
+  }
+  if (typeof h === 'string' && h) ids.push(...h.split(' '));
+  (g.seen || []).forEach(s => s && s[1] && ids.push(String(s[1])));
+  if (!SV_FILTRA) SV_FILTRA = require('./perguntas.js')._svFiltra;
+  return (await SV_FILTRA(temas, ids)).slice(-SV_HIST);
+}
+let SV_FILTRA = null;
 function svTemas(g) { const t = (Array.isArray(g.selThemes) ? g.selThemes : []).filter(x => TEMAS_VOTO.includes(x) && x !== 'F'); return t.length ? t : TEMAS_VOTO.filter(x => x !== 'N' && x !== 'F') }
 async function svGrava(code, atual, est, next, antes, depois) { // nova versão do estado, só se ninguém mexeu no meio
   if (antes) await ST.gravaVarios(antes); // a certa da pergunta nova é guardada antes de a pergunta aparecer
@@ -303,7 +325,7 @@ async function svAvanca(code, atual, est, g, lobby) {
   }
   if (g.phase === 'svr' && g.so) {
     if (agora < (+g.so.prox || 0)) return { cedo: true };
-    const n = (+g.so.n || 1) + 1, x = await svSorteia(svTemas(g), SV.nivelDa(n), (g.seen || []).map(s => s && s[1]));
+    const n = (+g.so.n || 1) + 1, x = await svSorteiaSemRepetir(code, g, SV.nivelDa(n));
     if (!x) throw erro(503, 'Não consegui sortear a próxima pergunta. Tente de novo.');
     return svGrava(code, atual, est, SV.rodada(g, x, agora, n), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo: g.jogo } }, null);
   }
@@ -325,12 +347,13 @@ async function sobrev(body) {
     const P = SV.jogadores(lobby, g.ordem, semPalavrao);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
-    const x = await svSorteia(svTemas(g), 1, []);
-    if (!x) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
+    const hist = await svMontaHist(code, g, P);
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
       theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null });
-    const r = await svGrava(code, atual, est, SV.rodada(base, x, Date.now(), 1), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo } }, null);
+    const x = await svSorteiaSemRepetir(code, base, 1, hist);
+    if (!x) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
+    const r = await svGrava(code, atual, est, SV.rodada(base, x, Date.now(), 1), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo }, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
     if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
     return { estado: r };
   }
