@@ -1,4 +1,4 @@
-// Servidor de perguntas do Arrisca Aí (função da Vercel).
+// Servidor de perguntas do Palpitão (função da Vercel).
 // As perguntas ficam no Firebase Realtime Database, em /banco (fechado para o público).
 // Só esta função consegue ler, usando a conta de serviço em FIREBASE_SERVICE_ACCOUNT.
 //

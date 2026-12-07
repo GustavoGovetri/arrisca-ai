@@ -1,4 +1,4 @@
-// Recebe os avisos de problema ("Reportar bug") do Arrisca Aí (função da Vercel).
+// Recebe os avisos de problema ("Reportar bug") do Palpitão (função da Vercel).
 //   POST /api/bugs   {tipo, texto, nome, info}
 // Guarda em /bugs no Firebase, que só esta função escreve e ninguém de fora lê.
 // Para ler: console do Firebase → Realtime Database → Dados → bugs.

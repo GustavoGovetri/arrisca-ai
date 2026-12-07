@@ -1,4 +1,4 @@
-// Amigos do Arrisca Aí (função da Vercel). Toda chamada precisa do login: "Authorization: Bearer <ID token>".
+// Amigos do Palpitão (função da Vercel). Toda chamada precisa do login: "Authorization: Bearer <ID token>".
 // Cada conta tem um ID público de 8 números; o e-mail nunca aparece para os outros.
 //   GET  ?acao=lista[&sala=XXXX]   amigos (com quem está online), pedidos, enviados e convites; também marca "estou online"
 //   POST {acao:'quem', id}          nome e foto de um ID (para confirmar antes de mandar o pedido)
@@ -141,7 +141,7 @@ async function pedir(u, body) {
   if (chaves(pedidosDele).length >= MAX_PEDIDOS) throw falha(400, 'Essa pessoa tem pedidos demais esperando. Tente mais tarde.');
   const quando = new Date().toISOString();
   await gravaVarios({ [ele + '/pedidos/' + u.uid]: { quando }, [eu + '/enviados/' + alvo]: { quando } });
-  await notifica(u.uid, alvo, 'p', nome => ({ titulo: '📨 Pedido de amizade', corpo: nome + ' quer ser seu amigo no Arrisca Aí.', url: '/?amigos=1', tag: 'pedido-' + u.uid }), 7 * 86400);
+  await notifica(u.uid, alvo, 'p', nome => ({ titulo: '📨 Pedido de amizade', corpo: nome + ' quer ser seu amigo no Palpitão.', url: '/?amigos=1', tag: 'pedido-' + u.uid }), 7 * 86400);
   return { estado: 'enviado' };
 }
 async function aceitar(u, body) {

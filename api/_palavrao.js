@@ -1,4 +1,4 @@
-// Filtro de palavrão do Arrisca Aí (o mesmo código está no index.html, em "filtro de palavrão").
+// Filtro de palavrão do Palpitão (o mesmo código está no index.html, em "filtro de palavrão").
 // Confere palavra por palavra, sem acento, com números no lugar de letras (p0rr4) e letras repetidas (porraaa).
 // A palavra trocada fica com a primeira letra e bolinhas: "p••••".
 const EXATO = new Set(('cu cus cuzinho cuzao cuzona cuzoes fdp vsf vtnc tnc tmnc pqp pnc crl cct prr poha pora poras porinha ' +

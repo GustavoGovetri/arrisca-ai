@@ -9,21 +9,21 @@
 <link rel="preload" href="/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var e=localStorage.getItem('arrisca-estilo'),d=new Date(),m=d.getMonth(),t=m===11?String(d.getFullYear()):(m===0&&d.getDate()<=6?String(d.getFullYear()-1):'');if(t&&localStorage.getItem('arrisca-estilo-natal')!==t)e='natal';if(e&&/^[a-z]{3,10}$/.test(e))document.documentElement.dataset.estilo=e}catch(x){}
 window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.message&&!window.ARRISCA_ERRO)window.ARRISCA_ERRO=String(ev.message).slice(0,140)});</script>
-<title>Arrisca Aí – jogo de perguntas</title>
+<title>Palpitão – jogo de perguntas</title>
 <meta name="description" content="Jogo de perguntas para jogar em família: num aparelho só ou online, cada um no seu celular.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Arrisca Aí">
+<meta property="og:site_name" content="Palpitão">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Arrisca Aí – bora jogar?">
+<meta property="og:title" content="Palpitão – bora jogar?">
 <meta property="og:description" content="Jogo de perguntas com a turma: cada um joga no seu celular. Toque para entrar.">
-<meta property="og:image" content="https://arrisca-ai.vercel.app/icones/prevista.jpg">
+<meta property="og:image" content="https://arrisca-ai.vercel.app/icones/previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arrisca Aí, jogo de perguntas">
+<meta property="og:image:alt" content="Palpitão, jogo de perguntas">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/icones/apple-180.png">
-<meta name="apple-mobile-web-app-title" content="Arrisca Aí">
+<meta name="apple-mobile-web-app-title" content="Palpitão">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 30% 0%,#1f2433,#111318 60%);color:#ececf1;min-height:100vh}
@@ -1502,7 +1502,7 @@ body.sobrev .wrap>.ringwrap{display:none}
 <div id="salasbox" class="chatbox histbox salasbox" style="display:none"><div class="chathead"><b>🌍 Salas</b><div class="row"><button class="small" onclick="carregaSalas()">↻ Atualizar</button><button class="small" aria-label="Fechar" title="Fechar" onclick="fechaSalas()">✕</button></div></div><div id="salascorpo" class="histcorpo"></div><div class="salaspe"><button class="primary" onclick="fechaSalas();createRoom(true)">＋ Criar sala aberta</button></div></div>
 <div id="avisoaba" class="avisofundo" style="display:none" onclick="if(event.target===this)abaFecha()"><div class="avisocard" role="dialog" aria-modal="true" aria-labelledby="avisotit">
   <div class="avisoico">👀</div><h3 id="avisotit">Ei, você saiu da aba!</h3><p id="avisotxt"></p>
-  <p class="muted avisodica">Dica: deixe o Arrisca Aí aberto na tela durante a partida.</p>
+  <p class="muted avisodica">Dica: deixe o Palpitão aberto na tela durante a partida.</p>
   <label class="avisonao"><input type="checkbox" id="avisonao"><span>Não mostrar de novo<small class="muted">Volta a aparecer quando você abrir o site de novo.</small></span></label>
   <button class="primary" onclick="abaFecha()">Entendi</button></div></div>
 <div id="modalfundo" onclick="modaisFecha()"></div>
@@ -1607,7 +1607,7 @@ function icoBarra(){
 }
 icoBarra();
 setTimeout(janelasIco,0);
-const LOGO_HTML='<div class="letreiro"><div class="logo" aria-label="Arrisca Aí">'+[...'ARRISCA AÍ'].map((ch,i)=>ch===' '?'<span class="lt esp"></span>':`<span class="lt" style="--i:${i}">${ch}</span>`).join('')+'</div></div>';
+const LOGO_HTML='<div class="letreiro"><div class="logo" aria-label="Palpitão">'+[...'PALPITÃO'].map((ch,i)=>ch===' '?'<span class="lt esp"></span>':`<span class="lt" style="--i:${i}">${ch}</span>`).join('')+'</div></div>';
 setTimeout(()=>{fetch('/api/perguntas?acao=aquece',{cache:'no-store'}).catch(()=>{})},1200);
 (function montaFundo(){ // palco: cortinas, bambinela, holofotes passando e brilhos
   const f=document.getElementById('fundo');if(!f)return;
@@ -2478,8 +2478,8 @@ function faltaTxt(){const br=Date.now()-3*3600e3,ms=Math.ceil(br/864e5)*864e5-br
 setInterval(()=>{const e=document.getElementById('dsfconta');if(e)e.textContent=faltaTxt()},30000);
 function dsfTexto(){
   const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
-  if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
-  return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
+  if(st.arq)return `Desafio do dia #${st.n} do Palpitão (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
+  return `Desafio do dia #${st.n} do Palpitão 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
 }
 function dsfCompartilha(){const t=dsfTexto();if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyText(t,'📋 Resultado copiado')}
 function desafioRender(){const el=document.getElementById('desafiocorpo');if(el)el.innerHTML=desafioHtml()}
@@ -2765,7 +2765,7 @@ function resumoHtml(venc){
   <div class="row" style="justify-content:center"><button class="small primary" onclick="resumoCompartilha()">📤 Compartilhar resumo</button></div></div>`;
 }
 function resumoTexto(){
-  const venc=G.players&&G.players[G.cur],d=resumoDados(venc),l=['Partida de Arrisca Aí 🎲'];
+  const venc=G.players&&G.players[G.cur],d=resumoDados(venc),l=['Partida de Palpitão 🎲'];
   if(venc)l.push(`🏆 ${venc.name} venceu!`);
   if(d.tot)premiosDados(venc).forEach(({p,e,t,m})=>l.push(`${e} ${p.name}: ${t} (${m})`));
   l.push(`${d.min?`⏱ ${d.min} min · `:''}${d.rodadas} rodada${d.rodadas>1?'s':''}`);
@@ -2900,7 +2900,7 @@ function resolve(ok,snapped,pre){
 }
 function nextTurn(){snapshot('Próximo jogador');giraVez(G.players[G.cur]);G.cur=(G.cur+1)%G.players.length;if(G.cur===0)G.round++;startTurn()}
 
-// ================= Arrisca Aí: modo online (salas) e reportes =================
+// ================= Palpitão: modo online (salas) e reportes =================
 const G_DEFAULT=JSON.stringify(G);
 let TITULOS={},MODE=null,ROOM=null,HOST=null,LOBBY={},RV=0,LASTSYNC='',APPLYING=false,HOSTALL=false,NET=null,NETREADY=false,QREADY=false,PENDING_ROOM=null,UNWATCH=null,CREATING=false,CONNECTED=true;
 const URLP=new URLSearchParams(location.search);
@@ -3817,7 +3817,7 @@ function contaHtml(){
   const u=CONTA.user;
   if(!u){
     const criar=CONTA_UI.aba==='criar';
-    return `<div class="cthero"><div class="ctlogo">👤</div><h3>Sua conta no Arrisca Aí</h3><p>Opcional e grátis. Sem conta, você joga normalmente como convidado.</p></div>
+    return `<div class="cthero"><div class="ctlogo">👤</div><h3>Sua conta no Palpitão</h3><p>Opcional e grátis. Sem conta, você joga normalmente como convidado.</p></div>
     <div class="vantagens"><div><span>🏆</span>Ranking da semana e do mês</div><div><span>🏅</span>Conquistas</div><div><span>📊</span>Histórico e estatísticas</div></div>
     <button class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
     <div class="ou">ou com e-mail</div>
@@ -3953,8 +3953,8 @@ async function amigosApi(metodo,dados){
 function copia(t,msg){if(!t)return;try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
 function meuIdAmigo(){return (AMIGOS.dados&&AMIGOS.dados.id)||(CONTA.perfil&&CONTA.perfil.id)||''}
 function amigosLink(){const id=meuIdAmigo();return id?location.origin+'/?amigo='+id:''}
-function textoAmigo(){return `Me adiciona no Arrisca Aí! 👥\nÉ só abrir este link: ${amigosLink()}\nOu procure meu ID em 👥 Amigos: ${fmtId(meuIdAmigo())}`}
-function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(()=>{});else copia(t,'🔗 Convite copiado com o link. É só colar na conversa!')}
+function textoAmigo(){return `Me adiciona no Palpitão! 👥\nÉ só abrir este link: ${amigosLink()}\nOu procure meu ID em 👥 Amigos: ${fmtId(meuIdAmigo())}`}
+function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({title:'Palpitão',text:t}).catch(()=>{});else copia(t,'🔗 Convite copiado com o link. É só colar na conversa!')}
 function amigosAberto(){const b=document.getElementById('amigosbox');return !!b&&b.style.display!=='none'}
 async function amigosCarrega(silencioso){
   if(!CONTA.user||!contaEmailOk())return;
@@ -4244,7 +4244,7 @@ var APP={prompt:null,ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigato
   instalado:()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,iosAjuda:false};
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e))});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(MODE==null)render()});
-addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Arrisca Aí está na sua tela inicial.');if(MODE==null)render()});
+addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Palpitão está na sua tela inicial.');if(MODE==null)render()});
 function appHtml(){
   if(!APP||APP.instalado())return '';
   if(APP.prompt)return `<button class="small appbtn" onclick="appInstala()">📲 Instalar o app no aparelho</button>`;
@@ -4554,9 +4554,9 @@ function abaFecha(){
 }
 function abaTitulo(){
   if(!estaFora()){if(ABA_PISCA){clearInterval(ABA_PISCA);ABA_PISCA=null}document.title=TITULO;return}
-  const msg=minhaVez()?'⏰ Sua vez! · Arrisca Aí':meuVoto()?'🗳️ Vote! · Arrisca Aí':'';
+  const msg=minhaVez()?'⏰ Sua vez! · Palpitão':meuVoto()?'🗳️ Vote! · Palpitão':'';
   if(!msg){if(ABA_PISCA){clearInterval(ABA_PISCA);ABA_PISCA=null}document.title=TITULO;return}
-  if(!ABA_PISCA){let n=0;ABA_PISCA=setInterval(()=>{if(!estaFora()){abaTitulo();return}const m=minhaVez()?'⏰ Sua vez! · Arrisca Aí':meuVoto()?'🗳️ Vote! · Arrisca Aí':'';if(!m){abaTitulo();return}document.title=(n++%2)?TITULO:m},1000);document.title=msg}
+  if(!ABA_PISCA){let n=0;ABA_PISCA=setInterval(()=>{if(!estaFora()){abaTitulo();return}const m=minhaVez()?'⏰ Sua vez! · Palpitão':meuVoto()?'🗳️ Vote! · Palpitão':'';if(!m){abaTitulo();return}document.title=(n++%2)?TITULO:m},1000);document.title=msg}
 }
 function avisaAba(fora){if(NET&&ROOM&&online()&&(emPartida()||!fora))NET.setMe(ROOM,MYDEV,{fora}).catch(()=>{})}
 // fora do jogo = aba escondida OU a janela sem foco (clicou em outra janela, outro programa ou outro monitor)
@@ -4606,8 +4606,8 @@ function momentoSeguro(){ // não recarrega no meio da resposta, da votação ou
 function atualizaQuandoDer(){
   const inicio=Date.now();let avisou=false;
   const tenta=()=>{
-    if(momentoSeguro()||Date.now()-inicio>10*60e3){toast('✨ Atualizando para a versão nova do Arrisca Aí…');setTimeout(()=>location.reload(),1800);return}
-    if(!avisou){avisou=true;toast('✨ Saiu uma versão nova do Arrisca Aí. Ela entra sozinha assim que der uma pausa no jogo.')}
+    if(momentoSeguro()||Date.now()-inicio>10*60e3){toast('✨ Atualizando para a versão nova do Palpitão…');setTimeout(()=>location.reload(),1800);return}
+    if(!avisou){avisou=true;toast('✨ Saiu uma versão nova do Palpitão. Ela entra sozinha assim que der uma pausa no jogo.')}
     setTimeout(tenta,2000);
   };
   tenta();
@@ -4904,8 +4904,8 @@ function kick(d){if(!amHost()||!NET)return;NET.removePlayer(ROOM,d).catch(()=>{}
 function shuffleLobby(){const a=lobbyOrder();for(let i=a.length-1;i>0;i--){const j=rndInt(i+1);[a[i],a[j]]=[a[j],a[i]]}G.ordem=a;render();toast('🔀 Ordem sorteada')}
 // convite pronto para mandar: o texto já vai junto do link (o link vai dentro do texto, para não sair repetido no WhatsApp)
 function linkSala(){const s=!G.publica&&senhaDe(ROOM);return location.origin+location.pathname+'?sala='+ROOM+(s?'&s='+s:'')}
-function textoSala(){const s=!G.publica&&senhaDe(ROOM);return `Bora jogar Arrisca Aí? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site${s?` e a senha ${s}`:''}.`}
-function shareRoom(){const t=textoSala();if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(()=>{});else copyText(t)}
+function textoSala(){const s=!G.publica&&senhaDe(ROOM);return `Bora jogar Palpitão? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site${s?` e a senha ${s}`:''}.`}
+function shareRoom(){const t=textoSala();if(navigator.share)navigator.share({title:'Palpitão',text:t}).catch(()=>{});else copyText(t)}
 function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg||'📋 Convite copiado com o link. É só colar na conversa!'),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
 function lobbyPlayers(){ // no modo equipes, as peças são os times (cada um com os seus membros)
   const pessoas=lobbyPessoas();if(!G.equipes)return pessoas;
@@ -5809,7 +5809,7 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
   w.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;padding:24px;background:#22040c;color:#fff3de;font-family:Fredoka,Arial,sans-serif;text-align:center;overflow:auto';
   w.innerHTML='<div style="max-width:720px">'+
     '<div style="width:64px;height:64px;line-height:64px;margin:0 auto 18px;border-radius:50%;background:#ffc93c;color:#22040c;font-size:40px;font-weight:bold">!</div>'+
-    '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">Este navegador é antigo demais para o Arrisca Aí</h1>'+
+    '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">Este navegador é antigo demais para o Palpitão</h1>'+
     '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(location.host||'arrisca-ai.vercel.app')+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
     '<p style="margin:0 0 22px;font-size:18px;line-height:1.5;color:#f2b8c2">Na TV, também dá para espelhar a tela do celular ou do computador.</p>'+
     '<p style="margin:0;font-size:12px;line-height:1.4;color:#f2b8c2;opacity:.7;word-wrap:break-word">'+esc(navigator.userAgent||'')+(window.ARRISCA_ERRO?'<br>'+esc(window.ARRISCA_ERRO):'')+'</p></div>';

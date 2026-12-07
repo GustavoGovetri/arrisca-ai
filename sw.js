@@ -1,4 +1,4 @@
-// Service worker do Arrisca Aí: deixa o site instalável, guarda uma cópia para abrir sem internet
+// Service worker do Palpitão: deixa o site instalável, guarda uma cópia para abrir sem internet
 // e mostra as notificações (convite para sala e pedido de amizade).
 // A página sempre vem da internet primeiro, para a atualização automática continuar funcionando.
 const CACHE = 'arrisca-v1';
@@ -46,7 +46,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { corpo: e.data && e.data.text() }; }
   const url = typeof d.url === 'string' && d.url.startsWith('/') ? d.url : '/';
-  e.waitUntil(self.registration.showNotification(d.titulo || 'Arrisca Aí', {
+  e.waitUntil(self.registration.showNotification(d.titulo || 'Palpitão', {
     body: d.corpo || '', tag: d.tag || 'arrisca', renotify: true,
     icon: '/icones/icone-192.png', badge: '/icones/badge-96.png', lang: 'pt-BR', data: { url }
   }));

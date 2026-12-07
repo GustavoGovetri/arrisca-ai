@@ -1,4 +1,4 @@
-// Lista de salas do Arrisca Aí (função da Vercel).
+// Lista de salas do Palpitão (função da Vercel).
 //   GET  /api/salas?acao=lista       salas com quem criou conectado (abertas, privadas com cadeado e em partida)
 //   POST /api/salas?acao=anunciar    {sala} confere a sala no Firebase e põe (ou tira) da lista
 //

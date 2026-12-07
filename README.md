@@ -1,4 +1,4 @@
-# Arrisca Aí
+# Palpitão
 
 Jogo de perguntas e respostas para jogar com a família ou os amigos, no navegador.
 

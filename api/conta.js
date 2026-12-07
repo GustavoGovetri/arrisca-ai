@@ -1,4 +1,4 @@
-// Contas do Arrisca Aí (função da Vercel). Toda chamada precisa do login: "Authorization: Bearer <ID token>".
+// Contas do Palpitão (função da Vercel). Toda chamada precisa do login: "Authorization: Bearer <ID token>".
 //   POST {acao:'entrar', nome, cor}      → devolve o perfil (cria na primeira vez) e se a conta é do dono
 //   GET  ?acao=eu                        → perfil, estatísticas, conquistas e histórico
 //   POST {acao:'perfil', nome, cor}      → muda nome e cor (no ranking também)
