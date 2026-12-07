@@ -415,7 +415,7 @@ module.exports = async (req, res) => {
     else if (acao === 'usadas') r = await usadas(u, body, get);
     else if (acao === 'desafio') r = await desafio(u, body, get);
     else if (!get && acao === 'apagar') { await apagar(u); r = { ok: true } }
-    else if (!get && acao === 'revisao') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await require('./_revisao').revisa() }
+    else if (!get && acao === 'revisao') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await require('./_revisao').revisa(); try { r.backup = await require('./_backup').copia() } catch (e) { r.backup = { erro: e.message } } }
     else if (!get && acao === 'resolver') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await resolver(body) }
     else throw falha(400, 'Ação desconhecida.');
     res.status(200).json(r);

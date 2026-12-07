@@ -4286,7 +4286,7 @@ async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();t
 async function painelRevisao(){
   const b=document.getElementById('revisaobtn');if(b){b.disabled=true;b.textContent='Enviando…'}
   try{const r=await contaApi('POST',{acao:'revisao'});
-    toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.notas} com 👎${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.`);
+    toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.notas} com 👎${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.${r.backup?(r.backup.erro?' Cópia de segurança falhou: '+r.backup.erro:' Cópia de segurança em dia.'):''}`);
     if(r.aplicadas)painelCarrega()}
   catch(e){toast('Não consegui mandar para revisão: '+e.message)}
   if(b){b.disabled=false;b.textContent='📤 Revisão'}

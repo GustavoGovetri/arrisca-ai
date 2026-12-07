@@ -37,6 +37,16 @@ async function lerArq(caminho) {
   try { dados = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8')) } catch (e) {}
   return { sha: j.sha, dados };
 }
+// impressões digitais (sha do git) dos arquivos de uma pasta do repositório, numa chamada só e sem baixar nada
+// (vale também para arquivo acima de 1 MB, que o GitHub não entrega pelo caminho do arquivo)
+const blobSha = t => require('crypto').createHash('sha1').update('blob ' + Buffer.byteLength(t) + '\0').update(t).digest('hex');
+async function shasPasta(dir) {
+  const pasta = process.env.ARRISCA_REVISAO_PASTA, out = {};
+  if (pasta) { try { for (const f of fs.readdirSync(path.join(pasta, dir))) out[f] = blobSha(fs.readFileSync(path.join(pasta, dir, f), 'utf8')) } catch (e) {} return out }
+  const j = await gh('GET', dir);
+  for (const f of Array.isArray(j) ? j : []) if (f && f.type === 'file') out[f.name] = f.sha;
+  return out;
+}
 async function gravaArq(caminho, dados, sha, msg) {
   const texto = JSON.stringify(dados, null, 1) + '\n', pasta = process.env.ARRISCA_REVISAO_PASTA;
   if (pasta) { fs.mkdirSync(path.dirname(path.join(pasta, caminho)), { recursive: true }); fs.writeFileSync(path.join(pasta, caminho), texto); return }
@@ -93,4 +103,4 @@ async function revisa() {
   return { bugs: novo.bugs.length, perguntas: novo.perguntas.length, notas: novo.notas.lista.length, aplicadas, mudou: !igual };
 }
 
-module.exports = { revisa };
+module.exports = { revisa, shasPasta, gravaArq, blobSha };
