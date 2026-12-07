@@ -211,8 +211,18 @@ function siglaErradas(B, fx, t, q, resp, semente) {
   return out;
 }
 
-// as 3 alternativas erradas (ou null se a pergunta não serve); com "so", só diz se serve
+// as 3 alternativas erradas (ou null se a pergunta não serve); com "so", só diz se serve.
+// Se a pergunta tem erradas escritas à mão (banco/erradas, do mesmo país, época ou estilo da certa), valem elas;
+// quem serve continua decidido pelas geradas, então as escritas à mão não mudam quais perguntas entram no desafio.
 function erradas(B, fx, t, i, so) {
+  const r = geradas(B, fx, t, i, so), T = B.temas[t];
+  if (so || !r || !T.alt) return r;
+  const m = T.alt.get(String(T.items[i][0]));
+  if (!m || m.length !== 3) return r;
+  const proibidas = new Set(alternativas(fx.resposta(t, T.items[i]))), ns = m.map(norm);
+  return new Set(ns).size === 3 && ns.every(n => n && !proibidas.has(n)) ? m.map(String) : r;
+}
+function geradas(B, fx, t, i, so) {
   const nao = so ? false : null;
   const q = B.temas[t].items[i], resp = fx.resposta(t, q), a = principal(resp);
   if (fx.tipoDe(q) || !a || a.length > 40) return nao;

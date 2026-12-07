@@ -51,7 +51,7 @@ const tipoDe = q => { const m = MARCA.exec(q[0]); return m ? m[1] : null };
 
 let BANCO = null, BANCO_V = null, CHECADO = 0, CARREGANDO = null;
 function arr(x) { return Array.isArray(x) ? x : x && typeof x === 'object' ? Object.keys(x).sort((a, b) => a - b).map(k => x[k]) : [] }
-function monta(raw, versao) {
+function monta(raw, versao, erradas) {
   const B = { v: versao || 'x', temas: {} };
   ORDER.forEach(t => {
     const items = arr(raw && raw[t]).map(q => { q = arr(q); if (t === 'V') q[1] = arr(q[1]); return q });
@@ -59,6 +59,8 @@ function monta(raw, versao) {
     const lv = [0, 0, 0, 0, 0]; items.forEach(q => lv[qDiff(t, q)]++);
     B.temas[t] = { items, ids, idx, lv, info: new Map() };
   });
+  // alternativas erradas escritas à mão (nó banco/erradas: [pergunta, errada1, errada2, errada3]), usadas em api/_desafio.js
+  ORDER.forEach(t => { B.temas[t].alt = new Map(arr(erradas && erradas[t]).map(r => { r = arr(r); return [String(r[0]), r.slice(1, 4)] })) });
   // perguntas emprestadas para a partida clássica: extra[destino] = [[tema de origem, índice]]; rotas[origem][destino] = {n, lv}
   B.extra = {}; B.rotas = {};
   CLASSICO.forEach(d => B.extra[d] = []);
@@ -78,7 +80,7 @@ async function banco() {
     if (!BANCO) {
       const raw = JSON.parse(require('fs').readFileSync(process.env.BANCO_ARQUIVO, 'utf8'));
       const completo = raw.perguntas && !raw.M;
-      BANCO = monta(completo ? raw.perguntas : raw, 'local');
+      BANCO = monta(completo ? raw.perguntas : raw, 'local', completo ? raw.erradas : null);
       BANCO.formas = (completo && raw.formas) || {}; BANCO.mapa = (completo && raw.mapa) || {}; BANCO.bandeiras = (completo && raw.bandeiras) || {};
     }
     return BANCO;
@@ -91,8 +93,8 @@ async function banco() {
       if (!v) throw Object.assign(new Error('O banco de perguntas ainda está vazio.'), { status: 503 });
       CHECADO = Date.now();
       if (!BANCO || v !== BANCO_V) {
-        const [p, f, m, bd] = await Promise.all([dbGet('banco/perguntas'), dbGet('banco/formas'), dbGet('banco/mapa'), dbGet('banco/bandeiras')]);
-        const B = monta(p, v); B.formas = f || {}; B.mapa = m || {}; B.bandeiras = bd || {};
+        const [p, f, m, bd, e] = await Promise.all([dbGet('banco/perguntas'), dbGet('banco/formas'), dbGet('banco/mapa'), dbGet('banco/bandeiras'), dbGet('banco/erradas')]);
+        const B = monta(p, v, e); B.formas = f || {}; B.mapa = m || {}; B.bandeiras = bd || {};
         BANCO = B; BANCO_V = v;
       }
       return BANCO;
