@@ -1423,6 +1423,30 @@ body.sobrev .wrap>.ringwrap{display:none}
 .svfimpl b{flex:1;min-width:0}
 .svlugar{font-family:'Lilita One',sans-serif;color:var(--amarelo);min-width:30px}
 .svfimpl .pawn{width:26px;height:26px;border-radius:50%;flex:none}
+/* Duelo com amigo */
+.dlintro{margin:2px 0 6px;color:var(--suave);font-size:14px}
+.dlcom{display:flex;align-items:center;gap:10px;margin:4px 0 2px;font-size:16px}
+.dlregra{font-size:13.5px;text-align:center;margin:8px 0 12px}
+.dltemas{font-size:13.5px;color:var(--suave);text-align:center;margin:4px 0}
+.dltempo{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.dlbar{flex:1;height:8px;border-radius:999px;background:rgba(255,243,222,.14);overflow:hidden}
+.dlbar i{display:block;height:100%;background:var(--amarelo,#ffd23f);transform-origin:left center;animation:dlcorre linear forwards}
+@keyframes dlcorre{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.dlbar i{animation:none}}
+.dltempo b{font:22px 'Lilita One',sans-serif;min-width:28px;text-align:right;color:var(--amarelo,#ffd23f)}
+.dq.feito{background:rgba(255,255,255,.42)}
+.dlres{font:30px 'Lilita One',sans-serif;margin:8px 0 4px;color:var(--amarelo,#ffd23f)}
+.dlres.perdeu,.dlres.empate{color:#fff3de}
+.dlplacar{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 4px}
+.dlplacar div{display:flex;flex-direction:column;align-items:center;min-width:96px}
+.dlplacar b{font:52px/1 'Lilita One',sans-serif;color:#fff3de}
+.dlplacar small{font-size:12.5px;color:var(--suave);margin-top:4px;text-align:center}
+.dlplacar span{font:28px 'Lilita One',sans-serif;color:var(--suave)}
+.dlquem{font-size:13px;margin-top:3px}
+.dlok,.dlr.venceu{color:#22c55e;font-weight:700}
+.dlerr{color:#ef4444;font-weight:700}
+.dlr.perdeu{color:#f2b8c2;font-weight:700}
+.amigosbox .dsfarqbtn.dlbtn{margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -1486,6 +1510,7 @@ body.sobrev .wrap>.ringwrap{display:none}
 <div id="rankbox" class="chatbox modal rankbox" style="display:none"><div class="chathead"><b>🏆 Ranking</b><div class="row"><button class="small" title="Atualizar" onclick="rankingCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="rankingFecha()">✕</button></div></div><div id="rankcorpo" class="histcorpo"></div></div>
 <div id="desafiobox" class="chatbox modal desafiobox" style="display:none"><div class="chathead"><b>📅 Desafio do dia</b><button class="small" aria-label="Fechar" title="Fechar" onclick="desafioFecha()">✕</button></div><div id="desafiocorpo" class="histcorpo"></div></div>
 <div id="amigosbox" class="chatbox modal amigosbox" style="display:none"><div class="chathead"><b id="amigostit">👥 Amigos</b><div class="row"><button class="small" title="Atualizar" onclick="amigosCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="amigosFecha()">✕</button></div></div><div id="amigoscorpo" class="histcorpo"></div></div>
+<div id="duelobox" class="chatbox modal desafiobox duelobox" style="display:none"><div class="chathead"><b id="duelotit">⚔️ Duelos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="dueloFecha()">✕</button></div><div id="duelocorpo" class="histcorpo"></div></div>
 <div id="convite" class="convite" style="display:none" role="alert"></div>
 <div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
 <div id="visualbox" class="chatbox modal" style="display:none"><div class="chathead"><b>🎨 Visual</b><button class="small" aria-label="Fechar" title="Fechar" onclick="modalFecha('visualbox')">✕</button></div><div id="visualcorpo" class="histcorpo"></div></div>
@@ -1566,10 +1591,11 @@ const ICO={
   tv:TRACO('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
   ok:TRACO('<path d="M5 12.5l4.5 4.5L19 7.5"/>','  stroke-width="3.2"'),
   ampulheta:TRACO('<path d="M7 3h10M7 21h10M8 3c0 4.5 8 5 8 9s-8 4.5-8 9M16 3c0 4.5-8 5-8 9s8 4.5 8 9"/>','  stroke-width="2.4"'),
-  coroa:TRACO('<path d="M3.5 8.5l4.5 4L12 5l4 7.5 4.5-4L18.5 19h-13z"/>','  stroke-width="2.4"')
+  coroa:TRACO('<path d="M3.5 8.5l4.5 4L12 5l4 7.5 4.5-4L18.5 19h-13z"/>','  stroke-width="2.4"'),
+  duelo:TRACO('<path d="M4 4l10 10M20 4L10 14M7.5 13.5l3 3M16.5 13.5l-3 3M5 19l3.5-3.5M19 19l-3.5-3.5"/>')
 };
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={visualbox:'visual',rankbox:'ranking',contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={visualbox:'visual',rankbox:'ranking',contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -3724,12 +3750,12 @@ function contaInicia(){
     if(u){
       try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin}
       catch(e){console.warn(e);CONTA_UI.erro='Você entrou, mas não consegui carregar o perfil agora: '+e.message}
-      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre);dsfConta().catch(e=>console.warn(e));
+      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre);dsfConta().catch(e=>console.warn(e));
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }
     CONTA.pronto=true;contaPinta();
-    if(!u){AMIGOS.dados=null;amigosBadge();conviteEsconde();if(amigosAberto())amigosRender();amigoLinkAbre()}
+    if(!u){AMIGOS.dados=null;amigosBadge();conviteEsconde();if(amigosAberto())amigosRender();amigoLinkAbre();dueloLinkAbre()}
   });
 }
 window.addEventListener('auth-ready',contaInicia);
@@ -3751,7 +3777,7 @@ function contaSalvaDepois(){ // mudou nome ou cor na tela inicial: guarda na con
   },1200);
 }
 // ----- janelas por cima da tela (conta, ranking, painel), com fundo escurecido -----
-const MODAIS=['contabox','rankbox','painelbox','sombox','visualbox','amigosbox','desafiobox'];
+const MODAIS=['contabox','rankbox','painelbox','sombox','visualbox','amigosbox','desafiobox','duelobox'];
 function modalAbre(id){
   chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();bugFecha();if(TAB==='hist')setTab('jogo');
   MODAIS.forEach(m=>{if(m!==id){const b=document.getElementById(m);if(b)b.style.display='none'}});
@@ -3938,7 +3964,7 @@ async function amigosCarrega(silencioso){
   const digitando=document.activeElement&&document.activeElement.id==='amgid';
   if(amigosAberto()&&!(silencioso&&digitando)&&!AMIGOS.ver)amigosRender();
 }
-function amigosBadge(){const d=AMIGOS.dados,n=CONTA.user&&d?d.pedidos.length+d.convites.length:0;const el=document.getElementById('amigosn');if(el)el.textContent=n?(n>9?'9+':n):''}
+function amigosBadge(){const d=AMIGOS.dados,n=CONTA.user&&d?d.pedidos.length+d.convites.length+(+d.duelos||0):0;const el=document.getElementById('amigosn');if(el)el.textContent=n?(n>9?'9+':n):''}
 setInterval(()=>{if(CONTA.user&&document.visibilityState==='visible')amigosCarrega(true)},30000); // online e convites novos
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CONTA.user)amigosCarrega(true)});
 // convite novo: aviso por cima da tela, com o botão Entrar
@@ -3983,7 +4009,7 @@ function amigoBotoes(a,dis){
   const id=idAm(a.id);
   if(online()&&ROOM&&a.sala!==ROOM)return `<button class="small primary" ${dis} onclick="event.stopPropagation();amigoChama('${id}')">📣 Chamar</button>`;
   if(a.sala&&a.sala!==ROOM)return `<button class="small" onclick="event.stopPropagation();conviteEntra('${id}','${sSala(a.sala)}')">Entrar na sala</button>`;
-  return '';
+  return `<button class="small" onclick="event.stopPropagation();dueloNovo('${id}')">Desafiar</button>`;
 }
 function amigosHtml(){
   if(!CONTA.user)return `<div class="cthero"><div class="ctlogo">👥</div><h3>Jogue com seus amigos</h3><p>Com uma conta você ganha um <b>ID de 8 números</b> para adicionar amigos, ver quem está online e chamar a turma para a sua sala.</p></div><button class="primary" style="width:100%" onclick="contaAbre()">👤 Entrar ou criar conta</button>`;
@@ -3994,6 +4020,7 @@ function amigosHtml(){
   let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">📋 Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">🔗 Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">📤 Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
   if(!d)return h+(AMIGOS.erro?'':`<p class="pvazio">Carregando…</p>`);
+  h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
   if(d.convites.length)h+=`<h4 class="ctsub">🎮 Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
   if(d.pedidos.length)h+=`<h4 class="ctsub">📨 Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
   const a=AMIGOS.achado;
@@ -4058,6 +4085,153 @@ function amigoPerfilHtml(){
   return h+`<div class="contapes"><button class="perigo" ${dis} onclick="amigoFaz('remover','${id}')">${AMIGOS.remover===id?'Clique de novo para desfazer a amizade':'Desfazer amizade'}</button></div>`;
 }
 // link de amigo (?amigo=12345678): depois de entrar na conta, abre a janela já procurando o ID
+// ----- Duelo com amigo (api/_duelo.js): quem desafia escolhe os temas, os dois respondem as mesmas 10 perguntas, 15 s cada, cada um na sua hora -----
+const DUELO={tela:'lista',lista:null,erro:'',ocupado:false,com:null,temas:null,id:null,d:null,q:null,r:null,esperando:false,fimT:0,tick:null,marcas:[]};
+const DUELO_RE=/^d[0-9a-f]{12}$/;
+const segTxt=ms=>(Math.round((+ms||0)/100)/10).toLocaleString('pt-BR')+' s';
+function dueloTemas(){return natalAtivo()&&QN('N')>0?[...ORDER,'N']:[...ORDER]}
+function dueloAberto(){const b=document.getElementById('duelobox');return !!b&&b.style.display!=='none'}
+function dueloRender(){const el=document.getElementById('duelocorpo');if(el)el.innerHTML=dueloHtml();const c=DUELO.d&&DUELO.tela!=='lista'&&DUELO.tela!=='novo'?DUELO.d.com:DUELO.tela==='novo'?DUELO.com:null;tituloSet(document.getElementById('duelotit'),'duelo',c?'Duelo com '+c.nome:'Duelos')}
+function dueloAbre(){if(!CONTA.user){contaAbre();return}dueloPara();DUELO.tela='lista';DUELO.erro='';modalAbre('duelobox');dueloRender();dueloCarrega()}
+function dueloFecha(){dueloPara();modalFecha('duelobox');amigosCarrega(true)}
+function dueloPara(){clearInterval(DUELO.tick);DUELO.tick=null}
+function dueloLista(){dueloPara();DUELO.tela='lista';DUELO.erro='';dueloRender();dueloCarrega()}
+async function dueloCarrega(){
+  DUELO.erro='';
+  try{if(!AMIGOS.dados)await amigosCarrega(true);DUELO.lista=(await amigosApi('GET',{acao:'duelos'})).lista}catch(e){DUELO.erro=e.message}
+  if(DUELO.tela==='lista'&&dueloAberto())dueloRender();
+}
+// novo duelo: escolhe os temas
+function dueloNovo(id){
+  const a=(AMIGOS.dados&&AMIGOS.dados.amigos.find(x=>idAm(x.id)===id))||(DUELO.d&&DUELO.d.com&&idAm(DUELO.d.com.id)===id?DUELO.d.com:null);if(!a)return;
+  dueloPara();DUELO.tela='novo';DUELO.com=a;DUELO.erro='';if(!DUELO.temas)DUELO.temas=[...dueloTemas()];
+  if(!dueloAberto())modalAbre('duelobox');dueloRender();
+}
+function dueloTema(k){const s=DUELO.temas,i=s.indexOf(k);if(i>=0)s.splice(i,1);else s.push(k);dueloRender()}
+async function dueloCria(){
+  if(!DUELO.temas.length){DUELO.erro='Escolha pelo menos um tema.';dueloRender();return}
+  DUELO.ocupado=true;DUELO.erro='';dueloRender();
+  try{const r=await amigosApi('POST',{acao:'duelo-cria',id:idAm(DUELO.com.id),temas:DUELO.temas});DUELO.ocupado=false;await dueloEntra(r.duelo)}
+  catch(e){DUELO.ocupado=false;DUELO.erro=e.message;dueloRender()}
+}
+// abre um duelo: antes de jogar (ou continuar), o resultado, ou a espera pelo amigo
+async function dueloEntra(id){
+  if(!DUELO_RE.test(id||''))return;
+  dueloPara();DUELO.id=id;DUELO.d=null;DUELO.q=null;DUELO.r=null;DUELO.erro='';DUELO.tela='carrega';DUELO.marcas=[];
+  if(!dueloAberto())modalAbre('duelobox');dueloRender();
+  try{DUELO.d=await amigosApi('GET',{acao:'duelo',id})}catch(e){DUELO.tela='lista';DUELO.erro=e.message;dueloRender();dueloCarrega();return}
+  const d=DUELO.d;DUELO.tela=d.meu.fim||d.expirou||d.recusado?'fim':'antes';dueloRender();
+  if(DUELO.tela==='fim'){amigosCarrega(true);if(d.resultado==='venceu'){SFX.win&&SFX.win();const el=document.querySelector('.dlres');if(el){const [x,y]=centro(el);CONF.burst(90,x,y)}}}
+}
+async function dueloPergunta(){
+  dueloPara();DUELO.ocupado=true;DUELO.r=null;DUELO.erro='';dueloRender();
+  try{
+    const q=await amigosApi('POST',{acao:'duelo-pergunta',duelo:DUELO.id});DUELO.ocupado=false;
+    if(q.fim){await dueloEntra(DUELO.id);return}
+    DUELO.q=q;DUELO.tela='jogo';DUELO.esperando=false;DUELO.fimT=performance.now()+q.resta;dueloRender();dueloRelogio();
+    const c=document.getElementById('duelocorpo');if(c)c.scrollTop=0;
+  }catch(e){DUELO.ocupado=false;DUELO.erro=e.message;dueloRender()}
+}
+function dueloRelogio(){
+  dueloPara();
+  DUELO.tick=setInterval(()=>{
+    const s=Math.max(0,DUELO.fimT-performance.now()),el=document.getElementById('dlseg');if(el)el.textContent=Math.ceil(s/1000);
+    if(s<=0){dueloPara();if(!DUELO.r&&DUELO.esperando===false)dueloResponde(-1)}
+  },250);
+}
+async function dueloResponde(k){
+  const q=DUELO.q;if(!q||DUELO.r||DUELO.esperando!==false)return;
+  dueloPara();DUELO.esperando=k;dueloRender();
+  try{
+    const r=await amigosApi('POST',{acao:'duelo-responde',duelo:DUELO.id,i:q.i,o:k});DUELO.r=Object.assign({o:k},r);DUELO.marcas[q.i]=r.ok;
+    if(r.ok){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
+  }catch(e){DUELO.erro='Não consegui conferir: '+e.message}
+  DUELO.esperando=false;dueloRender();
+}
+function dueloProxima(){if(DUELO.r&&DUELO.r.fim){dueloEntra(DUELO.id);return}dueloPergunta()}
+async function dueloApaga(id,daTela){
+  try{await amigosApi('POST',{acao:'duelo-apaga',duelo:id})}catch(e){toast(e.message);return}
+  if(daTela)dueloLista();else dueloCarrega();
+  amigosCarrega(true);
+}
+// aberto pelo aviso no celular (?duelo=...)
+const DUELO_LINK=DUELO_RE.test(URLP.get('duelo')||'')?URLP.get('duelo'):'';
+function dueloLinkAbre(){
+  if(!DUELO_LINK||dueloLinkAbre.feito)return;
+  if(!CONTA.user){if(CONTA.pronto&&!dueloLinkAbre.pediu){dueloLinkAbre.pediu=true;contaAbre();CONTA_UI.ok='Entre na sua conta para ver o duelo.';contaRender()}return}
+  dueloLinkAbre.feito=true;
+  try{const u=new URL(location.href);u.searchParams.delete('duelo');history.replaceState(null,'',u.pathname+u.search)}catch(e){}
+  dueloEntra(DUELO_LINK);
+}
+function dueloHtml(){
+  const msg=DUELO.erro?`<div class="contaerro">${esc(DUELO.erro)}</div>`:'';
+  if(DUELO.tela==='carrega')return msg||'<p class="pvazio">Carregando…</p>';
+  if(DUELO.tela==='novo')return dueloNovoHtml(msg);
+  if(DUELO.tela==='antes')return dueloAntesHtml(msg);
+  if(DUELO.tela==='jogo')return dueloJogoHtml(msg);
+  if(DUELO.tela==='fim')return dueloFimHtml(msg);
+  return dueloListaHtml(msg);
+}
+function dueloLinha(x){
+  const nome=esc(x.com.nome);let sub,bt='';
+  if(x.estado==='jogar'&&x.papel==='para'){sub=`Acertou ${x.dele.ac} de 10. Sua vez!`;bt=`<button class="small primary" onclick="dueloEntra('${x.id}')">Jogar</button><button class="small" title="Recusar o duelo" aria-label="Recusar o duelo" onclick="dueloApaga('${x.id}')">✕</button>`}
+  else if(x.estado==='jogar'||x.estado==='continuar'){sub=x.estado==='jogar'?'Você ainda não jogou':'Você parou no meio';bt=`<button class="small primary" onclick="dueloEntra('${x.id}')">${x.estado==='jogar'?'Jogar':'Continuar'}</button>`}
+  else if(x.estado==='esperando'){sub=`Você acertou ${x.meu.ac}. Falta ${nome} jogar`;bt=`<button class="small" onclick="dueloEntra('${x.id}')">Ver</button>`}
+  else if(x.estado==='fim'){sub=`<span class="dlr ${x.resultado}">${x.resultado==='venceu'?'Você venceu':x.resultado==='perdeu'?'Você perdeu':'Empate'}</span> · ${x.meu.ac} × ${x.dele.ac}`;bt=`<button class="small${x.novo?' primary':''}" onclick="dueloEntra('${x.id}')">${x.novo?'Ver resultado':'Ver'}</button>`}
+  else{sub=x.estado==='recusou'?`${nome} recusou o duelo`:'O prazo acabou';bt=`<button class="small" title="Tirar da lista" aria-label="Tirar da lista" onclick="dueloApaga('${x.id}')">✕</button>`}
+  return `<div class="amg">${bolinha(x.com.f,x.com.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${nome}</b><small>${sub}</small></div><div class="amgbts">${bt}</div></div>`;
+}
+function dueloListaHtml(msg){
+  const l=DUELO.lista,am=AMIGOS.dados?AMIGOS.dados.amigos:[];
+  let h=msg+'<p class="dlintro">Desafie um amigo: vocês respondem as mesmas 10 perguntas, cada um na sua hora. Ganha quem acertar mais; no empate, quem foi mais rápido.</p>';
+  if(!l)return h+(DUELO.erro?'':'<p class="pvazio">Carregando…</p>');
+  const fim=x=>['fim','recusou','expirou'].includes(x.estado),ativos=l.filter(x=>!fim(x)),feitos=l.filter(fim);
+  if(ativos.length)h+='<h4 class="ctsub">Em andamento</h4>'+ativos.map(dueloLinha).join('');
+  h+='<h4 class="ctsub">Desafiar um amigo</h4>'+(am.length?am.map(a=>`<div class="amg">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}</b>${amigoStatus(a)}</div><div class="amgbts"><button class="small" onclick="dueloNovo('${idAm(a.id)}')">Desafiar</button></div></div>`).join(''):'<p class="pvazio">Você ainda não tem amigos aqui. <button type="button" class="small" onclick="dueloFecha();amigosAbre()">Adicionar amigos</button></p>');
+  if(feitos.length)h+='<h4 class="ctsub">Terminados</h4>'+feitos.map(dueloLinha).join('');
+  return h;
+}
+function dueloNovoHtml(msg){
+  const a=DUELO.com,s=DUELO.temas,l=dueloTemas();
+  return `<div class="dlcom">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<span>Você contra <b>${esc(a.nome)}</b></span></div>
+  <h4 class="ctsub">Temas <span class="muted">(${s.filter(k=>l.includes(k)).length} de ${l.length})</span></h4>
+  <div class="tsel">${l.map(k=>`<button class="tchip${s.includes(k)?' on':''}" style="--c:${T[k].c}" aria-pressed="${s.includes(k)}" onclick="dueloTema('${k}')"><span class="tdot"></span><span class="tnome">${ic(k)} ${T[k].n}</span></button>`).join('')}</div>
+  <div class="row" style="margin:8px 0 12px"><button class="small" onclick="DUELO.temas=[...dueloTemas()];dueloRender()">Todos</button><button class="small" onclick="DUELO.temas=[];dueloRender()">Nenhum</button></div>
+  ${msg}<p class="muted dlregra">10 perguntas de múltipla escolha, das fáceis às difíceis, com 15 segundos cada. Você joga primeiro; depois ${esc(a.nome)} responde as mesmas.</p>
+  <div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado||!s.length?'disabled':''} onclick="dueloCria()">${DUELO.ocupado?'Preparando…':'Começar o duelo'}</button><button onclick="dueloLista()">Voltar</button></div>`;
+}
+function dueloTemasTxt(d){return (d.temas||[]).filter(k=>T[k]).map(k=>ic(k)+' '+esc(T[k].n)).join(' · ')}
+function dueloAntesHtml(msg){
+  const d=DUELO.d,nome=esc(d.com.nome),meio=d.meu.i>0;
+  const alvo=d.papel==='para'&&d.dele.fim?`<div class="dsfnota">${d.dele.ac}<small>/10</small></div><p class="dsffrase">${nome} acertou ${d.dele.ac} de 10 em ${segTxt(d.dele.ms)}. Consegue superar?</p>`:`<p class="dsffrase">Você contra ${nome}</p>`;
+  return `<div class="dsffim">${alvo}<p class="dltemas">${dueloTemasTxt(d)}</p><p class="muted dlregra">${meio?`Você parou na pergunta ${d.meu.i+1}. `:''}São 10 perguntas, com 15 segundos cada. O tempo começa quando a pergunta aparece.</p>${msg}
+  <div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloPergunta()">${DUELO.ocupado?'Carregando…':meio?'Continuar':'Começar'}</button>${d.papel==='para'&&!meio?`<button onclick="dueloApaga('${d.id}',true)">Recusar</button>`:`<button onclick="dueloLista()">Depois</button>`}</div></div>`;
+}
+function dueloJogoHtml(msg){
+  const q=DUELO.q,r=DUELO.r,tema=T[q.t]||{n:q.t,c:'#555'},resta=Math.max(0,DUELO.fimT-performance.now());
+  const quad=Array.from({length:q.n},(_,j)=>{const m=DUELO.marcas[j];return `<i class="dq${m===true?' ok':m===false?' err':j<q.i?' feito':''}${j===q.i&&!r?' cur':''}"></i>`}).join('');
+  let h=`<div class="dsftopo"><span>${q.i+1} de ${q.n}</span><span class="dsfquad" aria-hidden="true">${quad}</span></div>`;
+  h+=`<div class="dsfq"><div class="dsfbadges"><span class="badge" style="background:${tema.c}">${ic(q.t)} ${esc(tema.n)}</span>${LEVELS[q.nv]?` <span class="badge" style="background:${LVCOLOR[q.nv]}">${LEVELS[q.nv]}</span>`:''}</div>`;
+  if(!r)h+=`<div class="dltempo" role="timer"><div class="dlbar"><i style="animation-duration:${Math.round(resta)}ms"></i></div><b id="dlseg">${Math.ceil(resta/1000)}</b></div>`;
+  h+=`<div class="qtext">${esc(q.q)}</div><div class="opts dsfopts">${q.o.map((o,k)=>{let cls='';if(r){cls=k===r.c?'right':k===r.o?'wrong':'apaga'}else if(DUELO.esperando===k)cls='sel';return `<button class="${cls}" ${r||DUELO.esperando!==false?'disabled':''} onclick="dueloResponde(${k})">${'ABCD'[k]}) ${esc(o)}</button>`}).join('')}</div>`;
+  if(r)h+=`<p class="msg dsfmsg">${r.ok?'✔ Acertou!':r.tempo||r.o<0?'⏱ Acabou o tempo. Era <b>'+esc(q.o[r.c])+'</b>.':'✘ Não foi dessa vez. Era <b>'+esc(q.o[r.c])+'</b>.'}</p><div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloProxima()">${r.fim?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
+  if(msg)h+=msg+'<div class="row" style="justify-content:center"><button class="small" onclick="dueloPergunta()">↻ Tentar de novo</button></div>';
+  return h+'</div>';
+}
+function dueloFimHtml(msg){
+  const d=DUELO.d,nome=esc(d.com.nome),eu=d.meu,ele=d.dele;let topo;
+  if(d.resultado){
+    const t=d.resultado==='venceu'?'Você venceu! 🏆':d.resultado==='perdeu'?`${nome} venceu`:'Empate!';
+    topo=`<p class="dlres ${d.resultado}">${t}</p><div class="dlplacar"><div><b>${eu.ac}</b><small>Você · ${segTxt(eu.ms)}</small></div><span>×</span><div><b>${ele.ac}</b><small>${nome} · ${segTxt(ele.ms)}</small></div></div>${eu.ac===ele.ac&&d.resultado!=='empate'?'<p class="muted dlregra">Empataram nos acertos: ganhou quem respondeu mais rápido.</p>':''}`;
+  }else if(d.recusado)topo=`<p class="dsffrase">${nome} recusou o duelo.</p>`;
+  else if(d.expirou&&!eu.fim)topo='<p class="dsffrase">O prazo deste duelo acabou.</p>';
+  else if(d.expirou)topo=`<div class="dsfnota">${eu.ac}<small>/10</small></div><p class="dsffrase">${nome} não jogou a tempo.</p>`;
+  else topo=`<div class="dsfnota">${eu.ac}<small>/10</small></div><p class="dsffrase">Você acertou ${eu.ac} de 10 em ${segTxt(eu.ms)}.</p><p class="muted dlregra">Agora é a vez de ${nome}, que tem 3 dias para jogar. O resultado aparece aqui em Duelos${NOTIF&&NOTIF.ligado?' e chega um aviso neste aparelho':''}.</p>`;
+  const mk=r=>!r?'':r.ok?'<span class="dlok">✔</span>':'<span class="dlerr">✘</span>',resp=(x,r)=>r&&r.o>=0&&x.o[r.o]!=null?esc(x.o[r.o]):'sem resposta';
+  const rev=(d.itens||[]).map((x,j)=>{const a=x.eu||{},b=x.ele;return `<div class="dsfrv"><span class="dsfrvn ${a.ok?'ok':'err'}">${j+1}</span><div><div class="hq">${ic(x.t)} ${esc(x.q)}</div><div class="ha">Certa: <b>${esc(x.o[x.c]??'')}</b></div><div class="ha dlquem">Você ${mk(a)} ${resp(x,a)} · ${segTxt(a.ms)}${b?`<br>${nome} ${mk(b)} ${resp(x,b)} · ${segTxt(b.ms)}`:''}</div></div></div>`}).join('');
+  const novo=d.com.id?`<button class="primary" onclick="dueloNovo('${idAm(d.com.id)}')">${d.resultado?'Revanche':'Novo duelo'}</button>`:'';
+  return `<div class="dsffim">${topo}${msg}<div class="row" style="justify-content:center">${novo}<button onclick="dueloLista()">Duelos</button></div>${rev?`<details class="dsfrev"${d.resultado?' open':''}><summary>Ver as respostas</summary>${rev}</details>`:''}</div>`;
+}
 function amigoLinkAbre(){
   if(!AMIGO_LINK||amigoLinkAbre.feito)return;
   if(!CONTA.user){if(CONTA.pronto&&!amigoLinkAbre.pediu){amigoLinkAbre.pediu=true;contaAbre();CONTA_UI.ok='Entre na sua conta para adicionar o amigo que te mandou o link.';contaRender()}return}
@@ -4132,6 +4306,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
   const d=e.data||{};if(d.tipo!=='abrir'||typeof d.url!=='string')return;
   let u;try{u=new URL(d.url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
   const sala=sSala(u.searchParams.get('sala')||'');
+  const du=u.searchParams.get('duelo');if(DUELO_RE.test(du||'')){if(CONTA.user)dueloEntra(du);return}
   if(sala&&sala===ROOM)return;
   if(!ROOM&&MODE==null){if(sala)enterRoom(sala,false,false,SENHA_OK.test(u.searchParams.get('s')||'')?u.searchParams.get('s'):null);else if(CONTA.user)amigosAbre();return}
   if(CONTA.user)amigosAbre(); // no meio de outra partida: mostra o convite em vez de tirar a pessoa do jogo
@@ -5523,7 +5698,7 @@ const CONF=(()=>{
     if(parts.length)raf=requestAnimationFrame(loop);else{raf=0;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,innerWidth,innerHeight)}
   }
   return {burst(n,x,y,cores,forca){
-    if(REDUZ)return;prep();forca=forca||1;if(innerWidth<700)n=Math.round(n*.6);n=Math.min(n,Math.max(0,220-parts.length));
+    if(REDUZ)return;prep();forca=forca||1;if(!Array.isArray(cores)||!cores.length)cores=['#ffd23f','#ffffff','#22c55e','#ff9f43']; // sem cores: as da festa (o Desafio do dia chamava sem e quebrava)if(innerWidth<700)n=Math.round(n*.6);n=Math.min(n,Math.max(0,220-parts.length));
     for(let i=0;i<n;i++){const ang=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,v=(6+Math.random()*9)*forca;
       parts.push({x,y,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,w:7+Math.random()*7,h:4+Math.random()*5,c:cores[i%cores.length],t:0,vida:80+Math.random()*50,o:Math.random()<.25})}
     if(!raf)raf=requestAnimationFrame(loop);

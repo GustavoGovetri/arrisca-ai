@@ -11,6 +11,8 @@
 //   GET  ?acao=ranking&periodo=semana|mes   ranking só com você e seus amigos
 //   GET  ?acao=push                 chave pública das notificações (null se não estiver configurada)
 //   POST {acao:'push-liga', inscricao} / {acao:'push-desliga', endpoint}   notificações neste aparelho
+//   GET  ?acao=duelos | ?acao=duelo&id=   POST {acao:'duelo-cria', id, temas} | 'duelo-pergunta' | 'duelo-responde' | 'duelo-apaga'
+//                                   duelo com um amigo (regras em _duelo.js)
 // Tudo fica em /usuarios e /ids, que só o servidor lê e grava.
 const crypto = require('crypto');
 const { limpa: semPalavrao } = require('./_palavrao');
@@ -19,6 +21,7 @@ const { ler, gravaVarios } = require('./_store');
 const ST = require('./_stats');
 const { freia } = require('./_limite');
 const PUSH = require('./_push');
+const DUELO = require('./_duelo');
 
 const MAX_AMIGOS = 200, MAX_ENVIADOS = 30, MAX_PEDIDOS = 100;
 const ONLINE = 90 * 1000, CONVITE = 15 * 60 * 1000;
@@ -76,8 +79,8 @@ async function publico(uid, comVisto) {
 async function lista(u, q) {
   const base = 'usuarios/' + u.uid;
   const sala = SALA_RE.test(String(q.sala || '')) ? q.sala : null;
-  const [perfil, amigos, pedidos, enviados, convites, contas] = await Promise.all([
-    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null]);
+  const [perfil, amigos, pedidos, enviados, convites, contas, duelos] = await Promise.all([
+    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null, ler(base + '/duelos')]);
   if (!perfil) throw falha(404, 'Conta não encontrada. Entre de novo.');
   const id = await garanteId(u.uid, perfil);
   // quem está na sala com conta (por aparelho): amigo, pedido enviado, pedido recebido ou livre. Só para quem está nela com a conta.
@@ -102,7 +105,7 @@ async function lista(u, q) {
   return {
     id,
     amigos: ok(la).sort((a, b) => (b.on - a.on) || (!!b.sala - !!a.sala) || a.nome.localeCompare(b.nome)),
-    pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando), naSala
+    pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando), naSala, duelos: DUELO.pendentes(duelos)
   };
 }
 
@@ -251,11 +254,19 @@ module.exports = async (req, res) => {
     else if (get && acao === 'push') r = { chave: PUSH.chavePublica() };
     else if (!get && acao === 'push-liga') r = { ok: true, id: await PUSH.guarda(u.uid, body.inscricao) };
     else if (!get && acao === 'push-desliga') { await PUSH.tira(u.uid, body.endpoint); r = { ok: true }; }
+    else if (get && acao === 'duelos') r = await DUELO.lista(u, AUX);
+    else if (get && acao === 'duelo') r = await DUELO.ver(u, q, AUX);
+    else if (!get && acao === 'duelo-cria') { freia(req, 'duelo-cria', 30, 3600e3); r = await DUELO.cria(u, body, AUX) }
+    else if (!get && acao === 'duelo-pergunta') r = await DUELO.pergunta(u, body, AUX);
+    else if (!get && acao === 'duelo-responde') r = await DUELO.responde(u, body, AUX);
+    else if (!get && acao === 'duelo-apaga') r = await DUELO.apaga(u, body);
     else throw falha(400, 'Ação desconhecida.');
     res.status(200).json(r);
   } catch (e) {
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });
   }
 };
+// o que o duelo usa daqui (ID do amigo, nome e foto, notificação)
+const AUX = { uidDoId, publico: uid => publico(uid, false), notifica };
 module.exports.garanteId = garanteId;
 module.exports.apagaDe = apagaDe;
