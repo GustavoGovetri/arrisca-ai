@@ -17,4 +17,4 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Pede a lista de salas (o servidor apaga as vazias)
-        run: curl -fsS --max-time 30 -o /dev/null "https://arrisca-ai.vercel.app/api/salas?acao=lista"
+        run: curl -fsS --max-time 30 -o /dev/null "https://palpitao-jogo.vercel.app/api/salas?acao=lista"

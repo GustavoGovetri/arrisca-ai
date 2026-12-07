@@ -51,7 +51,7 @@ async function tira(uid, endpoint) {
 function vapid(endpoint, k) {
   const aud = new URL(endpoint).origin, now = Math.floor(Date.now() / 1000);
   const corpo = b64u(JSON.stringify({ typ: 'JWT', alg: 'ES256' })) + '.' +
-    b64u(JSON.stringify({ aud, exp: now + 12 * 3600, sub: 'https://arrisca-ai.vercel.app' }));
+    b64u(JSON.stringify({ aud, exp: now + 12 * 3600, sub: 'https://palpitao-jogo.vercel.app' }));
   const key = crypto.createPrivateKey({ format: 'jwk', key: { kty: 'EC', crv: 'P-256', d: b64u(k.d), x: b64u(k.p.subarray(1, 33)), y: b64u(k.p.subarray(33, 65)) } });
   const sig = crypto.sign('sha256', Buffer.from(corpo), { key, dsaEncoding: 'ieee-p1363' });
   return 'vapid t=' + corpo + '.' + b64u(sig) + ', k=' + k.pub;

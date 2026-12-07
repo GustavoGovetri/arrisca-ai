@@ -3,7 +3,7 @@ window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyA4SoyI8ENB71tdvvcn8IvC6Ae8mT8CFUo",
   // no site oficial, o login passa pelo próprio endereço (/__/auth é repassado ao Firebase pela Vercel):
   // a janela do Google não vira "pop-up de outro site" e o login por redirecionamento funciona no celular
-  authDomain: location.hostname === "arrisca-ai.vercel.app" ? "arrisca-ai.vercel.app" : "arrisca-ai.firebaseapp.com",
+  authDomain: /^(palpitao-jogo|arrisca-ai)\.vercel\.app$/.test(location.hostname) ? location.hostname : "arrisca-ai.firebaseapp.com",
   databaseURL: "https://arrisca-ai-default-rtdb.firebaseio.com",
   projectId: "arrisca-ai",
   storageBucket: "arrisca-ai.firebasestorage.app",

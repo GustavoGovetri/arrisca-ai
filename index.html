@@ -9,6 +9,57 @@
 <link rel="preload" href="/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var e=localStorage.getItem('arrisca-estilo'),d=new Date(),m=d.getMonth(),t=m===11?String(d.getFullYear()):(m===0&&d.getDate()<=6?String(d.getFullYear()-1):'');if(t&&localStorage.getItem('arrisca-estilo-natal')!==t)e='natal';if(e&&/^[a-z]{3,10}$/.test(e))document.documentElement.dataset.estilo=e}catch(x){}
 window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.message&&!window.ARRISCA_ERRO)window.ARRISCA_ERRO=String(ev.message).slice(0,140)});</script>
+<script>
+// Endereço novo: palpitao-jogo.vercel.app. Quem abre o antigo (arrisca-ai.vercel.app) vai para o novo levando o que o aparelho
+// tinha salvo (nome, cor, sequência do Desafio, perguntas já vistas, senhas das salas…), porque o que o navegador guarda é
+// preso a cada endereço. Os dados vão depois do "#" (não passam por servidor nenhum), compactados quando o navegador sabe.
+// No novo, só entram as chaves que ainda não existiam lá. O aviso no celular do endereço antigo é desligado
+// (para não chegar em dobro); no novo, a pessoa liga de novo em Amigos.
+(function(){
+  var NOVO='palpitao-jogo.vercel.app',ANTIGO='arrisca-ai.vercel.app',P='arrisca-';
+  function b64(u8){var s='';for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function deB64(t){var s=atob(t.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+  function passa(u8,S){return new Response(new Blob([u8]).stream().pipeThrough(new S('gzip'))).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+  function para(){document.documentElement.style.visibility='hidden';try{window.stop()}catch(e){}}
+  try{
+    if(location.hostname===ANTIGO&&window.top===window){
+      para();
+      var d={},n=0,i,k;
+      for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf(P)===0){d[k]=localStorage.getItem(k);n++}}
+      var vai=function(h){location.replace('https://'+NOVO+location.pathname+location.search+(h?'#migra='+h:''))};
+      var avisos=new Promise(function(ok){
+        setTimeout(ok,1500);
+        if(!('serviceWorker' in navigator))return ok();
+        navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager?r.pushManager.getSubscription():null})
+          .then(function(s){if(!s)return;d._avisos='1';n++;return s.unsubscribe()}).then(ok,ok);
+      });
+      // endereço grande demais (navegador antigo, sem compactar): larga a lista de perguntas vistas, que é a maior
+      var manda=function(){
+        var u8=new TextEncoder().encode(JSON.stringify(d));
+        var fim=function(h){if(h.length>900000&&d[P+'vistas-v1']){delete d[P+'vistas-v1'];return manda()}vai(h)};
+        if(window.CompressionStream)return passa(u8,CompressionStream).then(function(z){return fim('z'+b64(z))},function(){return fim('j'+b64(u8))});
+        fim('j'+b64(u8));
+      };
+      avisos.then(function(){return n?manda():vai('')}).catch(function(){vai('')});
+      return;
+    }
+    var m=/[#&]migra=([zj])([A-Za-z0-9_-]+)/.exec(location.hash);
+    if(m){
+      para();
+      var antes={},j,kk;for(j=0;j<localStorage.length;j++){kk=localStorage.key(j);if(kk)antes[kk]=1}
+      var limpa=function(){location.replace(location.pathname+location.search)};
+      var poe=function(txt){
+        var o=JSON.parse(txt);
+        for(var c in o)if(Object.prototype.hasOwnProperty.call(o,c)&&c.indexOf(P)===0&&!antes[c]&&typeof o[c]==='string'){try{localStorage.setItem(c,o[c])}catch(e){}}
+        if(o._avisos)try{localStorage.setItem(P+'religar-avisos','1')}catch(e){}
+      };
+      var u=deB64(m[2]);
+      if(m[1]==='z'&&window.DecompressionStream)passa(u,DecompressionStream).then(function(b){poe(new TextDecoder().decode(b))}).catch(function(){}).then(limpa);
+      else{try{if(m[1]==='j')poe(new TextDecoder().decode(u))}catch(e){}limpa()}
+    }
+  }catch(e){if(location.hostname===ANTIGO)location.replace('https://'+NOVO+location.pathname+location.search);else if(/migra=/.test(location.hash))location.replace(location.pathname+location.search)}
+})();
+</script>
 <title>Palpitão – jogo de perguntas</title>
 <meta name="description" content="Jogo de perguntas para jogar em família: num aparelho só ou online, cada um no seu celular.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
@@ -17,7 +68,7 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Palpitão – bora jogar?">
 <meta property="og:description" content="Jogo de perguntas com a turma: cada um joga no seu celular. Toque para entrar.">
-<meta property="og:image" content="https://arrisca-ai.vercel.app/icones/previa.jpg">
+<meta property="og:image" content="https://palpitao-jogo.vercel.app/icones/previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Palpitão, jogo de perguntas">
@@ -4259,6 +4310,7 @@ var NOTIF={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notificati
 async function notifEstado(){
   if(!NOTIF.ok)return;
   try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();NOTIF.ligado=!!s&&Notification.permission==='granted'}catch(e){NOTIF.ligado=false}
+  if(NOTIF.ligado)try{localStorage.removeItem('arrisca-religar-avisos')}catch(e){}
 }
 function notifHtml(){
   if(!NOTIF)return '';
@@ -4267,7 +4319,8 @@ function notifHtml(){
   }
   if(NOTIF.chave===null)return '';
   const neg=Notification.permission==='denied';
-  return `<div class="notifrow"><span>🔔 <b>Avisos neste aparelho</b><small>${neg?'As notificações estão bloqueadas nas configurações do navegador para este site.':'Convite para sala e pedido de amizade, mesmo com o jogo fechado.'}</small></span>${neg?'':`<button class="small${NOTIF.ligado?'':' primary'}" ${NOTIF.ocupado?'disabled':''} onclick="notifTroca()">${NOTIF.ligado?'Desligar':'Ligar'}</button>`}</div>`;
+  let religa=false;try{religa=!NOTIF.ligado&&localStorage.getItem('arrisca-religar-avisos')==='1'}catch(e){}
+  return `<div class="notifrow"><span>🔔 <b>Avisos neste aparelho</b><small>${neg?'As notificações estão bloqueadas nas configurações do navegador para este site.':religa?'O jogo mudou de endereço. Ligue os avisos de novo para continuar recebendo.':'Convite para sala e pedido de amizade, mesmo com o jogo fechado.'}</small></span>${neg?'':`<button class="small${NOTIF.ligado?'':' primary'}" ${NOTIF.ocupado?'disabled':''} onclick="notifTroca()">${NOTIF.ligado?'Desligar':'Ligar'}</button>`}</div>`;
 }
 async function notifChave(){if(NOTIF.chave===undefined){try{NOTIF.chave=(await amigosApi('GET',{acao:'push'})).chave||null}catch(e){return null}}return NOTIF.chave}
 const b64uBytes=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
@@ -4283,7 +4336,7 @@ async function notifTroca(){
       if(await Notification.requestPermission()!=='granted')throw new Error('Sem permissão, o aparelho não mostra os avisos.');
       if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(chave)});
       await amigosApi('POST',{acao:'push-liga',inscricao:s.toJSON()});
-      NOTIF.ligado=true;toast('🔔 Pronto! Quando um amigo te chamar, este aparelho avisa.');
+      NOTIF.ligado=true;try{localStorage.removeItem('arrisca-religar-avisos')}catch(e){}toast('🔔 Pronto! Quando um amigo te chamar, este aparelho avisa.');
     }
   }catch(e){toast(e.message||'Não deu para mudar os avisos agora.')}
   NOTIF.ocupado=false;amigosRender();
@@ -5810,7 +5863,7 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
   w.innerHTML='<div style="max-width:720px">'+
     '<div style="width:64px;height:64px;line-height:64px;margin:0 auto 18px;border-radius:50%;background:#ffc93c;color:#22040c;font-size:40px;font-weight:bold">!</div>'+
     '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">Este navegador é antigo demais para o Palpitão</h1>'+
-    '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(location.host||'arrisca-ai.vercel.app')+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
+    '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(location.host||'palpitao-jogo.vercel.app')+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
     '<p style="margin:0 0 22px;font-size:18px;line-height:1.5;color:#f2b8c2">Na TV, também dá para espelhar a tela do celular ou do computador.</p>'+
     '<p style="margin:0;font-size:12px;line-height:1.4;color:#f2b8c2;opacity:.7;word-wrap:break-word">'+esc(navigator.userAgent||'')+(window.ARRISCA_ERRO?'<br>'+esc(window.ARRISCA_ERRO):'')+'</p></div>';
   document.body.appendChild(w);

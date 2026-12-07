@@ -2,7 +2,7 @@
 
 Jogo de perguntas e respostas para jogar com a família ou os amigos, no navegador.
 
-**Jogar:** https://arrisca-ai.vercel.app/
+**Jogar:** https://palpitao-jogo.vercel.app/
 
 ## Como jogar
 
