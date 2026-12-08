@@ -3854,7 +3854,7 @@ function escHtml(){
   let t,s,c,b,ok=true;
   if(k==='modo'){
     const sem=!temDificeis();t='Modo do tabuleiro';s='Muda como as peças andam quando alguém acerta ou erra.';
-    c=`<div class="esclista" role="radiogroup" aria-label="Modo">${ORDEM_MODOS.map((m,i)=>{const on=r.modo===m;return radio(on,'m'+i,`ESC.r.modo='${m}'`,'esccart',`<span class="escico">${i+1}</span><span class="esctx"><b>${MODOS[m].n}${on?`<i class="escmarca">${ESC_OK}</i>`:''}</b><span>${MODOS[m].d}</span><small${m==='classico'?' class="bom"':''}>${m==='classico'?'Bom para a primeira partida.':'Precisa de perguntas difíceis ou impossíveis ligadas.'}</small></span>`,sem&&m!=='classico')}).join('')}</div>${sem?'<p class="escaviso">Para usar Bônus ou Arriscado, ligue Difícil ou Impossível em Dificuldades.</p>':''}`;
+    c=`<div class="esclista" role="radiogroup" aria-label="Modo">${ORDEM_MODOS.map((m,i)=>{const on=r.modo===m;return radio(on,'m'+i,`ESC.r.modo='${m}'`,'esccart',`<span class="escico" aria-hidden="true">${MODOS[m].e}</span><span class="esctx"><b>${MODOS[m].n}${on?`<i class="escmarca">${ESC_OK}</i>`:''}</b><span>${MODOS[m].d}</span><small${m==='classico'?' class="bom"':''}>${m==='classico'?'Bom para a primeira partida.':'Precisa de perguntas difíceis ou impossíveis ligadas.'}</small></span>`,sem&&m!=='classico')}).join('')}</div>${sem?'<p class="escaviso">Para usar Bônus ou Arriscado, ligue Difícil ou Impossível em Dificuldades.</p>':''}`;
     b='Usar '+MODOS[r.modo].n;
   }else if(k==='eq'){
     const n=r.nEq,tm=escTimes(),ids=lobbyOrder();t='Como jogar';s='Cada um com a sua peça, ou os times andando juntos.';
