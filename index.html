@@ -92,6 +92,10 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
   body.prep .ringwrap{position:sticky;top:12px}
 }
 .ringwrap{container-type:inline-size;width:100%;max-width:780px;margin:0 auto}
+@media(min-width:981px){ /* sala: o tabuleiro começa na mesma linha do cartão da sala, embaixo dos ícones (44px + 12px) */
+  body.prep:not(.tv) .wrap>.ringwrap{margin-top:56px;position:sticky;top:74px}
+  body.prep:not(.tv) .ring{max-width:calc((100vh - 36px) / var(--z,1) - 56px)}
+}
 .ring{position:relative;width:100%;aspect-ratio:1}
 .ring svg.track{position:absolute;inset:0;width:100%;height:100%}
 .sp{position:absolute;width:var(--sp,8.4cqw);height:var(--sp,8.4cqw);transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.55),inset 0 -.5cqw 0 rgba(0,0,0,.25);border:.35cqw solid rgba(255,255,255,.85);transition:transform .2s ease-out,box-shadow .2s,left .2s ease-out,top .2s ease-out}
