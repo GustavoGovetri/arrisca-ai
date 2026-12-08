@@ -752,6 +752,9 @@ input.chama{animation:chama .9s}
 .visib{display:flex;gap:6px;margin:6px 0 2px}
 .visib button{flex:1;padding:9px 8px;font-size:14px;opacity:.65}
 .visib button.on{opacity:1;background:linear-gradient(180deg,#ffe36e,#ffc21a);color:#2a1600}
+/* opção não escolhida fica neutra (contorno claro): vermelho só para sair e apagar (design/REVISAO-GERAL.md, item 4) */
+.visib button:not(.on),.visib button:not(.on):hover:not(:disabled){background:rgba(255,243,222,.06);border-color:rgba(255,243,222,.2);box-shadow:none;color:#F7DCE1;text-shadow:none;opacity:1}
+.visib button:not(.on):hover:not(:disabled){background:rgba(255,243,222,.12)}
 
 /* reportar bug */
 .bugbox{height:auto;max-height:86vh}
@@ -1793,6 +1796,11 @@ button.escmem{display:flex;align-items:center;gap:8px;width:100%;padding:4px;bor
 .escsenha>span{display:flex;gap:8px}
 .escsenha input{flex:1;min-width:0;height:48px;box-sizing:border-box;border-radius:12px;border:2px solid rgba(255,243,222,.16);background:rgba(0,0,0,.25);color:#FFF3DE;padding:0 12px;font:600 17px 'Fredoka',sans-serif;letter-spacing:1px}
 .escsenha small{display:block;margin-top:6px;font-size:12px;color:#F2B8C2}
+/* menu da partida: usa a mesma janela das escolhas da sala */
+button.escok.escperigo{--eb:linear-gradient(180deg,#E5484D,#B0123A);--ec:#FFF3DE;--es:0 5px 0 #6E0A22}
+.escjan .escmeio:last-child{padding-bottom:22px}
+.menupbtn{display:inline-flex;align-items:center;gap:6px}
+.menupbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 @media(min-width:641px){.escjan.larga .tsel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){
   .escfundo{align-items:flex-end;padding:0}
@@ -1804,6 +1812,7 @@ button.escmem{display:flex;align-items:center;gap:8px;width:100%;padding:4px;bor
   .escpe{padding:12px 18px 22px}
   button.esccanc{display:none}
   button.escok{flex:1;height:56px;font-size:18px;border-radius:18px}
+  button.esccanc.mpvolta{display:block;height:56px;border-radius:18px}
 }
 @media(prefers-reduced-motion:no-preference){html:not(.leve) .escfundo.entra .escjan{animation:escIn .18s ease-out}}
 @media(prefers-reduced-motion:no-preference) and (max-width:640px){html:not(.leve) .escfundo.entra .escjan{animation-name:escSobe}}
@@ -2486,7 +2495,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">⭐${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -2545,7 +2554,7 @@ function renderPanel(){
     if(G.lvNote&&G.phase==='question')h+=`<div class="note2">${G.lvNote}</div>`;
   h+=`${online()?'':`<p class="muted" style="margin-top:10px">📖 Quem lê: ${nmVez(reader)}</p>`}<div class="qtext">${esc(G.q[0])}${VOZ_OK?'<button type="button" class="small falabtn" title="Ler a pergunta em voz alta" aria-label="Ler a pergunta em voz alta" onclick="falaPergunta()">🔊</button>':''}</div>${silhuetaHtml(respostaTxt()!=null&&(G.phase==='result'||!!G.revealed))}`;
     if(G.phase==='question'&&online())h+=timerOnlineHtml();
-    else if(G.phase==='question'&&can('reader'))h+=`<div class="timerbox"><button onclick="startTimer()">⏱ ${G.timerLeft!=null?'Reiniciar timer':'Timer de 10 s'}</button><div id="timer" class="timer${G.timerLeft===0?' done':G.timerLeft!=null&&G.timerLeft<=3?' low':''}" style="${G.timerLeft==null?'display:none':''}">${G.timerLeft===0?'⏰ 0':G.timerLeft??''}</div><span id="timermsg" class="muted">${G.timerLeft===0?'Tempo esgotado!':''}</span></div>`;
+    else if(G.phase==='question'&&can('reader'))h+=`<div class="timerbox"><button class="hb" onclick="startTimer()">⏱ ${G.timerLeft!=null?'Reiniciar timer':'Timer de 10 s'}</button><div id="timer" class="timer${G.timerLeft===0?' done':G.timerLeft!=null&&G.timerLeft<=3?' low':''}" style="${G.timerLeft==null?'display:none':''}">${G.timerLeft===0?'⏰ 0':G.timerLeft??''}</div><span id="timermsg" class="muted">${G.timerLeft===0?'Tempo esgotado!':''}</span></div>`;
     if(online()&&((G.phase==='question'&&!G.resp)||G.phase==='result'))h+=abaTxt(G.phase==='question');
   }else{
     h+=`<div class="qtext" style="color:#5d6475">🔒 Pergunta escondida até a aposta</div>`;
@@ -3912,12 +3921,12 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)escFecha();else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#menujan')?menuPFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
-  const el=ESC&&document.getElementById('escjan');if(!el)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();escFecha();return}
+  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():menuPFecha();return}
   if(e.key!=='Tab')return;
   const f=[...el.querySelectorAll('button:not(:disabled),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
   const a=f[0],z=f[f.length-1],at=document.activeElement;
@@ -4153,12 +4162,46 @@ async function tituloSala(){ // mostra (ou tira) o título da conta para quem es
 }
 function plTag(p){if(!online())return '';let s='';if(Array.isArray(p.membros)){if(devsDe(p).includes(MYDEV))s+=' <span class="you">seu time</span>';if(!devsDe(p).some(ligado))s+=' <span class="off" title="Sem conexão">offline</span>';return s}if(p.dev===MYDEV)s+=' <span class="you">você</span>';const l=LOBBY[p.dev];if(!l||l.on===false)s+=' <span class="off" title="Sem conexão">offline</span>';else if(l.fora)s+=' <span class="fora" title="Está em outra aba">👀 fora da aba</span>';return s}
 function editBtn(ed){return can('host')?`<button class="small" onclick="G.editPl=!G.editPl;G.pickColor=null;renderScores()">${ed?'✓ Pronto':'✎ Ordem e cores'}</button>`:''}
-const NOVO_BTN=`<button class="hb" onclick="if(window.__c){newGame()}else{window.__c=1;this.textContent='Confirmar?';const b=this;setTimeout(()=>{window.__c=0;b.textContent='Novo jogo'},2500)}">Novo jogo</button>`;
+// ----- menu da partida (design/REVISAO-GERAL.md, item 8): o "Novo jogo" saiu do lado do "Sair", onde era fácil tocar sem querer, e veio para cá com confirmação -----
+let MENU_P=0; // 0 fechado, 1 menu, 2 confirmando o jogo novo
+const MENU_ICO={menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  novo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg>',
+  som:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  visual:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2s-.7-1.5-.7-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>'};
+function menuPBtn(){return `<button class="hb menupbtn" id="menupbtn" aria-haspopup="dialog" onclick="menuPAbre()">${MENU_ICO.menu}Menu</button>`}
+function podeNovoJogo(){return !online()||amHost()}
+function menuPAbre(){MENU_P=1;menuPRender()}
+function menuPFecha(){MENU_P=0;menuPRender();const b=document.getElementById('menupbtn');if(b)b.focus({preventScroll:true})}
+function menuPVai(f){MENU_P=0;menuPRender();f()}
+function menuPHtml(){
+  const item=(ico,t,d,faz,f)=>`<button type="button" class="eb esccart" data-f="${f}" onclick="${faz}"><span class="escico">${ico}</span><span class="esctx"><b>${t}</b><span>${d}</span></span></button>`;
+  let t,s='',c='',pe='';
+  if(MENU_P===2){
+    t='Começar um jogo novo?';s=online()?'A partida de agora acaba para todo mundo na sala, e não dá para voltar.':'A partida de agora acaba, e não dá para voltar.';
+    pe=`<div class="escpe"><button type="button" class="eb esccanc mpvolta" data-f="volta" onclick="MENU_P=1;menuPRender()">Voltar</button><button type="button" class="eb escok escperigo" data-f="sim" onclick="menuPVai(newGame)">Sim, jogo novo</button></div>`;
+  }else{
+    t='Menu da partida';
+    c=`<div class="esclista">${podeNovoJogo()?item(MENU_ICO.novo,'Novo jogo',online()?'Encerra esta partida e volta para a sala.':'Encerra esta partida e volta para a escolha dos jogadores.','MENU_P=2;menuPRender()','novo'):''}${item(MENU_ICO.som,'Sons e avisos','Volume e leitura em voz alta','menuPVai(somAbre)','som')}${item(MENU_ICO.visual,'Visual do site','Estilo do site e efeitos','menuPVai(visualAbre)','visual')}</div>`;
+  }
+  return `<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="mptit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
+  <div class="esccab"><div><h2 id="mptit">${t}</h2>${s?`<p>${s}</p>`:''}</div><button type="button" class="eb escx" data-f="x" aria-label="Fechar" onclick="menuPFecha()">${ESC_X}</button></div>
+  ${c?`<div class="escmeio">${c}</div>`:''}${pe}</div>`;
+}
+function menuPRender(){
+  let el=document.getElementById('menujan');
+  if(MENU_P&&(TV||!MODE||ENTRANDO||!G.phase||G.phase==='setup'))MENU_P=0;
+  if(MENU_P===2&&!podeNovoJogo())MENU_P=1;
+  if(!MENU_P){if(el){el.remove();if(!document.getElementById('escjan'))document.documentElement.classList.remove('escaberta')}return}
+  const h=menuPHtml(),novo=!el;
+  if(novo){el=document.createElement('div');el.id='menujan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)menuPFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
+  if(el.__h===h)return;
+  const passo=el.__p!==MENU_P;el.__h=h;el.__p=MENU_P;el.innerHTML=h;
+  if(passo){const a=el.querySelector('.escmeio button')||el.querySelector('[data-f="volta"]')||el.querySelector('.escx');if(a)a.focus({preventScroll:true})}
+}
 function headBtns(){
   if(TV)return `<button class="small hb" onclick="tvSai()">Sair do modo TV</button>`;
-  if(!online())return `<button class="hb" title="Voltar para a tela inicial (a partida fica salva)" onclick="goHome()">${ICON_CASA}Início</button>`+NOVO_BTN;
-  let h='';
-  if(amHost())h+=NOVO_BTN;
+  if(!online())return `<button class="hb" title="Voltar para a tela inicial (a partida fica salva)" onclick="goHome()">${ICON_CASA}Início</button>`+menuPBtn();
+  const h=menuPBtn();
   return h+`<button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button>`;
 }
 function wonBtns(){
