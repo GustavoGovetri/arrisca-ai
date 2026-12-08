@@ -1474,6 +1474,155 @@ body.sobrev .wrap>.ringwrap{display:none}
 .svfimpl b{flex:1;min-width:0}
 .svlugar{font-family:'Lilita One',sans-serif;color:var(--amarelo);min-width:30px}
 .svfimpl .pawn{width:26px;height:26px;border-radius:50%;flex:none}
+/* Pirâmide (design/telas/Pir*.dc.html): pirâmide grande no PC e na TV; pergunta e resultado no celular */
+#pirpalco{display:none}
+.pitopo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pitopo>b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:23px;letter-spacing:.4px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
+.piav{width:32px;height:32px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;color:#22040C;font:700 15px 'Fredoka',sans-serif;line-height:1}
+.picab{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pinivel{width:62px;height:62px;flex:none;border-radius:18px;background:rgba(0,0,0,.35);border:2px solid #FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pinivel small,.pilvbox small,.piantes small,.pidepois small{font-size:11px;color:var(--suave)}
+.pinivel b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:30px;color:#FFC93C}
+.pifalta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.pifalta b{font-size:16px}.pifalta span{font-size:13px;color:#F2DFA8}
+.pirel{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+.pirel span{font-size:11.5px;color:#F2DFA8}
+.pitempo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:28px;color:#FFC93C}
+.pitempo.low{color:#FF9A9A}
+.pitrilha{margin-top:14px;display:grid;gap:3px;align-items:end}
+.pitrilha i{display:block;border-radius:3px;background:rgba(255,243,222,.14)}
+.pitrilha i.cp{outline:2px solid #FFC93C;outline-offset:1px}
+.pitrilha i.eu{box-shadow:0 0 0 3px #FFF3DE}
+.pitrilhal{margin-top:6px;display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#F2DFA8}
+.pichips{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pichips span{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;color:#fff}
+.pichips span svg{width:16px;height:16px}
+.pichips span.fx{background:rgba(255,201,60,.16);color:#FFC93C}
+.pichips span.nvl{color:#FFF3DE}
+.piqcard{margin-top:10px;padding:20px;border-radius:22px;background:#FFF3DE;color:#2A0510;box-shadow:0 12px 34px rgba(0,0,0,.35);font-size:22px;font-weight:600;line-height:1.3;overflow-wrap:break-word}
+.pimesmo{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;color:#F2DFA8}
+.piavs{display:flex;flex:none}
+.piavs .piav{width:24px;height:24px;font-size:11px;border:2px solid #22040C}
+.piavs .piav+.piav{margin-left:-8px}
+.pialts{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+#panel .pialt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:16px;border:2px solid rgba(255,243,222,.14);background:rgba(0,0,0,.3);color:#FFF3DE;font:600 17px/1.25 'Fredoka',sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#panel .pialt:hover:not(:disabled){background:rgba(255,243,222,.08)}
+#panel .pialt:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+#panel .pialt.sel{border:3px solid #FFC93C;background:rgba(255,201,60,.14);padding:7px 13px}
+#panel .pialt:disabled{cursor:default}
+#panel .pialt:disabled:not(.sel){opacity:.55}
+.pil{width:32px;height:32px;flex:none;border-radius:10px;background:rgba(255,243,222,.12);display:flex;align-items:center;justify-content:center;font-weight:700}
+.pialt.sel .pil{background:#FFC93C;color:#3A0612}
+#panel .piconfirma{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;height:58px;padding:0 16px;border-radius:18px;background:linear-gradient(180deg,#FFD866,#FFB81F);color:#3A0612;box-shadow:0 5px 0 #B9780A;font:700 18px/58px 'Fredoka',sans-serif;text-align:center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel .piconfirma:disabled{opacity:.5;cursor:default}
+#panel .piconfirma:focus-visible{outline:3px solid #FFF3DE;outline-offset:3px}
+.pires{text-align:center;padding:14px 4px 0}
+.pirodada{font-size:15px;font-weight:600;color:var(--suave)}
+.pitit{margin-top:6px;font-family:'Lilita One',sans-serif;font-size:52px;line-height:1;color:#FFC93C;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pires.desce .pitit{color:#FF9A9A}
+.pimuda{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px}
+.piantes{width:58px;height:58px;border-radius:16px;background:rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.piantes b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;color:#FFF3DE;opacity:.8}
+.pidepois{width:72px;height:72px;border-radius:18px;background:#FFC93C;box-shadow:0 0 0 4px rgba(255,201,60,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pidepois small{color:#6B2A12;font-weight:600}
+.pidepois b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:36px;color:#3A0612}
+.piseta{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.piseta.sobe{stroke:#2FD07F}.piseta.desce{stroke:#FF6B6B}
+span.piseta.segura{display:inline-flex;align-items:center;justify-content:center;color:#FFC93C}
+span.piseta.segura svg{width:30px;height:30px}
+.piaviso{margin:14px auto 0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,201,60,.16);color:#FFC93C;font-weight:700;font-size:14.5px}
+.piaviso svg{width:16px;height:16px;flex:none}
+.picerta{margin-top:10px;font-size:14px;line-height:1.45;color:#D8EFCB}
+.piturma{margin-top:18px;padding:14px;border-radius:18px;background:rgba(0,0,0,.3)}
+.piturma h3{margin:0 0 8px;font:700 15px 'Fredoka',sans-serif;color:#FFF3DE}
+.pitj{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px;border-radius:12px;background:rgba(255,243,222,.05)}
+.pitj+.pitj{margin-top:6px}
+.pitj.eu{background:rgba(255,201,60,.12)}
+.pitj b{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pilvn{width:34px;flex:none;text-align:right;font-family:'Lilita One',sans-serif;font-size:22px;color:#FFC93C}
+.pimov{flex:none;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(255,243,222,.08);color:var(--suave);white-space:nowrap}
+.pimov.sobe,.pimov.feito{background:rgba(47,208,127,.18);color:#7BE8B0}
+.pimov.desce{background:rgba(255,107,107,.18);color:#FF9A9A}
+.pimov.segura{background:rgba(255,201,60,.16);color:#FFC93C}
+.pimov.novo{background:rgba(90,184,255,.16);color:#A8D8FF}
+.piprox{margin:18px 0 4px;text-align:center}
+.piprox span{display:block;font-size:14px;color:var(--suave)}
+.piprox b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:34px;color:#FFF3DE}
+.pinota{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(90,184,255,.14);color:#D4ECFF;font-weight:600}
+.piagora{margin-top:12px;padding:16px 18px;border-radius:20px;background:rgba(26,3,10,.6);border:1px solid rgba(255,201,60,.18)}
+.piagt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.piagt>b{font-size:18px}
+.piagora p{margin:10px 0 4px;font-size:15px;line-height:1.45;color:#F7DCE1}
+.piqs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.piq{padding:12px 14px;border-radius:16px;background:rgba(255,243,222,.05)}
+.piq .pichips{margin-top:0}
+.piqt{margin-top:8px;font-weight:600;line-height:1.35}
+.piqc{margin-top:6px;color:#8DFFBB;font-weight:600}
+.pijog{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.pijl{display:flex;align-items:center;gap:12px;min-height:54px;padding:4px 12px;box-sizing:border-box;border-radius:14px;background:rgba(255,243,222,.05)}
+.pijl .piav{width:36px;height:36px}
+.pijn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.pijn b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.pijn small{font-size:12.5px;color:var(--suave)}
+.pilvbox{width:56px;flex:none;text-align:center;padding:4px 0;border-radius:12px;background:rgba(0,0,0,.3);line-height:1}
+.pilvbox b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;line-height:1.05;color:#FFC93C}
+.picomo{margin:14px 0 0;padding:14px 16px;border-radius:18px;background:rgba(0,0,0,.25);font-size:14.5px;line-height:1.5;color:#F7DCE1}
+.picomo b{color:#FFF3DE}
+.pimini{margin-top:12px;padding:14px;border-radius:18px;background:rgba(0,0,0,.28);display:flex;gap:14px;align-items:center}
+.piminip{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.piminip i{display:block;border-radius:2px}
+.pimini p{margin:0;font-size:13.5px;line-height:1.45;color:#F7DCE1}
+.piops{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.piop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-height:56px;padding:8px 14px;box-sizing:border-box;border-radius:14px;background:rgba(255,243,222,.06)}
+.piopt{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;line-height:1.2}
+.piopt b{font-weight:600;font-size:15px}.piopt small{font-size:12.5px;color:var(--suave)}
+.pimm{display:flex;align-items:center;gap:6px}
+#panel .pimais{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:12px;border:2px solid rgba(255,243,222,.18);display:flex;align-items:center;justify-content:center;color:#FFF3DE;font:700 20px 'Fredoka',sans-serif;cursor:pointer}
+#panel .pimais:disabled{opacity:.35;cursor:default}
+#panel .pimais:focus-visible,#panel .piseg button:focus-visible,#panel .pimudar:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.pinn{width:40px;text-align:center;font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;color:#FFC93C}
+.piseg{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(0,0,0,.3)}
+#panel .piseg button{all:unset;box-sizing:border-box;height:36px;padding:0 10px;border-radius:9px;color:#F7DCE1;font:600 13px/36px 'Fredoka',sans-serif;cursor:pointer;white-space:nowrap}
+#panel .piseg button.on{background:#FFC93C;color:#3A0612;font-weight:700}
+#panel .pimudar{all:unset;cursor:pointer;font:600 14px 'Fredoka',sans-serif;color:#FFC93C;padding:8px 4px}
+/* a pirâmide grande (PirPC): degraus centrados, mais estreitos no alto; as bolinhas de quem está em cada um ficam à direita */
+.pptopo{display:flex;align-items:baseline;gap:14px;margin:4px 0 14px}
+body:not(.tv) .pptopo{padding-left:56px} /* o botão de reportar fica no canto */
+.pptopo>b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:30px;color:#FFC93C;text-shadow:0 3px 0 #8E1530}
+.pptopo span{font-size:16px;color:var(--suave)}
+.pptopo .ppsala{margin-left:auto}.ppsala b{color:#FFC93C;letter-spacing:2px}
+.ppir{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;height:min(calc(100vh - 190px),780px);min-height:360px}
+.ppd{position:relative;flex:1;min-height:0}
+.ppdg{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border-radius:12px;background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.35);color:#FFF3DE;font-weight:700;font-size:clamp(11px,calc((100vh - 190px) / var(--n) * .34),16px);white-space:nowrap;overflow:hidden}
+.ppd.cp .ppdg{border:3px dashed #FFC93C}
+.ppd.topo .ppdg{background:linear-gradient(180deg,#FFD866,#FFB81F);color:#3A0612}
+.ppd.meu .ppdg{box-shadow:0 0 0 3px #FFF3DE,0 4px 0 rgba(0,0,0,.35)}
+.ppdg svg{width:18px;height:18px;flex:none;color:#FFC93C}
+.ppdg em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#FFC93C;color:#3A0612}
+.ppdg em.campeao{background:#FFF3DE}
+.pppe{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center}
+.pppe .piav{width:34px;height:34px;border:3px solid #FFF3DE;box-shadow:0 3px 10px rgba(0,0,0,.5);font-size:15px}
+.pppe .piav+.piav{margin-left:-8px}
+.ppleg{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--suave)}
+.ppleg span{display:flex;align-items:center;gap:6px}
+.ppleg i{width:14px;height:14px;border-radius:4px}
+@media(min-width:981px){
+  body.piram .wrap{grid-template-columns:minmax(0,1fr) 440px;max-width:1340px}
+  body.piram #pirpalco{display:block;position:sticky;top:12px;min-width:0}
+  body.tv.piram .wrap{grid-template-columns:minmax(0,1fr) minmax(400px,34%);max-width:none}
+}
+@media(max-width:980px){ /* no celular, o fundo pega a cor do nível (na pergunta) ou do resultado */
+  body.pif1{background:radial-gradient(100% 50% at 50% 0%,#1E6A3C 0%,#123B2B 30%,#22040C 75%) fixed}
+  body.pif2{background:radial-gradient(100% 50% at 50% 0%,#7A5A00 0%,#3E2A05 30%,#22040C 75%) fixed}
+  body.pif3{background:radial-gradient(100% 50% at 50% 0%,#8A3A0A 0%,#45200A 30%,#22040C 75%) fixed}
+  body.pif4{background:radial-gradient(100% 50% at 50% 0%,#8E1530 0%,#4A0817 30%,#22040C 75%) fixed}
+  body.pif5{background:radial-gradient(100% 50% at 50% 0%,#9A7300 0%,#4A3505 30%,#22040C 75%) fixed}
+  body.pir-sobe{background:radial-gradient(110% 55% at 50% -5%,#1E7A4C 0%,#123B2B 35%,#22040C 85%) fixed}
+  body.pir-desce{background:radial-gradient(110% 55% at 50% -5%,#8E1530 0%,#4A0817 35%,#22040C 85%) fixed}
+  body.pir-segura{background:radial-gradient(110% 55% at 50% -5%,#8A6A00 0%,#3E2A05 35%,#22040C 85%) fixed}
+  body.pivendo #scores{display:none!important}
+}
+.tipojogo button{white-space:nowrap}
 /* Duelo com amigo */
 .dlintro{margin:2px 0 6px;color:var(--suave);font-size:14px}
 .dlcom{display:flex;align-items:center;gap:10px;margin:4px 0 2px;font-size:16px}
@@ -1505,6 +1654,7 @@ body.sobrev .wrap>.ringwrap{display:none}
 <button id="bugbtn" class="bugflut" title="Reportar um problema no site" aria-label="Reportar um problema no site" onclick="bugAbre()"><span>!</span><em>Reportar problema</em></button>
 <div class="wrap">
   <div class="ringwrap"><div class="ring" id="ring"></div></div>
+  <div id="pirpalco" class="pirpalco"></div>
   <div>
     <div class="toolbar" role="toolbar" aria-label="Menu"><button id="efxbtn" class="tab snd" title="Visual: estilo do site e efeitos" aria-label="Visual do site" onclick="visualAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="histbtn" class="tab snd" title="Histórico: as perguntas que já saíram" aria-label="Histórico de perguntas" onclick="setTab(TAB==='hist'?'jogo':'hist')"></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="snd" class="tab snd" title="Sons e avisos" aria-label="Sons e avisos" onclick="somAbre()"></button></div>
     <div id="view-jogo">
@@ -1643,6 +1793,7 @@ const ICO={
   ok:TRACO('<path d="M5 12.5l4.5 4.5L19 7.5"/>','  stroke-width="3.2"'),
   ampulheta:TRACO('<path d="M7 3h10M7 21h10M8 3c0 4.5 8 5 8 9s-8 4.5-8 9M16 3c0 4.5-8 5-8 9s8 4.5 8 9"/>','  stroke-width="2.4"'),
   coroa:TRACO('<path d="M3.5 8.5l4.5 4L12 5l4 7.5 4.5-4L18.5 19h-13z"/>','  stroke-width="2.4"'),
+  bandeira:TRACO('<path d="M5.5 21V3.5M5.5 4h12l-2.6 4.2 2.6 4.3h-12"/>','  stroke-width="2.4"'),
   duelo:TRACO('<path d="M4 4l10 10M20 4L10 14M7.5 13.5l3 3M16.5 13.5l-3 3M5 19l3.5-3.5M19 19l-3.5-3.5"/>')
 };
 // títulos das janelas: ícone de traço no lugar do emoji
@@ -2113,7 +2264,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">⭐${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();renderPanel();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();renderPanel();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -3036,6 +3187,7 @@ function svOn(){return online()&&svFase()&&!!G.so&&Array.isArray(G.players)}
 function svEu(){return (G.players||[]).find(p=>p.dev===MYDEV)||null}
 function svLimpa(so){ // o que chega da sala passa por aqui (qualquer um com o código consegue escrever lá)
   if(!so||typeof so!=='object')return null;
+  if(so.pi)return piLimpa(so);
   const o={n:sInt(so.n,1,999,1),nv:sInt(so.nv,1,4,1),t:sTema(so.t),qid:sId(so.qid),q:semPalavrao(sStr(so.q,500)),o:Array.isArray(so.o)?so.o.slice(0,4).map(x=>sStr(x,200)):[],
     ini:Number.isFinite(+so.ini)?+so.ini:0,ate:Number.isFinite(+so.ate)?+so.ate:0,prox:Number.isFinite(+so.prox)?+so.prox:0,c:so.c==null?null:sInt(so.c,0,3,null),esc:null,fim:null,
     el:Array.isArray(so.el)?so.el.slice(0,12).map(g=>Array.isArray(g)?g.map(sId).filter(Boolean).slice(0,10):[]):[]};
@@ -3066,7 +3218,7 @@ async function svComeca(){ // quem criou a sala: começa (ou joga de novo) com q
 }
 async function svResponde(k){
   const so=G.so,eu=svEu();
-  if(!svOn()||G.phase!=='svq'||!eu||!(eu.vidas>0)||SV_MEU[so.qid]!==undefined||SV_ENV)return;
+  if(!svOn()||G.phase!=='svq'||!svVivo(eu)||SV_MEU[so.qid]!==undefined||SV_ENV)return;
   SV_MEU[so.qid]=k;SV_ENV=true;SFX.tap&&SFX.tap();vib(20);forcePanel();render();
   try{
     const r=await svChama('responde',{qid:so.qid,o:k});
@@ -3077,7 +3229,8 @@ async function svResponde(k){
   }finally{SV_ENV=false;forcePanel();render()}
 }
 function svRespondeu(d){const v=VOTES[d+'_s'];return !!(v&&G.so&&v.k==='s:'+G.so.qid)}
-function svVivosOn(){return (G.players||[]).filter(p=>p.vidas>0&&LOBBY[p.dev]&&LOBBY[p.dev].on!==false)}
+function svVivo(p){return !!p&&(G.so&&G.so.pi?piJoga(p)&&!!piPerg(p.lv):p.vidas>0)} // na Pirâmide ninguém sai: joga quem tem pergunta na rodada
+function svVivosOn(){return (G.players||[]).filter(p=>svVivo(p)&&LOBBY[p.dev]&&LOBBY[p.dev].on!==false)}
 // relógio da rodada e pedido para avançar: quem criou a sala pede na hora; os outros um pouco depois, se ninguém pediu (quem criou pode ter caído)
 function svRelogio(){
   if(!svOn()){if(SV_TICK){clearInterval(SV_TICK);SV_TICK=null}SV_ULT=null;return}
@@ -3109,9 +3262,9 @@ function svPasso(){
   svContagem(t);
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
-    if(el){el.textContent=r;el.className='timer'+(r===0?' done':r<=5?' low':'')}
-    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/150))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
-    if(r!==SV_ULT){if(SV_ULT!==null&&r>0&&r<=5&&eu&&eu.vidas>0&&SV_MEU[so.qid]===undefined)SFX.hurry();SV_ULT=r}
+    if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=r;el.className='timer'+(r===0?' done':r<=5?' low':'')}}
+    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/(so.pi?(so.T||20)*10:150)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
+    if(r!==SV_ULT){if(SV_ULT!==null&&r>0&&r<=5&&svVivo(eu)&&SV_MEU[so.qid]===undefined)SFX.hurry();SV_ULT=r}
   }else if(G.phase==='svr'){const el=document.getElementById('svprox');if(el)el.textContent=Math.max(0,Math.ceil((so.prox-t)/1000))}
   let quando=null;
   if(G.phase==='svq'){const vo=svVivosOn();quando=vo.length&&vo.every(p=>svRespondeu(p.dev))?t:so.ate+1600}
@@ -3145,17 +3298,19 @@ function svMsg(){
   if(caiu.length)h+=(h?' ':'')+(caiu.length===1?esc(caiu[0])+' saiu do jogo.':caiu.map(esc).join(', ')+' saíram do jogo.');
   return h+`<br><span class="muted">Próxima pergunta em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span>`;
 }
+function svTempoHtml(){
+  const so=G.so,r=Math.max(0,Math.ceil((so.ate-agora())/1000)),pct=Math.max(0,Math.min(100,(so.ate-agora())/150));
+  return `<div class="timerbox tempo"><div id="svseg" class="timer${r===0?' done':r<=5?' low':''}">${r}</div><div class="tempoinfo"><span class="muted">segundos para responder</span><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${pct}%"></i></div></div></div>`;
+}
 function svHtml(){
+  if(G.so.pi)return piHtml();
   const so=G.so,eu=svEu(),vivo=!!eu&&eu.vidas>0,tm=T[so.t]||{n:'',c:'#555'};
   const head=`<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Sobrevivência <span class="muted">· rodada ${so.n}</span></h2><div class="row">${headBtns()}</div></div>`;
   if(G.phase==='svfim')return head+svFimHtml();
   let h=head+`<div class="svbadges"><span class="badge" style="background:${tm.c}">${ic(so.t)} ${esc(tm.n)}</span> <span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span></div>`;
   if(G.phase==='svq'&&agora()<(so.ini||0)) // contagem antes da pergunta: só o tema e o nível, a pergunta vem depois do Valendo!
     return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">A pergunta ${so.n===1?'':'da rodada '+so.n+' '}aparece depois do Valendo.</span></div>`+`<p class="msg svmsg">${svMsg()}</p>`;
-  if(G.phase==='svq'){
-    const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),pct=Math.max(0,Math.min(100,(so.ate-agora())/150));
-    h+=`<div class="timerbox tempo"><div id="svseg" class="timer${r===0?' done':r<=5?' low':''}">${r}</div><div class="tempoinfo"><span class="muted">segundos para responder</span><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${pct}%"></i></div></div></div>`;
-  }
+  if(G.phase==='svq')h+=svTempoHtml();
   const meu=SV_MEU[so.qid],minha=G.phase==='svr'?(so.esc?so.esc[MYDEV]:undefined):meu;
   h+=`<div class="qtext">${esc(so.q)}</div><div class="opts dsfopts svopts">${so.o.map((o,k)=>{
     const cls=G.phase==='svr'?(k===so.c?'right':k===minha?'wrong':'apaga'):meu===k?'sel':'';
@@ -3177,9 +3332,11 @@ function svFimHtml(){
   const so=G.so,certa=so.c!=null&&so.o&&so.o[so.c]!=null?so.o[so.c]:null,minha=so.esc?so.esc[MYDEV]:undefined;
   const ult=certa==null?'':`<div class="answer svultima"><div class="muted">Última pergunta: ${esc(so.q)}</div>${'ABCD'[so.c]}) ${esc(certa)}${minha!=null&&minha>=0&&minha!==so.c&&so.o[minha]!=null?`<div class="muted svmarcou">Você marcou ${'ABCD'[minha]}) ${esc(so.o[minha])}</div>`:''}</div>`;
   const lista=svColocacao().map(({p,lugar})=>`<div class="svfimpl${lugar===1?' ouro':''}"><span class="svlugar">${lugar}º</span>${bolinha(fotoDe(p.dev),p.color,'pawn','span')}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`).join('');
-  return `<div class="fimbox"><div class="win">${W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo'}</div><p class="msg" style="text-align:center">${W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`}</p>${ult}<div class="svfim">${lista}</div><div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div></div>`;
+  return `<div class="fimbox"><div class="win">${W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo'}</div><p class="msg" style="text-align:center">${W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`}</p>${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
+function svFimAcoes(){return `<div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div>`}
 function svPlacarHtml(){
+  if(G.so.pi)return piPlacarHtml();
   const so=G.so,P=G.players||[],vivos=P.filter(p=>p.vidas>0).length;
   return `<h2 style="margin:0">Jogadores <span class="muted">· ${vivos} no jogo</span></h2><div class="players svplayers" style="margin-top:8px">${P.map(p=>{
     let st='';
@@ -3193,9 +3350,9 @@ function svFx(){ // sons e efeitos quando a rodada muda
   const k=G.phase+'|'+so.qid;if(k===SV_FXK)return;
   const antes=SV_FXK;SV_FXK=k;if(!antes)return;
   const panel=document.getElementById('panel');
-  if(G.phase==='svq'){SFX.whoosh();const q=panel&&panel.querySelector('.qtext');if(q)q.classList.add('reveal');return}
+  if(G.phase==='svq'){SFX.whoosh();const q=panel&&panel.querySelector('.qtext,.piqcard');if(q)q.classList.add('reveal');return}
   const eu=svEu(),part=so.esc||{};
-  if(eu&&MYDEV in part){if(part[MYDEV]===so.c){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}}
+  if(eu&&MYDEV in part){if(svAcertei()){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}}
   if(G.phase==='svfim'){
     setTimeout(()=>{SFX.win();vib([60,60,60,60,200])},500);
     const cores=['#ffd23f','#ff9f43','#ffffff','#55e08a','#3da5ff',...(so.fim||[]).map(d=>((G.players||[]).find(p=>p.dev===d)||{}).color||'#ffd23f')];
@@ -3214,8 +3371,164 @@ function svConta(){
       if(CONTA.resumo){CONTA.resumo.semana=j.semana;CONTA.resumo.total=j.total}
       if(j.pts)toast(j.fim?`🏆 +${j.pts} pontos no ranking pela vitória!`:`🏆 +${j.pts} ponto${j.pts>1?'s':''} no ranking`);
     }).catch(e=>{SV_CONTOU.delete(k);console.warn('conta:',e.message)})};
-  manda({qid:so.qid},G.jogo+'|'+so.qid);
+  const qid=so.pi?(piMinha()||{}).qid:so.qid; // na Pirâmide, a pergunta do nível em que este aparelho estava
+  if(qid)manda({qid},G.jogo+'|'+qid);
   if(G.phase==='svfim'&&(so.fim||[]).includes(MYDEV))setTimeout(()=>manda({fim:true},G.jogo+'|fim'),1500);
+}
+// ----- Pirâmide (só online): o servidor conduz como na Sobrevivência (mesma ação "sv", mesmas fases), numa sala com G.pi.
+// Regras e telas: design/PIRAMIDE.md (repo das perguntas). Cada jogador tem um nível (lv), o chão do último checkpoint que
+// alcançou (piso), os acertos (ac) e o tempo somado das respostas (tm, desempate no limite de rodadas). Quem está no mesmo nível
+// responde a mesma pergunta; cada nível ocupado ganha a sua (G.so.qs, k = nível). G.so.qid é o id da rodada (as respostas vão com ele).
+// Quem entra no meio (aceito por quem criou) tem "desde": joga a partir dessa rodada, no nível 1.
+var PI_COR={1:'#1E8A4C',2:'#B88A00',3:'#C4510F',4:'#B0123A'},PI_TOPO='#FFC93C',PI_SEL={};
+function piCfg(){ // opções da sala, com as mesmas regras do servidor (api/_piramide.js)
+  const n=+G.piN,k=G.piCp==null||G.piCp===''?NaN:+G.piCp;
+  return {N:Number.isInteger(n)&&n>=6&&n<=25?n:15,K:[3,5,0].includes(k)?k:3,T:[15,20,30].includes(+G.piT)?+G.piT:20,L:[20,40,60].includes(+G.piLim)?+G.piLim:40};
+}
+function piCps(N,K){const o=[];if(K)for(let c=K;c<N;c+=K)o.push(c);return o} // múltiplos de K abaixo do topo
+function piFaixa(n,N){return Math.min(4,Math.floor((n-1)*4/N)+1)} // 1 fácil … 4 impossível
+function piCor(n,N){return n>=N?PI_TOPO:PI_COR[piFaixa(n,N)]}
+function piLista(a){a=a.map(String);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
+function piCpsTxt(c){return c.length?(c.length===1?'No nível ':'Nos níveis ')+piLista(c):'Sem checkpoints'}
+function piDesc(){const c=piCfg(),cps=piCps(c.N,c.K);return `Todo mundo responde ao mesmo tempo, em ${c.T} segundos. Quem está no mesmo nível recebe a mesma pergunta. Acertou, sobe um nível; errou ou não respondeu, desce um${cps.length?`, mas o checkpoint segura (${cps.length===1?'nível':'níveis'} ${piLista(cps)})`:''}. Quem acertar a pergunta do nível ${c.N} vence. Se ninguém chegar lá em ${c.L} rodadas, vence quem estiver mais alto.`}
+function piRelogio(r){return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
+function piJoga(p){return !!p&&!(+p.desde>(G.so?G.so.n:0))}
+function piPerg(lv){return ((G.so&&G.so.qs)||[]).find(x=>x.k===lv)||null}
+function piMinha(){ // a pergunta deste aparelho: a do nível dele (no resultado, a do nível em que ele estava)
+  const eu=svEu(),so=G.so;if(!eu||!so)return null;
+  if(G.phase==='svq')return piJoga(eu)?piPerg(eu.lv):null;
+  return piPerg(so.ant&&MYDEV in so.ant?so.ant[MYDEV]:-1);
+}
+function svAcertei(){const so=G.so,o=so.esc?so.esc[MYDEV]:undefined;if(!so.pi)return o===so.c;const x=piMinha();return !!x&&o===x.c}
+function piLimpa(so){
+  const N=sInt(so.N,6,25,15),num=x=>Number.isFinite(+x)?+x:0,ids=a=>Array.isArray(a)?a.map(sId).filter(Boolean).slice(0,10):null;
+  const qs=(Array.isArray(so.qs)?so.qs:[]).slice(0,25).map(x=>{x=x&&typeof x==='object'?x:{};return {k:sInt(x.k,1,25,1),qid:sId(x.qid),t:sTema(x.t),nv:sInt(x.nv,1,4,1),q:semPalavrao(sStr(x.q,500)),o:Array.isArray(x.o)?x.o.slice(0,4).map(y=>sStr(y,200)):[],c:x.c==null?null:sInt(x.c,0,3,null)}}).filter(x=>x.qid&&x.o.length===4);
+  const o={pi:1,N,cps:(Array.isArray(so.cps)?so.cps:[]).map(c=>sInt(c,1,N-1,0)).filter(Boolean).slice(0,12),T:[15,20,30].includes(+so.T)?+so.T:20,lim:sInt(so.lim,1,999,40),
+    n:sInt(so.n,1,999,1),qid:sId(so.qid),qs,t0:num(so.t0),ini:num(so.ini),ate:num(so.ate),prox:num(so.prox),esc:null,ant:null,fim:ids(so.fim),topo:ids(so.topo),cls:ids(so.cls),el:[]};
+  if(so.esc&&typeof so.esc==='object'){o.esc={};Object.keys(so.esc).slice(0,12).forEach(d=>{if(sId(d))o.esc[d]=sInt(so.esc[d],-1,3,-1)})}
+  if(so.ant&&typeof so.ant==='object'){o.ant={};Object.keys(so.ant).slice(0,12).forEach(d=>{if(sId(d))o.ant[d]=sInt(so.ant[d],1,25,1)})}
+  return o.qid&&qs.length?o:null;
+}
+function piOrdem(a,b){return b.lv-a.lv||(b.ac||0)-(a.ac||0)||(a.tm||0)-(b.tm||0)}
+function piAv(p){ // bolinha com a inicial (ou a foto)
+  const f=fotoUrl(fotoDe(p.dev));if(f)return `<span class="piav" title="${esc(p.name)}" style="background:${p.color} url(${f}) center/cover no-repeat"></span>`;
+  return `<span class="piav" title="${esc(p.name)}" style="background:${p.color}">${esc((Array.from((p.name||'').trim())[0]||'?').toUpperCase())}</span>`;
+}
+function piMov(p){ // a última mudança de nível, no resultado da rodada
+  const so=G.so;if(!so)return null;
+  if(!piJoga(p))return {t:'Entra agora',c:'novo'};
+  if(!so.ant||!(p.dev in so.ant))return null;
+  const a=so.ant[p.dev];
+  return p.lv>a?{t:'Subiu +1',c:'sobe'}:p.lv<a?{t:'Desceu −1',c:'desce'}:a>1?{t:'Checkpoint segurou',c:'segura'}:{t:'Ficou no 1',c:'desce'};
+}
+function piCont(){const vo=(G.players||[]).filter(p=>piJoga(p)&&piPerg(p.lv)),f=vo.filter(p=>svRespondeu(p.dev)).length;return `${f} de ${vo.length} já ${f===1?'respondeu':'responderam'}`}
+function piEscolhe(k){const so=G.so;if(!so||G.phase!=='svq'||SV_MEU[so.qid]!==undefined)return;PI_SEL[so.qid]=k;SFX.tap&&SFX.tap();vib(15);forcePanel();renderPanel()}
+function piConfirma(){const so=G.so;if(so&&PI_SEL[so.qid]!==undefined)svResponde(PI_SEL[so.qid])}
+function piCorpo(){ // o fundo da tela pega a cor do nível (na pergunta) ou do resultado (subiu, desceu, segurou)
+  const b=document.body.classList,on=svOn()&&!!G.so&&!!G.so.pi&&!ENTRANDO;let k='';
+  b.toggle('piram',on);
+  if(on&&G.phase!=='svfim'&&!TV){const x=piMinha(),eu=svEu();if(x&&eu){if(G.phase==='svq')k=eu.lv>=G.so.N?'pif5':'pif'+piFaixa(eu.lv,G.so.N);else{const m=piMov(eu);k=m?'pir-'+m.c:''}}}
+  ['pif1','pif2','pif3','pif4','pif5','pir-sobe','pir-desce','pir-segura'].forEach(c=>b.toggle(c,c===k));
+  b.toggle('pivendo',on&&G.phase==='svr'&&k.startsWith('pir-'));
+}
+function piHtml(){
+  const so=G.so,x=piMinha(),conta=G.phase==='svq'&&agora()<(so.ini||0);
+  let h=`<div class="pitopo"><b>Pirâmide</b><div class="row">${headBtns()}</div></div>${entradaHtml()}`;
+  if(G.phase==='svfim')return h+piFimHtml();
+  if(!x)return h+piAssisteHtml(conta);
+  if(conta)return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">Todo mundo começa no nível 1. A pergunta aparece depois do Valendo.</span></div>`;
+  return h+(G.phase==='svq'?piPerguntaHtml(x):piResultadoHtml(x));
+}
+function piPerguntaHtml(x){
+  const so=G.so,eu=svEu(),N=so.N,cps=so.cps||[],lv=eu.lv,prox=cps.find(c=>c>lv),tm=T[x.t]||{n:'',c:'#555'};
+  const meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid],r=Math.min(so.T||20,Math.max(0,Math.ceil((so.ate-agora())/1000)));
+  const sub=prox?`Próximo checkpoint no nível ${prox}`:eu.piso>1?`Checkpoint garantido: ${eu.piso}`:'Sem checkpoints nesta partida';
+  let tr='';for(let n=1;n<=N;n++)tr+=`<i class="${n===lv?'eu':''}${cps.includes(n)?' cp':''}" style="height:${10+Math.round(n*30/N)}px${n<=lv?';background:'+piCor(n,N):''}"></i>`;
+  const mesmos=(G.players||[]).filter(p=>p.dev!==MYDEV&&p.lv===lv&&piJoga(p)),nm=mesmos.map(p=>esc(p.name));
+  const quem=!mesmos.length?'':`<div class="pimesmo"><span class="piavs">${mesmos.slice(0,4).map(piAv).join('')}</span><span>${mesmos.length===1?nm[0]+' também está':(mesmos.length<=3?piLista(nm):nm.slice(0,2).join(', ')+' e mais '+(mesmos.length-2))+' também estão'} no nível ${lv} e ${mesmos.length===1?'responde':'respondem'} esta mesma pergunta</span></div>`;
+  return `<div class="picab"><div class="pinivel"><small>nível</small><b>${lv}</b></div><div class="pifalta"><b>${lv<N?`Faltam ${N-lv} para o topo`:'Acerte esta e você vence!'}</b><span>${sub}</span></div><div class="pirel"><b id="svseg" class="pitempo${r<=5?' low':''}">${piRelogio(r)}</b><span>Rodada ${so.n}</span></div></div>
+  <div class="pitrilha" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="Sua posição: nível ${lv} de ${N}">${tr}</div>
+  <div class="pitrilhal"><span>1</span><span>${cps.length?'checkpoints em '+piLista(cps):'sem checkpoints'}</span><span>${N}</span></div>
+  <div class="pichips"><span style="background:${tm.c}">${ic(x.t)} ${esc(tm.n)}</span><span class="fx">${LEVELS[x.nv]}</span></div>
+  <div class="piqcard">${esc(x.q)}</div>${quem}
+  <div class="pialts">${x.o.map((o,k)=>`<button class="pialt${sel===k?' sel':''}" aria-pressed="${sel===k}" ${meu!==undefined||r===0?'disabled':''} onclick="piEscolhe(${k})"><span class="pil">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+  ${meu===undefined?`<button class="piconfirma" ${sel===undefined||SV_ENV||r===0?'disabled':''} onclick="piConfirma()">${sel===undefined?'Escolha uma alternativa':'Confirmar '+esc(x.o[sel])}</button>`:`<p class="msg svmsg">Resposta enviada. ${piCont()}.</p>`}`;
+}
+function piSeta(c){return c==='sobe'?'<svg class="piseta sobe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>':c==='segura'?`<span class="piseta segura" aria-hidden="true">${ICO.bandeira}</span>`:'<svg class="piseta desce" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'}
+function piResultadoHtml(x){
+  const so=G.so,eu=svEu(),a=so.ant[MYDEV],o=so.esc?so.esc[MYDEV]:-1,ok=svAcertei(),lv=eu.lv,cps=so.cps||[],m=piMov(eu)||{c:'desce'};
+  const aviso=ok&&cps.includes(lv)?`Checkpoint novo: daqui não cai mais abaixo do ${lv}`:m.c==='segura'?`O checkpoint segurou você no nível ${a}`:'';
+  const certa=x.c!=null&&x.o[x.c]!=null?`Resposta certa: ${esc(x.o[x.c])}${o>=0&&o!==x.c&&x.o[o]!=null?`<br><span class="muted">Você marcou ${esc(x.o[o])}</span>`:''}`:'';
+  return `<div class="pires ${m.c}"><div class="pirodada">Rodada ${so.n}</div><div class="pitit">${ok?'Acertou!':o<0?'Não respondeu':'Errou'}</div>
+  <div class="pimuda"><span class="piantes"><small>antes</small><b>${a}</b></span>${piSeta(m.c)}<span class="pidepois"><small>nível</small><b>${lv}</b></span></div>
+  ${aviso?`<div class="piaviso">${ICO.bandeira}${aviso}</div>`:''}${certa?`<div class="picerta">${certa}</div>`:''}</div>
+  ${piTurmaHtml()}<div class="piprox"><span>Próxima rodada em</span><b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b></div>`;
+}
+function piTurmaHtml(){
+  const P=(G.players||[]).slice().sort(piOrdem);
+  return `<div class="piturma"><h3>Como ficou a turma</h3>${P.map(p=>{const m=piMov(p);return `<div class="pitj${p.dev===MYDEV?' eu':''}">${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' (você)':''}</b>${m?`<span class="pimov ${m.c}">${m.t}</span>`:''}<span class="pilvn">${p.lv}</span></div>`}).join('')}</div>`;
+}
+function piAssisteHtml(conta){ // quem assiste (e a TV, e quem entrou no meio esperando a próxima rodada)
+  const so=G.so,eu=svEu(),nq=so.qs.length,N=so.N;
+  let h=eu&&!piJoga(eu)?`<p class="pinota">Você entra na próxima rodada, no nível 1.</p>`:'';
+  if(conta)return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">Todo mundo começa no nível 1.</span></div>`;
+  if(G.phase==='svq'){
+    const r=Math.min(so.T||20,Math.max(0,Math.ceil((so.ate-agora())/1000))),dur=(so.T||20)*1000;
+    h+=`<div class="piagora"><div class="piagt"><b>Respondendo agora</b><span id="svseg" class="pitempo${r<=5?' low':''}">${piRelogio(r)}</span></div><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${Math.max(0,Math.min(100,(so.ate-agora())/dur*100))}%"></i></div>
+    <p>${nq===1?'Todo mundo está no mesmo nível e responde a mesma pergunta':`${nq} perguntas nesta rodada, uma para cada nível ocupado. Quem está no mesmo nível responde a mesma`}. ${piCont()}.</p><small class="muted">Rodada ${so.n}</small></div>`;
+  }else h+=`<div class="piagora"><div class="piagt"><b>Rodada ${so.n}</b><span class="muted">Próxima em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span></div></div>`;
+  return h+`<div class="piqs">${so.qs.slice().reverse().map(q=>{const tm=T[q.t]||{n:'',c:'#555'},ok=G.phase==='svr'&&q.c!=null?(G.players||[]).filter(p=>so.ant&&so.ant[p.dev]===q.k&&so.esc&&so.esc[p.dev]===q.c):[];
+    return `<div class="piq"><div class="pichips"><span class="nvl" style="background:${piCor(q.k,N)}">Nível ${q.k}</span><span style="background:${tm.c}">${ic(q.t)} ${esc(tm.n)}</span><span class="fx">${LEVELS[q.nv]}</span></div><div class="piqt">${esc(q.q)}</div>${q.c!=null&&q.o[q.c]!=null?`<div class="piqc">${esc(q.o[q.c])}${ok.length?` <span class="muted">· ${ok.map(p=>esc(p.name)).join(', ')} ${ok.length===1?'acertou':'acertaram'}</span>`:''}</div>`:''}</div>`}).join('')}</div>`;
+}
+function piPlacarHtml(){ // painel "Jogadores": nível em número grande, checkpoint garantido e a última mudança
+  const so=G.so,P=(G.players||[]).slice().sort(piOrdem);
+  return `<h2 style="margin:0">Jogadores</h2><div class="pijog">${P.map(p=>{
+    let st='';
+    if(!piJoga(p))st='<span class="pimov novo">Entra agora</span>';
+    else if(G.phase==='svq')st=svRespondeu(p.dev)?'<span class="pimov feito">Respondeu</span>':'<span class="pimov">Pensando…</span>';
+    else{const m=piMov(p);if(m)st=`<span class="pimov ${m.c}">${m.t}</span>`}
+    const sub=!piJoga(p)?'Começa no nível 1':p.piso>1?`Checkpoint garantido: ${p.piso}`:`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
+    return `<div class="pijl">${piAv(p)}<span class="pijn"><b>${esc(p.name)}${tituloChip(TITULOS[p.dev])}${plTag(p)}</b><small>${sub}</small></span>${st}<span class="pilvbox"><small>nível</small><b>${p.lv}</b></span></div>`}).join('')}</div>
+  <p class="picomo"><b>Como funciona:</b> acertou, sobe 1 nível. Errou ou não respondeu, desce 1${(so.cps||[]).length?', mas nunca abaixo do último checkpoint que já passou':''}. Quem acertar a pergunta do nível ${so.N} vence.</p>`;
+}
+function piPalco(){ // a pirâmide grande, no PC e na TV (no celular fica escondida)
+  const el=document.getElementById('pirpalco');if(!el)return;
+  if(!svOn()||!G.so||!G.so.pi||ENTRANDO){if(el.__h){el.__h='';el.innerHTML=''}return}
+  const so=G.so,N=so.N,cps=so.cps||[],P=G.players||[],eu=svEu();
+  let h=`<div class="pptopo"><b>Pirâmide</b><span>Rodada ${so.n}</span><span class="ppsala">Sala <b>${esc(ROOM||'')}</b></span></div><ol class="ppir" style="--n:${N}" aria-label="Pirâmide de ${N} níveis">`;
+  for(let L=N;L>=1;L--){
+    const w=Math.round(30+50*(N-L)/(N-1)),aqui=P.filter(p=>p.lv===L),cp=cps.includes(L),topo=L===N;
+    h+=`<li class="ppd${topo?' topo':''}${cp?' cp':''}${eu&&eu.lv===L?' meu':''}"><span class="ppdg" style="width:${w}%;--c:${piCor(L,N)}">${cp?ICO.bandeira:''}<span>Nível ${L}</span>${cp?'<em>Checkpoint</em>':''}${topo?'<em class="campeao">Campeão</em>':''}</span>${aqui.length?`<span class="pppe" style="left:calc(50% + ${w/2}% + 10px)" aria-label="${aqui.map(p=>esc(p.name)).join(', ')}">${aqui.map(piAv).join('')}</span>`:''}</li>`;
+  }
+  h+=`</ol><div class="ppleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div>`;
+  if(el.__h!==h){el.__h=h;el.innerHTML=h}
+}
+function piMiniHtml(N,cps){let h='';const a=Math.max(3,Math.min(6,Math.round(80/N)));for(let n=N;n>=1;n--)h+=`<i style="height:${a}px;width:${Math.round(90-60*(n-1)/(N-1))}px;background:${piCor(n,N)}${cps.includes(n)?';outline:1px solid '+PI_TOPO:''}"></i>`;return h}
+function piSalaHtml(){ // opções de quem criou a sala (tela PirSala)
+  const c=piCfg(),cps=piCps(c.N,c.K),seg=(nome,vals,atual,campo,fmt)=>`<div class="piseg" role="radiogroup" aria-label="${nome}">${vals.map(v=>`<button role="radio" aria-checked="${v===atual}" class="${v===atual?'on':''}" onclick="G.${campo}=${v};render()">${fmt(v)}</button>`).join('')}</div>`;
+  const tem=resumoTemas();
+  return `<div class="pimini"><div class="piminip" aria-hidden="true">${piMiniHtml(c.N,cps)}</div><p>Todo mundo responde ao mesmo tempo. Quem está no mesmo nível recebe a mesma pergunta. Acertou sobe, errou desce 1${cps.length?', mas o checkpoint segura':''}.</p></div>
+  <div class="piops">
+  <div class="piop"><span class="piopt"><b>Níveis</b><small>De 6 a 25</small></span><span class="pimm"><button class="pimais" aria-label="Menos níveis" ${c.N<=6?'disabled':''} onclick="G.piN=${c.N-1};render()">−</button><b class="pinn" aria-live="polite">${c.N}</b><button class="pimais" aria-label="Mais níveis" ${c.N>=25?'disabled':''} onclick="G.piN=${c.N+1};render()">+</button></span></div>
+  <div class="piop"><span class="piopt"><b>Checkpoints</b><small>${piCpsTxt(cps)}</small></span>${seg('Checkpoint a cada',[3,5,0],c.K,'piCp',v=>v?'a cada '+v:'Nenhum')}</div>
+  <div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${seg('Tempo para responder',[15,20,30],c.T,'piT',v=>v+' s')}</div>
+  <div class="piop"><span class="piopt"><b>Limite de rodadas</b><small>Se ninguém chegar ao topo, vence o mais alto</small></span>${seg('Limite de rodadas',[20,40,60],c.L,'piLim',v=>v)}</div>
+  <div class="piop"><span class="piopt"><b>Temas</b><small>${esc(tem.charAt(0).toUpperCase()+tem.slice(1))}</small></span><button class="pimudar" onclick="piTemas()">Mudar</button></div>
+  </div>`;
+}
+function piTemas(){AV_ABERTO=true;render();setTimeout(()=>{const d=document.querySelector('#panel .avanc');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}},60)}
+function piFimHtml(){
+  const so=G.so,W=so.fim||[],P=G.players||[],topo=so.topo||[],nome=d=>esc(svNome(d));
+  const tit=!W.length?'Fim de jogo':W.length===1?nome(W[0])+' venceu!':'Empate: '+W.map(nome).join(' e ');
+  const depois=topo.slice(1).map(nome);
+  const sub=topo.length?`Acertou a pergunta do nível ${so.N} na rodada ${so.n}.${depois.length?` ${piLista(depois)} também ${depois.length===1?'acertou, mas respondeu':'acertaram, mas responderam'} depois.`:''}`:`Ninguém chegou ao topo em ${so.n} rodadas: ${W.length===1?'venceu quem ficou mais alto':'empate entre os mais altos'}.`;
+  const x=piMinha(),minha=so.esc?so.esc[MYDEV]:undefined;
+  const ult=!x||x.c==null||x.o[x.c]==null?'':`<div class="answer svultima"><div class="muted">Sua última pergunta: ${esc(x.q)}</div>${'ABCD'[x.c]}) ${esc(x.o[x.c])}${minha!=null&&minha>=0&&minha!==x.c&&x.o[minha]!=null?`<div class="muted svmarcou">Você marcou ${'ABCD'[minha]}) ${esc(x.o[minha])}</div>`:''}</div>`;
+  const ord=(so.cls||[]).map(d=>P.find(p=>p.dev===d)).filter(Boolean);P.slice().sort(piOrdem).forEach(p=>{if(!ord.includes(p))ord.push(p)});
+  let lugar=0,ant=null;
+  const lista=ord.map((p,i)=>{const k=topo.includes(p.dev)?'t'+i:p.lv+'|'+(p.ac||0)+'|'+(p.tm||0);if(k!==ant){lugar=i+1;ant=k}
+    return `<div class="svfimpl${W.includes(p.dev)?' ouro':''}"><span class="svlugar">${lugar}º</span>${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">nível ${p.lv} · ${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`}).join('');
+  return `<div class="fimbox"><div class="win">${tit}</div><p class="msg" style="text-align:center">${sub}</p>${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
 // QR-INICIO: QR code feito aqui mesmo (modo byte, correção M, versões 1 a 6: até 106 letras), sem carregar código de fora.
 // Segue a norma ISO 18004: blocos com Reed-Solomon (GF(256), 0x11D), máscara com menor penalidade, formato BCH (0x537, 0x5412).
@@ -3319,12 +3632,15 @@ function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem 
   const jog=ord.map(d=>{const l=LOBBY[d]||{};return `<div class="tvj${l.on===false?' off':''}${NOVOS[d]?' novo':''}">${bolinha(fotoDe(d),l.cor||'#3a4054','pawn','span')}<b>${esc((l.nome||'').trim()||'Sem nome')}</b>${d===HOST?'<small>criou a sala</small>':l.pronto?'<small class="ok">pronto</small>':''}</div>`}).join('');
   return `<div class="tvlob"><div class="tventra"><div class="tvqr">${QR.svg(linkSala())}</div><div class="tvcod"><small>Aponte a câmera do celular para o QR code, ou entre em</small><b class="tvsite">${esc(location.host)}</b><small>e digite o código da sala${!G.publica&&senhaDe(ROOM)?' e a senha':''}</small><b class="tvcodigo">${esc(ROOM)}</b>${!G.publica&&senhaDe(ROOM)?`<small class="tvsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div></div>
   <h2>Jogadores <span class="muted">(${ord.length})</span></h2>${jog?`<div class="tvjog">${jog}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}
-  <p class="muted tvinfo">${G.sv?'Jogo: <b>Sobrevivência relâmpago</b>':`Modo: <b>${MODOS[modo()].n}</b>${G.equipes?' · em equipes':''}`} · ${esc(resumoTemas())}</p>
+  <p class="muted tvinfo">${G.sv?`Jogo: <b>${jogoNome()}</b>`:`Modo: <b>${MODOS[modo()].n}</b>${G.equipes?' · em equipes':''}`} · ${esc(resumoTemas())}</p>
   <p class="wait">Esperando ${hn} começar a partida…</p><div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
 }
 function tipoJogoHtml(){
-  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib" role="group" aria-label="Jogo"><button class="${G.sv?'':'on'}" aria-pressed="${!G.sv}" onclick="G.sv=false;render()">Tabuleiro</button><button class="${G.sv?'on':''}" aria-pressed="${!!G.sv}" onclick="G.sv=true;render()">Sobrevivência relâmpago</button></div>${G.sv?`<p class="mododesc">${SV_DESC}</p>`:''}`;
+  const tipo=G.sv?(G.pi?'pi':'sv'):'tab',b=(k,n,faz)=>`<button class="${tipo===k?'on':''}" aria-pressed="${tipo===k}" onclick="${faz};render()">${n}</button>`;
+  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo" role="group" aria-label="Jogo">${b('tab','Tabuleiro','G.sv=false;G.pi=false')}${b('sv','Sobrevivência','G.sv=true;G.pi=false')}${b('pi','Pirâmide','G.sv=true;G.pi=true')}</div>`
+    +(tipo==='pi'?piSalaHtml():tipo==='sv'?`<p class="mododesc">${SV_DESC}</p>`:'');
 }
+function jogoNome(){return G.pi?`Pirâmide de ${piCfg().N} níveis`:'Sobrevivência relâmpago'}
 function ligado(d){return !!d&&!!LOBBY[d]&&LOBBY[d].on!==false}
 // no modo equipes, quem mexe pelo time da vez é quem responde; se o aparelho dele caiu, qualquer um do time
 function souResp(){if(!online())return true;const p=G.players&&G.players[G.cur];if(!p||myIdx()!==G.cur)return false;if(!Array.isArray(p.membros))return true;const r=respDe(p);return r===MYDEV||!ligado(r)}
@@ -3635,12 +3951,12 @@ const ANUNCIO={k:'',t:0,foi:false,timer:null};
 var ESTAVA_SALA=null; // sala em que este aparelho já apareceu na lista de jogadores (se sumir dela, volta para o início)
 function devSala(){ // só no simulador local (?net=local), em que o servidor não enxerga a sala
   if(URLP.get('net')!=='local')return undefined;
-  return {meta:{host:HOST},g:{publica:!!G.publica,phase:G.phase,selThemes:G.selThemes,modo:G.modo,level:G.level,sv:!!G.sv},jog:LOBBY};
+  return {meta:{host:HOST},g:{publica:!!G.publica,phase:G.phase,selThemes:G.selThemes,modo:G.modo,level:G.level,sv:!!G.sv,pi:!!(G.sv&&G.pi)},jog:LOBBY};
 }
 function anuncia(){
   if(!online()||!amHost()||!ROOM)return; // toda sala aparece em Salas (a privada com cadeado; entrar pede a senha)
   const on=Object.keys(LOBBY).filter(d=>LOBBY[d]&&LOBBY[d].on!==false).length;
-  const k=JSON.stringify([ROOM,!!G.publica,G.phase,on,G.modo,!!G.sv,(G.selThemes||[]).join(),G.level,(LOBBY[MYDEV]||{}).nome,(LOBBY[MYDEV]||{}).cor]);
+  const k=JSON.stringify([ROOM,!!G.publica,G.phase,on,G.modo,!!G.sv,!!G.pi,(G.selThemes||[]).join(),G.level,(LOBBY[MYDEV]||{}).nome,(LOBBY[MYDEV]||{}).cor]);
   if(k===ANUNCIO.k&&Date.now()-ANUNCIO.t<60000)return;
   ANUNCIO.k=k;ANUNCIO.t=Date.now();ANUNCIO.foi=true;
   const sala=ROOM;clearTimeout(ANUNCIO.timer);
@@ -3670,7 +3986,7 @@ function infoSala(s){
 }
 function infoSalaJogo(s){
   const m=MODOS[s.modo]||MODOS.classico;
-  if(s.sv)return `Sobrevivência relâmpago · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
+  if(s.sv)return `${s.pi?'Pirâmide':'Sobrevivência relâmpago'} · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
   const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas';
   const nv=nivelNorm(s.nivel),nivel=nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + ');
   return `${m.e} ${m.n} · ${temas} · ${nivel}`;
@@ -3939,7 +4255,7 @@ function historicoHtml(d){
   if(!d)return `<p class="pvazio">Carregando…</p>`;
   const l=d.historico||[];
   if(!l.length)return `<p class="pvazio">Nenhuma partida online ainda. As partidas que você jogar com a conta aparecem aqui.</p>`;
-  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+MODOS[x.modo].e+' '+MODOS[x.modo].n:''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
+  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+MODOS[x.modo].e+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
 }
 function contaRender(){
   const el=document.getElementById('contacorpo');if(!el)return;
@@ -4697,7 +5013,7 @@ pintaEfx();
 function tryAutoJoin(){if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
-const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','sv','so','nF'];
+const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','sv','pi','piN','piCp','piT','piLim','so','nF'];
 function syncJson(){const o={};SYNC_KEYS.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return JSON.stringify(o)}
 let PUSHING=false,PUSH_AGAIN=false,SENT=null;
 async function netPush(){
@@ -4763,6 +5079,7 @@ function sJogador(p,i){
     aj:{pular:aj.pular?1:0,dica:aj.dica?1:0},dev:sId(p.dev)||undefined,estrelas:sInt(p.estrelas,0,999,0),
     st:p.st&&typeof p.st==='object'?{a:sInt(p.st.a,0,9999,0),e:sInt(p.st.e,0,9999,0),s:sInt(p.st.s,0,9999,0),ms:sInt(p.st.ms,0,9999,0),d:sInt(p.st.d,0,9999,0),mx:sInt(p.st.mx,0,4,0),...(p.st.t&&typeof p.st.t==='object'?{t:Object.fromEntries(Object.entries(p.st.t).filter(([k])=>T[k]).map(([k,v])=>[k,sInt(v,0,999,0)]))}:{})}:undefined,
     ...(p.vidas!=null?{vidas:sInt(p.vidas,0,3,0),ac:sInt(p.ac,0,999,0)}:{}), // Sobrevivência relâmpago
+    ...(p.lv!=null?{lv:sInt(p.lv,1,25,1),piso:sInt(p.piso,1,25,1),ac:sInt(p.ac,0,999,0),tm:sInt(p.tm,0,1e8,0),...(p.desde!=null?{desde:sInt(p.desde,1,999,1)}:{})}:{}), // Pirâmide
     ...(Array.isArray(p.membros)&&p.membros.length?(()=>{const membros=p.membros.slice(0,10).map((m,j)=>{m=m&&typeof m==='object'?m:{};const o={name:semPalavrao(sStr(m.name,16).trim())||'Jogador '+(j+1),color:sCor(m.color,PCOLORS[j%PCOLORS.length])};const d=sId(m.dev);if(d)o.dev=d;return o});return {membros,vez:sInt(p.vez,0,membros.length-1,0)}})():{})};
 }
 function sCasa(s){s=s&&typeof s==='object'?s:{};const type=['start','final','normal'].includes(s.type)?s.type:'normal';return type==='normal'?{type,themes:sTemas(s.themes).slice(0,2)}:{type}}
@@ -4799,7 +5116,7 @@ function limpaEstado(o){
   g.board=Array.isArray(o.board)?o.board.slice(0,80).map(sCasa):null;
   g.previewBoard=Array.isArray(o.previewBoard)?o.previewBoard.slice(0,80).map(sCasa):null;
   g.ordem=Array.isArray(o.ordem)?o.ordem.map(sId).filter(Boolean).slice(0,30):[];
-  g.sv=!!o.sv;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
+  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
   g.equipes=!!o.equipes;g.nEq=sInt(o.nEq,2,4,2);g.times={};if(o.times&&typeof o.times==='object')Object.keys(o.times).slice(0,40).forEach(d=>{if(sId(d))g.times[d]=sInt(o.times[d],0,3,0)});
   const ex=o.expulsar;g.expulsar=ex&&typeof ex==='object'&&sId(ex.id)&&sId(ex.dev)&&sId(ex.alvo)?{id:ex.id,dev:ex.dev,alvo:ex.alvo,nome:semPalavrao(sStr(ex.nome,16)),nomeAlvo:semPalavrao(sStr(ex.nomeAlvo,16)),ate:Number(ex.ate)||0}:null;
   const vt=o.vt;g.vt=vt&&typeof vt==='object'&&sId(vt.id)&&Number.isFinite(+vt.ate)?{id:vt.id,ate:+vt.ate,sem:sTemas(vt.sem)}:null;
@@ -4943,11 +5260,11 @@ function lobbyHtml(){
     ${niveisHtml(false)}${temasHtml(false)}`,true)}
     </div></div><div class="prepfoot">${G.selThemes.length<3?POUCOS_TEMAS:''}${semNome?'<p class="muted">Quem ficar sem nome entra como "Jogador" com o número da vez.</p>':''}
     ${ord.length>=2&&faltaPronto().length?`<p class="muted">⏳ Esperando confirmar: <b>${faltaPronto().map(d=>esc(nomeLobby(d))).join(', ')}</b></p>`:''}
-    <button class="primary" ${Q&&G.selThemes.length>=3&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':'Começar'}</button>${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div>`;
+    <button class="primary" ${Q&&G.selThemes.length>=3&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':G.sv&&G.pi?'Começar a Pirâmide':'Começar'}</button>${G.sv&&G.pi&&ord.length>=2&&ord.length<=MAXJ?'<p class="muted">Começa com quem estiver conectado.</p>':''}${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div>`;
   }else{
     const hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
     const temasTxt=(G.selThemes||[]).map(k=>`<b style="color:${T[k].c}">${T[k].n}</b>`).join(', ');
-    h+=`<p class="muted" style="margin-top:12px">${G.sv?`Jogo: <b>Sobrevivência relâmpago</b> — ${SV_DESC}<br>Temas: ${temasTxt}`:`Modo: <b>${MODOS[modo()].e} ${MODOS[modo()].n}</b> — ${MODOS[modo()].d}<br>Temas: ${temasTxt} · ${SIZES[G.size]?SIZES[G.size].l:''} · ${NF()} fichas · ${resumoNiveis()}`}</p>${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">✅ Você está pronto! <small>toque para desfazer</small></button><p class="wait">⏳ Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">✋ Estou pronto!</button><p class="muted" style="text-align:center">A partida só começa quando todo mundo confirmar.</p>`}`;
+    h+=`<p class="muted" style="margin-top:12px">${G.sv?`Jogo: <b>${jogoNome()}</b> — ${G.pi?piDesc():SV_DESC}<br>Temas: ${temasTxt}`:`Modo: <b>${MODOS[modo()].e} ${MODOS[modo()].n}</b> — ${MODOS[modo()].d}<br>Temas: ${temasTxt} · ${SIZES[G.size]?SIZES[G.size].l:''} · ${NF()} fichas · ${resumoNiveis()}`}</p>${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">✅ Você está pronto! <small>toque para desfazer</small></button><p class="wait">⏳ Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">✋ Estou pronto!</button><p class="muted" style="text-align:center">A partida só começa quando todo mundo confirmar.</p>`}`;
   }
   return h;
 }
@@ -5165,10 +5482,15 @@ function querEntrar(){
   NET.setMe(ROOM,MYDEV,{quer:Date.now(),rec:0,nome:myName(),cor:myColor()}).then(()=>{toast('✋ Pedido enviado. Agora é só esperar quem criou a sala aceitar.');render()}).catch(()=>toast('Sem conexão: tente de novo.'));
 }
 function desistirEntrar(){if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{quer:0}).catch(()=>{});if(LOBBY[MYDEV])LOBBY[MYDEV].quer=0;render()}
-function pedidosEntrada(){if(!emPartida()||svFase())return [];const no=new Set(G.players.flatMap(devsDe));return Object.entries(LOBBY).filter(([d,l])=>!no.has(d)&&l.quer&&l.on!==false).map(([d])=>d)}
+function pedidosEntrada(){if(!emPartida()||(svFase()&&!(G.so&&G.so.pi)))return [];const no=new Set(G.players.flatMap(devsDe));return Object.entries(LOBBY).filter(([d,l])=>!no.has(d)&&l.quer&&l.on!==false).map(([d])=>d)}
 function aceitaEntrada(d){
   if(!amHost()||!emPartida())return;const l=LOBBY[d];if(!l||pecaDe(d)>=0)return;
   if(aparelhosJogo().length>=MAXJ){toast('A partida já está com '+MAXJ+' jogadores.');return}
+  if(svFase()&&G.so&&G.so.pi){
+    const nome=(l.nome||'').trim()||'Alguém';
+    svChama('admite',{alvo:d}).then(()=>{marcaPedido(d,{quer:0});toast('🎉 '+nome+' entra na próxima rodada, no nível 1.');SFX.join&&SFX.join()}).catch(e=>toast('⚠️ '+e.message));
+    return;
+  }
   if(emEquipes()){ // entra no fim da fila do time com menos gente
     const t=G.players.reduce((a,p)=>p.membros.length<a.membros.length?p:a),usadasT=new Set(t.membros.map(m=>m.color));
     const ct=COR_OK.test(l.cor||'')?l.cor:(PALETA.map(x=>x[0]).find(x=>!usadasT.has(x))||PCOLORS[0]),nt=(l.nome||'').trim()||'Jogador '+(aparelhosJogo().length+1);
@@ -5190,7 +5512,7 @@ function entradaHtml(){
   if(amHost())pedidosEntrada().forEach(d=>{h+=`<div class="dzbox enbox"><div class="dztit">✋ <b>${esc(nomeLobby(d))}</b> quer entrar na partida</div><div class="row votos"><button class="ok" onclick="aceitaEntrada('${d}')">✔ Aceitar</button><button class="bad" onclick="recusaEntrada('${d}')">✘ Recusar</button></div></div>`});
   if(myIdx()<0&&emPartida()){
     const l=LOBBY[MYDEV]||{};
-    h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div>${l.quer?`<p class="muted">Pedido enviado. Esperando quem criou a sala aceitar…</p><button class="small" onclick="desistirEntrar()">Desistir</button>`:`<p class="muted">Quer jogar também? Você começa na casa INÍCIO e joga depois do último da roda.</p><button class="primary" onclick="querEntrar()">✋ Pedir para entrar</button>`}</div>`;
+    h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div>${l.quer?`<p class="muted">Pedido enviado. Esperando quem criou a sala aceitar…</p><button class="small" onclick="desistirEntrar()">Desistir</button>`:`<p class="muted">Quer jogar também? ${svFase()?'Você entra na próxima rodada, no nível 1.':'Você começa na casa INÍCIO e joga depois do último da roda.'}</p><button class="primary" onclick="querEntrar()">✋ Pedir para entrar</button>`}</div>`;
   }
   return h;
 }

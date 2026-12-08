@@ -40,7 +40,8 @@ function resumo(meta, g, jog, comSenha) {
     temas: temas.length,
     classico: temas.length === CLASSICO.length && CLASSICO.every(t => temas.includes(t)),
     nivel: String(g.level || 'misto').slice(0, 6),
-    sv: !!g.sv, // Sobrevivência relâmpago
+    sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi)
+    pi: !!(g.sv && g.pi),
     privada: !g.publica, senha: !!comSenha, jogando: g.phase !== 'setup',
     ts: Date.now()
   };
@@ -275,6 +276,7 @@ async function votar(body) {
 //   POST sv {sala, dev, chave, op:'comeca'}        quem criou a sala começa (ou joga de novo) com quem está conectado
 //   POST sv {sala, dev, chave, op:'responde', qid, o} a alternativa escolhida (a primeira é a que vale)
 //   POST sv {sala, dev, chave, op:'avanca'}         fecha a rodada (tempo esgotado ou todo mundo respondeu) ou sorteia a próxima
+//   POST sv {sala, dev, chave, op:'admite', alvo}   Pirâmide: quem criou aceita quem pediu para entrar no meio
 // A certa fica em srv/sv/<sala>/<qid> e as respostas em srv/svresp/<sala>/<qid>/<aparelho> até a rodada fechar.
 // Em salas/<sala>/votos/<aparelho>_s fica só que o aparelho já respondeu (sem dizer o quê).
 const SV = require('./_sobrev');
@@ -312,6 +314,7 @@ async function svGrava(code, atual, est, next, antes, depois) { // nova versão 
   return { v, g: gs };
 }
 async function svAvanca(code, atual, est, g, lobby) {
+  if (g.so && g.so.pi) return piAvanca(code, atual, est, g, lobby);
   const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false;
   if (g.phase === 'svq' && g.so) {
     const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
@@ -331,6 +334,45 @@ async function svAvanca(code, atual, est, g, lobby) {
   }
   return { nada: true };
 }
+// ---------------------------------------------------------------- Pirâmide (api/_piramide.js): a mesma ação "sv", numa sala com g.pi
+// Cada rodada tem uma pergunta para cada nível ocupado. As certas da rodada ficam juntas em srv/sv/<sala>/<id da rodada>
+// e as respostas em srv/svresp/<sala>/<id da rodada>/<aparelho> = {o, q (a pergunta respondida)}.
+const PI = require('./_piramide');
+async function piSorteia(code, g, n, hist) { // uma pergunta para cada nível ocupado na rodada n, sem repetir entre elas
+  if (hist === undefined) { const h = await ST.ler('srv/svhist/' + code).catch(() => null); hist = typeof h === 'string' && h ? h.split(' ') : [] }
+  const N = PI.config(g).N, out = [];
+  let g2 = g;
+  for (const L of PI.niveis(g, n)) {
+    const x = await svSorteiaSemRepetir(code, g2, PI.faixa(L, N), hist);
+    if (!x) return null;
+    out.push(Object.assign({ k: L }, x));
+    g2 = Object.assign({}, g2, { seen: (g2.seen || []).concat([[x.t, x.qid]]) });
+  }
+  return out;
+}
+const piCertas = (xs, jogo) => ({ jogo, pi: Object.fromEntries(xs.map(x => [x.qid, { c: x.c, t: x.t, nv: x.nv }])) });
+async function piAvanca(code, atual, est, g, lobby) {
+  const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false;
+  if (g.phase === 'svq') {
+    const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
+    if (!PI.podeFechar(g, resp, on, agora)) return { cedo: true };
+    const seg = await ST.ler('srv/sv/' + code + '/' + g.so.qid);
+    if (!seg || !seg.pi || !g.so.qs.every(x => seg.pi[x.qid] && Number.isInteger(seg.pi[x.qid].c))) throw erro(500, 'Rodada sem a resposta guardada');
+    const certas = Object.fromEntries(Object.entries(seg.pi).map(([q, v]) => [q, v.c]));
+    const r = PI.fecha(g, resp, certas, agora), nj = g.players.length, depois = {};
+    for (const [qid, rr] of Object.entries(r.reg)) depois['srv/svreg/' + code + '/' + qid] = { jogo: g.jogo, t: seg.pi[qid].t, nv: seg.pi[qid].nv, r: rr, nj, w: agora, m: 'pi' };
+    if (r.fim) depois['srv/svfim/' + code + '/' + g.jogo] = { v: r.fim, nj, w: agora, m: 'pi' };
+    return svGrava(code, atual, est, r.g, null, depois);
+  }
+  if (g.phase === 'svr') {
+    if (agora < (+g.so.prox || 0)) return { cedo: true };
+    const n = (+g.so.n || 1) + 1, xs = await piSorteia(code, g, n);
+    if (!xs) throw erro(503, 'Não consegui sortear as próximas perguntas. Tente de novo.');
+    const next = PI.rodada(g, xs, agora, n);
+    return svGrava(code, atual, est, next, { ['srv/sv/' + code + '/' + next.so.qid]: piCertas(xs, g.jogo) }, null);
+  }
+  return { nada: true };
+}
 async function sobrev(body) {
   const code = codigo(body.sala), q = quem(body), op = String(body.op || '');
   const [meta, est, guardada, jog] = await Promise.all([
@@ -344,13 +386,22 @@ async function sobrev(body) {
   if (op === 'comeca') {
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala começa a partida');
     if (g.phase !== 'setup' && g.phase !== 'svfim') throw erro(409, 'A partida já começou');
-    const P = SV.jogadores(lobby, g.ordem, semPalavrao);
+    const pi = !!g.pi, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
     const hist = await svMontaHist(code, g, P);
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
-      theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null });
+      theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null },
+      pi ? Object.assign({ pi: true }, PI.opcoes(g)) : { pi: false });
+    if (pi) {
+      const xs = await piSorteia(code, base, 1, hist);
+      if (!xs) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
+      const next = PI.rodada(base, xs, Date.now(), 1);
+      const r = await svGrava(code, atual, est, next, { ['srv/sv/' + code + '/' + next.so.qid]: piCertas(xs, jogo), ['srv/svhist/' + code]: hist.join(' ') || null }, null);
+      if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
+      return { estado: r };
+    }
     const x = await svSorteiaSemRepetir(code, base, 1, hist);
     if (!x) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
     const r = await svGrava(code, atual, est, SV.rodada(base, x, Date.now(), 1), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo }, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
@@ -359,16 +410,27 @@ async function sobrev(body) {
   }
   if (op === 'responde') {
     const qid = String(body.qid || ''), o = Number(body.o), agora = Date.now();
-    const motivo = SV.respostaOk(g, q.dev, qid, o, agora);
+    const pi = !!(g && g.so && g.so.pi);
+    const motivo = pi ? PI.respostaOk(g, q.dev, qid, o, agora) : SV.respostaOk(g, q.dev, qid, o, agora);
     if (motivo) throw erro(409, motivo, { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } });
     const cam = 'srv/svresp/' + code + '/' + qid + '/' + q.dev, ja = await ST.lerEtag(cam);
     if (ja.v) return { ok: true, o: ja.v.o, ja: true }; // a primeira resposta é a que vale
-    if (!(await ST.gravaSe(cam, { o, ts: agora }, ja.etag))) { const v2 = await ST.ler(cam); return { ok: true, o: v2 ? v2.o : o, ja: true } }
+    // na Pirâmide, junto vai qual pergunta foi respondida (a do nível de quem respondeu)
+    const v = pi ? { o, q: PI.pergDe(g.so, g.players.find(p => p.dev === q.dev).lv).qid, ts: agora } : { o, ts: agora };
+    if (!(await ST.gravaSe(cam, v, ja.etag))) { const v2 = await ST.ler(cam); return { ok: true, o: v2 ? v2.o : o, ja: true } }
     const marca = { k: 's:' + qid, ts: agora };
     await ST.grava('PUT', 'salas/' + code + '/votos/' + q.dev + '_s', marca);
     // foi a última resposta que faltava: a rodada fecha agora (se duas chegarem juntas, o próximo "avanca" fecha)
     const r = await svAvanca(code, atual, est, g, lobby).catch(() => null);
     return Object.assign({ ok: true, o, marca }, r && r.v ? { estado: r } : {});
+  }
+  if (op === 'admite') { // Pirâmide: quem criou aceita quem pediu para entrar no meio (entra no nível 1 na próxima rodada)
+    if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala aceita quem quer entrar');
+    const r = PI.admite(g, lobby, String(body.alvo || ''), semPalavrao, MAX);
+    if (r.erro) throw erro(409, r.erro, { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } });
+    const w = await svGrava(code, atual, est, r.g, null, null);
+    if (!w.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
+    return { estado: w };
   }
   if (op === 'avanca') {
     if (!(g.players || []).some(p => p && p.dev === q.dev) && q.dev !== meta.host && !lobby[q.dev]) throw erro(403, 'Só quem está na sala');
@@ -435,7 +497,7 @@ async function handle(acao, body) {
     const agora = Date.now(), out = [], velhas = [];
     for (const [code, s] of Object.entries(todas)) {
       if (!s || !CODIGO.test(code) || agora - (s.ts || 0) > VIVA) { velhas.push(code); continue }
-      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando });
+      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando });
     }
     if (velhas.length) { // limpa as que ninguém atualizou
       if (DEV) velhas.forEach(c => delete MEM[c]);

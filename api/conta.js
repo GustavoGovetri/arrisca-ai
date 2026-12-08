@@ -201,7 +201,7 @@ async function vitoriaTime(u, body) {
   return { pts, fim: true, total: s.p, semana: s.sem.p, novas: ganhou.map(c => ({ id: c.id, e: c.e, n: c.n, nivel: c.nivel })) };
 }
 
-// Sobrevivência relâmpago: cada rodada conta como uma resposta (acertou ou não, no nível da pergunta) e quem vence leva a vitória.
+// Sobrevivência relâmpago e Pirâmide (rr.m = 'pi'): cada rodada conta como uma resposta (acertou ou não, no nível da pergunta) e quem vence leva a vitória.
 // Vale só o que o servidor da sala registrou ao fechar a rodada (srv/svreg/<sala>/<qid>) e no fim (srv/svfim/<sala>/<jogo>);
 // cada aparelho conta uma vez por pergunta (srv/regs/<sala>/<qid>/<aparelho>).
 async function sobrevivencia(u, body) {
@@ -226,7 +226,7 @@ async function sobrevivencia(u, body) {
   const s = ST.normaliza(st), agora = Date.now();
   if (!fim && s.dia.id === ST.periodo().dia && s.dia.n >= LIMITE_DIA) throw falha(429, 'Limite de respostas de hoje.');
   let part = part0 && typeof part0 === 'object' ? part0 : null;
-  if (!part) { ST.novaPartida(s, agora); part = { sala, inicio: new Date(agora).toISOString(), a: 0, e: 0, p: 0, venceu: false, modo: 'sobrevivencia', nj: Math.max(2, Math.min(10, +rr.nj || 2)) } }
+  if (!part) { ST.novaPartida(s, agora); part = { sala, inicio: new Date(agora).toISOString(), a: 0, e: 0, p: 0, venceu: false, modo: rr.m === 'pi' ? 'piramide' : 'sobrevivencia', nj: Math.max(2, Math.min(10, +rr.nj || 2)) } }
   let pts, ok = null;
   if (fim) { pts = ST.vitoria(s, agora); part.venceu = true }
   else {
