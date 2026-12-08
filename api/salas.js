@@ -148,10 +148,11 @@ async function titulo(body) {
       uid = u.uid;
       const [p, st] = await Promise.all([ST.ler('usuarios/' + u.uid + '/perfil'), ST.ler('usuarios/' + u.uid + '/stats')]);
       t = p && p.titulo ? STATS.titulo(p.titulo, st, u.uid) : null;
-      foto = p && typeof p.mini === 'string' && p.mini.length <= 12000 && /^data:image\/jpeg;base64,/.test(p.mini) ? p.mini : null;
+      const jpg = (f, max) => typeof f === 'string' && f.length <= max && /^data:image\/jpeg;base64,/.test(f) ? f : null;
+      foto = p ? jpg(p.foto, 60000) || jpg(p.mini, 12000) : null; // a de 160 px: a mini (56 px) ficava borrada no cartão da sala e na TV
     }
   }
-  // junto vai a foto pequena da conta (aparece ao lado do nome na sala)
+  // junto vai a foto da conta (aparece ao lado do nome na sala)
   const v = (t || foto) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}) : null;
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
   await ST.gravaVarios({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid });

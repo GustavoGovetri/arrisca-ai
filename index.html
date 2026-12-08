@@ -93,8 +93,8 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 }
 .ringwrap{container-type:inline-size;width:100%;max-width:780px;margin:0 auto}
 @media(min-width:981px){ /* sala: o tabuleiro começa na mesma linha do cartão da sala, embaixo dos ícones (44px + 12px) */
-  body.prep:not(.tv) .wrap>.ringwrap{margin-top:56px;position:sticky;top:74px}
-  body.prep:not(.tv) .ring{max-width:calc((100vh - 36px) / var(--z,1) - 56px)}
+  body.prep:not(.tv) .wrap>.ringwrap,body.salaespera:not(.tv) .wrap>.ringwrap{margin-top:56px;position:sticky;top:74px}
+  body.prep:not(.tv) .ring,body.salaespera:not(.tv) .ring{max-width:calc((100vh - 36px) / var(--z,1) - 56px)}
 }
 .ring{position:relative;width:100%;aspect-ratio:1}
 .ring svg.track{position:absolute;inset:0;width:100%;height:100%}
@@ -783,6 +783,7 @@ input.chama{animation:chama .9s}
 .senhawrap{position:relative}
 .senhawrap input{padding-right:48px}
 .olho{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important;font-size:18px}
+button.olho,button.olho:hover:not(:disabled),button.olho:active:not(:disabled){transform:translateY(-50%)} /* sem isso o botão descia ao passar o mouse */
 .ctbanner{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;margin:-2px 0 12px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,var(--painel2)),var(--ladrilho));border:3px solid var(--k)}
 .ctav{width:58px!important;height:58px!important;border-width:3px!important;flex:none}
 .ctquem{min-width:0;text-align:left}
@@ -1640,86 +1641,194 @@ body:not(.tv) .pptopo{padding-left:56px} /* o botão de reportar fica no canto *
   body.pir-segura{background:radial-gradient(110% 55% at 50% -5%,#8A6A00 0%,#3E2A05 35%,#22040C 85%) fixed}
   body.pivendo #scores{display:none!important}
 }
-/* Sala de espera com a prévia do modo (design/SALA-PREVIA.md): Sobrevivência e Pirâmide mostram o modo no lugar do tabuleiro */
-#previa{display:none}
-body.salaprevia .wrap>.ringwrap{display:none}
-.salagrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cod" "previa" "jogo" "gente" "go";align-items:start}
-.sg-cod{grid-area:cod;min-width:0}.sg-previa{grid-area:previa;min-width:0}.sg-jogo{grid-area:jogo;min-width:0}.sg-gente{grid-area:gente;min-width:0}.sg-go{grid-area:go;min-width:0}
-.salagrid>div>h2:first-child{margin-top:0!important}
-.salagrid .prepfoot{margin-top:0}
-.previa{padding:clamp(14px,2vw,28px);border-radius:24px;background:rgba(26,3,10,.6);border:1px solid rgba(255,201,60,.18);color:#FFF3DE;box-sizing:border-box}
-.pvcab{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
-.previa .pvcab h2{margin:0!important;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,36px);color:#FFC93C;text-shadow:0 3px 0 #8E1530;letter-spacing:0}
-.pvcab span{font-size:14px;color:var(--suave)}
-.pvpir{margin-top:clamp(10px,1.6vw,22px);display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.35vw,5px)}
-.pvdeg{height:clamp(13px,2.3vw,34px);box-sizing:border-box;border-radius:10px;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:clamp(11px,1.1vw,15px);color:#FFF3DE;overflow:hidden;white-space:nowrap}
-#previa .pvdeg{height:max(11px,min(clamp(13px,2.3vw,34px),calc((100vh / var(--z,1) - 300px) / var(--n) - 4px)))} /* no PC a pirâmide cabe na altura da tela */
-.pvdeg.cp{border:2px dashed #FFC93C}
-.pvdeg.topo{background:linear-gradient(180deg,#FFD866,#FFB81F);color:#3A0612}
-.pvdeg i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:6px;background:#FFC93C;color:#3A0612}
-.pvgente{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#F7DCE1}
-.pvavs{display:flex;flex-wrap:wrap;justify-content:center;padding-left:6px}
-.pvavs .piav{width:34px;height:34px;margin-left:-6px;border:3px solid #22040C;font-size:14px}
-.pvleg{margin-top:12px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--suave)}
-.pvleg span{display:flex;align-items:center;gap:6px}.pvleg i{width:12px;height:12px;border-radius:3px}
-.pvtxt{margin:8px 0 0;font-size:clamp(14px,1.2vw,16px);line-height:1.45;color:#F7DCE1}
-.pvpalco{margin-top:clamp(12px,1.8vw,24px);display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,11vw,150px),1fr));gap:clamp(8px,1vw,14px)}
-.pvcart{min-width:0;padding:clamp(10px,1.2vw,16px) 8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,201,60,.1),rgba(0,0,0,.25));border:1px solid rgba(255,201,60,.16);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.pvcart .piav{width:clamp(44px,4.4vw,64px);height:clamp(44px,4.4vw,64px);border:3px solid #FFF3DE;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(20px,2vw,28px)}
-.pvcart b{max-width:100%;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pvcor{display:flex;gap:4px}.pvcor svg{width:18px;height:18px;fill:#FF4D6D}
-.pvrampa{margin-top:clamp(14px,2vw,26px)}
-.pvrampa h3{margin:0;font:700 15px 'Fredoka',sans-serif;color:#FFF3DE}
-.pvfx{margin-top:8px;display:grid;grid-template-columns:3fr 4fr 4fr 6fr;gap:4px}
-.pvfx div{min-width:0;padding:8px 10px;border-radius:10px;color:#FFF3DE}
-.pvfx b{display:block;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis}.pvfx small{display:block;font-size:12px;opacity:.9}
-.pvregra{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--suave)}
-.pival{flex:none;font-weight:700;font-size:15px;color:#FFC93C}
-@media(min-width:981px){ /* PC: a prévia ocupa o lado grande; a sala fica numa coluna à direita */
-  body.salaespera.salaprevia .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);max-width:1380px}
+/* Sala de espera com a prévia do modo (design/SALA-PREVIA.md): Sobrevivência e Pirâmide mostram o modo no lugar do tabuleiro */
+#previa{display:none}
+body.salaprevia .wrap>.ringwrap{display:none}
+.salagrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cod" "previa" "jogo" "gente" "go";align-items:start}
+.sg-cod{grid-area:cod;min-width:0}.sg-previa{grid-area:previa;min-width:0}.sg-jogo{grid-area:jogo;min-width:0}.sg-gente{grid-area:gente;min-width:0}.sg-go{grid-area:go;min-width:0}
+.salagrid>div>h2:first-child{margin-top:0!important}
+.salagrid .prepfoot{margin-top:0}
+.previa{padding:clamp(14px,2vw,28px);border-radius:24px;background:rgba(26,3,10,.6);border:1px solid rgba(255,201,60,.18);color:#FFF3DE;box-sizing:border-box}
+.pvcab{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.previa .pvcab h2{margin:0!important;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,36px);color:#FFC93C;text-shadow:0 3px 0 #8E1530;letter-spacing:0}
+.pvcab span{font-size:14px;color:var(--suave)}
+.pvpir{margin-top:clamp(10px,1.6vw,22px);display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.35vw,5px)}
+.pvdeg{height:clamp(13px,2.3vw,34px);box-sizing:border-box;border-radius:10px;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:clamp(11px,1.1vw,15px);color:#FFF3DE;overflow:hidden;white-space:nowrap}
+#previa .pvdeg{height:max(11px,min(clamp(13px,2.3vw,34px),calc((100vh / var(--z,1) - 300px) / var(--n) - 4px)))} /* no PC a pirâmide cabe na altura da tela */
+.pvdeg.cp{border:2px dashed #FFC93C}
+.pvdeg.topo{background:linear-gradient(180deg,#FFD866,#FFB81F);color:#3A0612}
+.pvdeg i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:6px;background:#FFC93C;color:#3A0612}
+.pvgente{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#F7DCE1}
+.pvavs{display:flex;flex-wrap:wrap;justify-content:center;padding-left:6px}
+.pvavs .piav{width:34px;height:34px;margin-left:-6px;border:3px solid #22040C;font-size:14px}
+.pvleg{margin-top:12px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--suave)}
+.pvleg span{display:flex;align-items:center;gap:6px}.pvleg i{width:12px;height:12px;border-radius:3px}
+.pvtxt{margin:8px 0 0;font-size:clamp(14px,1.2vw,16px);line-height:1.45;color:#F7DCE1}
+.pvpalco{margin-top:clamp(12px,1.8vw,24px);display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,11vw,150px),1fr));gap:clamp(8px,1vw,14px)}
+.pvcart{min-width:0;padding:clamp(10px,1.2vw,16px) 8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,201,60,.1),rgba(0,0,0,.25));border:1px solid rgba(255,201,60,.16);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pvcart .piav{width:clamp(44px,4.4vw,64px);height:clamp(44px,4.4vw,64px);border:3px solid #FFF3DE;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(20px,2vw,28px)}
+.pvcart b{max-width:100%;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvcor{display:flex;gap:4px}.pvcor svg{width:18px;height:18px;fill:#FF4D6D}
+.pvrampa{margin-top:clamp(14px,2vw,26px)}
+.pvrampa h3{margin:0;font:700 15px 'Fredoka',sans-serif;color:#FFF3DE}
+.pvfx{margin-top:8px;display:grid;grid-template-columns:3fr 4fr 4fr 6fr;gap:4px}
+.pvfx div{min-width:0;padding:8px 10px;border-radius:10px;color:#FFF3DE}
+.pvfx b{display:block;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis}.pvfx small{display:block;font-size:12px;opacity:.9}
+.pvregra{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--suave)}
+.pival{flex:none;font-weight:700;font-size:15px;color:#FFC93C}
+@media(min-width:981px){ /* PC: a prévia ocupa o lado grande; a sala fica numa coluna à direita */
+  body.salaespera.salaprevia .wrap,body.salaespera:not(.tv) .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);max-width:1380px}
   body.salaprevia #previa{display:flex;flex-direction:column;position:sticky;top:18px;min-height:calc(100vh / var(--z,1) - 48px);min-width:0} /* a prévia ocupa a altura da tela, com o conteúdo no meio */
   body.salaprevia #previa>.previa{flex:1;display:flex;flex-direction:column;justify-content:center}
   body.salaprevia:not(.tv) #previa{margin-top:56px;top:74px;min-height:calc(100vh / var(--z,1) - 104px)} /* começa na mesma linha do cartão da sala, embaixo dos ícones (44px + 12px) */
-  body.salaprevia:not(.tv) #previa .pvdeg{height:max(11px,min(clamp(13px,2.3vw,34px),calc((100vh / var(--z,1) - 360px) / var(--n) - 4px)))}
-  body.salaprevia .sg-previa{display:none}
-}
-@media(min-width:641px) and (max-width:980px){ /* tablet em pé: código, prévia, e o jogo ao lado de quem está na sala */
-  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cod cod" "previa previa" "jogo gente" "go go"}
-}
-@media(max-width:640px){ /* celular: prévia compacta e o botão de começar preso embaixo */
-  .salagrid{gap:14px}
-  .pvdeg{height:clamp(13px,3.6vw,16px)}
-  .pvdeg span,.pvdeg i,.pvleg,.pvfx small{display:none}
-  .sg-go{position:sticky;bottom:0;z-index:2;margin:0 -6px;padding:18px 6px 12px;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--k) 96%,transparent) 18px)}
-}
-@media(max-width:980px) and (max-height:500px) and (orientation:landscape){ /* celular deitado: prévia à esquerda na altura da tela, o resto rola à direita */
-  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"previa cod" "previa jogo" "previa gente" "previa go"}
-  .sg-previa{position:sticky;top:8px}
-  .sg-previa .previa{max-height:calc(100vh - 16px);overflow:hidden}
-  .sg-previa .pvdeg{height:max(6px,calc((100vh - 150px) / var(--n) - 3px))}
-  .sg-previa .pvdeg span,.sg-previa .pvdeg i,.sg-previa .pvleg,.sg-previa .pvfx small{display:none}
-  .sg-go{position:static;background:none;margin:0;padding:0}
-}
-/* TV: prévia grande à esquerda; QR, código e quem entrou à direita, com letras para ler do sofá */
-.tvpv{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,26px)}
-.tvpvqr{padding:clamp(16px,1.6vw,30px);border-radius:30px;background:#FFF3DE;color:#2A0510;display:flex;flex-direction:column;align-items:center;gap:16px}
-.tvpvqr .qr{display:block;width:min(300px,22vw);height:auto;border-radius:12px}
-.tvpvqr p{margin:0;font-size:clamp(16px,1.25vw,24px);font-weight:600;text-align:center;line-height:1.3;overflow-wrap:anywhere}
-.tvpvcod{text-align:center;display:flex;flex-direction:column;align-items:center}
-.tvpvcod small{font-size:clamp(16px,1.25vw,24px);font-weight:600;color:var(--suave)}
-.tvpvcod b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(56px,5.7vw,110px);line-height:1;letter-spacing:10px;color:#FFC93C;text-shadow:0 6px 0 #8E1530}
-.tvpvcod small b{font:inherit;color:#FFF3DE;letter-spacing:2px;text-shadow:none}
-.tvpvgente{padding:clamp(16px,1.4vw,26px);border-radius:26px;background:rgba(26,3,10,.7);border:1px solid rgba(255,201,60,.18)}
-.tvpvn{font-size:clamp(18px,1.25vw,24px);font-weight:700}
-.tvpvchips{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
-.tvpvchips>span{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,243,222,.08);font-size:clamp(16px,1.15vw,22px);font-weight:600}
-.tvpvchips>span.off{opacity:.5}
-.tvpvchips .piav{width:40px;height:40px}
-.tvpvesp{margin-top:16px;font-size:clamp(16px,1.05vw,20px);color:var(--suave)}
-body.tv .pvcab span,body.tv .pvtxt,body.tv .pvgente,body.tv .pvleg,body.tv .pvregra,body.tv .pvrampa h3{font-size:clamp(16px,1.05vw,22px)}
-body.tv .pvdeg{font-size:clamp(13px,.95vw,20px)}
-body.tv .pvcart b{font-size:clamp(15px,1vw,20px)}
-body.tv.salaespera.salaprevia .wrap{max-width:none}
+  body.salaprevia:not(.tv) #previa .pvdeg{height:max(11px,min(clamp(13px,2.3vw,34px),calc((100vh / var(--z,1) - 360px) / var(--n) - 4px)))}
+  body.salaprevia .sg-previa{display:none}
+}
+@media(min-width:641px) and (max-width:980px){ /* tablet em pé: código, prévia, e o jogo ao lado de quem está na sala */
+  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cod cod" "previa previa" "jogo gente" "go go"}
+  .salagrid.semprevia{grid-template-areas:"cod cod" "jogo gente" "go go"}
+}
+@media(max-width:640px){ /* celular: prévia compacta e o botão de começar preso embaixo */
+  .salagrid{gap:14px}
+  .pvdeg{height:clamp(13px,3.6vw,16px)}
+  .pvdeg span,.pvdeg i,.pvleg,.pvfx small{display:none}
+  .sg-go{position:sticky;bottom:0;z-index:2;margin:0 -6px;padding:18px 6px 12px;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--k) 96%,transparent) 18px)}
+}
+@media(max-width:980px) and (max-height:500px) and (orientation:landscape){ /* celular deitado: prévia à esquerda na altura da tela, o resto rola à direita */
+  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"previa cod" "previa jogo" "previa gente" "previa go"}
+  .salagrid.semprevia{grid-template-areas:"cod jogo" "gente jogo" "go go"}
+  .sg-previa{position:sticky;top:8px}
+  .sg-previa .previa{max-height:calc(100vh - 16px);overflow:hidden}
+  .sg-previa .pvdeg{height:max(6px,calc((100vh - 150px) / var(--n) - 3px))}
+  .sg-previa .pvdeg span,.sg-previa .pvdeg i,.sg-previa .pvleg,.sg-previa .pvfx small{display:none}
+  .sg-go{position:static;background:none;margin:0;padding:0}
+}
+/* Sala: opções em linhas (design/SALA-OPCOES.md). A linha inteira é o botão; a seta só aparece para quem criou a sala */
+button.oplin,button.oplin:hover:not(:disabled),button.oplin:active:not(:disabled){width:100%;flex-wrap:nowrap;text-align:left;cursor:pointer;color:inherit;font:inherit;border:0;box-shadow:none;transform:none;transition:none;background:rgba(255,243,222,.06)}
+button.oplin:hover:not(:disabled){background:rgba(255,243,222,.11)}
+button.oplin:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.oplin{flex-wrap:nowrap}
+.oplin .pival{flex:0 1 auto;min-width:0;max-width:55%;text-align:right;overflow-wrap:anywhere}
+.opseta{width:16px;height:16px;flex:none;fill:none;stroke:var(--suave);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.salagrid.semprevia{grid-template-areas:"cod" "jogo" "gente" "go"}
+.gentetit{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.gentetit .linkbtn{font-size:14px;color:#FFC93C;text-decoration:none}
+/* Janelas de escolha: no meio da tela no PC e no tablet; no celular sobem de baixo */
+html.escaberta{overflow:hidden}
+.escfundo{position:fixed;inset:0;z-index:80;background:rgba(10,1,4,.62);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.escjan{width:min(520px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:26px;background:linear-gradient(180deg,#3A0715,#22040C 60%);border:1px solid rgba(255,201,60,.3);box-shadow:0 20px 50px rgba(0,0,0,.5);color:#FFF3DE;font-family:'Fredoka',sans-serif;box-sizing:border-box}
+.escjan.larga{width:min(760px,100%)}
+.escalca{display:none}
+.esccab{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 0}
+.esccab>div{flex:1;min-width:0}
+.escjan .esccab h2{margin:0!important;font:700 21px 'Fredoka',sans-serif;color:#FFF3DE;text-shadow:none;letter-spacing:0}
+.esccab p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#F2B8C2}
+.escmeio{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 22px 6px}
+.escpe{display:flex;justify-content:flex-end;gap:10px;padding:12px 22px 20px}
+/* botões da janela: sem o estilo de botão do site (borda, sombra e pulinho) */
+button.eb,button.eb:hover:not(:disabled),button.eb:active:not(:disabled){background:var(--eb,none);border:var(--ed,0);box-shadow:var(--es,none);color:var(--ec,#FFF3DE);transform:none;transition:none;font-family:'Fredoka',sans-serif;text-shadow:none}
+button.eb:hover:not(:disabled){filter:brightness(1.12)}
+button.eb:disabled{opacity:.45;cursor:default}
+.escjan button:focus-visible,.escjan input:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+button.escx{width:40px;height:40px;flex:none;padding:0;border-radius:12px;--eb:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center}
+.escx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+button.escok{height:52px;padding:0 22px;border-radius:16px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 5px 0 #B9780A;font-weight:700;font-size:17px}
+button.esccanc{height:52px;padding:0 18px;border-radius:16px;--ed:2px solid rgba(255,243,222,.16);font-weight:600;font-size:15px}
+.esclista{display:flex;flex-direction:column;gap:10px}
+button.esccart{display:flex;gap:14px;align-items:center;width:100%;padding:13px;border-radius:18px;text-align:left;--eb:rgba(0,0,0,.25);--ed:2px solid rgba(255,243,222,.12)}
+button.esccart.on{padding:12px;--eb:rgba(255,201,60,.1);--ed:3px solid #FFC93C}
+.escico{width:46px;height:46px;flex:none;align-self:flex-start;border-radius:14px;background:rgba(255,243,222,.1);display:flex;align-items:center;justify-content:center;font:400 22px 'Lilita One',sans-serif}
+.esccart.on .escico{background:#FFC93C;color:#3A0612}
+.escico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.esctx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.esctx b{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.esctx>span{font-size:14px;line-height:1.4;color:#F7DCE1;font-weight:400}
+.esctx small{font-size:12.5px;line-height:1.35;color:#F2B8C2;font-weight:400}.esctx small.bom{color:#A8E6C6}
+.escmarca{width:22px;height:22px;flex:none;border-radius:50%;background:#FFC93C;color:#3A0612;display:inline-flex;align-items:center;justify-content:center}
+.escmarca svg,.esccx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.escseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.3)}
+.escseg.curto{flex:none}
+button.escsegb{height:44px;min-width:44px;padding:0 10px;border-radius:10px;--ec:#F7DCE1;font-weight:600;font-size:15px}
+button.escsegb.on{--eb:#FFC93C;--ec:#3A0612;font-weight:700}
+.escnota{margin:8px 0 0;font-size:13px;line-height:1.4;color:#F2B8C2}
+.escjan h3.esch3{margin:16px 0 0;font:700 15px 'Fredoka',sans-serif;color:#FFF3DE}
+.escjan h3.esch3+.escnota{margin:4px 0 8px}
+.escaviso{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,201,60,.1);font-size:13px;line-height:1.4;color:#F7DCE1}
+.escmini{position:relative;width:72px;height:72px;flex:none}
+.escmini i{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%}
+button.escniv{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px;border-radius:16px;text-align:left;--eb:transparent;--ed:2px solid rgba(255,243,222,.08);--ec:rgba(255,243,222,.55)}
+button.escniv.on{--eb:rgba(255,243,222,.06);--ed:2px solid rgba(255,243,222,.16);--ec:#FFF3DE}
+.escfaixa{width:14px;height:40px;flex:none;border-radius:7px;opacity:.35}.escniv.on .escfaixa{opacity:1}
+.escniv .esctx b{font-size:16.5px}
+.esccx{width:28px;height:28px;flex:none;box-sizing:border-box;border-radius:9px;border:2px solid rgba(255,243,222,.3);color:transparent;display:flex;align-items:center;justify-content:center}
+.escniv.on .esccx{border-color:#FFC93C;background:#FFC93C;color:#3A0612}
+.esctopo{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.esctopo span{margin-left:auto;font-size:13px;color:#F2B8C2}
+button.escbt{height:36px;padding:0 12px;border-radius:10px;--ed:2px solid rgba(255,243,222,.16);font-weight:600;font-size:13.5px;white-space:nowrap}
+button.escbt.alto{height:48px}
+.escjan .tnatal{margin:0 0 8px;padding:14px 12px 12px;gap:12px}
+.escjan .tnico{width:44px;height:44px;border-radius:13px}.escjan .tnico svg{width:26px;height:26px}
+.escjan .tntit b{font-size:21px}
+.escjan .tntxt small{font-size:12.5px}
+.escjan .tsel{gap:7px}
+.escturma{margin-top:8px;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px;box-sizing:border-box;border-radius:13px;border:2px dashed rgba(255,243,222,.22);text-align:left}
+button.escturma{--ed:2px dashed rgba(255,243,222,.22)}button.escturma.on{--ed:2px solid #e879f9}
+.escturma .esctx b{font-size:14.5px;font-weight:600}
+.escint{width:46px;height:28px;flex:none;border-radius:14px;background:rgba(255,243,222,.2);position:relative}
+.escint::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.escturma.on .escint{background:#e879f9}.escturma.on .escint::after{left:21px}
+.escrow{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.escrow>b{flex:1;font-weight:700;font-size:15px}
+.escrow>small{font-size:12.5px;color:#F2B8C2}
+.esctimes{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.esctime{padding:12px;border-radius:16px;background:rgba(0,0,0,.28);border-top:4px solid var(--c);min-width:0}
+.esctime>b{font-weight:700;font-size:15px;color:var(--c)}
+.esctime>div{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.esctime small{font-size:13px;color:#F2B8C2}
+button.escmem{display:flex;align-items:center;gap:8px;width:100%;padding:4px;border-radius:10px;text-align:left;font-weight:600;font-size:14px;min-width:0}
+.escmem .piav{width:28px;height:28px;flex:none;font-size:13px}
+.escmem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.escsenha{margin-top:-2px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.28)}
+.escsenha label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:#F2B8C2}
+.escsenha>span{display:flex;gap:8px}
+.escsenha input{flex:1;min-width:0;height:48px;box-sizing:border-box;border-radius:12px;border:2px solid rgba(255,243,222,.16);background:rgba(0,0,0,.25);color:#FFF3DE;padding:0 12px;font:600 17px 'Fredoka',sans-serif;letter-spacing:1px}
+.escsenha small{display:block;margin-top:6px;font-size:12px;color:#F2B8C2}
+@media(min-width:641px){.escjan.larga .tsel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+  .escfundo{align-items:flex-end;padding:0}
+  .escjan,.escjan.larga{width:100%;max-height:calc(100vh - 40px);border-radius:26px 26px 0 0;border-width:1px 0 0}
+  .escalca{display:block;position:relative;width:120px;height:20px;margin:0 auto;touch-action:none;cursor:grab}
+  .escalca::before{content:'';position:absolute;left:38px;right:38px;top:10px;height:5px;border-radius:3px;background:rgba(255,243,222,.3)}
+  .esccab{padding:8px 18px 0}
+  .escmeio{padding:14px 18px 6px}
+  .escpe{padding:12px 18px 22px}
+  button.esccanc{display:none}
+  button.escok{flex:1;height:56px;font-size:18px;border-radius:18px}
+}
+@media(prefers-reduced-motion:no-preference){html:not(.leve) .escfundo.entra .escjan{animation:escIn .18s ease-out}}
+@media(prefers-reduced-motion:no-preference) and (max-width:640px){html:not(.leve) .escfundo.entra .escjan{animation-name:escSobe}}
+@keyframes escIn{from{transform:scale(.96)}}
+@keyframes escSobe{from{transform:translateY(48px)}}
+/* TV: prévia grande à esquerda; QR, código e quem entrou à direita, com letras para ler do sofá */
+.tvpv{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,26px)}
+.tvpvqr{padding:clamp(16px,1.6vw,30px);border-radius:30px;background:#FFF3DE;color:#2A0510;display:flex;flex-direction:column;align-items:center;gap:16px}
+.tvpvqr .qr{display:block;width:min(300px,22vw);height:auto;border-radius:12px}
+.tvpvqr p{margin:0;font-size:clamp(16px,1.25vw,24px);font-weight:600;text-align:center;line-height:1.3;overflow-wrap:anywhere}
+.tvpvcod{text-align:center;display:flex;flex-direction:column;align-items:center}
+.tvpvcod small{font-size:clamp(16px,1.25vw,24px);font-weight:600;color:var(--suave)}
+.tvpvcod b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(56px,5.7vw,110px);line-height:1;letter-spacing:10px;color:#FFC93C;text-shadow:0 6px 0 #8E1530}
+.tvpvcod small b{font:inherit;color:#FFF3DE;letter-spacing:2px;text-shadow:none}
+.tvpvgente{padding:clamp(16px,1.4vw,26px);border-radius:26px;background:rgba(26,3,10,.7);border:1px solid rgba(255,201,60,.18)}
+.tvpvn{font-size:clamp(18px,1.25vw,24px);font-weight:700}
+.tvpvchips{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
+.tvpvchips>span{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,243,222,.08);font-size:clamp(16px,1.15vw,22px);font-weight:600}
+.tvpvchips>span.off{opacity:.5}
+.tvpvchips .piav{width:40px;height:40px}
+.tvpvesp{margin-top:16px;font-size:clamp(16px,1.05vw,20px);color:var(--suave)}
+body.tv .pvcab span,body.tv .pvtxt,body.tv .pvgente,body.tv .pvleg,body.tv .pvregra,body.tv .pvrampa h3{font-size:clamp(16px,1.05vw,22px)}
+body.tv .pvdeg{font-size:clamp(13px,.95vw,20px)}
+body.tv .pvcart b{font-size:clamp(15px,1vw,20px)}
+body.tv.salaespera.salaprevia .wrap{max-width:none}
 .tipojogo button{white-space:nowrap}
 /* Duelo com amigo */
 .dlintro{margin:2px 0 6px;color:var(--suave);font-size:14px}
@@ -2363,7 +2472,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">⭐${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -2592,9 +2701,9 @@ async function baralhoApaga(id){
   catch(x){BAR.erro=x.message}
   finally{BAR.ocupado=false;contaRender();render()}
 }
-function natalTemaHtml(){ // Natal em destaque, primeiro item dos temas (design/telas/TemasNatal.dc.html); liga e desliga como os outros
-  const on=G.selThemes.includes('N'),luz=['#FF4D4D','#FFC93C','#2FD07F','#5AB8FF'];
-  return `<button type="button" class="tnatal${on?' on':''}" aria-pressed="${on}" onclick="toggleTheme('N')"><span class="tnluz" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="--l:${luz[i%4]}"></i>`).join('')}</span><span class="tnico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 7.9l-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FFC93C" stroke="#B9780A"/><path d="M12 9l-5 6h3l-4 5h12l-4-5h3z"/><path d="M12 20v2"/></svg></span><span class="tntxt"><span class="tntit"><b>Natal</b><em>Só em dezembro</em></span><small>${QN('N').toLocaleString('pt-BR')} perguntas sobre Papai Noel, ceia, filmes e músicas de Natal</small></span><span class="tnint" aria-hidden="true"></span></button>`;
+function natalTemaHtml(on,acao){ // Natal em destaque, primeiro item dos temas (design/telas/TemasNatal.dc.html); liga e desliga como os outros
+  if(on==null)on=G.selThemes.includes('N');const luz=['#FF4D4D','#FFC93C','#2FD07F','#5AB8FF'];
+  return `<button type="button" class="tnatal${on?' on':''}" aria-pressed="${on}" data-f="natal" onclick="${acao||"toggleTheme('N')"}"><span class="tnluz" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="--l:${luz[i%4]}"></i>`).join('')}</span><span class="tnico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 7.9l-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#FFC93C" stroke="#B9780A"/><path d="M12 9l-5 6h3l-4 5h12l-4-5h3z"/><path d="M12 20v2"/></svg></span><span class="tntxt"><span class="tntit"><b>Natal</b><em>Só em dezembro</em></span><small>${QN('N').toLocaleString('pt-BR')} perguntas sobre Papai Noel, ceia, filmes e músicas de Natal</small></span><span class="tnint" aria-hidden="true"></span></button>`;
 }
 let timerId=null;
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}G.timerLeft=null}
@@ -3604,15 +3713,11 @@ function piPalco(){ // a pirâmide grande, no PC e na TV (no celular fica escond
 }
 function piSalaHtml(){ // opções de quem criou a sala (tela PirSala)
   const c=piCfg(),cps=piCps(c.N,c.K),seg=(nome,vals,atual,campo,fmt)=>`<div class="piseg" role="radiogroup" aria-label="${nome}">${vals.map(v=>`<button role="radio" aria-checked="${v===atual}" class="${v===atual?'on':''}" onclick="G.${campo}=${v};render()">${fmt(v)}</button>`).join('')}</div>`;
-  return `<div class="piops">
-  <div class="piop"><span class="piopt"><b>Níveis</b><small>De 6 a 25</small></span><span class="pimm"><button class="pimais" aria-label="Menos níveis" ${c.N<=6?'disabled':''} onclick="G.piN=${c.N-1};render()">−</button><b class="pinn" aria-live="polite">${c.N}</b><button class="pimais" aria-label="Mais níveis" ${c.N>=25?'disabled':''} onclick="G.piN=${c.N+1};render()">+</button></span></div>
+  return `<div class="piop"><span class="piopt"><b>Níveis</b><small>De 6 a 25</small></span><span class="pimm"><button class="pimais" aria-label="Menos níveis" ${c.N<=6?'disabled':''} onclick="G.piN=${c.N-1};render()">−</button><b class="pinn" aria-live="polite">${c.N}</b><button class="pimais" aria-label="Mais níveis" ${c.N>=25?'disabled':''} onclick="G.piN=${c.N+1};render()">+</button></span></div>
   <div class="piop"><span class="piopt"><b>Checkpoints</b><small>${piCpsTxt(cps)}</small></span>${seg('Checkpoint a cada',[3,5,0],c.K,'piCp',v=>v?'a cada '+v:'Nenhum')}</div>
   <div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${seg('Tempo para responder',[15,20,30],c.T,'piT',v=>v+' s')}</div>
-  <div class="piop"><span class="piopt"><b>Limite de rodadas</b><small>Se ninguém chegar ao topo, vence o mais alto</small></span>${seg('Limite de rodadas',[20,40,60],c.L,'piLim',v=>v)}</div>
-  ${piTemasLinha()}
-  </div>`;
+  <div class="piop"><span class="piopt"><b>Limite de rodadas</b><small>Se ninguém chegar ao topo, vence o mais alto</small></span>${seg('Limite de rodadas',[20,40,60],c.L,'piLim',v=>v)}</div>`;
 }
-function piTemas(){AV_ABERTO=true;render();setTimeout(()=>{const d=document.querySelector('#panel .avanc');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}},60)}
 function piFimHtml(){
   const so=G.so,W=so.fim||[],P=G.players||[],topo=so.topo||[],nome=d=>esc(svNome(d));
   const tit=!W.length?'Fim de jogo':W.length===1?nome(W[0])+' venceu!':'Empate: '+W.map(nome).join(' e ');
@@ -3626,43 +3731,183 @@ function piFimHtml(){
     return `<div class="svfimpl${W.includes(p.dev)?' ouro':''}"><span class="svlugar">${lugar}º</span>${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">nível ${p.lv} · ${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`}).join('');
   return `<div class="fimbox"><div class="win">${tit}</div><p class="msg" style="text-align:center">${sub}</p>${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
-// ----- prévia do modo na sala de espera (design/SALA-PREVIA.md): na Sobrevivência e na Pirâmide ninguém anda no tabuleiro,
-// então o lado grande da sala mostra o modo escolhido com as opções atuais. No PC fica em #previa (à esquerda); no celular e no
-// tablet a mesma prévia vai dentro da sala, logo abaixo do código (.sg-previa). O Tabuleiro continua com a roda.
-function salaPrevia(){return MODE==='online'&&!ENTRANDO&&G.phase==='setup'&&!!G.sv}
-function pvAv(d){const l=LOBBY[d]||{};return piAv({dev:d,name:(l.nome||'').trim()||'Jogador',color:l.cor||'#3a4054'})}
-function previaHtml(){
-  if(!G.sv)return '';
-  const ps=lobbyOrder().slice(0,MAXJ);
-  if(G.pi){
-    const c=piCfg(),N=c.N,cps=piCps(N,c.K);let d='';
-    for(let n=N;n>=1;n--){const topo=n===N,cp=cps.includes(n);d+=`<div class="pvdeg${topo?' topo':''}${cp?' cp':''}" style="width:${Math.round(38+62*(N-n)/(N-1))}%;--c:${piCor(n,N)}">${cp?'<i>Checkpoint</i>':''}<span>${topo?`Nível ${N}, campeão`:'Nível '+n}</span></div>`}
-    return `<section class="previa" aria-label="Prévia da Pirâmide"><div class="pvcab"><h2>Pirâmide</h2><span>${N} níveis, ${c.K?'checkpoint a cada '+c.K:'sem checkpoints'}</span></div>
-    <div class="pvpir" style="--n:${N}" role="img" aria-label="Pirâmide de ${N} níveis${cps.length?', checkpoints nos níveis '+piLista(cps):''}">${d}</div>
-    <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Todo mundo começa no nível 1</span></div>
-    <div class="pvleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div></section>`;
-  }
-  const cor=`<svg viewBox="0 0 24 24" aria-hidden="true">${SV_CORACAO}</svg>`;
-  return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência relâmpago</h2><span>3 vidas, 15 s por pergunta</span></div>
-  <p class="pvtxt">Todo mundo responde a mesma pergunta. Errou ou não respondeu, perde uma vida. Quem sobrar por último ganha.</p>
-  <div class="pvpalco">${ps.map(d=>`<div class="pvcart">${pvAv(d)}<b>${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</b><span class="pvcor" role="img" aria-label="3 vidas">${cor+cor+cor}</span></div>`).join('')}</div>
-  <div class="pvrampa"><h3>As perguntas vão ficando mais difíceis</h3><div class="pvfx" role="img" aria-label="Rodadas 1 a 3 fáceis, 4 a 7 médias, 8 a 11 difíceis, 12 em diante impossíveis">${[[1,'rodadas 1 a 3'],[2,'4 a 7'],[3,'8 a 11'],[4,'12 a 30']].map(([f,r])=>`<div style="background:${PI_COR[f]}"><b>${LEVELS[f]}</b><small>${r}</small></div>`).join('')}</div>
-  <p class="pvregra">Se todos fossem eliminados na mesma pergunta, ninguém sai: todo mundo continua com 1 vida. Na rodada 30, vence quem tiver mais vidas.</p></div></section>`;
-}
-function previaRender(){
-  const el=document.getElementById('previa');if(!el)return;
-  const h=salaPrevia()?previaHtml():'';
-  if(el.__h!==h){el.__h=h;el.innerHTML=h}
-}
-function tvPreviaHtml(){ // TV na sala com prévia: QR num cartão claro, o código enorme e quem já entrou
-  const ord=lobbyOrder(),s=!G.publica&&senhaDe(ROOM);
-  return `<div class="tvpv"><div class="tvpvqr">${QR.svg(linkSala())}<p>Aponte a câmera do celular<br>ou entre em <b>${esc(location.host)}</b></p></div>
-  <div class="tvpvcod"><small>Código da sala</small><b>${esc(ROOM)}</b>${s?`<small>Senha: <b>${esc(s)}</b></small>`:''}</div>
-  <div class="tvpvgente"><div class="tvpvn">${ord.length} na sala</div>${ord.length?`<div class="tvpvchips">${ord.map(d=>`<span class="${LOBBY[d]&&LOBBY[d].on===false?'off':''}">${pvAv(d)}${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</span>`).join('')}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}<div class="tvpvesp">Esperando quem criou a sala começar</div></div>
-  <div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
-}
-function piTemasLinha(){const tem=resumoTemas();return `<div class="piop"><span class="piopt"><b>Temas</b><small>${esc(tem.charAt(0).toUpperCase()+tem.slice(1))}</small></span><button class="pimudar" onclick="piTemas()">Mudar</button></div>`}
-function svInfoHtml(){return `<div class="piops"><div class="piop"><span class="piopt"><b>Vidas</b></span><span class="pival">3</span></div><div class="piop"><span class="piopt"><b>Tempo para responder</b></span><span class="pival">15 s</span></div><div class="piop"><span class="piopt"><b>Rodadas no máximo</b><small>Depois, vence quem tiver mais vidas</small></span><span class="pival">30</span></div>${piTemasLinha()}</div>`}
+// ----- prévia do modo na sala de espera (design/SALA-PREVIA.md): na Sobrevivência e na Pirâmide ninguém anda no tabuleiro,
+// então o lado grande da sala mostra o modo escolhido com as opções atuais. No PC fica em #previa (à esquerda); no celular e no
+// tablet a mesma prévia vai dentro da sala, logo abaixo do código (.sg-previa). O Tabuleiro continua com a roda.
+function salaPrevia(){return MODE==='online'&&!ENTRANDO&&G.phase==='setup'&&!!G.sv}
+function pvAv(d){const l=LOBBY[d]||{};return piAv({dev:d,name:(l.nome||'').trim()||'Jogador',color:l.cor||'#3a4054'})}
+function previaHtml(){
+  if(!G.sv)return '';
+  const ps=lobbyOrder().slice(0,MAXJ);
+  if(G.pi){
+    const c=piCfg(),N=c.N,cps=piCps(N,c.K);let d='';
+    for(let n=N;n>=1;n--){const topo=n===N,cp=cps.includes(n);d+=`<div class="pvdeg${topo?' topo':''}${cp?' cp':''}" style="width:${Math.round(38+62*(N-n)/(N-1))}%;--c:${piCor(n,N)}">${cp?'<i>Checkpoint</i>':''}<span>${topo?`Nível ${N}, campeão`:'Nível '+n}</span></div>`}
+    return `<section class="previa" aria-label="Prévia da Pirâmide"><div class="pvcab"><h2>Pirâmide</h2><span>${N} níveis, ${c.K?'checkpoint a cada '+c.K:'sem checkpoints'}</span></div>
+    <div class="pvpir" style="--n:${N}" role="img" aria-label="Pirâmide de ${N} níveis${cps.length?', checkpoints nos níveis '+piLista(cps):''}">${d}</div>
+    <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Todo mundo começa no nível 1</span></div>
+    <div class="pvleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div></section>`;
+  }
+  const cor=`<svg viewBox="0 0 24 24" aria-hidden="true">${SV_CORACAO}</svg>`;
+  return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência relâmpago</h2><span>3 vidas, 15 s por pergunta</span></div>
+  <p class="pvtxt">Todo mundo responde a mesma pergunta. Errou ou não respondeu, perde uma vida. Quem sobrar por último ganha.</p>
+  <div class="pvpalco">${ps.map(d=>`<div class="pvcart">${pvAv(d)}<b>${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</b><span class="pvcor" role="img" aria-label="3 vidas">${cor+cor+cor}</span></div>`).join('')}</div>
+  <div class="pvrampa"><h3>As perguntas vão ficando mais difíceis</h3><div class="pvfx" role="img" aria-label="Rodadas 1 a 3 fáceis, 4 a 7 médias, 8 a 11 difíceis, 12 em diante impossíveis">${[[1,'rodadas 1 a 3'],[2,'4 a 7'],[3,'8 a 11'],[4,'12 a 30']].map(([f,r])=>`<div style="background:${PI_COR[f]}"><b>${LEVELS[f]}</b><small>${r}</small></div>`).join('')}</div>
+  <p class="pvregra">Se todos fossem eliminados na mesma pergunta, ninguém sai: todo mundo continua com 1 vida. Na rodada 30, vence quem tiver mais vidas.</p></div></section>`;
+}
+function previaRender(){
+  const el=document.getElementById('previa');if(!el)return;
+  const h=salaPrevia()?previaHtml():'';
+  if(el.__h!==h){el.__h=h;el.innerHTML=h}
+}
+function tvPreviaHtml(){ // TV na sala com prévia: QR num cartão claro, o código enorme e quem já entrou
+  const ord=lobbyOrder(),s=!G.publica&&senhaDe(ROOM);
+  return `<div class="tvpv"><div class="tvpvqr">${QR.svg(linkSala())}<p>Aponte a câmera do celular<br>ou entre em <b>${esc(location.host)}</b></p></div>
+  <div class="tvpvcod"><small>Código da sala</small><b>${esc(ROOM)}</b>${s?`<small>Senha: <b>${esc(s)}</b></small>`:''}</div>
+  <div class="tvpvgente"><div class="tvpvn">${ord.length} na sala</div>${ord.length?`<div class="tvpvchips">${ord.map(d=>`<span class="${LOBBY[d]&&LOBBY[d].on===false?'off':''}">${pvAv(d)}${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</span>`).join('')}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}<div class="tvpvesp">Esperando quem criou a sala começar</div></div>
+  <div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
+}
+// ----- sala: cada opção é uma linha, e tocar abre uma janela só com aquela escolha (design/SALA-OPCOES.md). O "Avançado" saiu da sala.
+// A escolha só vale no botão dourado; fechar (X, Cancelar, Esc, tocar fora ou puxar a alça) descarta. Só quem criou a sala abre as janelas.
+const MODO_CURTO={classico:'Acertou, anda o número da ficha',bonus:'Difícil e impossível valem casas a mais',arriscado:'Dá para arriscar o dobro nas difíceis'};
+const POUCOS_TEMAS_SALA='<p class="note2" style="background:#3a2a12;color:#ffd79a">Escolha pelo menos 3 temas (toque em Temas).</p>';
+function opLinha(k,n,d,v,pode){
+  const c=`<span class="piopt"><b>${n}</b>${d?`<small>${d}</small>`:''}</span><span class="pival">${v}</span>`;
+  return pode&&k?`<button type="button" class="piop oplin" data-esc="${k}" onclick="escAbre('${k}',this)">${c}<svg class="opseta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:`<div class="piop oplin">${c}</div>`;
+}
+function opcoesHtml(pode){
+  let h='';
+  if(!pode)h=opLinha('','Jogo','',G.sv?(G.pi?'Pirâmide':'Sobrevivência'):'Tabuleiro');
+  if(!G.sv){const s=niveisSel();
+    h+=opLinha('modo','Modo',MODO_CURTO[modo()],MODOS[modo()].n,pode)
+      +opLinha('eq','Como jogar',G.equipes?'Cada time anda junto':'Cada peça é uma pessoa',G.equipes?(G.nEq||2)+' times':'Cada um por si',pode)
+      +opLinha('tab','Tabuleiro','Quanto maior, mais longa a partida',(SIZES[G.size]||SIZES.normal).n+' casas',pode)
+      +opLinha('tab','Fichas','Quantas cada um tem para apostar',NF(),pode)
+      +opLinha('niv','Dificuldades','Quais perguntas podem cair',s.length===4?'Todas':s.map(l=>LEVELS[l]).join(', '),pode);
+  }else if(G.pi){const c=piCfg();
+    h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L);
+  }else h+=opLinha('','Vidas','',3)+opLinha('','Tempo para responder','','15 s')+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
+  const l=temasEscolha(),n=G.selThemes.filter(k=>l.includes(k)).length,s=senhaDe(ROOM);
+  const tem=pode?(l.includes('N')?(G.selThemes.includes('N')?'Natal ligado, ':'Natal desligado, '):'')+n+' de '+l.length:G.selThemes.map(k=>T[k]?T[k].n:'').filter(Boolean).join(', ');
+  return `<div class="piops">${h}${opLinha('temas','Temas',tem,pode?'Mudar':'',pode)}${opLinha('entrada','Quem pode entrar',G.publica?'Aparece em Salas para qualquer pessoa':s?'Só entra quem tiver o código e a senha':'Ainda sem senha: quem tiver o código entra',G.publica?'Aberta a todos':'Privada',pode)}</div>`;
+}
+let ESC=null,ESC_VOLTA=-1; // a janela aberta: {k: qual escolha, r: o rascunho}; ESC_VOLTA: a linha que abriu (o foco volta para ela)
+const ESC_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',ESC_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const ESC_CADEADO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',ESC_GLOBO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+function escAbre(k,el){
+  if(!amHost()||TV||G.phase!=='setup')return;
+  ESC_VOLTA=el?[...document.querySelectorAll('#panel [data-esc]')].indexOf(el):-1;
+  ESC={k,r:{modo:modo(),eq:!!G.equipes,nEq:G.nEq||2,times:{...timesLobby()},size:G.size,fichas:NF(),niv:niveisSel(),temas:[...G.selThemes],priv:!G.publica,senha:senhaDe(ROOM)||'',ocupado:false}};
+  if(k==='temas'&&CONTA.user&&BAR.lista===null&&!BAR.carregando)baralhoCarrega();
+  escRender();
+}
+function piTemas(){escAbre('temas')}
+function escFecha(){
+  ESC=null;const el=document.getElementById('escjan');if(el)el.remove();document.documentElement.classList.remove('escaberta');
+  const i=ESC_VOLTA;ESC_VOLTA=-1;setTimeout(()=>{const v=document.querySelectorAll('#panel [data-esc]')[i];if(v)v.focus({preventScroll:true})},0);
+}
+function escRender(){
+  let el=document.getElementById('escjan');
+  if(ESC&&(!amHost()||G.phase!=='setup'||MODE!=='online'||ENTRANDO)){escFecha();return}
+  if(!ESC){if(el)el.remove();return}
+  const h=escHtml(),novo=!el;
+  if(novo){el=document.createElement('div');el.id='escjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)escFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
+  if(el.__h===h)return;
+  const m=el.querySelector('.escmeio'),top=m?m.scrollTop:0,a=document.activeElement,f=a&&el.contains(a)?a.dataset.f:null;
+  el.__h=h;el.innerHTML=h;
+  const m2=el.querySelector('.escmeio');if(m2)m2.scrollTop=top;
+  const alvo=novo?['.escmeio [aria-checked="true"]','.escmeio [aria-pressed="true"]','.escmeio button','.escx'].map(q=>el.querySelector(q)).find(Boolean):f?el.querySelector(`[data-f="${f}"]`):null;
+  if(alvo)alvo.focus({preventScroll:true});
+}
+function escTimes(){return divideTimes(lobbyOrder(),ESC.r.times,ESC.r.nEq)}
+function escTrocaTime(d){const t=escTimes();t[d]=(t[d]+1)%ESC.r.nEq;ESC.r.times=t;escRender()}
+function escSorteiaTimes(){const n=ESC.r.nEq,ids=lobbyOrder();for(let i=ids.length-1;i>0;i--){const j=rndInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}const k=rndInt(n);ESC.r.times={};ids.forEach((x,i)=>ESC.r.times[x]=(i+k)%n);escRender()}
+function escNivel(l){const a=ESC.r.niv;if(a.includes(l)){if(a.length===1)return;ESC.r.niv=a.filter(x=>x!==l)}else ESC.r.niv=[...a,l].sort();escRender()}
+function escTema(k){const a=ESC.r.temas;ESC.r.temas=a.includes(k)?a.filter(x=>x!==k):[...a,k].sort((x,y)=>TODOS_TEMAS.indexOf(x)-TODOS_TEMAS.indexOf(y));escRender()}
+function escSorteiaSenha(){const a='abcdefghjkmnpqrstuvwxyz23456789';ESC.r.senha=Array.from({length:6},()=>a[rndInt(a.length)]).join('');escRender()}
+function escMini(n){const cs=ORDER.map(k=>T[k].c);let h='';for(let i=0;i<n;i++){const a=-Math.PI/2+2*Math.PI*i/n;h+=`<i style="left:${(50+44*Math.cos(a)).toFixed(1)}%;top:${(50+44*Math.sin(a)).toFixed(1)}%;background:${i===0||i===n-1?'#FFC93C':cs[i%cs.length]}"></i>`}return h}
+function escTurma(){ // perguntas da turma: no fim da janela de Temas, com interruptor
+  if(G.sv)return '';
+  const tit='<b>Perguntas da turma</b>';
+  if(CONTA.user&&BAR.lista===null)return `<div class="escturma"><span class="esctx">${tit}<small>Carregando…</small></span></div>`;
+  if(!CONTA.user||!BAR.lista.length)return `<div class="escturma"><span class="esctx">${tit}<small>Perguntas que só a sua turma sabe, escritas na sua conta.</small></span><button type="button" class="eb escbt" data-f="escreve" onclick="escFecha();contaAbre('perg')">Escrever perguntas</button></div>`;
+  if(G.publica)return `<div class="escturma"><span class="esctx">${tit}<small>Só em sala privada: numa sala aberta a todos, qualquer pessoa veria as perguntas.</small></span></div>`;
+  const n=BAR.lista.length,on=ESC.r.temas.includes('F');
+  return `<button type="button" class="eb escturma${on?' on':''}" aria-pressed="${on}" data-f="turma" onclick="escTema('F')"><span class="esctx">${tit}<small>${n===1?'A pergunta que você escreveu':'As '+n+' que você escreveu'} na sua conta. Não valem ranking.</small></span><span class="escint" aria-hidden="true"></span></button>`;
+}
+function escHtml(){
+  const r=ESC.r,k=ESC.k,radio=(on,f,acao,cls,corpo,trava)=>`<button type="button" role="radio" aria-checked="${on}" class="eb ${cls}${on?' on':''}" data-f="${f}" ${trava?'disabled':''} onclick="${acao};escRender()">${corpo}</button>`;
+  let t,s,c,b,ok=true;
+  if(k==='modo'){
+    const sem=!temDificeis();t='Modo do tabuleiro';s='Muda como as peças andam quando alguém acerta ou erra.';
+    c=`<div class="esclista" role="radiogroup" aria-label="Modo">${ORDEM_MODOS.map((m,i)=>{const on=r.modo===m;return radio(on,'m'+i,`ESC.r.modo='${m}'`,'esccart',`<span class="escico">${i+1}</span><span class="esctx"><b>${MODOS[m].n}${on?`<i class="escmarca">${ESC_OK}</i>`:''}</b><span>${MODOS[m].d}</span><small${m==='classico'?' class="bom"':''}>${m==='classico'?'Bom para a primeira partida.':'Precisa de perguntas difíceis ou impossíveis ligadas.'}</small></span>`,sem&&m!=='classico')}).join('')}</div>${sem?'<p class="escaviso">Para usar Bônus ou Arriscado, ligue Difícil ou Impossível em Dificuldades.</p>':''}`;
+    b='Usar '+MODOS[r.modo].n;
+  }else if(k==='eq'){
+    const n=r.nEq,tm=escTimes(),ids=lobbyOrder();t='Como jogar';s='Cada um com a sua peça, ou os times andando juntos.';
+    c=`<div class="escseg" role="radiogroup" aria-label="Como jogar">${radio(!r.eq,'e0','ESC.r.eq=false','escsegb','Cada um por si')}${radio(r.eq,'e1','ESC.r.eq=true','escsegb','Em equipes')}</div><p class="escnota">${r.eq?'Cada time anda junto no tabuleiro, com as mesmas fichas, e os membros respondem um de cada vez.':'Cada pessoa é uma peça no tabuleiro e joga na sua vez.'}</p>`;
+    if(r.eq)c+=`<div class="escrow"><b>Quantos times</b><div class="escseg curto" role="radiogroup" aria-label="Quantos times">${[2,3,4].map(x=>radio(x===n,'n'+x,'ESC.r.nEq='+x,'escsegb',x)).join('')}</div></div>
+    <div class="esctimes">${EQUIPES.slice(0,n).map((e,i)=>`<div class="esctime" style="--c:${e.c}"><b>${e.n}</b><div>${ids.filter(d=>tm[d]===i).map(d=>{const nm=esc(nomeLobby(d));return `<button type="button" class="eb escmem" data-f="t${d}" aria-label="${nm}, ${e.n}. Toque para trocar de time" onclick="escTrocaTime('${d}')">${pvAv(d)}<span>${nm}</span></button>`}).join('')||'<small>Ninguém ainda</small>'}</div></div>`).join('')}</div>
+    <div class="escrow"><button type="button" class="eb escbt" data-f="sort" onclick="escSorteiaTimes()">Sortear times</button><small>Toque em alguém para trocar de time</small></div>`;
+    b=r.eq?`Jogar em ${n} times`:'Cada um por si';
+  }else if(k==='tab'){
+    const TD={curto:['Curto, 30 casas','Partida rápida, boa para pouca gente ou pouco tempo.'],normal:['Normal, 40 casas','O tamanho de sempre.'],longo:['Longo, 50 casas','Partida longa, para quando a turma quer jogar bastante.']};
+    t='Tabuleiro e fichas';s='O tamanho muda quanto tempo dura a partida.';
+    c=`<div class="esclista" role="radiogroup" aria-label="Tamanho do tabuleiro">${Object.keys(SIZES).map((z,i)=>radio(r.size===z,'z'+i,`ESC.r.size='${z}'`,'esccart',`<span class="escmini" aria-hidden="true">${escMini(SIZES[z].n)}</span><span class="esctx"><b>${TD[z]?TD[z][0]:SIZES[z].l}</b><span>${TD[z]?TD[z][1]:''}</span></span>`)).join('')}</div>
+    <h3 class="esch3">Fichas de cada jogador</h3><p class="escnota">Cada ficha tem um número: acertou, anda esse número de casas; errou, perde a ficha.</p>
+    <div class="escseg" role="radiogroup" aria-label="Fichas">${[5,6,7].map(x=>radio(x===r.fichas,'f'+x,'ESC.r.fichas='+x,'escsegb',x)).join('')}</div>`;
+    b='Pronto';
+  }else if(k==='niv'){
+    const PT={1:1,2:2,3:3,4:5},nn=r.niv.length;t='Dificuldades';s='Quais perguntas podem cair na partida.';
+    c=`<div class="esclista">${[1,2,3,4].map(l=>{const on=r.niv.includes(l);return `<button type="button" aria-pressed="${on}" class="eb escniv${on?' on':''}" data-f="l${l}" onclick="escNivel(${l})"><span class="escfaixa" style="background:${PI_COR[l]}"></span><span class="esctx"><b>${LEVELS[l]}</b><small>Vale ${PT[l]} ${PT[l]===1?'ponto':'pontos'} no ranking${Q?' · '+lvCount(l).toLocaleString('pt-BR')+' perguntas':''}</small></span><span class="esccx">${ESC_OK}</span></button>`}).join('')}</div><p class="escaviso">Os modos Bônus e Arriscado precisam de Difícil ou Impossível ligado. Fica pelo menos uma dificuldade.</p>`;
+    b=nn===4?'Usar todas':`Usar ${nn} ${nn===1?'dificuldade':'dificuldades'}`;
+  }else if(k==='temas'){
+    const l=temasEscolha(),n=r.temas.filter(x=>l.includes(x)).length;t='Temas da partida';s='De quais assuntos as perguntas vão sair.';
+    c=`<div class="esctopo"><button type="button" class="eb escbt" data-f="todos" onclick="ESC.r.temas=[...temasEscolha()];escRender()">Marcar todos</button><button type="button" class="eb escbt" data-f="limpa" onclick="ESC.r.temas=[];escRender()">Limpar</button><span>${n} de ${l.length}</span></div>${l.includes('N')?natalTemaHtml(r.temas.includes('N'),"escTema('N')"):''}
+    <div class="tsel">${l.filter(x=>x!=='N'&&x!=='F').map(x=>{const on=r.temas.includes(x);return `<button type="button" class="tchip${on?' on':''}" style="--c:${T[x].c}" aria-pressed="${on}" data-f="t${x}" onclick="escTema('${x}')" title="${esc(T[x].n+': '+T[x].d)}"><span class="tdot"></span><span class="tnome">${ic(x)} ${T[x].n}</span><small>${chipConta(x,r.temas,false)}</small></button>`}).join('')}</div>${escTurma()}${juntaNota(r.temas)}`;
+    ok=n>=3;b=ok?`Usar ${n} temas`:'Escolha pelo menos 3';
+  }else{
+    t='Quem pode entrar';s='Privada pede senha; aberta aparece em Salas para todo mundo.';
+    c=`<div class="esclista" role="radiogroup" aria-label="Quem pode entrar">${radio(r.priv,'p1','ESC.r.priv=true','esccart',`<span class="escico">${ESC_CADEADO}</span><span class="esctx"><b>Privada, com senha</b><span>Só entra quem tiver o código e a senha. O link de convite já leva a senha.</span></span>`)}
+    ${r.priv?`<div class="escsenha"><label for="escsenha">Senha da sala</label><span><input id="escsenha" data-f="senha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r.senha)}" oninput="ESC.r.senha=this.value" onkeydown="if(event.key==='Enter')escAplica()"><button type="button" class="eb escbt alto" data-f="sorteia" onclick="escSorteiaSenha()">Sortear</button></span><small>Letras e números, de 4 a 20. Maiúscula e minúscula valem igual.</small></div>`:''}
+    ${radio(!r.priv,'p0','ESC.r.priv=false','esccart',`<span class="escico">${ESC_GLOBO}</span><span class="esctx"><b>Aberta a todos</b><span>Aparece em Salas para qualquer pessoa entrar, até quem você não conhece.</span></span>`)}</div>`;
+    b=r.priv?'Usar sala privada':'Usar sala aberta';
+  }
+  return `<div class="escjan${k==='temas'?' larga':''}" role="dialog" aria-modal="true" aria-labelledby="esctit" aria-describedby="escsub"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
+  <div class="esccab"><div><h2 id="esctit">${t}</h2><p id="escsub">${s}</p></div><button type="button" class="eb escx" data-f="x" aria-label="Fechar" onclick="escFecha()">${ESC_X}</button></div>
+  <div class="escmeio">${c}</div>
+  <div class="escpe"><button type="button" class="eb esccanc" data-f="c" onclick="escFecha()">Cancelar</button><button type="button" class="eb escok" data-f="ok" ${ok&&!r.ocupado?'':'disabled'} onclick="escAplica()">${r.ocupado?'Salvando…':b}</button></div></div>`;
+}
+function escAplica(){
+  if(!ESC||ESC.r.ocupado)return;const r=ESC.r,k=ESC.k;
+  if(k==='entrada')return escEntrada();
+  if(k==='modo')G.modo=r.modo;
+  else if(k==='eq'){G.equipes=r.eq;if(r.eq){G.times=escTimes();G.nEq=r.nEq}}
+  else if(k==='tab'){if(G.size!==r.size){G.size=r.size;G.previewBoard=null}G.fichas=r.fichas}
+  else if(k==='niv'){G.level=nivelNorm(r.niv.join(''));if(!temDificeis())G.modo='classico'}
+  else if(k==='temas'){if(r.temas.filter(x=>temasEscolha().includes(x)).length<3)return;G.selThemes=[...r.temas]}
+  escFecha();render();
+}
+async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a senha é o servidor
+  const r=ESC.r,v=String(r.senha||'').trim();
+  if(r.priv&&!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');const i=document.getElementById('escsenha');if(i)i.focus();return}
+  if(r.priv?(!G.publica&&v===senhaDe(ROOM)):G.publica){escFecha();return}
+  r.ocupado=true;escRender();
+  try{await servidorSala('senha',{sala:ROOM,senha:r.priv?v:null});senhaGuarda(ROOM,r.priv?v:null);G.publica=!r.priv;if(r.priv)toast('🔒 Senha salva. O link de convite já leva ela.');escFecha()}
+  catch(e){if(ESC){ESC.r.ocupado=false;escRender()}toast('⚠️ '+e.message)}
+  render();
+}
+function escArrasta(e){ // puxar a alça para baixo fecha (celular)
+  const j=e.currentTarget.closest('.escjan'),y0=e.clientY;let dy=0;
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)escFecha();else j.style.transform=''};
+  addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
+}
+document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
+  const el=ESC&&document.getElementById('escjan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();escFecha();return}
+  if(e.key!=='Tab')return;
+  const f=[...el.querySelectorAll('button:not(:disabled),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+  const a=f[0],z=f[f.length-1],at=document.activeElement;
+  if(!el.contains(at)){e.preventDefault();a.focus()}else if(e.shiftKey&&at===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&at===z){e.preventDefault();a.focus()}
+},true);
 // QR-INICIO: QR code feito aqui mesmo (modo byte, correção M, versões 1 a 6: até 106 letras), sem carregar código de fora.
 // Segue a norma ISO 18004: blocos com Reed-Solomon (GF(256), 0x11D), máscara com menor penalidade, formato BCH (0x537, 0x5412).
 const QR=(()=>{
@@ -3771,8 +4016,7 @@ function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem 
 }
 function tipoJogoHtml(){
   const tipo=G.sv?(G.pi?'pi':'sv'):'tab',b=(k,n,faz)=>`<button class="${tipo===k?'on':''}" aria-pressed="${tipo===k}" onclick="${faz};render()">${n}</button>`;
-  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo" role="group" aria-label="Jogo">${b('tab','Tabuleiro','G.sv=false;G.pi=false')}${b('sv','Sobrevivência','G.sv=true;G.pi=false')}${b('pi','Pirâmide','G.sv=true;G.pi=true')}</div>`
-    +(tipo==='pi'?piSalaHtml():tipo==='sv'?svInfoHtml():'');
+  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo" role="group" aria-label="Jogo">${b('tab','Tabuleiro','G.sv=false;G.pi=false')}${b('sv','Sobrevivência','G.sv=true;G.pi=false')}${b('pi','Pirâmide','G.sv=true;G.pi=true')}</div>`;
 }
 function jogoNome(){return G.pi?`Pirâmide de ${piCfg().N} níveis`:'Sobrevivência relâmpago'}
 function ligado(d){return !!d&&!!LOBBY[d]&&LOBBY[d].on!==false}
@@ -3789,7 +4033,7 @@ function montaTimes(pessoas,timeDe){
     membros:pessoas.filter((x,j)=>timeDe(x,j)===i).map(x=>{const m={name:x.name,color:x.color};if(x.dev)m.dev=x.dev;return m}),vez:0})).filter(p=>p.membros.length);
 }
 // time de cada um: o que foi escolhido; quem não tem time (ou o time sumiu) vai para o menor
-function divideTimes(ids,fixos){const n=G.nEq||2,t={},cont=Array(n).fill(0);ids.forEach(d=>{const x=fixos&&fixos[d];if(Number.isInteger(x)&&x>=0&&x<n){t[d]=x;cont[x]++}});ids.forEach(d=>{if(t[d]!==undefined)return;let m=0;for(let i=1;i<n;i++)if(cont[i]<cont[m])m=i;t[d]=m;cont[m]++});return t}
+function divideTimes(ids,fixos,nn){const n=nn||G.nEq||2,t={},cont=Array(n).fill(0);ids.forEach(d=>{const x=fixos&&fixos[d];if(Number.isInteger(x)&&x>=0&&x<n){t[d]=x;cont[x]++}});ids.forEach(d=>{if(t[d]!==undefined)return;let m=0;for(let i=1;i<n;i++)if(cont[i]<cont[m])m=i;t[d]=m;cont[m]++});return t}
 function timesLobby(){return divideTimes(lobbyOrder(),G.times)}
 function timesLocal(){const ids=[...Array(G.count).keys()],o={};(G.timesL||[]).forEach((x,i)=>{if(i<G.count)o[i]=x});const t=divideTimes(ids,o);return ids.map(i=>t[i])}
 function trocaTime(d){if(!amHost())return;const n=G.nEq||2;G.times=timesLobby();G.times[d]=(G.times[d]+1)%n;render()}
@@ -5339,66 +5583,30 @@ function lobbyChanged(){
 
 // ----- sala de espera -----
 function lobbyOrder(){const ord=(G.ordem||[]).filter(d=>LOBBY[d]);Object.keys(LOBBY).forEach(d=>{if(!ord.includes(d))ord.push(d)});return ord}
-function quemEntraHtml(){ // quem criou a sala: privada (com senha) ou aberta a todos
-  const s=senhaDe(ROOM),priv=!G.publica,mostra=priv||SENHA_UI.edita;
-  let h=`<h3 class="avtit" style="margin-top:0">Quem pode entrar</h3><div class="visib"><button class="${priv?'on':''}" onclick="salaPrivadaAbre()">🔒 Privada, com senha</button><button class="${priv?'':'on'}" onclick="salaAberta()">🌍 Aberta a todos</button></div>`;
-  if(mostra)h+=`<form class="senharow" onsubmit="event.preventDefault();salaPrivada()"><input id="lobsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(SENHA_UI.txt!=null?SENHA_UI.txt:(s||''))}" oninput="SENHA_UI.txt=this.value" placeholder="Senha (4 a 20 letras ou números)" aria-label="Senha da sala"><button class="small primary" ${SENHA_UI.ocupado?'disabled':''}>${priv&&s?'Trocar':'Salvar'}</button></form><p class="muted">${priv&&s?'O link de convite já leva a senha. Em Salas ela aparece com cadeado: quem tocar ou digitar só o código vai precisar da senha.':priv?'Esta sala ainda não tem senha: quem tiver o código entra. Ponha uma senha para fechar.':'Escolha a senha e toque em Salvar.'}</p>`;
-  else h+=`<p class="muted">A sala aparece em <b>Salas</b> para qualquer pessoa entrar.</p>`;
-  return h;
-}
-function salaPrivadaAbre(){if(!G.publica)return;const s=senhaDe(ROOM);if(s){SENHA_UI.txt=s;salaPrivada();return}SENHA_UI.edita=true;render();setTimeout(()=>{const i=document.getElementById('lobsenha');if(i)i.focus()},60)}
-async function salaPrivada(){
-  if(!amHost()||SENHA_UI.ocupado)return;
-  const i=document.getElementById('lobsenha'),v=String(SENHA_UI.txt!=null?SENHA_UI.txt:(i&&i.value)||'').trim();
-  if(!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');return}
-  SENHA_UI.ocupado=true;render();
-  try{await servidorSala('senha',{sala:ROOM,senha:v});senhaGuarda(ROOM,v);G.publica=false;SENHA_UI={txt:null,edita:false,ocupado:false};toast('🔒 Senha salva. O link de convite já leva ela.')}
-  catch(e){SENHA_UI.ocupado=false;toast('⚠️ '+e.message)}
-  render();
-}
-async function salaAberta(){
-  if(!amHost()||SENHA_UI.ocupado)return;
-  if(G.publica){SENHA_UI.edita=false;render();return}
-  SENHA_UI.ocupado=true;render();
-  try{await servidorSala('senha',{sala:ROOM,senha:null});senhaGuarda(ROOM,null);G.publica=true;SENHA_UI={txt:null,edita:false,ocupado:false}}
-  catch(e){SENHA_UI.ocupado=false;toast('⚠️ '+e.message)}
-  render();
-}
 function lobbyHtml(){
   const link=location.origin+location.pathname+'?sala='+ROOM;
   const ord=lobbyOrder();
   const me=LOBBY[MYDEV]||{};
   const usadas=ord.filter(d=>d!==MYDEV).map(d=>LOBBY[d].cor).filter(Boolean);
-  let h=`${G.sv?'<div class="salagrid"><div class="sg-cod">':amHost()?'<div class="prepgrid"><div class="pcol">':''}<div class="lobtopo"><div class="lobcod"><small>Código da sala</small><b>${ROOM}</b>${!G.publica&&senhaDe(ROOM)?`<small class="lobsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div><button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button></div>
-  ${amHost()?'':(G.publica?'<p class="muted">🌍 Sala aberta a todos.</p>':'')}
+  let h=`<div class="salagrid${G.sv?'':' semprevia'}"><div class="sg-cod"><div class="lobtopo"><div class="lobcod"><small>Código da sala</small><b>${ROOM}</b>${!G.publica&&senhaDe(ROOM)?`<small class="lobsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div><button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button></div>
   <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
   ${amHost()?`<p class="muted tvdica">${ICO.tv}<span>Tem TV? Abra o site nela, digite o código <b>${ROOM}</b> e toque em <b>Abrir como TV</b>.</span></p>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button><button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
-  ${G.sv?`</div><div class="sg-previa">${previaHtml()}</div><div class="sg-gente">`:''}<h2 style="margin-top:16px">Você</h2>
+  </div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="sg-gente"><h2 style="margin-top:16px">Você</h2>
   <div class="setup-row"><button class="swatch${me.cor?'':' vazio'}" style="background:${me.cor||'#3a4054'}" title="Escolher a cor" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()"></button><input id="meunome" aria-label="Seu nome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Seu nome" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></div>
   ${G.pickColor==='me'||(!me.cor&&(me.nome||'').trim())?`<div class="pal-wrap"><span class="muted">Escolha sua cor:</span><div class="palette">${PALETA.map(([c,n])=>{const tomada=usadas.includes(c);return `<button class="swatch${c===me.cor?' on':''}${tomada?' taken':''}" style="background:${c}" title="${n}${tomada?' (já escolhida)':''}" ${tomada?'disabled':''} onclick="setMyColor('${c}')"></button>`}).join('')}</div></div>`:''}
   ${!(me.nome||'').trim()?'<p class="note2" style="background:#3a2a12;color:#ffd79a">Digite seu nome para entrar na partida.</p>':''}
-  <h2 style="margin-top:16px">Jogadores <span class="muted">(${ord.length})</span></h2><div class="plist">`;
+  <div class="gentetit"><h2 style="margin-top:16px">${G.sv?'Jogadores':'Na sala, na ordem de jogar'} <span class="muted">(${ord.length})</span></h2>${amHost()&&!G.sv&&ord.length>1?'<button type="button" class="linkbtn" onclick="shuffleLobby()">Sortear a ordem</button>':''}</div><div class="plist">`;
   const eqL=G.equipes&&!G.sv,tl=eqL?timesLobby():{};
   ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.coroa}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
-  h+='</div>'+(G.sv?'':equipesHtml(false,amHost()));
+  h+='</div>'+(eqL?resumoTimesHtml(false):'');
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
-    h+=`${ord.length>1&&!G.equipes&&!G.sv?'<p class="muted" style="margin:-2px 0 4px">Quem está em 1º começa.</p>':''}</div><div class="${G.sv?'sg-jogo':'pcol'}">${tipoJogoHtml()}${G.sv?'':modosHtml(true)}${turmaEscolhaHtml()}${G.sv?avancadoHtml(`
-    ${quemEntraHtml()}
-    ${temasHtml(false)}`,true):avancadoHtml(`
-    ${quemEntraHtml()}
-    <h3 class="avtit">Partida</h3>
-    <div class="row" style="margin:0 0 10px"><button class="small" onclick="shuffleLobby()">🔀 Sortear a ordem</button><span class="muted" style="align-self:center">${ordemToque()?'ou toque no ⠿ de um e depois no lugar dele':'ou arraste pelo ⠿ na lista'}</span></div>
-    <div class="setup-row"><label style="flex:none">Fichas:</label><select aria-label="Fichas por jogador" onchange="G.fichas=+this.value;render()">${[5,6,7].map(n=>`<option value="${n}" ${n===NF()?'selected':''}>${n}</option>`).join('')}</select></div>
-    <div class="setup-row"><label style="flex:none">Tabuleiro:</label><select aria-label="Tamanho do tabuleiro" onchange="G.size=this.value;G.previewBoard=null;render()">${Object.entries(SIZES).map(([k,v])=>`<option value="${k}" ${k===G.size?'selected':''}>${v.l}</option>`).join('')}</select><button class="small" style="flex:none" onclick="G.previewBoard=null;render()" title="Sortear outra distribuição dos temas">🔀</button></div>
-    ${niveisHtml(false)}${temasHtml(false)}`,true)}
-    </div>${G.sv?'':'</div>'}<div class="prepfoot${G.sv?' sg-go':''}">${G.selThemes.length<3?POUCOS_TEMAS:''}${semNome?'<p class="muted">Quem ficar sem nome entra como "Jogador" com o número da vez.</p>':''}
+    h+=`${ord.length>1&&!G.equipes&&!G.sv?'<p class="muted" style="margin:-2px 0 4px">Quem está em 1º começa.</p>':''}</div><div class="sg-jogo">${tipoJogoHtml()}${opcoesHtml(true)}</div><div class="prepfoot sg-go">${G.selThemes.length<3?POUCOS_TEMAS_SALA:''}${semNome?'<p class="muted">Quem ficar sem nome entra como "Jogador" com o número da vez.</p>':''}
     ${ord.length>=2&&faltaPronto().length?`<p class="muted">⏳ Esperando confirmar: <b>${faltaPronto().map(d=>esc(nomeLobby(d))).join(', ')}</b></p>`:''}
-    <button class="primary" ${Q&&G.selThemes.length>=3&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':G.sv&&G.pi?'Começar a Pirâmide':'Começar'}</button>${G.sv&&G.pi&&ord.length>=2&&ord.length<=MAXJ?'<p class="muted">Começa com quem estiver conectado.</p>':''}${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div>${G.sv?'</div>':''}`;
+    <button class="primary" ${Q&&G.selThemes.length>=3&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':G.sv&&G.pi?'Começar a Pirâmide':'Começar'}</button>${G.sv&&G.pi&&ord.length>=2&&ord.length<=MAXJ?'<p class="muted">Começa com quem estiver conectado.</p>':''}${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div></div>`;
   }else{
     const hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
-    const temasTxt=(G.selThemes||[]).map(k=>`<b style="color:${T[k].c}">${T[k].n}</b>`).join(', ');
-    h+=`${G.sv?'</div><div class="sg-jogo">':''}<p class="muted" style="margin-top:12px">${G.sv?`Jogo: <b>${jogoNome()}</b> — ${G.pi?piDesc():SV_DESC}<br>Temas: ${temasTxt}`:`Modo: <b>${MODOS[modo()].e} ${MODOS[modo()].n}</b> — ${MODOS[modo()].d}<br>Temas: ${temasTxt} · ${SIZES[G.size]?SIZES[G.size].l:''} · ${NF()} fichas · ${resumoNiveis()}`}</p>${G.sv?'</div><div class="sg-go">':''}${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">✅ Você está pronto! <small>toque para desfazer</small></button><p class="wait">⏳ Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">✋ Estou pronto!</button><p class="muted" style="text-align:center">A partida só começa quando todo mundo confirmar.</p>`}${G.sv?'</div></div>':''}`;
+    h+=`</div><div class="sg-jogo"><h2 style="margin-top:16px">Jogo</h2>${opcoesHtml(false)}</div><div class="sg-go">${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">✅ Você está pronto! <small>toque para desfazer</small></button><p class="wait">⏳ Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">✋ Estou pronto!</button><p class="muted" style="text-align:center">A partida só começa quando todo mundo confirmar.</p>`}</div></div>`;
   }
   return h;
 }
