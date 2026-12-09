@@ -1829,6 +1829,37 @@ button.trver{height:32px;flex:none;padding:0 12px;border-radius:10px;--eb:rgba(2
   body.partidatab.vertab .wrap>.ringwrap{display:block;position:fixed;inset:0;z-index:85;max-width:none;margin:0;padding:64px 10px 16px;box-sizing:border-box;overflow:auto;background:rgba(10,1,4,.94)}
   body.vertab .vertabx{display:flex;position:fixed;top:12px;right:12px;z-index:86}
 }
+/* PC a partir de 1280 px (passo 8): na partida do Tabuleiro, painel mais largo, letra maior e a pergunta grande */
+@media(min-width:1280px){
+  body.partidatab:not(.tv) .wrap,body.fimtab:not(.tv) .wrap{grid-template-columns:minmax(0,1fr) 480px;max-width:1440px}
+  body.partidatab #panel{font-size:17px}
+  body.partidatab #panel .qtext{font-size:28px;line-height:1.28;padding:22px 24px}
+  body.partidatab #panel .answer{font-size:21px}
+  body.partidatab #panel .msg{font-size:18px}
+  body.partidatab #panel .pacao>.primary{min-height:54px;padding:0 28px;font-size:18px}
+  body.partidatab #panel .hb{font-size:16px!important;min-height:44px}
+}
+/* Telas vazias e carregando (design/REVISAO-GERAL.md, passo 8; tela Vazios) */
+.vazio{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 16px 22px;text-align:center}
+.vzico{width:86px;height:86px;flex:none;margin-bottom:4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,201,60,.2),rgba(255,201,60,.04) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.3);color:#FFC93C;display:flex;align-items:center;justify-content:center}
+.vzico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vztit{font-size:18px;font-weight:700;line-height:1.25;color:#FFF3DE}
+.vztxt{margin:0;max-width:340px;font-size:14px;line-height:1.45;color:#F2B8C2}
+button.vzbtn{margin-top:4px;height:46px;padding:0 18px;border-radius:14px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 4px 0 #B9780A;font-weight:700;font-size:15px;white-space:nowrap}
+button.vzbtn.sec{--eb:rgba(255,243,222,.06);--ed:1.5px solid rgba(255,243,222,.22);--ec:#FFF3DE;--es:none;font-weight:600}
+.vazio button:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.vazio.mini{flex-direction:row;align-items:center;gap:12px;padding:6px 0;text-align:left}
+.vazio.mini .vzico{width:48px;height:48px;margin:0}.vazio.mini .vzico svg{width:24px;height:24px}
+.vazio.mini .vztit{font-size:15px}.vazio.mini .vztxt{font-size:13px}.vazio.mini>b,.vazio.mini>p{display:block}
+.vzmini{display:flex;flex-direction:column;gap:2px;min-width:0}
+.carrega{display:flex;flex-direction:column;gap:14px;padding:10px 2px}
+.crlin{display:flex;align-items:center;gap:10px}
+.crav{width:36px;height:36px;flex:none;border-radius:50%;background:rgba(255,243,222,.1)}
+.crlin>span{flex:1;display:flex;flex-direction:column;gap:7px}
+.crlin>span i{display:block;width:70%;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,243,222,.07),rgba(255,243,222,.14),rgba(255,243,222,.07));background-size:200% 100%}
+.crlin>span i+i{width:45%;height:10px}
+@media(prefers-reduced-motion:no-preference){html:not(.leve):not(.parado) .crlin>span i{animation:crbr 1.4s linear infinite}}
+@keyframes crbr{from{background-position:200% 0}to{background-position:0 0}}
 /* Pergunta e alternativas sem copiar durante o jogo (pedido dele, 08/12/2026): não dá para selecionar, copiar nem segurar o dedo para abrir o menu */
 .qtext,.opts,.piqcard,.pialts{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Fim da partida com pódio (design/REVISAO-GERAL.md, passo 6; tela FimPodio) */
@@ -2477,7 +2508,7 @@ function renderTabCount(){}
 let HIST_N=40;
 function renderHist(){
   const el=document.getElementById('hist');if(!el)return;
-  if(!Q){el.innerHTML='<p class="muted">Carregando…</p>';return}
+  if(!Q){el.innerHTML=carregandoHtml(5,false);return}
   // redesenhar não pode fechar as seções abertas nem pular a rolagem (ex.: ao liberar um tema)
   const abertos=new Set([...el.querySelectorAll('details[data-k]')].filter(d=>d.open).map(d=>d.dataset.k)),rolagem=el.scrollTop;
   let tot=0,totU=0;
@@ -2489,7 +2520,7 @@ function renderHist(){
     return `<div class="hrow"><span class="badge tico" style="background:${T[k].c}">${ic(k)}</span><div class="hinfo"><div class="hname">${T[k].n}</div><div class="muted">${u.toLocaleString('pt-BR')} já saíram · ${(n-u).toLocaleString('pt-BR')} disponíveis</div><div class="bar"><i style="width:${n?(u/n*100).toFixed(1):0}%;background:${T[k].c}"></i></div></div><button class="small${conf?' bad':''}" ${u?'':'disabled'} onclick="resetTheme('${k}')">${conf?'Confirmar?':'Liberar'}</button></div>`}).join('');
   const confAll=G.confirmReset==='ALL';
   el.innerHTML=`<p class="muted" style="margin-top:0">Já saíram <b>${totU.toLocaleString('pt-BR')}</b> de ${tot.toLocaleString('pt-BR')} perguntas neste aparelho. Elas não voltam a cair.</p>
-  ${itens||'<p class="muted">Ainda não tem nada aqui. As perguntas aparecem depois que a resposta é mostrada.</p>'}
+  ${itens||vazioHtml('hist',totU?'Nenhuma pergunta para mostrar':'Nenhuma pergunta saiu ainda','As perguntas aparecem aqui depois que a resposta é mostrada.',MODE?null:['Jogar agora',"setTab('jogo');jogarRapido()"])}
   ${vistas.length>HIST_N?`<div class="row" style="justify-content:center;margin-top:10px"><button class="small" onclick="HIST_N+=100;renderHist()">Mostrar mais (${(vistas.length-HIST_N).toLocaleString('pt-BR')})</button></div>`:''}
   ${REPORTS.length?`<details data-k="rep"><summary>⚑ Perguntas que você reportou (${REPORTS.length})</summary><p class="muted">Enviadas para revisão. Quando a correção entrar no jogo, elas saem desta lista.</p><ol class="hlist">${REPORTS.map((r,i)=>`<li>${esc(r.q)} <span class="muted">— ${esc(r.a)} · <b>${esc(r.motivo)}</b></span> <button class="small" aria-label="Tirar da lista" title="Tirar da lista" onclick="removeReport(${i})">✕</button></li>`).join('')}</ol></details>`:''}
   <details data-k="liberar"><summary>Avançado: liberar perguntas</summary>
@@ -2616,7 +2647,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">⭐${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('fimtab',fimTab());document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -2810,7 +2841,7 @@ function turmaPrepara(){ // na hora de começar: o tema só fica se dá para usa
   G.nF=G.selThemes.includes('F')?BAR.lista.length:0;
 }
 function baralhoHtml(){
-  if(BAR.lista===null){if(!BAR.carregando)setTimeout(baralhoCarrega,0);return BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div><button class="small" onclick="BAR.erro='';baralhoCarrega()">Tentar de novo</button>`:'<p class="pvazio">Carregando suas perguntas…</p>'}
+  if(BAR.lista===null){if(!BAR.carregando)setTimeout(baralhoCarrega,0);return BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div><button class="small" onclick="BAR.erro='';baralhoCarrega()">Tentar de novo</button>`:carregandoHtml(3,false)}
   const ed=BAR.ed||{q:'',a:'',e:['','',''],nv:2},dis=BAR.ocupado?'disabled':'';
   let h=`<p class="ctdica">Escreva perguntas que só a sua turma sabe responder (família, amigos, viagens, apelidos). Na sala privada, quem criou a sala liga o tema <b style="color:${T.F.c}">👪 Turma</b> e elas caem no tabuleiro como os outros temas. Não valem pontos no ranking.</p>
   <form class="ctform bform" onsubmit="event.preventDefault();baralhoSalva()">
@@ -2822,7 +2853,7 @@ function baralhoHtml(){
     <div class="row"><button class="primary" type="submit" ${dis}>${BAR.ocupado?'Salvando…':ed.id?'Salvar mudanças':'Adicionar'}</button>${ed.id?`<button type="button" class="small" ${dis} onclick="BAR.ed=null;BAR.msg='';contaRender()">Cancelar</button>`:''}</div>
   </form>${BAR.msg?`<p class="contaok">${esc(BAR.msg)}</p>`:''}${BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div>`:''}
   <h4 class="ctsub">Suas perguntas <span class="muted">(${BAR.lista.length} de ${BAR.max})</span></h4>`;
-  if(!BAR.lista.length)return h+'<p class="pvazio">Nenhuma pergunta ainda.</p>';
+  if(!BAR.lista.length)return h+vazioHtml('perg','Nenhuma pergunta ainda','Escreva perguntas que só a sua turma sabe responder. Elas entram na partida quando você liga "Perguntas da turma" na sala.');
   return h+`<div class="blista">${BAR.lista.slice().reverse().map(x=>`<div class="bitem"><div class="bq">${esc(x.q)}</div><div class="ba">${esc(x.a)}${x.e?` <span class="muted">· ${x.e.map(esc).join(' · ')}</span>`:''}</div><div class="bpe"><span class="badge" style="background:${LVCOLOR[x.nv]||LVCOLOR[2]}">${LEVELS[x.nv]||LEVELS[2]}</span>${x.e?'<span class="muted">múltipla escolha</span>':''}<span class="bacoes"><button type="button" class="small" ${dis} onclick="baralhoEdita('${x.id}')">Editar</button><button type="button" class="small${BAR.apagar===x.id?' confirma':''}" ${dis} onclick="baralhoApaga('${x.id}')">${BAR.apagar===x.id?'Apagar mesmo?':'Apagar'}</button></span></div></div>`).join('')}</div>`;
 }
 function baralhoCampo(k,v){const ed=BAR.ed||(BAR.ed={q:'',a:'',e:['','',''],nv:2});if(k.startsWith('e'))ed.e[+k.slice(1)]=v;else ed[k]=v;BAR.msg=''}
@@ -3047,7 +3078,7 @@ function dsfListaHtml(){
   const h=dsfHist(),a=dsfArq(),dias=dsfDias();
   let t=`<div class="dsftopo"><span>Dias anteriores</span><button type="button" class="small" onclick="dsfHoje()">Voltar para hoje</button></div>
   <p class="muted dsfarqtxt">Jogue os desafios que já passaram. Eles não contam para a sequência de dias seguidos.</p>`;
-  if(!dias.length)return t+'<p class="pvazio">Ainda não tem dias anteriores. Volte amanhã!</p>';
+  if(!dias.length)return t+vazioHtml('cal','Ainda não tem dias anteriores','Volte amanhã: cada desafio que passa fica guardado aqui.');
   return t+`<div class="dsfdias">${dias.map(d=>{
     const x=a[d],ac=x&&Array.isArray(x.resp)?x.resp.filter(r=>r&&r.o===r.c).length:0;
     const st=[d in h?`No dia: <b>${h[d]}/10</b>`:'',x&&x.fim?`Depois: <b>${ac}/10</b>`:x&&x.resp&&x.resp.length?`Parou em ${x.resp.length} de 10`:''].filter(Boolean).join(' · ')||'<span class="muted">Ainda não jogou</span>';
@@ -4353,6 +4384,15 @@ function trilhaHtml(){
   return `<div class="trilha"><div class="trlinha"><span class="trico" aria-hidden="true">${PT_ICO.casa}</span><div class="trfaixa" role="img" aria-label="${esc(lista)}">${marcas}${pecas}</div><span class="trfim" aria-hidden="true">${PT_ICO.bandeira}${FINAL}</span></div>
   <div class="trpe"><span>${esc(cur.name)} ${cur.pos?(cur.pos===FINAL?'está na última casa':`está na casa ${cur.pos} de ${FINAL}`):'está no Início'}</span><button type="button" class="eb trver" id="vertabbtn" onclick="verTab(true)">${PT_ICO.tab}Ver tabuleiro</button></div></div>`;
 }
+// ----- telas vazias e carregando (design/REVISAO-GERAL.md, passo 8; tela Vazios) -----
+// Vazio: desenho de traço, uma frase do que está acontecendo e no máximo um botão. Carregando: linhas no formato do que vai chegar.
+const VZ_ICO={sala:'<path d="M5 21V4h10v17M15 6h4v15M11 12h.01"/>',trofeu:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5v4h-5z"/>',
+  hist:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/>',amigos:'<path d="M5.5 7.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>',
+  perg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.4-.6.8v.3M12 14h.01"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
+function vazioHtml(ico,tit,txt,btn,cls){ // btn: [texto, onclick, neutro?]
+  return `<div class="vazio${cls?' '+cls:''}"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO[ico]||''}</svg></span><b class="vztit">${tit}</b>${txt?`<p class="vztxt">${txt}</p>`:''}${btn?`<button type="button" class="eb vzbtn${btn[2]?' sec':''}" onclick="${btn[1]}">${btn[0]}</button>`:''}</div>`;
+}
+function carregandoHtml(n,av){return `<div class="carrega" role="status" aria-label="Carregando">${Array.from({length:n||4},()=>`<div class="crlin">${av===false?'':'<i class="crav"></i>'}<span><i></i><i></i></span></div>`).join('')}</div>`}
 // ----- fim da partida com pódio (design/REVISAO-GERAL.md, passo 6; tela FimPodio) -----
 // Pódio com 1º, 2º e 3º (do 4º em diante numa lista curta), prêmios em cartões que rolam para o lado, a última pergunta com a
 // bandeirinha de reportar e "Jogar de novo" dourado sempre à vista (preso embaixo da tela). O confete já cai uma vez só, quando
@@ -4526,8 +4566,8 @@ function homeHtml(){
 var HOME_SALAS={t:0,lista:null,timer:null};
 function homeSalasHtml(){
   const l=typeof HOME_SALAS==='object'&&HOME_SALAS?HOME_SALAS.lista:null;
-  if(l===null)return '<p class="hm-vazio">Procurando salas…</p>';
-  if(!l.length)return `<p class="hm-vazio">Nenhuma sala agora. Crie uma e chame a turma!</p>`;
+  if(l===null)return carregandoHtml(2);
+  if(!l.length)return `<div class="vazio mini"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><span class="vzmini"><b class="vztit">Nenhuma sala aberta agora</b><span class="vztxt">Crie uma sala aberta e ela aparece aqui para quem entrar no site.</span></span></div>`;
   const gente=l.reduce((n,x)=>n+(+x.n||0),0);
   return `<p class="hm-aovivo"><i></i>${gente} ${gente===1?'pessoa jogando':'pessoas jogando'} agora</p>`+l.slice(0,3).map(x=>`<button class="hm-sala" onclick="entraSala('${sSala(x.sala)}')"><span class="avatar mini" style="--c:${/^#[0-9a-f]{6}$/i.test(x.cor||'')?x.cor:'#ffd23f'}"></span><span class="hm-stxt"><b>${x.privada?'🔒 ':''}Sala de ${esc(x.dono||'alguém')}</b><small>${esc(infoSala(x))}</small></span><span class="hm-sn">${+x.n||0}/${+x.max||0}</span><span class="hm-sent">Entrar</span></button>`).join('');
 }
@@ -4661,8 +4701,8 @@ function infoSalaJogo(s){
 function renderSalas(){
   const el=document.getElementById('salascorpo');if(!el)return;
   let h='';
-  if(SALAS===null)h='<p class="muted salavazia"><span class="dots">Procurando salas</span></p>';
-  else if(!SALAS.length)h=`<div class="salavazia"><div class="salaicone">🎭</div><b>Nenhuma sala agora.</b><p class="muted">Crie uma sala aberta e espere a turma chegar, ou chame alguém pelo link.</p><button class="primary" onclick="fechaSalas();createRoom(true)">Criar sala aberta</button></div>`;
+  if(SALAS===null)h=carregandoHtml(3);
+  else if(!SALAS.length)h=vazioHtml('sala','Nenhuma sala aberta agora','Crie uma sala aberta e ela aparece aqui para quem entrar no site.');
   else h=SALAS.map(s=>`<div class="salarow"><span class="avatar mini" style="--c:${s.cor}"></span><div class="salainfo"><b>${s.privada?'🔒 ':''}Sala de ${esc(s.dono)}</b><div class="muted">${infoSala(s)}</div></div><div class="salan"><b>${s.n}</b>/${s.max}</div><button class="small primary" onclick="entraSala('${s.sala}')">Entrar</button></div>`).join('');
   if(SALAS_ERRO)h+=`<p class="muted" style="margin-top:10px">Não consegui atualizar a lista agora (${esc(SALAS_ERRO)}).</p>`;
   el.innerHTML=h;
@@ -4888,7 +4928,7 @@ function contaHtml(){
 }
 const NIVEIS=[null,['Fácil','#00d65c'],['Médio','#ffd000'],['Difícil','#ff7a00'],['Impossível','#ff1f4b']];
 function statsHtml(d,outro){
-  if(!d)return `<p class="pvazio">Carregando suas estatísticas…</p>`;
+  if(!d)return carregandoHtml(3,false);
   const s=d.stats,ac=s.a.reduce((x,y)=>x+y,0),er=s.e.reduce((x,y)=>x+y,0);
   const fav=Object.entries(s.tema||{}).sort((a,b)=>b[1].a-a[1].a)[0];
   const cards=[['🏆',s.semana,'pontos na semana'],['📅',s.mes,'pontos no mês'],['⭐',s.p,'pontos no total'],['🎮',s.np,s.np===1?'partida':'partidas'],['🥇',s.v,s.v===1?'vitória':'vitórias'],['🔥',s.maxSeq,'melhor sequência']];
@@ -4903,7 +4943,7 @@ function statsHtml(d,outro){
 }
 const NIV_CONQ=[['Bronze','#cd7f32'],['Prata','#c9d1d9'],['Ouro','#ffd000'],['Platina','#7fe7ff'],['Diamante','#4d8dff'],['Grão-mestre','#ff3fb4']];
 function conquistasHtml(d){
-  if(!d)return `<p class="pvazio">Carregando…</p>`;
+  if(!d)return carregandoHtml();
   const l=d.conquistas||[],total=l.length*6,feitas=l.reduce((x,c)=>x+(c.nivel||0),0);
   const legenda=NIV_CONQ.map(([n,c],i)=>`<span class="cqleg" style="--m:${c}"><i></i>${n}</span>`).join('');
   const ev=(d.eventos||[]).filter(e=>e.ok||e.mes===mesBrasilia()||(e.id===EVENTO_NATAL.id&&eventoNatalAtivo())).map(e=>`<div class="conq evento${e.ok?' ok':''}" title="${esc(e.d)}"><span class="cqe">${e.e}</span><b>${esc(e.n)}</b><em class="cqniv">${e.ok?'Conseguiu!':'Evento'}</em>
@@ -4919,9 +4959,9 @@ function conquistasHtml(d){
       <small class="cqd">${esc(c.d)}</small>${c.ti?`<small class="cqtit">${nv?'Título liberado:':'Libera o título'} <span class="titulo tn${nv||1}${nv?'':' bloq'}">${esc(c.e+' '+c.ti)}</span></small>`:''}</div>`}).join('')}</div>`;
 }
 function historicoHtml(d){
-  if(!d)return `<p class="pvazio">Carregando…</p>`;
+  if(!d)return carregandoHtml();
   const l=d.historico||[];
-  if(!l.length)return `<p class="pvazio">Nenhuma partida online ainda. As partidas que você jogar com a conta aparecem aqui.</p>`;
+  if(!l.length)return vazioHtml('hist','Nenhuma partida online ainda','As partidas que você jogar com a conta aparecem aqui.');
   return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+MODOS[x.modo].e+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
 }
 function contaRender(){
@@ -4960,11 +5000,11 @@ function rankingHtml(){
   const d=RANK.dados;
   let h=`${CONTA.user?`<div class="abas"><button class="small${RANK.escopo!=='amigos'?' on':''}" onclick="RANK.escopo='todos';rankingCarrega()">Todos</button><button class="small${RANK.escopo==='amigos'?' on':''}" onclick="RANK.escopo='amigos';rankingCarrega()">Amigos</button></div>`:''}<div class="abas"><button class="small${RANK.periodo==='semana'?' on':''}" onclick="RANK.periodo='semana';rankingCarrega()">Semana</button><button class="small${RANK.periodo==='mes'?' on':''}" onclick="RANK.periodo='mes';rankingCarrega()">Mês</button></div>`;
   if(RANK.escopo==='amigos'&&!CONTA.user)RANK.escopo='todos';
-  if(d&&d.soAmigos&&!d.amigos)return h+`<p class="pvazio">Você ainda não tem amigos para comparar pontos.</p><button class="primary" style="width:100%" onclick="rankingFecha();amigosAbre()">👥 Adicionar amigos</button>`;
+  if(d&&d.soAmigos&&!d.amigos)return h+vazioHtml('amigos','Nenhum amigo para comparar','Adicione amigos pelo ID de 8 números e vejam quem faz mais pontos.',['Adicionar amigos','rankingFecha();amigosAbre()']);
   if(RANK.erro)return h+`<div class="contaerro">${esc(RANK.erro)}</div>`;
-  if(!d)return h+`<p class="pvazio">Carregando…</p>`;
+  if(!d)return h+carregandoHtml(6);
   h+=`<p class="rkper">${esc(d.texto)}</p>`;
-  if(!d.lista.length)h+=`<p class="pvazio">Ninguém pontuou ainda ${RANK.periodo==='semana'?'nesta semana':'neste mês'}. Jogue uma partida online com a sua conta e seja o primeiro! 🏆</p>`;
+  if(!d.lista.length)h+=vazioHtml('trofeu',`Ninguém pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}`,'Só contam partidas online de quem tem conta. A primeira vitória já te põe no topo.');
   else h+=`<div class="rklista">${d.lista.map(x=>`<div class="rk${x.eu?' eu':''}${x.pos<=3?' top':''}"><span class="rkpos">${x.pos<=3?['🥇','🥈','🥉'][x.pos-1]:x.pos+'º'}</span>${bolinha(x.f,x.c||'#b0b8c4','swatch')}<span class="rknome">${esc(x.n)}${tituloChip(x.t)}${x.eu?' <span class="you">você</span>':''}</span><b>${x.p.toLocaleString('pt-BR')} <small>pts</small></b></div>`).join('')}</div>`;
   if(d.minha&&!d.lista.some(x=>x.eu))h+=`<div class="rk eu"><span class="rkpos">${d.minha.pos}º</span><span class="rknome">Você</span><b>${d.minha.p} <small>pts</small></b></div>`;
   if(!CONTA.user)h+=`<div class="rkcta"><span>Quer aparecer aqui?</span><button class="primary" onclick="contaAbre()">👤 Entrar ou criar conta</button></div>`;
@@ -5024,8 +5064,8 @@ function amigosFecha(){modalFecha('amigosbox')}
 function chamarAbre(){amigosAbre();AMIGOS.modo='chamar';amigosRender()}
 function chamarHtml(){
   const d=AMIGOS.dados,todos=()=>`<button class="small" onclick="AMIGOS.modo=null;amigosRender()">${d&&d.amigos.length?'Ver amigos e adicionar':'Adicionar amigo'}</button>`;
-  if(!d)return amigosMsgs()+(AMIGOS.erro?'':`<p class="pvazio">Carregando…</p>`);
-  if(!d.amigos.length)return amigosMsgs()+`<p class="pvazio">Você ainda não tem amigos na sua conta. Adicione pelo ID de 8 números de cada um e depois chame daqui.</p><div class="row" style="justify-content:center">${todos()}</div>`;
+  if(!d)return amigosMsgs()+(AMIGOS.erro?'':carregandoHtml());
+  if(!d.amigos.length)return amigosMsgs()+vazioHtml('amigos','Nenhum amigo ainda','Adicione pelo ID de 8 números de cada um e depois chame daqui.')+`<div class="row" style="justify-content:center">${todos()}</div>`;
   const ordem=a=>a.sala===ROOM?3:a.on&&!a.sala?0:a.sala?1:2;
   const lista=d.amigos.slice().sort((x,y)=>ordem(x)-ordem(y)||String(x.nome).localeCompare(String(y.nome)));
   return amigosMsgs()+`<p class="amgdica" style="margin:0 0 10px">Quem você chamar recebe um aviso na tela para entrar ${G.publica?'':'(já com a senha) '}e, se ligou os avisos, no celular também.</p>`+lista.map(a=>{
@@ -5046,14 +5086,14 @@ function amigoBotoes(a,dis){
   return `<button class="small" onclick="event.stopPropagation();dueloNovo('${id}')">Desafiar</button>`;
 }
 function amigosHtml(){
-  if(!CONTA.user)return `<div class="cthero"><div class="ctlogo">👥</div><h3>Jogue com seus amigos</h3><p>Com uma conta você ganha um <b>ID de 8 números</b> para adicionar amigos, ver quem está online e chamar a turma para a sua sala.</p></div><button class="primary" style="width:100%" onclick="contaAbre()">👤 Entrar ou criar conta</button>`;
+  if(!CONTA.user)return vazioHtml('amigos','Jogue com seus amigos','Com conta você ganha um ID de 8 números para adicionar amigos e chamar para a sala.',['Entrar ou criar conta','contaAbre()',true]);
   if(!contaEmailOk())return `<div class="contaerro">📩 Confirme seu e-mail para usar os amigos.</div>`;
   if(AMIGOS.ver)return amigoPerfilHtml();
   if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
   const d=AMIGOS.dados,dis=AMIGOS.ocupado?'disabled':'',id=meuIdAmigo();
   let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">📋 Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">🔗 Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">📤 Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
-  if(!d)return h+(AMIGOS.erro?'':`<p class="pvazio">Carregando…</p>`);
+  if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
   h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
   if(d.convites.length)h+=`<h4 class="ctsub">🎮 Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
   if(d.pedidos.length)h+=`<h4 class="ctsub">📨 Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
@@ -5063,7 +5103,7 @@ function amigosHtml(){
   <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>📋</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
   if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você 🙂</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">👥 Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
-  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):`<p class="pvazio">Você ainda não tem amigos aqui. Adicione alguém pelo ID! 🙌</p>`;
+  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
   if(d.enviados.length)h+=`<h4 class="ctsub">⏳ Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
   return h;
 }
@@ -5110,7 +5150,7 @@ async function amigoVer(id){
 function amigoPerfilHtml(){
   const p=AMIGOS.perfil,id=idAm(AMIGOS.ver),dis=AMIGOS.ocupado?'disabled':'';
   let h=`<button class="small" onclick="AMIGOS.ver=null;AMIGOS.erro='';amigosRender()">← Amigos</button>`+amigosMsgs();
-  if(!p)return h+(AMIGOS.erro?'':`<p class="pvazio">Carregando…</p>`);
+  if(!p)return h+(AMIGOS.erro?'':carregandoHtml());
   const foto=fotoUrl(p.foto)||fotoUrl(p.f),cor=p.cor||'#b0b8c4';
   h+=`<div class="ctbanner" style="--c:${cor};margin-top:10px"><span class="avatar ctav${foto?' temfoto':''}" style="--c:${cor}${foto?`;background:${cor} url(${foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome)}</b>${p.t?`<small>${tituloChip(p.t)}</small>`:''}<small>ID ${fmtId(p.id)}${p.desde?' · amigos desde '+new Date(p.desde).toLocaleDateString('pt-BR'):''}</small><small>${amigoStatus(p)}</small></div></div>`;
   const bt=amigoBotoes(p,dis);if(bt)h+=`<div class="row" style="justify-content:center;margin-bottom:10px">${bt}</div>`;
@@ -5199,7 +5239,7 @@ function dueloLinkAbre(){
 }
 function dueloHtml(){
   const msg=DUELO.erro?`<div class="contaerro">${esc(DUELO.erro)}</div>`:'';
-  if(DUELO.tela==='carrega')return msg||'<p class="pvazio">Carregando…</p>';
+  if(DUELO.tela==='carrega')return msg||carregandoHtml();
   if(DUELO.tela==='novo')return dueloNovoHtml(msg);
   if(DUELO.tela==='antes')return dueloAntesHtml(msg);
   if(DUELO.tela==='jogo')return dueloJogoHtml(msg);
@@ -5218,7 +5258,7 @@ function dueloLinha(x){
 function dueloListaHtml(msg){
   const l=DUELO.lista,am=AMIGOS.dados?AMIGOS.dados.amigos:[];
   let h=msg+'<p class="dlintro">Desafie um amigo: vocês respondem as mesmas 10 perguntas, cada um na sua hora. Ganha quem acertar mais; no empate, quem foi mais rápido.</p>';
-  if(!l)return h+(DUELO.erro?'':'<p class="pvazio">Carregando…</p>');
+  if(!l)return h+(DUELO.erro?'':carregandoHtml());
   const fim=x=>['fim','recusou','expirou'].includes(x.estado),ativos=l.filter(x=>!fim(x)),feitos=l.filter(fim);
   if(ativos.length)h+='<h4 class="ctsub">Em andamento</h4>'+ativos.map(dueloLinha).join('');
   h+='<h4 class="ctsub">Desafiar um amigo</h4>'+(am.length?am.map(a=>`<div class="amg">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}</b>${amigoStatus(a)}</div><div class="amgbts"><button class="small" onclick="dueloNovo('${idAm(a.id)}')">Desafiar</button></div></div>`).join(''):'<p class="pvazio">Você ainda não tem amigos aqui. <button type="button" class="small" onclick="dueloFecha();amigosAbre()">Adicionar amigos</button></p>');
@@ -5506,7 +5546,7 @@ function painelHtml(){
   const d=PAINEL.dados,abertos=k=>d?d[k].filter(x=>!x.resolvido).length:0;
   let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px"><button class="small${PAINEL.aba==='bugs'?' on':''}" onclick="PAINEL.aba='bugs';painelRender()">🐞 Bugs${d?' ('+abertos('bugs')+')':''}</button><button class="small${PAINEL.aba==='reportes'?' on':''}" onclick="PAINEL.aba='reportes';painelRender()">⚑ Perguntas${d?' ('+abertos('reportes')+')':''}</button><button class="small${PAINEL.aba==='notas'?' on':''}" onclick="PAINEL.aba='notas';painelRender()">👎 Notas${d&&d.notas?' ('+d.notas.lista.length+')':''}</button></div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
   if(PAINEL.erro)return h+`<div class="contaerro">${esc(PAINEL.erro)}</div>`;
-  if(!d)return h+`<p class="pvazio">Carregando…</p>`;
+  if(!d)return h+carregandoHtml();
   if(PAINEL.aba==='notas')return h+notasPainelHtml(d.notas);
   const lista=d[PAINEL.aba].filter(x=>PAINEL.resolvidos||!x.resolvido);
   if(!lista.length)return h+`<p class="pvazio">${PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
@@ -5600,8 +5640,9 @@ let FORA=false,FOCO_T=null;
 // telas grandes no zoom 100%: o jogo inteiro cresce junto (tabuleiro, painel e letras), sem passar da altura da tela
 let ZOOM=1;
 const ZOOM_OK=(()=>{try{return CSS.supports('zoom','1.2')&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent)}catch(e){return false}})();
-function ajustaEscala(){
-  ZOOM=ZOOM_OK?Math.max(1,Math.min(innerWidth/1500,innerHeight/860,1.8)):1;
+function ajustaEscala(){ // na tela inicial (sem tabuleiro para caber na altura) cresce a partir de 1300 px (passo 8 da revisão geral)
+  const ini=!!document.body&&document.body.classList.contains('inicio');
+  ZOOM=ZOOM_OK?Math.max(1,ini?Math.min(innerWidth/1300,innerHeight/760,1.8):Math.min(innerWidth/1500,innerHeight/860,1.8)):1;
   document.documentElement.style.setProperty('--z',ZOOM.toFixed(3));
 }
 addEventListener('resize',ajustaEscala);ajustaEscala();
