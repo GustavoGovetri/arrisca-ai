@@ -3918,7 +3918,8 @@ function opcoesHtml(pode){
       +opLinha('eq','Como jogar',G.equipes?'Cada time anda junto':'Cada peça é uma pessoa',G.equipes?(G.nEq||2)+' times':'Cada um por si',pode)
       +opLinha('tab','Tabuleiro','Quanto maior, mais longa a partida',(SIZES[G.size]||SIZES.normal).n+' casas',pode)
       +opLinha('tab','Fichas','Quantas cada um tem para apostar',NF(),pode)
-      +opLinha('niv','Dificuldades','Quais perguntas podem cair',s.length===4?'Todas':s.map(l=>LEVELS[l]).join(', '),pode);
+      +opLinha('niv','Dificuldades','Quais perguntas podem cair',s.length===4?'Todas':s.map(l=>LEVELS[l]).join(', '),pode)
+      +opLinha('tvoto','Tempo para aprovar','Para a turma aceitar a resposta digitada',tvotoS()?tvotoS()+' s':'Sem limite',pode);
   }else if(G.pi){const c=piCfg();
     h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L);
   }else h+=opLinha('','Vidas','',3)+opLinha('','Tempo para responder','','15 s')+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
@@ -3932,7 +3933,7 @@ const ESC_CADEADO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11
 function escAbre(k,el){
   if(!amHost()||TV||G.phase!=='setup')return;
   ESC_VOLTA=el?[...document.querySelectorAll('#panel [data-esc]')].indexOf(el):-1;
-  ESC={k,r:{modo:modo(),eq:!!G.equipes,nEq:G.nEq||2,times:{...timesLobby()},size:G.size,fichas:NF(),niv:niveisSel(),temas:[...G.selThemes],priv:!G.publica,senha:senhaDe(ROOM)||'',ocupado:false}};
+  ESC={k,r:{modo:modo(),eq:!!G.equipes,nEq:G.nEq||2,times:{...timesLobby()},size:G.size,fichas:NF(),niv:niveisSel(),temas:[...G.selThemes],priv:!G.publica,senha:senhaDe(ROOM)||'',tvoto:tvotoS(),ocupado:false}};
   if(k==='temas'&&CONTA.user&&BAR.lista===null&&!BAR.carregando)baralhoCarrega();
   escRender();
 }
@@ -4000,6 +4001,11 @@ function escHtml(){
     c=`<div class="esctopo"><button type="button" class="eb escbt" data-f="todos" onclick="ESC.r.temas=[...temasEscolha()];escRender()">Marcar todos</button><button type="button" class="eb escbt" data-f="limpa" onclick="ESC.r.temas=[];escRender()">Limpar</button><span>${n} de ${l.length}</span></div>${l.includes('N')?natalTemaHtml(r.temas.includes('N'),"escTema('N')"):''}
     <div class="tsel">${l.filter(x=>x!=='N'&&x!=='F').map(x=>{const on=r.temas.includes(x);return `<button type="button" class="tchip${on?' on':''}" style="--c:${T[x].c}" aria-pressed="${on}" data-f="t${x}" onclick="escTema('${x}')" title="${esc(T[x].n+': '+T[x].d)}"><span class="tdot"></span><span class="tnome">${ic(x)} ${T[x].n}</span><small>${chipConta(x,r.temas,false)}</small></button>`}).join('')}</div>${escTurma()}${juntaNota(r.temas)}`;
     ok=n>=3;b=ok?`Usar ${n} temas`:'Escolha pelo menos 3';
+  }else if(k==='tvoto'){
+    t='Tempo para aprovar';s='Quanto tempo a turma tem para dizer se a resposta digitada vale.';
+    c=`<div class="esclista" role="radiogroup" aria-label="Tempo para aprovar">${radio(r.tvoto===30,'v30','ESC.r.tvoto=30','esccart',`<span class="escico" aria-hidden="true">30</span><span class="esctx"><b>30 segundos</b><span>Acabou o tempo, vale a maioria de quem votou. Se ninguém votou, a resposta vale.</span></span>`)}
+    ${radio(r.tvoto===0,'v0','ESC.r.tvoto=0','esccart',`<span class="escico" aria-hidden="true">${ICO.ampulheta}</span><span class="esctx"><b>Sem limite</b><span>O jogo espera todo mundo votar.</span></span>`)}</div>`;
+    b='Pronto';
   }else{
     t='Quem pode entrar';s='Privada pede senha; aberta aparece em Salas para todo mundo.';
     c=`<div class="esclista" role="radiogroup" aria-label="Quem pode entrar">${radio(r.priv,'p1','ESC.r.priv=true','esccart',`<span class="escico">${ESC_CADEADO}</span><span class="esctx"><b>Privada, com senha</b><span>Só entra quem tiver o código e a senha. O link de convite já leva a senha.</span></span>`)}
@@ -4020,6 +4026,7 @@ function escAplica(){
   else if(k==='tab'){if(G.size!==r.size){G.size=r.size;G.previewBoard=null}G.fichas=r.fichas}
   else if(k==='niv'){G.level=nivelNorm(r.niv.join(''));if(!temDificeis())G.modo='classico'}
   else if(k==='temas'){if(r.temas.filter(x=>temasEscolha().includes(x)).length<3)return;G.selThemes=[...r.temas]}
+  else if(k==='tvoto')G.tvoto=r.tvoto;
   escFecha();render();
 }
 async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a senha é o servidor
@@ -5677,7 +5684,7 @@ pintaEfx();
 function tryAutoJoin(){if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
-const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','sv','pi','piN','piCp','piT','piLim','so','nF'];
+const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','so','nF'];
 function syncJson(){const o={};SYNC_KEYS.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return JSON.stringify(o)}
 let PUSHING=false,PUSH_AGAIN=false,SENT=null;
 async function netPush(){
@@ -5766,7 +5773,7 @@ function limpaEstado(o){
   g.token=o.token==null?null:sInt(o.token,1,9,null);g.lastTok=o.lastTok==null?null:sInt(o.lastTok,1,9,null);
   g.chosen=o.chosen==null?null:sInt(o.chosen,0,5,null);
   g.themeOptions=sTemas(o.themeOptions);g.themes=o.themes==null?null:sTemas(o.themes);g.selThemes=sTemas(o.selThemes);
-  g.resp=o.resp&&typeof o.resp==='object'&&typeof o.resp.t==='string'?{t:sStr(o.resp.t,120),k:sId(o.resp.k)||'x',tarde:o.resp.tarde?1:0}:null;
+  g.resp=o.resp&&typeof o.resp==='object'&&typeof o.resp.t==='string'?{t:sStr(o.resp.t,120),k:sId(o.resp.k)||'x',tarde:o.resp.tarde?1:0,...(Number.isFinite(o.resp.ate)?{ate:o.resp.ate}:{})}:null;g.tvoto=o.tvoto===0?0:30;
   g.tEnd=Number.isFinite(o.tEnd)?o.tEnd:null;
   g.rasteira=o.rasteira==='pendente'?'pendente':(o.rasteira==null?null:sInt(o.rasteira,0,9,null));
   g.aba=o.aba&&typeof o.aba==='object'?{n:sInt(o.aba.n,0,999,0),ms:sInt(o.aba.ms,0,1e8,0),desde:Number.isFinite(o.aba.desde)?o.aba.desde:null,colou:!!o.aba.colou}:null;
@@ -6162,20 +6169,28 @@ function contagem(){
   el.forEach(x=>{const v=VOTES[x.p.dev];if(v&&v.k===k){v.v?sim++:nao++}else falta.push(x.p)});
   return {sim,nao,n:el.length,falta};
 }
-function decisao(c){
-  if(!c.n)return null;
-  if(c.sim>c.n/2)return true;
-  if(c.nao>c.n/2)return false;
-  if(c.sim+c.nao>=c.n){const ld=respDe(G.players[readerIdx()]),v=ld&&VOTES[ld];if(v&&v.k===respKey())return !!v.v;return c.sim>=c.nao}
+// tempo para a turma aprovar a resposta digitada (opção da sala, decisão dele em 08/12/2026): 30 s ou 0 = sem limite.
+// Acabou o tempo: vale a maioria de quem votou; no empate, o voto de quem lê; ninguém votou, a resposta vale (igual a api/_juiz.js)
+function tvotoS(){return G.tvoto===0?0:30}
+function votoAcabou(){return !!(G.resp&&G.resp.ate&&tvotoS()&&agora()>=G.resp.ate)}
+function decisao(c,acabou){
+  const ld=respDe(G.players[readerIdx()]),v=ld&&VOTES[ld],lv=v&&v.k===respKey()?!!v.v:null;
+  if(c.n){
+    if(c.sim>c.n/2)return true;
+    if(c.nao>c.n/2)return false;
+    if(c.sim+c.nao>=c.n){if(lv!==null)return lv;return c.sim>=c.nao}
+  }
+  if(acabou){if(c.sim!==c.nao)return c.sim>c.nao;return lv!==null?lv:true}
   return null;
 }
 function julgar(){ // quem fecha a votação é o aparelho de quem respondeu (ou quem criou a sala, se ele caiu)
   if(!online()||G.phase!=='question'||!G.resp||!G.players)return;
   const cd=respDe(G.players[G.cur]),curOn=ligado(cd);
   if(!((myIdx()===G.cur&&souResp())||(amHost()&&!curOn)))return;
-  const c=contagem(),d=decisao(c);if(d===null)return;
-  fecharVoto(d,`🗳️ ${d?'A turma aceitou':'A turma não aceitou'} a resposta (${c.sim} a ${c.nao}). `);
+  const c=contagem(),antes=decisao(c),d=antes!==null?antes:decisao(c,votoAcabou());if(d===null)return;
+  fecharVoto(d,antes!==null?`🗳️ ${d?'A turma aceitou':'A turma não aceitou'} a resposta (${c.sim} a ${c.nao}). `:!(c.sim+c.nao)?'⏰ Ninguém votou a tempo: a resposta vale. ':`⏰ Acabou o tempo da votação: ${d?'a resposta vale':'a resposta não vale'} (${c.sim} a ${c.nao}). `);
 }
+setInterval(()=>{if(!online()||G.phase!=='question'||!G.resp||!G.resp.ate)return;const el=document.getElementById('votempo');if(el)el.textContent=Math.max(0,Math.ceil((G.resp.ate-agora())/1000));if(votoAcabou())julgar()},1000);
 function fecharVoto(ok,pre){if(G.phase!=='question'||!G.resp)return;stopTimer();resolve(ok,true,pre)}
 function forcarVoto(ok){return;const me=G.players[myIdx()];fecharVoto(ok,`🎮 ${esc(me?me.name:'Quem criou a sala')} decidiu que a resposta ${ok?'vale':'não vale'}. `)}
 // ----- última casa (online): os outros jogadores votam no tema da pergunta final -----
@@ -6261,7 +6276,7 @@ async function enviarResposta(auto){
   }
   RASCUNHO='';if(inp)inp.blur();
   const k=Date.now().toString(36)+MYDEV.slice(-4);
-  G.resp={t:txt,k,tarde:auto?1:0};
+  G.resp={t:txt,k,tarde:auto?1:0};if(tvotoS())G.resp.ate=Math.round(agora())+tvotoS()*1000;
   render();
   await esperaPush();
   try{await buscaResposta()}catch(e){forcePanel();render();return}
@@ -6279,7 +6294,7 @@ function respHtml(){
   let h=respBox()+abaTxt(false)+`<div class="answer"><div class="muted">Resposta oficial</div>${esc(respostaTxt()??'carregando…')}</div>`+palpitesHtml();
   if(eu>=0&&eu!==G.cur)h+=`<p class="muted">${meu===null?'Vale a resposta de '+nm(p)+'?':'Seu voto (dá para mudar até fechar):'}</p><div class="row votos"><button class="ok${meu===true?' on':''}" onclick="votar(true)">✔ Vale</button><button class="bad${meu===false?' on':''}" onclick="votar(false)">✘ Não vale</button></div>`;
   else if(eu===G.cur)h+=`<p class="wait">🗳️ A turma está decidindo se a sua resposta vale…</p>`;
-  h+=`<p class="muted">Votos: ✔ ${c.sim} · ✘ ${c.nao} de ${c.n}${c.falta.length?' · falta: '+c.falta.map(x=>esc(x.name)).join(', '):''}</p>`;
+  h+=`<p class="muted">Votos: ✔ ${c.sim} · ✘ ${c.nao} de ${c.n}${c.falta.length?' · falta: '+c.falta.map(x=>esc(x.name)).join(', '):''}${G.resp.ate?` · ⏳ <span id="votempo">${Math.max(0,Math.ceil((G.resp.ate-agora())/1000))}</span> s`:''}</p>`;
   if(false)h+=`<div class="row"><span class="muted" style="align-self:center">🎮 Decidir agora:</span><button class="small ok" onclick="forcarVoto(true)">✔ Vale</button><button class="small bad" onclick="forcarVoto(false)">✘ Não vale</button></div>`;
   return h;
 }

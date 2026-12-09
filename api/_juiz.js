@@ -20,6 +20,8 @@ function nf(g) { const f = +g.fichas; return [5, 6, 7].includes(f) ? f : 5 }
 function modo(g) { return g.modo === 'semdo' ? 'arriscado' : MODOS.includes(g.modo) ? g.modo : 'classico' }
 const bonusOn = g => modo(g) !== 'classico';
 const dobroOn = g => modo(g) === 'arriscado';
+// tempo para a turma aprovar a resposta digitada (opção da sala): 30 s ou 0 = sem limite. Sala antiga, sem a opção, fica com 30 s
+const tvoto = g => g.tvoto === 0 ? 0 : 30;
 const final = g => (Array.isArray(g.board) ? g.board.length : 1) - 1;
 const mc = g => !!g && Array.isArray(g.q) && Array.isArray(g.q[1]); // pergunta de múltipla escolha (Variedades, ou da turma com alternativas)
 const temOpts = info => !!info && Array.isArray(info.opts) && info.opts.length > 0; // a pergunta oficial tem alternativas
@@ -63,10 +65,10 @@ function nucleo(g) {
 }
 
 // campos que não mudam no meio da partida
-const FIXOS = ['board', 'themes', 'fichas', 'modo', 'size', 'level', 'equipes'];
+const FIXOS = ['board', 'themes', 'fichas', 'modo', 'size', 'level', 'equipes', 'tvoto'];
 function fixosIguais(a, b) {
   for (const k of FIXOS) {
-    const x = k === 'fichas' ? nf(a) : k === 'modo' ? modo(a) : k === 'equipes' ? eqOn(a) : a[k], y = k === 'fichas' ? nf(b) : k === 'modo' ? modo(b) : k === 'equipes' ? eqOn(b) : b[k];
+    const x = k === 'fichas' ? nf(a) : k === 'modo' ? modo(a) : k === 'equipes' ? eqOn(a) : k === 'tvoto' ? tvoto(a) : a[k], y = k === 'fichas' ? nf(b) : k === 'modo' ? modo(b) : k === 'equipes' ? eqOn(b) : k === 'tvoto' ? tvoto(b) : b[k];
     if (!igual(x, y)) return k;
   }
   return null;
@@ -82,22 +84,28 @@ function igualOficial(txt, a) {
 
 // uma votação nova precisa de chave nova: se já existe voto guardado com essa chave, os votos antigos aprovariam outra coisa
 const chaveUsada = (votos, k) => Object.values(votos || {}).some(v => v && v.k === k);
-// votação da resposta digitada, contada pelo servidor (mesma regra do jogo)
-function decisaoVoto(g, votos, lobby) {
+// votação da resposta digitada, contada pelo servidor (mesma regra do jogo). Acabou o tempo (`acabou`): vale a maioria de quem
+// votou; no empate decide o voto de quem lê e, se ninguém votou, a resposta vale (decisão do Gustavo, 08/12/2026)
+function decisaoVoto(g, votos, lobby, acabou) {
   const k = g.resp && g.resp.k;
   const P = pls(g);
   if (!k || !P) return null;
   votos = votos || {}; lobby = lobby || {};
   const cur = +g.cur || 0, leitor = respDe(P[(cur + 1) % P.length]); // no empate decide quem lê (no modo equipes, quem responde pelo próximo time)
   const el = votantes(P, cur, lobby, votos, '', k); // no modo equipes, o próprio time não vota
-  if (!el.length) return null;
   let s = 0, n = 0;
   el.forEach(d => { const v = votos[d]; if (v && v.k === k) { if (v.v) s++; else n++ } });
-  if (s > el.length / 2) return true;
-  if (n > el.length / 2) return false;
-  if (s + n >= el.length) { const v = leitor && votos[leitor]; if (v && v.k === k) return !!v.v; return s >= n && s > 0 }
+  const vl = leitor && votos[leitor], lv = vl && vl.k === k ? !!vl.v : null;
+  if (el.length) {
+    if (s > el.length / 2) return true;
+    if (n > el.length / 2) return false;
+    if (s + n >= el.length) { if (lv !== null) return lv; return s >= n && s > 0 }
+  }
+  if (acabou) { if (s !== n) return s > n; return lv !== null ? lv : true }
   return null;
 }
+// o tempo da votação da resposta acabou (com folga de 2 s para o relógio do aparelho)
+const votoAcabou = (base, c) => !!(base.resp && tvoto(base) && Number.isFinite(+base.resp.ate) && c.agora >= +base.resp.ate - 2000);
 // pedido de desfazer aprovado pela turma (precisa de pelo menos um voto a favor); não vota quem pediu (nem o time dele)
 function desfazerAprovado(g, votos, lobby) {
   const dz = g.desfazer, P = pls(g);
@@ -277,7 +285,11 @@ async function progresso(c, base, g, quem) {
     if (mud('dobro') && (base.resp || (base.chosen !== null && base.chosen !== undefined))) return nao('Dobro depois de responder');
   }
   if (mud('hint')) { if (base.hint || !deuDica) return nao('Dica inválida') } else if (deuDica) return nao('Dica inválida');
-  if (mud('resp')) { if (base.resp || !g.resp || typeof g.resp.t !== 'string' || !g.resp.k || chaveUsada(c.votos, g.resp.k)) return nao('Resposta inválida'); if (mc(base)) return nao('Resposta inválida') }
+  if (mud('resp')) {
+    if (base.resp || !g.resp || typeof g.resp.t !== 'string' || !g.resp.k || chaveUsada(c.votos, g.resp.k)) return nao('Resposta inválida'); if (mc(base)) return nao('Resposta inválida');
+    // prazo da votação: só com a opção ligada e perto de agora + o tempo da sala (aparelho antigo manda sem prazo e espera todos)
+    if (g.resp.ate !== undefined) { const ms = tvoto(base) * 1000, a = +g.resp.ate; if (!ms || !Number.isFinite(a) || a < c.agora + ms - 5000 || a > c.agora + ms + 5000) return nao('Tempo da votação inválido') }
+  }
   if (mud('chosen')) {
     if (base.chosen !== null && base.chosen !== undefined) return nao('A alternativa já foi escolhida');
     const i = num(g.chosen);
@@ -335,12 +347,12 @@ async function fechamento(c, base, g, quem) {
       const o = Array.isArray(base.q) && Array.isArray(base.q[1]) ? base.q[1] : [];
       if (!Number.isInteger(escolha) || String(o[escolha]) !== String(info.a)) return nao('Essa alternativa não é a certa');
     } else {
-      const dec = decisaoVoto(base, c.votos, c.lobby);
+      const dec = decisaoVoto(base, c.votos, c.lobby, votoAcabou(base, c));
       const exata = !!(base.resp && igualOficial(base.resp.t, info.a));
       if (dec !== true && !exata) return nao('A turma ainda não aceitou a resposta');
     }
   } else {
-    const dec = mc(base) ? null : decisaoVoto(base, c.votos, c.lobby);
+    const dec = mc(base) ? null : decisaoVoto(base, c.votos, c.lobby, votoAcabou(base, c));
     const acabou = Number.isFinite(+base.tEnd) && c.agora > +base.tEnd + 1500;
     if (!(ehCur || dec === false || acabou)) return nao('Só quem está na vez pode desistir');
   }
