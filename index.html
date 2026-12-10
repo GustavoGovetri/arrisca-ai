@@ -335,10 +335,6 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 .tnint::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35)}
 .tnatal.on .tnint{background:#FFC93C}
 .tnatal.on .tnint::after{left:23px}
-.turmabox{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#c026d3 22%,rgba(0,0,0,.25));border:2px solid rgba(255,255,255,.14)}
-.turmabox.on{border-color:#e879f9;box-shadow:0 0 0 2px rgba(232,121,249,.25)}
-.turmabox>div{flex:1;min-width:0}.turmabox b{display:block}.turmabox small{opacity:.88;font-size:12.5px}.turmaico{font-size:22px}
-.turmabox .linkbtn{font-size:12.5px;padding:0;min-height:0}
 .bform textarea{width:100%;resize:vertical;font:inherit;border-radius:14px;padding:10px 12px}
 .bniveis{display:flex;gap:6px;flex-wrap:wrap}
 .blista{display:flex;flex-direction:column;gap:8px}
@@ -380,10 +376,6 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 @keyframes novoPop{0%{transform:scale(.6);opacity:0;background:#ffb02e55}20%{transform:scale(1.06);opacity:1;box-shadow:0 0 0 3px #ffb02e,0 0 24px 6px #ffb02e88}100%{transform:none;background:transparent;box-shadow:none}}
 .ic{width:17px;height:17px;vertical-align:-3px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 button.small .ic{width:15px;height:15px;margin-right:5px}
-.modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.modos .modo{align-items:center;justify-content:center;text-align:center;padding:8px 6px;gap:2px}
-.modos .modo .me{font-size:22px;line-height:1}
-.modos .modo b{font-size:16px}
 .mododesc{margin:8px 2px 0;font-size:14px;line-height:1.4;text-align:center;opacity:.92}
 .modo{text-align:left;padding:10px 12px;background:#242834;border:1px solid #2f3442;opacity:.7;display:flex;flex-direction:column;gap:4px}
 .modo b{font-size:15px}
@@ -459,16 +451,6 @@ body{font-family:'Fredoka',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 .qtext{font-size:23px;font-weight:700;line-height:1.3;text-shadow:0 2px 0 rgba(42,4,16,.6)}
 details summary{font-family:'Lilita One',sans-serif;font-weight:400;font-size:19px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
 details ul{color:#ffe9ee}
-/* preparar a partida: bloco "Avançado" fechado com o resumo das escolhas */
-.avanc{margin-top:16px;border:3px solid var(--k);border-radius:16px;background:rgba(0,0,0,.18)}
-.avanc>summary{list-style:none;display:flex;flex-direction:column;gap:3px;padding:11px 14px 11px 38px;position:relative;border-radius:13px}
-.avanc>summary::-webkit-details-marker{display:none}
-.avanc>summary::before{content:'▸';position:absolute;left:14px;top:9px;font-size:20px;transition:transform .15s}
-.avanc[open]>summary::before{transform:rotate(90deg)}
-.avanc>summary:hover{background:rgba(255,255,255,.05)}
-.avanc>summary small{font-family:'Fredoka',sans-serif;font-weight:500;font-size:13px;color:var(--suave);text-shadow:none;line-height:1.35}
-.avanc[open]>summary small{display:none}
-.avcorpo{padding:2px 14px 14px}
 .avtit{font-family:'Lilita One',sans-serif;font-weight:400;font-size:17px;letter-spacing:.3px;color:var(--amarelo);text-shadow:var(--txt-contorno);margin:16px 0 8px}
 .avtit .muted{font-family:'Fredoka',sans-serif;font-weight:600;text-shadow:none;font-size:13px}
 
@@ -842,7 +824,6 @@ html.parado .silhmapa i{animation:none}
 .avatar.ctfoto{width:48px;height:48px;border-width:3px}
 .chatfoto{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:4px;border:2px solid var(--k)}
 .tfoto{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;vertical-align:-.12em;margin-right:6px;border:2px solid var(--k);box-shadow:0 0 0 2px var(--c)}
-.nivchips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
 .nivchip{padding:6px 10px;border-radius:999px;font-size:13px;background:rgba(0,0,0,.25);border:2px solid transparent;box-shadow:none;display:inline-flex;align-items:center;gap:6px}
 .nivchip.on{background:var(--btn);border-color:var(--amarelo)}
 .nivchip:hover:not(:disabled):not(.on){background:rgba(255,255,255,.12)}
@@ -1442,7 +1423,6 @@ body.inicio #view-jogo>.card:not(#panel){background:rgba(0,0,0,.22)!important;bo
 .eqpill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 10px!important;min-height:30px;border-radius:999px!important;border:2px solid var(--c)!important;background:color-mix(in srgb,var(--c) 22%,transparent)!important;color:#fff;font:700 13px 'Fredoka',sans-serif;box-shadow:none!important;text-shadow:none}
 .eqpill i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 span.eqpill{cursor:default}
-.eqmodo{margin-top:6px}
 .eqtimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0 4px}
 .eqtime{padding:9px 12px;border-radius:14px;background:rgba(0,0,0,.22);border-left:5px solid var(--c)}
 .eqtime b{display:block;color:var(--c);font-size:15px}
@@ -1700,6 +1680,11 @@ body.salaprevia .wrap>.ringwrap{display:none}
 .pvgente{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#F7DCE1}
 .pvavs{display:flex;flex-wrap:wrap;justify-content:center;padding-left:6px}
 .pvavs .piav{width:34px;height:34px;margin-left:-6px;border:3px solid #22040C;font-size:14px}
+/* meio da roda na sala de espera do Tabuleiro: resumo curto e os rostinhos de quem está */
+.center .msala b{display:block;font:700 max(15px,3.4cqw) 'Fredoka',sans-serif;color:#FFF3DE;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.center .msala p{margin:1.2cqw auto 0;max-width:46cqw;font:500 max(12px,2.5cqw)/1.45 'Fredoka',sans-serif;color:#F7DCE1;text-wrap:balance}
+.center .msgente{display:flex;justify-content:center;flex-wrap:wrap;margin-top:2.4cqw;padding-left:max(6px,1.1cqw)}
+.center .msgente .piav{width:max(26px,5cqw);height:max(26px,5cqw);margin-left:max(-6px,-1.1cqw);border:max(2px,.5cqw) solid #22040C;font-size:max(12px,2.2cqw)}
 .pvleg{margin-top:12px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--suave)}
 .pvleg span{display:flex;align-items:center;gap:6px}.pvleg i{width:12px;height:12px;border-radius:3px}
 .pvtxt{margin:8px 0 0;font-size:clamp(14px,1.2vw,16px);line-height:1.45;color:#F7DCE1}
@@ -2615,7 +2600,8 @@ function renderBoard(){
   const curPos=G.players&&G.players[G.cur]?G.players[G.cur].pos:-1;
   SQ.forEach((q,i)=>{q.el.classList.toggle('target',i===tgt);q.el.classList.toggle('here',i===curPos)});
   const jogando=!!(G.players&&G.phase!=='setup');
-  let c=jogando?'':LOGO_HTML+'<div class="sub">jogo de perguntas</div>'; // na partida, o meio da roda é de quem está na vez (o letreiro já está na tela inicial)
+  const espera=!jogando&&!!MODE&&G.phase==='setup'&&!TV; // sala de espera e "Neste aparelho": resumo e quem está (a TV continua com o letreiro e a legenda)
+  let c=jogando?'':espera?meioSalaHtml():LOGO_HTML+'<div class="sub">jogo de perguntas</div>'; // na partida, o meio da roda é de quem está na vez (o letreiro já está na tela inicial)
   if(jogando){
     const p=G.players[G.cur];
     c+=`<div class="turn">${bolinha(online()?fotoDe(p.dev):null,p.color,'pawn')}${G.phase==='won'?'🏆 '+esc(p.name)+' venceu!':(online()&&myIdx()===G.cur?(Array.isArray(p.membros)?'Vez do seu time!':'Sua vez!'):(Array.isArray(p.membros)?'Vez do ':'Vez de ')+esc(p.name))}</div>`;
@@ -2624,7 +2610,7 @@ function renderBoard(){
     c+=`<div class="turninfo">${info}</div>`;
   }else if(!Q){c+='<div class="turninfo dots" style="margin-top:3cqw">Carregando perguntas</div>'}
   const legT=G.phase==='setup'?G.selThemes:activeThemes();
-  if(!jogando)c+='<div class="leg">'+legT.map(k=>`<span><i style="background:${T[k].c}"></i>${ic(k)} ${T[k].n}</span>`).join('')+'</div>';
+  if(!jogando&&!espera)c+='<div class="leg">'+legT.map(k=>`<span><i style="background:${T[k].c}"></i>${ic(k)} ${T[k].n}</span>`).join('')+'</div>';
   if(c!==CENTER_H){CENTER_H=c;document.getElementById('center').innerHTML=c}
   updatePawns();
 }
@@ -2704,19 +2690,15 @@ function renderPanel(){
     const total=Q?G.selThemes.reduce((s,k)=>s+QNj(k,G.selThemes),0):0;
     let h=`<div class="prepgrid"><div class="pcol"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Novo jogo</h2><button class="small" onclick="goHome()">${ICON_CASA}Início</button></div><div class="setup-row"><label style="flex:none">Jogadores:</label><select aria-label="Número de jogadores" onchange="G.count=+this.value;G.pickColor=null;render()">${[2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===G.count?'selected':''}>${n}</option>`).join('')}</select></div>`;
     padPlayers();
-    h+='<div class="plist">';const tL=G.equipes?timesLocal():[];
+    h+=`<div class="gentetit"><h2 style="margin-top:12px">Na ordem de jogar</h2><button type="button" class="linkbtn" onclick="shuffleSetup()">Sortear a ordem</button></div><div class="plist">`;const tL=G.equipes?timesLocal():[];
     for(let i=0;i<G.count;i++){
       h+=`<div class="setup-row" data-idx="${i}"><span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'setup')" onkeydown="gripTecla(event,'setup')">⠿</span><span class="ordem">${i+1}º</span><button class="swatch${G.pickColor===i?' on':''}" style="background:${G.colors[i]}" title="Trocar a cor" onclick="G.pickColor=G.pickColor===${i}?null:${i};render()"></button><input aria-label="Nome do ${i+1}º jogador" value="${esc(G.names[i])}" oninput="G.names[${i}]=this.value" onchange="if(G.equipes)render()" maxlength="16">${G.equipes?pillTime(tL[i],`trocaTimeLocal(${i})`):''}</div>`;
     }
     h+='</div>';
     if(G.pickColor!=null&&G.pickColor<G.count)h+=`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.names[G.pickColor]||'Jogador '+(G.pickColor+1))}</b>:</span>${paletaHtml(G.colors[G.pickColor],`setupColor(${G.pickColor},'#C')`,G.colors.slice(0,G.count))}</div>`;
-    h+=`<p class="muted" style="margin:-2px 0 4px">${G.equipes?'Os times jogam na ordem das cores abaixo.':'Quem está em 1º começa.'} Toque na bolinha para trocar a cor.</p>`+equipesHtml(true,true);
-    h+=`</div><div class="pcol">${modosHtml(true)}${turmaEscolhaHtml()}${avancadoHtml(`
-    <div class="row" style="margin:0 0 10px"><button class="small" onclick="shuffleSetup()">🔀 Sortear a ordem</button><span class="muted" style="align-self:center">${ordemToque()?'ou toque no ⠿ de um e depois no lugar dele':'ou arraste pelo ⠿ na lista'}</span></div>
-    <div class="setup-row"><label style="flex:none">Fichas:</label><select aria-label="Fichas por jogador" onchange="G.fichas=+this.value;render()">${[5,6,7].map(n=>`<option value="${n}" ${n===NF()?'selected':''}>${n}</option>`).join('')}</select></div>
-    <div class="setup-row"><label style="flex:none">Tabuleiro:</label><select aria-label="Tamanho do tabuleiro" onchange="G.size=this.value;render()">${Object.entries(SIZES).map(([k,v])=>`<option value="${k}" ${k===G.size?'selected':''}>${v.l}</option>`).join('')}</select><button class="small" style="flex:none" onclick="G.previewBoard=null;render()" title="Sortear outra distribuição dos temas">🔀</button></div>
-    ${niveisHtml(true)}${temasHtml(true)}`,false)}</div></div>`;
-    h+=`<div class="prepfoot">${G.selThemes.length<3?POUCOS_TEMAS:''}<p class="muted">${Q?(()=>{const u=G.selThemes.reduce((s,k)=>s+usedJ(k,G.selThemes),0);return total.toLocaleString('pt-BR')+' perguntas no baralho'+(u?`, ${(total-u).toLocaleString('pt-BR')} ainda não saíram`:'')+'. '})():'Carregando perguntas… '}${G.equipes?'Quem responde pelo próximo time lê a pergunta e confere a resposta.':'A pessoa seguinte na roda lê a pergunta e confere a resposta.'}</p><button class="primary" ${Q?'':'disabled'} ${G.selThemes.length<3||(G.equipes&&!timesProntos(true))?'disabled':''} onclick="startGame()">Começar</button></div>`;
+    h+=`<p class="muted" style="margin:-2px 0 4px">${G.equipes?'Os times jogam na ordem das cores abaixo.':'Quem está em 1º começa.'} Toque na bolinha para trocar a cor e ${ordemToque()?'no ⠿ de um e depois no lugar dele':'arraste pelo ⠿'} para mudar a ordem.</p>${G.equipes?resumoTimesHtml(true):''}`;
+    h+=`</div><div class="pcol"><h2 style="margin-top:16px">Jogo</h2>${opcoesHtml(true)}</div></div>`; // as mesmas linhas e janelas da sala online (design/SALA-OPCOES.md): o "Avançado" saiu daqui também
+    h+=`<div class="prepfoot">${G.selThemes.length<3?POUCOS_TEMAS_SALA:''}<p class="muted">${Q?(()=>{const u=G.selThemes.reduce((s,k)=>s+usedJ(k,G.selThemes),0);return total.toLocaleString('pt-BR')+' perguntas no baralho'+(u?`, ${(total-u).toLocaleString('pt-BR')} ainda não saíram`:'')+'. '})():'Carregando perguntas… '}${G.equipes?'Quem responde pelo próximo time lê a pergunta e confere a resposta.':'A pessoa seguinte na roda lê a pergunta e confere a resposta.'}</p><button class="primary" ${Q?'':'disabled'} ${G.selThemes.length<3||(G.equipes&&!timesProntos(true))?'disabled':''} onclick="startGame()">Começar</button></div>`;
     el.innerHTML=h;return;
   }
   const p=G.players[G.cur];
@@ -2872,15 +2854,6 @@ async function baralhoCarrega(){
   finally{BAR.carregando=false;render();if(document.getElementById('contabox')&&CONTA_UI.tab==='perg')contaRender()}
 }
 function turmaPode(){return !!CONTA.user&&!!BAR.lista&&BAR.lista.length>0&&!G.sv&&(!online()||(amHost()&&!G.publica))}
-function turmaEscolhaHtml(){
-  if(G.sv||(online()&&!amHost()))return '';
-  if(!CONTA.user)return '';
-  if(BAR.lista===null){if(!BAR.carregando&&!BAR.erro)setTimeout(baralhoCarrega,0);return ''}
-  const n=BAR.lista.length,on=G.selThemes.includes('F')&&turmaPode();
-  if(!n)return `<div class="turmabox"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>Escreva perguntas que só a sua turma sabe e jogue com elas como um tema.</small></div><button type="button" class="small" onclick="contaAbre('perg')">Escrever</button></div>`;
-  if(online()&&G.publica)return `<div class="turmabox"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>Só em sala privada: numa sala aberta a todos, qualquer pessoa veria as perguntas.</small></div></div>`;
-  return `<div class="turmabox${on?' on':''}"><span class="turmaico">👪</span><div><b>Perguntas da turma</b><small>${n} ${n===1?'pergunta sua':'perguntas suas'}. Não valem ranking. <button type="button" class="linkbtn" onclick="contaAbre('perg')">Editar</button></small></div><button type="button" class="small${on?' primary':''}" onclick="toggleTheme('F')" aria-pressed="${on}">${on?'✓ Incluído':'＋ Incluir'}</button></div>`;
-}
 function turmaPrepara(){ // na hora de começar: o tema só fica se dá para usar, e todo mundo fica sabendo quantas perguntas tem
   if(G.selThemes.includes('F')&&!turmaPode())G.selThemes=G.selThemes.filter(k=>k!=='F');
   G.nF=G.selThemes.includes('F')?BAR.lista.length:0;
@@ -3335,35 +3308,9 @@ const ORDEM_MODOS=['classico','bonus','arriscado'];
 function nivelNorm(v){v=String(v==null?'misto':v);if(v==='misto')return 'misto';const d=[...new Set(v.replace(/[^1-4]/g,'').split(''))].sort().join('');return !d||d==='1234'?'misto':d}
 function niveisSel(){const v=nivelNorm(G.level);return v==='misto'?[1,2,3,4]:v.split('').map(Number)}
 const temDificeis=()=>niveisSel().some(l=>l>=3); // Bônus e Arriscado só fazem sentido com difícil ou impossível
-function trocaNivel(l){
-  const at=new Set(niveisSel());if(at.has(l)){if(at.size===1)return;at.delete(l)}else at.add(l);
-  G.level=nivelNorm([...at].join(''));if(!temDificeis())G.modo='classico';render();
-}
-function niveisHtml(contar){
-  const sel=niveisSel();
-  return `<div class="setup-row niveis"><label style="flex:none">Dificuldades:</label><div class="nivchips">${[[1,'Fácil'],[2,'Médio'],[3,'Difícil'],[4,'Impossível']].map(([l,n])=>`<button class="nivchip${sel.includes(l)?' on':''}" onclick="trocaNivel(${l})" aria-pressed="${sel.includes(l)}">${sel.includes(l)?'✓ ':''}${n}${contar&&Q?`<small>${lvCount(l).toLocaleString('pt-BR')}</small>`:''}</button>`).join('')}</div></div>`;
-}
-// ---------- preparar a partida: o básico fica à vista, o resto vai para "Avançado" ----------
-let AV_ABERTO=false; // fica fora do G: é só desta tela, não vai para a sala
-function resumoNiveis(){const s=niveisSel();if(s.length===4)return 'todas as dificuldades';const n=s.map(l=>LEVELS[l].toLowerCase());return n.length===1?'só '+n[0]:n.slice(0,-1).join(', ')+' e '+n[n.length-1]}
 function resumoTemas(){const a=G.selThemes||[],todos=temasEscolha();if(a.length===todos.length&&todos.every(k=>a.includes(k)))return 'todos os temas';if(a.length===CLASSIC.length&&CLASSIC.every(k=>a.includes(k)))return '6 temas clássicos';return a.length+(a.length===1?' tema':' temas')}
-function resumoPartida(sala){return [sala?(G.publica?'🌍 aberta a todos':'🔒 privada'):'',resumoTemas(),...(sala&&G.sv?[]:[(SIZES[G.size]||SIZES.normal).n+' casas',NF()+' fichas',resumoNiveis()])].filter(Boolean).join(' · ')}
-function temasHtml(soma){
-  const lista=temasEscolha();
-  return `<h3 class="avtit">Temas da partida <span class="muted">(${G.selThemes.length} de ${lista.length})</span></h3>${lista.includes('N')?natalTemaHtml():''}<div class="tsel">${lista.filter(k=>k!=='N').map(k=>{const on=G.selThemes.includes(k);return `<button class="tchip${on?' on':''}" style="--c:${T[k].c}" onclick="toggleTheme('${k}')" title="${esc(T[k].n+': '+T[k].d+(chipInfo(k,G.selThemes,soma)?' ('+chipInfo(k,G.selThemes,soma)+')':''))}"><span class="tdot"></span><span class="tnome">${ic(k)} ${T[k].n}</span><small>${chipConta(k,G.selThemes,soma)}</small></button>`}).join('')}</div>
-  <div class="row" style="margin:8px 0 4px"><button class="small" onclick="G.selThemes=[...temasEscolha()];render()">Todos</button><button class="small" onclick="G.selThemes=[...CLASSIC];render()">Clássico (6 temas)</button></div>${juntaNota(G.selThemes)}`;
-}
-function avancadoHtml(corpo,sala){
-  const atual=document.querySelector('#panel .avanc');if(atual)AV_ABERTO=atual.open; // redesenhar não fecha o que a pessoa abriu
-  return `<details class="avanc" ${AV_ABERTO?'open':''} ontoggle="AV_ABERTO=this.open"><summary><span class="avnome">⚙️ Avançado</span><small>${resumoPartida(sala)}</small></summary><div class="avcorpo">${corpo}</div></details>`;
-}
-const POUCOS_TEMAS='<p class="note2" style="background:#3a2a12;color:#ffd79a">Escolha pelo menos 3 temas em ⚙️ Avançado.</p>';
 function modo(){if(!temDificeis())return 'classico';return G.modo==='semdo'?'arriscado':MODOS[G.modo]?G.modo:'classico'} // o Sem dó saiu: sala antiga nele segue como Arriscado
 function regra(r){const m=modo();return r==='bonus'?m!=='classico':r==='dobro'?m==='arriscado':false}
-function modosHtml(pode){
-  const sem=!temDificeis();
-  return `<h2 style="margin-top:16px">Modo de jogo</h2><div class="modos">${ORDEM_MODOS.map(k=>{const m=MODOS[k],on=modo()===k,trava=sem&&k!=='classico';return `<button class="modo${on?' on':''}" ${pode&&!trava?'':'disabled'} onclick="G.modo='${k}';render()" title="${esc(trava?'Precisa de perguntas difíceis ou impossíveis':m.d)}"><span class="me">${m.e}</span><b>${m.n}</b></button>`}).join('')}</div><p class="mododesc">${MODOS[modo()].d}${sem?'<br><small>Bônus e Arriscado só valem com Difícil ou Impossível nas dificuldades.</small>':''}</p>`;
-}
 function podeDobrar(){
   const p=G.players&&G.players[G.cur];
   return regra('dobro')&&p&&p.pos!==FINAL&&G.phase==='question'&&G.token&&G.qd>=3&&!G.revealed&&(G.chosen===null||G.chosen===undefined)&&!G.resp;
@@ -3860,6 +3807,12 @@ function piLimpa(so){
   return o.qid&&qs.length?o:null;
 }
 function piOrdem(a,b){return b.lv-a.lv||(b.ac||0)-(a.ac||0)||(a.tm||0)-(b.tm||0)}
+function meioSalaHtml(){ // meio da roda antes de começar (design/telas/SalaTabuleiro.dc.html): como funciona, curto, e quem já está
+  const eq=!!G.equipes,m=modo();
+  const fim=m==='bonus'?'Difícil e impossível andam casas a mais.':m==='arriscado'?'Nas difíceis dá para arriscar o dobro.':'Quem chegar ao fim primeiro ganha.';
+  const gente=online()?lobbyOrder().map(pvAv):Array.from({length:G.count||0},(_,i)=>piAv({dev:null,name:(G.names[i]||'').trim()||'Jogador '+(i+1),color:G.colors[i]}));
+  return `<div class="msala"><b>${eq?'Cada time na sua vez':'Cada um na sua vez'}</b><p>${eq?'O time escolhe':'Escolhe'} o tema, aposta uma ficha e responde. ${fim}</p>${gente.length?`<div class="msgente">${gente.slice(0,12).join('')}</div>`:''}</div>`;
+}
 function piAv(p){ // bolinha com a inicial (ou a foto)
   const f=fotoUrl(fotoDe(p.dev));if(f)return `<span class="piav" title="${esc(p.name)}" style="background:${p.color} url(${f}) center/cover no-repeat"></span>`;
   return `<span class="piav" title="${esc(p.name)}" style="background:${p.color}">${esc((Array.from((p.name||'').trim())[0]||'?').toUpperCase())}</span>`;
@@ -4025,21 +3978,25 @@ function opcoesHtml(pode){
       +opLinha('tab','Tabuleiro','Quanto maior, mais longa a partida',(SIZES[G.size]||SIZES.normal).n+' casas',pode)
       +opLinha('tab','Fichas','Quantas cada um tem para apostar',NF(),pode)
       +opLinha('niv','Dificuldades','Quais perguntas podem cair',s.length===4?'Todas':s.map(l=>LEVELS[l]).join(', '),pode)
-      +opLinha('tvoto','Tempo para aprovar','Para a turma aceitar a resposta digitada',tvotoS()?tvotoS()+' s':'Sem limite',pode);
+      +(online()?opLinha('tvoto','Tempo para aprovar','Para a turma aceitar a resposta digitada',tvotoS()?tvotoS()+' s':'Sem limite',pode):'');
   }else if(G.pi){const c=piCfg();
     h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L);
   }else h+=opLinha('','Vidas','',3)+opLinha('','Tempo para responder','','15 s')+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
   const l=temasEscolha(),n=G.selThemes.filter(k=>l.includes(k)).length,s=senhaDe(ROOM);
   const tem=pode?(l.includes('N')?(G.selThemes.includes('N')?'Natal ligado, ':'Natal desligado, '):'')+n+' de '+l.length:G.selThemes.map(k=>T[k]?T[k].n:'').filter(Boolean).join(', ');
-  return `<div class="piops">${h}${opLinha('temas','Temas',tem,pode?'Mudar':'',pode)}${opLinha('entrada','Quem pode entrar',G.publica?'Aparece em Salas para qualquer pessoa':s?'Só entra quem tiver o código e a senha':'Ainda sem senha: quem tiver o código entra',G.publica?'Aberta a todos':'Privada',pode)}</div>`;
+  return `<div class="piops">${h}${opLinha('temas','Temas',tem,pode?'Mudar':'',pode)}${online()?opLinha('entrada','Quem pode entrar',G.publica?'Aparece em Salas para qualquer pessoa':s?'Só entra quem tiver o código e a senha':'Ainda sem senha: quem tiver o código entra',G.publica?'Aberta a todos':'Privada',pode):''}</div>`;
 }
 let ESC=null,ESC_VOLTA=-1; // a janela aberta: {k: qual escolha, r: o rascunho}; ESC_VOLTA: a linha que abriu (o foco volta para ela)
 const ESC_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',ESC_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const ESC_CADEADO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',ESC_GLOBO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+function escPode(){return (amHost()||MODE==='local')&&!TV&&G.phase==='setup'&&!ENTRANDO}
+function escIds(){return online()?lobbyOrder():[...Array(G.count||0).keys()]} // quem entra na janela de times: os aparelhos da sala ou os jogadores deste aparelho
+function escAv(d){return online()?pvAv(d):piAv({dev:null,name:escNome(d),color:G.colors[d]})}
+function escNome(d){return online()?nomeLobby(d):(G.names[d]||'').trim()||'Jogador '+(+d+1)}
 function escAbre(k,el){
-  if(!amHost()||TV||G.phase!=='setup')return;
+  if(!escPode())return;
   ESC_VOLTA=el?[...document.querySelectorAll('#panel [data-esc]')].indexOf(el):-1;
-  ESC={k,r:{modo:modo(),eq:!!G.equipes,nEq:G.nEq||2,times:{...timesLobby()},size:G.size,fichas:NF(),niv:niveisSel(),temas:[...G.selThemes],priv:!G.publica,senha:senhaDe(ROOM)||'',tvoto:tvotoS(),ocupado:false}};
+  ESC={k,r:{modo:modo(),eq:!!G.equipes,nEq:G.nEq||2,times:online()?{...timesLobby()}:Object.assign({},timesLocal()),size:G.size,fichas:NF(),niv:niveisSel(),temas:[...G.selThemes],priv:!G.publica,senha:online()&&senhaDe(ROOM)||'',tvoto:tvotoS(),ocupado:false}};
   if(k==='temas'&&CONTA.user&&BAR.lista===null&&!BAR.carregando)baralhoCarrega();
   escRender();
 }
@@ -4050,7 +4007,7 @@ function escFecha(){
 }
 function escRender(){
   let el=document.getElementById('escjan');
-  if(ESC&&(!amHost()||G.phase!=='setup'||MODE!=='online'||ENTRANDO)){escFecha();return}
+  if(ESC&&!escPode()){escFecha();return}
   if(!ESC){if(el)el.remove();return}
   const h=escHtml(),novo=!el;
   if(novo){el=document.createElement('div');el.id='escjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)escFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
@@ -4061,9 +4018,9 @@ function escRender(){
   const alvo=novo?['.escmeio [aria-checked="true"]','.escmeio [aria-pressed="true"]','.escmeio button','.escx'].map(q=>el.querySelector(q)).find(Boolean):f?el.querySelector(`[data-f="${f}"]`):null;
   if(alvo)alvo.focus({preventScroll:true});
 }
-function escTimes(){return divideTimes(lobbyOrder(),ESC.r.times,ESC.r.nEq)}
+function escTimes(){return divideTimes(escIds(),ESC.r.times,ESC.r.nEq)}
 function escTrocaTime(d){const t=escTimes();t[d]=(t[d]+1)%ESC.r.nEq;ESC.r.times=t;escRender()}
-function escSorteiaTimes(){const n=ESC.r.nEq,ids=lobbyOrder();for(let i=ids.length-1;i>0;i--){const j=rndInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}const k=rndInt(n);ESC.r.times={};ids.forEach((x,i)=>ESC.r.times[x]=(i+k)%n);escRender()}
+function escSorteiaTimes(){const n=ESC.r.nEq,ids=escIds();for(let i=ids.length-1;i>0;i--){const j=rndInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}const k=rndInt(n);ESC.r.times={};ids.forEach((x,i)=>ESC.r.times[x]=(i+k)%n);escRender()}
 function escNivel(l){const a=ESC.r.niv;if(a.includes(l)){if(a.length===1)return;ESC.r.niv=a.filter(x=>x!==l)}else ESC.r.niv=[...a,l].sort();escRender()}
 function escTema(k){const a=ESC.r.temas;ESC.r.temas=a.includes(k)?a.filter(x=>x!==k):[...a,k].sort((x,y)=>TODOS_TEMAS.indexOf(x)-TODOS_TEMAS.indexOf(y));escRender()}
 function escSorteiaSenha(){const a='abcdefghjkmnpqrstuvwxyz23456789';ESC.r.senha=Array.from({length:6},()=>a[rndInt(a.length)]).join('');escRender()}
@@ -4073,7 +4030,7 @@ function escTurma(){ // perguntas da turma: no fim da janela de Temas, com inter
   const tit='<b>Perguntas da turma</b>';
   if(CONTA.user&&BAR.lista===null)return `<div class="escturma"><span class="esctx">${tit}<small>Carregando…</small></span></div>`;
   if(!CONTA.user||!BAR.lista.length)return `<div class="escturma"><span class="esctx">${tit}<small>Perguntas que só a sua turma sabe, escritas na sua conta.</small></span><button type="button" class="eb escbt" data-f="escreve" onclick="escFecha();contaAbre('perg')">Escrever perguntas</button></div>`;
-  if(G.publica)return `<div class="escturma"><span class="esctx">${tit}<small>Só em sala privada: numa sala aberta a todos, qualquer pessoa veria as perguntas.</small></span></div>`;
+  if(online()&&G.publica)return `<div class="escturma"><span class="esctx">${tit}<small>Só em sala privada: numa sala aberta a todos, qualquer pessoa veria as perguntas.</small></span></div>`;
   const n=BAR.lista.length,on=ESC.r.temas.includes('F');
   return `<button type="button" class="eb escturma${on?' on':''}" aria-pressed="${on}" data-f="turma" onclick="escTema('F')"><span class="esctx">${tit}<small>${n===1?'A pergunta que você escreveu':'As '+n+' que você escreveu'} na sua conta. Não valem ranking.</small></span><span class="escint" aria-hidden="true"></span></button>`;
 }
@@ -4085,10 +4042,10 @@ function escHtml(){
     c=`<div class="esclista" role="radiogroup" aria-label="Modo">${ORDEM_MODOS.map((m,i)=>{const on=r.modo===m;return radio(on,'m'+i,`ESC.r.modo='${m}'`,'esccart',`<span class="escico" aria-hidden="true">${MODOS[m].e}</span><span class="esctx"><b>${MODOS[m].n}${on?`<i class="escmarca">${ESC_OK}</i>`:''}</b><span>${MODOS[m].d}</span><small${m==='classico'?' class="bom"':''}>${m==='classico'?'Bom para a primeira partida.':'Precisa de perguntas difíceis ou impossíveis ligadas.'}</small></span>`,sem&&m!=='classico')}).join('')}</div>${sem?'<p class="escaviso">Para usar Bônus ou Arriscado, ligue Difícil ou Impossível em Dificuldades.</p>':''}`;
     b='Usar '+MODOS[r.modo].n;
   }else if(k==='eq'){
-    const n=r.nEq,tm=escTimes(),ids=lobbyOrder();t='Como jogar';s='Cada um com a sua peça, ou os times andando juntos.';
+    const n=r.nEq,tm=escTimes(),ids=escIds();t='Como jogar';s='Cada um com a sua peça, ou os times andando juntos.';
     c=`<div class="escseg" role="radiogroup" aria-label="Como jogar">${radio(!r.eq,'e0','ESC.r.eq=false','escsegb','Cada um por si')}${radio(r.eq,'e1','ESC.r.eq=true','escsegb','Em equipes')}</div><p class="escnota">${r.eq?'Cada time anda junto no tabuleiro, com as mesmas fichas, e os membros respondem um de cada vez.':'Cada pessoa é uma peça no tabuleiro e joga na sua vez.'}</p>`;
     if(r.eq)c+=`<div class="escrow"><b>Quantos times</b><div class="escseg curto" role="radiogroup" aria-label="Quantos times">${[2,3,4].map(x=>radio(x===n,'n'+x,'ESC.r.nEq='+x,'escsegb',x)).join('')}</div></div>
-    <div class="esctimes">${EQUIPES.slice(0,n).map((e,i)=>`<div class="esctime" style="--c:${e.c}"><b>${e.n}</b><div>${ids.filter(d=>tm[d]===i).map(d=>{const nm=esc(nomeLobby(d));return `<button type="button" class="eb escmem" data-f="t${d}" aria-label="${nm}, ${e.n}. Toque para trocar de time" onclick="escTrocaTime('${d}')">${pvAv(d)}<span>${nm}</span></button>`}).join('')||'<small>Ninguém ainda</small>'}</div></div>`).join('')}</div>
+    <div class="esctimes">${EQUIPES.slice(0,n).map((e,i)=>`<div class="esctime" style="--c:${e.c}"><b>${e.n}</b><div>${ids.filter(d=>tm[d]===i).map(d=>{const nm=esc(escNome(d));return `<button type="button" class="eb escmem" data-f="t${d}" aria-label="${nm}, ${e.n}. Toque para trocar de time" onclick="escTrocaTime('${d}')">${escAv(d)}<span>${nm}</span></button>`}).join('')||'<small>Ninguém ainda</small>'}</div></div>`).join('')}</div>
     <div class="escrow"><button type="button" class="eb escbt" data-f="sort" onclick="escSorteiaTimes()">Sortear times</button><small>Toque em alguém para trocar de time</small></div>`;
     b=r.eq?`Jogar em ${n} times`:'Cada um por si';
   }else if(k==='tab'){
@@ -4128,7 +4085,7 @@ function escAplica(){
   if(!ESC||ESC.r.ocupado)return;const r=ESC.r,k=ESC.k;
   if(k==='entrada')return escEntrada();
   if(k==='modo')G.modo=r.modo;
-  else if(k==='eq'){G.equipes=r.eq;if(r.eq){G.times=escTimes();G.nEq=r.nEq}}
+  else if(k==='eq'){G.equipes=r.eq;if(r.eq){const t=escTimes();if(online())G.times=t;else G.timesL=escIds().map(i=>t[i]);G.nEq=r.nEq}}
   else if(k==='tab'){if(G.size!==r.size){G.size=r.size;G.previewBoard=null}G.fichas=r.fichas}
   else if(k==='niv'){G.level=nivelNorm(r.niv.join(''));if(!temDificeis())G.modo='classico'}
   else if(k==='temas'){if(r.temas.filter(x=>temasEscolha().includes(x)).length<3)return;G.selThemes=[...r.temas]}
@@ -4287,16 +4244,8 @@ function timesLobby(){return divideTimes(lobbyOrder(),G.times)}
 function timesLocal(){const ids=[...Array(G.count).keys()],o={};(G.timesL||[]).forEach((x,i)=>{if(i<G.count)o[i]=x});const t=divideTimes(ids,o);return ids.map(i=>t[i])}
 function trocaTime(d){if(!amHost())return;const n=G.nEq||2;G.times=timesLobby();G.times[d]=(G.times[d]+1)%n;render()}
 function trocaTimeLocal(i){const n=G.nEq||2;G.timesL=timesLocal();G.timesL[i]=(G.timesL[i]+1)%n;render()}
-function sorteiaTimes(local){const n=G.nEq||2,ids=local?[...Array(G.count).keys()]:lobbyOrder();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
-  const k=Math.floor(Math.random()*n);if(local){G.timesL=[];ids.forEach((x,i)=>G.timesL[x]=(i+k)%n)}else{G.times={};ids.forEach((x,i)=>G.times[x]=(i+k)%n)}render();toast('🔀 Times sorteados')}
 function timesProntos(local){const t=local?timesLocal():Object.values(timesLobby());return new Set(t).size>=2}
 function pillTime(n,acao){const e=EQUIPES[n]||EQUIPES[0],txt=e.n.replace('Time ','');return acao?`<button class="eqpill" style="--c:${e.c}" title="Trocar de time" aria-label="${e.n}: toque para trocar de time" onclick="${acao}"><i></i>${txt}</button>`:`<span class="eqpill" style="--c:${e.c}"><i></i>${txt}</span>`}
-function equipesHtml(local,pode){
-  const on=!!G.equipes,n=G.nEq||2;
-  if(!pode)return on?`<p class="muted" style="margin-top:10px">Jogando <b>em equipes</b>: cada time anda junto e os membros respondem um de cada vez.</p>${resumoTimesHtml(local)}`:'';
-  return `<div class="eqmodo"><h3 class="avtit">Como jogar</h3><div class="visib" role="group" aria-label="Como jogar"><button class="${on?'':'on'}" aria-pressed="${!on}" onclick="G.equipes=false;render()">Cada um por si</button><button class="${on?'on':''}" aria-pressed="${on}" onclick="G.equipes=true;render()">Em equipes</button></div>`+
-    (on?`<div class="setup-row" style="margin-top:10px"><label style="flex:none">Times:</label><select aria-label="Quantos times" onchange="G.nEq=+this.value;render()">${[2,3,4].map(k=>`<option value="${k}" ${k===n?'selected':''}>${k}</option>`).join('')}</select><button class="small" style="flex:none" onclick="sorteiaTimes(${!!local})">🔀 Sortear times</button></div><p class="muted">Cada time anda junto no tabuleiro, com as mesmas fichas, e os membros respondem um de cada vez. Toque no time de alguém para trocar.</p>${resumoTimesHtml(local)}`:'')+'</div>';
-}
 function resumoTimesHtml(local){
   const n=G.nEq||2,grupos=Array.from({length:n},()=>[]);
   if(local){const t=timesLocal();for(let i=0;i<G.count;i++)grupos[t[i]].push((G.names[i]||'').trim()||'Jogador '+(i+1))}
