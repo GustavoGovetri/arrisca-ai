@@ -1263,13 +1263,58 @@ body.inicio .wrap{max-width:1180px}
 .hm .joinrow{margin-top:0}
 
 .hm-lado{display:flex;flex-direction:column;gap:14px;min-width:0}
-.hm-desafio{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:20px!important;border:0!important;background:linear-gradient(135deg,#1c6e45,#124a30)!important;box-shadow:0 10px 26px rgba(0,0,0,.25)!important;color:#fff3de!important;text-align:left;cursor:pointer}
-.hm-dico{width:48px;height:48px;flex:none;border-radius:14px;background:#2fd07f;color:#0b2a1c;display:flex;align-items:center;justify-content:center}
-.hm-dico svg.traco{width:26px;height:26px}
-.hm-dtxt{flex:1;display:flex;flex-direction:column;gap:3px}
-.hm-dtxt b{font-size:17px;font-weight:700}
-.hm-dtxt small{font-size:13.5px;color:#bfeed4}
-.hm-desafio:hover{filter:brightness(1.08)}
+/* Desafio do dia em destaque (design/DESAFIO-DESTAQUE.md): cartão verde com três estados; no celular vem logo depois de Criar sala */
+.dsfc{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:24px;color:#FFF3DE;font-family:'Fredoka',sans-serif;background:linear-gradient(160deg,#21804F 0%,#155537 45%,#0C2A1F 100%);box-shadow:inset 0 0 0 1.5px rgba(47,208,127,.5),0 14px 40px rgba(47,208,127,.16)}
+.dsfc-cab{display:flex;align-items:center;gap:12px}
+.dsfc-ico{width:44px;height:44px;flex:none;border-radius:13px;background:#2FD07F;color:#0B2A1C;display:flex;align-items:center;justify-content:center}
+.dsfc-ico svg.traco{width:23px;height:23px}
+.dsfc-tit{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.dsfc-tit b{font-size:20px;font-weight:700}
+.dsfc-tit small{font-size:13.5px;color:#A8E6C6}
+.dsfc-sem,.dsfc-pilula,.dsfc-pe{display:none}
+.dsfc-pilula{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(47,208,127,.2);color:#7FF0B4;white-space:nowrap}
+.dsfc-placar{font-family:'Lilita One',sans-serif;line-height:1;white-space:nowrap}
+.dsfc-placar b{font-weight:400;font-size:34px;color:#FFF3DE}.dsfc-placar small{font-size:20px;color:#A8E6C6}
+.dsfc-quad{display:flex;gap:6px}
+.dsfc-quad span{flex:1;max-width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(168,230,198,.25)}
+.dsfc-quad span.ok{background:#2FD07F;box-shadow:none;color:#0B2A1C}
+.dsfc-quad span.err{background:transparent;box-shadow:inset 0 0 0 2px #F08AA0;color:#F08AA0}
+.dsfc-quad .ok svg.traco{width:16px;height:16px}.dsfc-quad .err svg.traco{width:13px;height:13px}
+.dsfc-seq{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;line-height:1.3}
+.dsfc-seq svg.traco{width:20px;height:20px;color:#FFB547}
+.dsfc-seq .cl,.dsfc-pe,.dsfc-prox{color:#A8E6C6}
+button.eb.dsfc-jogar{--eb:#2FD07F;--ec:#0B2A1C;--es:0 5px 0 #17824F;width:100%;height:54px;padding:0 16px;border-radius:17px;font:700 18px 'Fredoka',sans-serif}
+button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(3px);--es:0 2px 0 #17824F}
+.dsfc-acoes{display:flex;gap:10px}
+button.eb.dsfc-sec{--eb:rgba(255,255,255,.07);--ed:1.5px solid rgba(168,230,198,.35);flex:1;min-width:0;height:48px;padding:0 10px;border-radius:15px;font:600 15px 'Fredoka',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px}
+button.eb.dsfc-sec svg.traco{width:18px;height:18px}
+.dsfc-prox{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:13.5px}
+.dsfc-prox svg.traco{width:16px;height:16px}
+.dsfc-pe{margin:-4px 0 0;font-size:13.5px;text-align:center;text-wrap:balance}
+html[data-estilo="natal"] .dsfc{box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.7),0 14px 40px rgba(0,0,0,.3)} /* no fundo verde do Natal, anel dourado fino para o cartão não sumir */
+.hm-lado .hm-tv{margin-top:0}
+/* ponto verde na aba Desafio (celular) e no botão Desafio da barra (PC) enquanto falta jogar hoje */
+.dsfponto{display:none;position:absolute;top:-3px;right:-5px;width:11px;height:11px;border-radius:50%;background:#2FD07F;box-shadow:0 0 0 2.5px #1A0309;animation:dsfPulsa 1.8s ease-in-out infinite}
+html.dsfpend .dsfponto{display:block}
+@keyframes dsfPulsa{50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.dsfponto{animation:none}}
+html.parado .dsfponto{animation:none}
+.toolbar .dsfbar{display:none}
+@media(min-width:900px){
+  .dsfc{padding:24px;gap:16px}
+  .dsfc-ico{width:52px;height:52px;border-radius:16px}.dsfc-ico svg.traco{width:27px;height:27px}
+  .dsfc-tit b{font-size:24px}
+  .dsfc-sem{display:inline}.dsfc-pilula{display:inline-block}.dsfc-pe{display:block}
+  .dsfc-quad{gap:9px}.dsfc-quad span{max-width:40px;height:40px;border-radius:11px}
+  .dsfc-quad .ok svg.traco{width:20px;height:20px}.dsfc-quad .err svg.traco{width:16px;height:16px}
+  button.eb.dsfc-jogar{height:60px}
+}
+@media(min-width:981px){
+  body.inicio .toolbar .dsfbar{display:flex;position:relative;background:rgba(47,208,127,.16)!important;box-shadow:inset 0 0 0 1.5px rgba(47,208,127,.55)!important;color:#7FF0B4}
+  body.inicio .toolbar .dsfbar:hover{background:rgba(47,208,127,.26)!important}
+  body.inicio .toolbar .dsfbar .tbn{font-weight:700}
+  .dsfbar .dsfponto{top:-4px;right:-4px;width:12px;height:12px;box-shadow:0 0 0 3px #22040C}
+}
 .hm .homecards{margin:0}
 
 .hm-salas{padding:16px;border-radius:20px;background:rgba(0,0,0,.28)}
@@ -2024,7 +2069,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
   <div id="pirpalco" class="pirpalco"></div>
   <div id="previa"></div>
   <div>
-    <div class="toolbar" role="toolbar" aria-label="Menu"><button id="efxbtn" class="tab snd" title="Visual: estilo do site e efeitos" aria-label="Visual do site" onclick="visualAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="histbtn" class="tab snd" title="Histórico: as perguntas que já saíram" aria-label="Histórico de perguntas" onclick="setTab(TAB==='hist'?'jogo':'hist')"></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="snd" class="tab snd" title="Sons e avisos" aria-label="Sons e avisos" onclick="somAbre()"></button></div>
+    <div class="toolbar" role="toolbar" aria-label="Menu"><button id="dsfbtn" class="tab snd dsfbar" title="Desafio do dia" aria-label="Desafio do dia" onclick="desafioAbre()"></button><button id="efxbtn" class="tab snd" title="Visual: estilo do site e efeitos" aria-label="Visual do site" onclick="visualAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="histbtn" class="tab snd" title="Histórico: as perguntas que já saíram" aria-label="Histórico de perguntas" onclick="setTab(TAB==='hist'?'jogo':'hist')"></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="snd" class="tab snd" title="Sons e avisos" aria-label="Sons e avisos" onclick="somAbre()"></button></div>
     <div id="view-jogo">
     <div class="card" id="panel"></div>
     <div class="card" id="scores" style="display:none"></div>
@@ -2983,12 +3028,42 @@ function dsfSeq(){ // dias seguidos (contando hoje, ou até ontem se hoje ainda 
   let rec=0,run=0,ant=null;Object.keys(h).sort().forEach(k=>{run=ant&&diaAntes(k)===ant?run+1:1;rec=Math.max(rec,run);ant=k});
   return {seq,rec:Math.max(rec,seq)};
 }
-function dsfResumo(){ // linha embaixo do botão na tela inicial
-  const st=dsfLe(),hoje=diaBrasilia();
-  if(st&&st.dia===hoje&&st.fim)return `Feito hoje: ${dsfAcertos(st)}/${st.itens.length} · volte amanhã`;
-  if(st&&st.dia===hoje&&st.resp.length)return `Continue de onde parou: ${st.resp.length} de ${st.itens.length}`;
-  const {seq}=dsfSeq();return seq?`10 perguntas · 🔥 ${seq} ${seq===1?'dia':'dias seguidos'}`:'10 perguntas novas todo dia';
+// cartão da tela inicial (design/DESAFIO-DESTAQUE.md): falta jogar, começou, já jogou; ponto verde na aba e na barra enquanto falta
+const DSF_ICO={
+  cal:TRACO('<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',' stroke-width="2.3"'),
+  fogo:TRACO('<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.6 2 3 0-3-.5-5.5.5-8z"/>',' stroke-width="2.2"'),
+  relogio:TRACO('<path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2h5"/>',' stroke-width="2.2"'),
+  certa:TRACO('<path d="M5 12l5 5 9-10"/>',' stroke-width="3.2"'),
+  errada:TRACO('<path d="M6 6l12 12M18 6L6 18"/>',' stroke-width="3"'),
+  partilha:TRACO('<path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',' stroke-width="2.2"')};
+let DSF_DIA_VISTO='';
+function dsfDeHoje(){const st=dsfLe();return st&&st.dia===diaBrasilia()?st:null}
+function dsfFeito(st){return !!st&&(st.fim||st.resp.length>=st.itens.length)}
+function dsfMarcaPonto(){DSF_DIA_VISTO=diaBrasilia();document.documentElement.classList.toggle('dsfpend',!dsfFeito(dsfDeHoje()))}
+function dsfCartaoHtml(){
+  dsfMarcaPonto();
+  const hoje=DSF_DIA_VISTO,st=dsfDeHoje(),feito=dsfFeito(st),{seq,rec}=dsfSeq();
+  const tot=st?st.itens.length:10,resp=st?st.resp:[],ac=st?dsfAcertos(st):0,dt=new Date(hoje+'T12:00:00Z');
+  const data=dt.toLocaleDateString('pt-BR',{timeZone:'UTC',day:'numeric',month:'long'}),sem=dt.toLocaleDateString('pt-BR',{timeZone:'UTC',weekday:'long'}).split('-')[0];
+  const quad=Array.from({length:tot},(_,i)=>{const r=resp[i];return r?(r.o===r.c?`<span class="ok">${DSF_ICO.certa}</span>`:`<span class="err">${DSF_ICO.errada}</span>`):'<span></span>'}).join('');
+  const qtxt=resp.length?`${resp.length} de ${tot} respondidas, ${ac} ${ac===1?'certa':'certas'}`:'Nenhuma respondida ainda';
+  let linha='';
+  if(feito)linha=`<b>${seq>1?`${seq} dias seguidos`:'A sequência começou hoje'}</b>${rec>seq?` <span class="cl">· seu recorde é ${rec}</span>`:seq>1?' <span class="cl">· é o seu recorde</span>':''}`;
+  else if(seq)linha=`<b>${seq>1?`${seq} dias seguidos.`:'Você jogou ontem.'}</b> <span class="cl">${resp.length?'Termine':'Jogue'} hoje para não zerar.</span>`;
+  else if(!resp.length)linha='<span class="cl">10 perguntas novas todo dia, as mesmas para todo mundo.</span>';
+  const fim=feito
+    ?`<div class="dsfc-acoes"><button type="button" class="eb dsfc-sec" onclick="dsfCartaoCompartilha()">${DSF_ICO.partilha}Compartilhar</button><button type="button" class="eb dsfc-sec" onclick="desafioAbre()">Ver respostas</button></div>
+      <p class="dsfc-prox">${DSF_ICO.relogio}<span>Próximo desafio em <span id="dsfcfalta">${faltaTxt()}</span></span></p>`
+    :`<button type="button" class="eb dsfc-jogar" onclick="desafioAbre()">${resp.length?`Continuar (${Math.min(resp.length+1,tot)} de ${tot})`:'Jogar o desafio'}</button>${!resp.length&&seq?'<p class="dsfc-pe">As mesmas 10 perguntas para todo mundo. Um desafio novo à meia-noite.</p>':''}`;
+  return `<section id="dsfcartao" class="dsfc${feito?' feito':''}" aria-label="Desafio do dia">
+    <div class="dsfc-cab"><span class="dsfc-ico">${DSF_ICO.cal}</span><div class="dsfc-tit"><b>Desafio do dia</b><small>nº ${dsfNum(hoje)} · <span class="dsfc-sem">${sem}, </span>${data}</small></div>${feito?`<span class="dsfc-placar"><b>${ac}</b><small>/${tot}</small></span>`:resp.length?'':'<span class="dsfc-pilula">Ainda não jogou</span>'}</div>
+    <div class="dsfc-quad" role="img" aria-label="${qtxt}">${quad}</div>
+    ${linha?`<p class="dsfc-seq">${seq?DSF_ICO.fogo:''}<span>${linha}</span></p>`:''}
+    ${fim}
+  </section>`;
 }
+function dsfCartaoAtualiza(){const c=document.getElementById('dsfcartao');if(c)c.outerHTML=dsfCartaoHtml();else dsfMarcaPonto()}
+function dsfCartaoCompartilha(){const st=dsfDeHoje();if(!st)return;DSF.st=st;dsfCompartilha()}
 // com conta, o desafio vale em qualquer aparelho: junta o que está na conta com o que está aqui
 function dsfEnvia(){
   if(!CONTA.user)return;const st=dsfLe(),d={acao:'desafio',hist:dsfHist()};
@@ -3012,7 +3087,7 @@ async function dsfConta(){
   // o que este aparelho tem a mais vai para a conta
   const h3=dsfHist(),st2=dsfLe(),jh=j.hist||{};
   if(Object.keys(h3).some(k=>!(k in jh))||(st2&&st2.dia===hoje&&(st2.resp.length>par.length||(st2.fim&&!(srv&&srv.fim)))))dsfEnvia();
-  const e=document.getElementById('dsfsub');if(e)e.textContent=dsfResumo();
+  dsfCartaoAtualiza();
 }
 async function desafioAbre(){
   modalAbre('desafiobox');DSF.erro='';DSF.tela=null;
@@ -3020,7 +3095,7 @@ async function desafioAbre(){
   const st=dsfLe();
   if(st&&st.dia===diaBrasilia()){DSF.st=st;dsfPosiciona();desafioRender()}else{DSF.st=null;dsfCarrega()}
 }
-function desafioFecha(){falaPara();modalFecha('desafiobox');const s=document.getElementById('dsfsub');if(s)s.textContent=dsfResumo()}
+function desafioFecha(){falaPara();modalFecha('desafiobox');dsfCartaoAtualiza()}
 function dsfPosiciona(){const st=DSF.st;DSF.ver=Math.min(st.resp.length,st.itens.length-1);if(st.resp.length>=st.itens.length&&!st.fim)dsfTermina(true)}
 async function dsfCarrega(){
   DSF.carregando=true;DSF.erro='';desafioRender();
@@ -3059,7 +3134,7 @@ function dsfTermina(quieto){
 }
 function dsfFala(){const st=DSF.st;if(!st||st.fim)return;const x=st.itens[DSF.ver];if(x)falaTexto(x.q+'. As alternativas são: '+x.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. ')+'.')}
 function faltaTxt(){const br=Date.now()-3*3600e3,ms=Math.ceil(br/864e5)*864e5-br,h=Math.floor(ms/36e5),m=Math.max(1,Math.ceil(ms%36e5/6e4));return h?`${h}h ${m}min`:`${m} min`}
-setInterval(()=>{const e=document.getElementById('dsfconta');if(e)e.textContent=faltaTxt()},30000);
+setInterval(()=>{const e=document.getElementById('dsfconta');if(e)e.textContent=faltaTxt();const f=document.getElementById('dsfcfalta');if(f)f.textContent=faltaTxt();if(DSF_DIA_VISTO&&DSF_DIA_VISTO!==diaBrasilia())dsfCartaoAtualiza()},30000); // virou o dia: o cartão volta para "falta jogar"
 function dsfTexto(){
   const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
   if(st.arq)return `Desafio do dia #${st.n} do Palpitão (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
@@ -4441,8 +4516,9 @@ function abasMonta(){
   if(document.getElementById('abas'))return;
   const b=(k,t,faz,extra)=>`<button type="button" class="nvaba${k==='inicio'?' on':''}"${k==='inicio'?' aria-current="page"':''} onclick="${faz}"><span class="abaico">${ABA_ICO[k]}${extra||''}</span>${t}</button>`;
   const n=document.createElement('nav');n.id='abas';n.className='nvabas';n.setAttribute('aria-label','Navegação');
-  n.innerHTML=b('inicio','Início','abaInicio()')+b('desafio','Desafio','desafioAbre()')+b('ranking','Ranking','rankingAbre()')+b('amigos','Amigos','amigosAbre()','<span class="chatn" id="abaamn"></span>')+b('mais','Mais','maisAbre()');
+  n.innerHTML=b('inicio','Início','abaInicio()')+b('desafio','Desafio','desafioAbre()','<span class="dsfponto"></span>')+b('ranking','Ranking','rankingAbre()')+b('amigos','Amigos','amigosAbre()','<span class="chatn" id="abaamn"></span>')+b('mais','Mais','maisAbre()');
   document.body.appendChild(n);
+  const db=document.getElementById('dsfbtn');if(db)db.innerHTML=ABA_ICO.desafio+'<span class="tbn">Desafio</span><span class="dsfponto"></span>';
   const c=document.createElement('button');c.type='button';c.id='contatopo';c.className='contatopo';c.onclick=()=>contaAbre();document.body.appendChild(c);
 }
 abasMonta();
@@ -4534,8 +4610,12 @@ function comoSolta(e){if(COMO_TOQUE==null)return;const dx=e.clientX-COMO_TOQUE;C
 function avatarHtml(cor,cls){return `<span class="avatar ${cls||''}" style="--c:${cor||'#ffd23f'}"></span>`}
 let HOME_COR=false;
 function homeCor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}HOME_COR=false;contaSalvaDepois();render()}
+// o cartão do Desafio muda de lugar: no celular logo depois de Criar sala (e a TV desce), no PC no topo da coluna da direita
+const HM_PC=matchMedia('(min-width:900px)');
+(f=>HM_PC.addEventListener?HM_PC.addEventListener('change',f):HM_PC.addListener(f))(()=>{if(!MODE||ENTRANDO)render()});
 function homeHtml(){
-  const ok=!!NET,cor=myColor()||'#ffd23f';
+  const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
+  const tv=`<button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>`;
   setTimeout(homeSalasCarrega,0);
   return `<div class="hm">
   <section class="hm-palco" aria-label="Jogar">
@@ -4550,14 +4630,15 @@ function homeHtml(){
     <div class="hm-sec">
       <button class="hm-btn ouro${CRIAR.aberto?' on':''}" ${ok?'':'disabled'} onclick="criarAbre()" aria-expanded="${CRIAR.aberto}">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>${CRIAR.aberto&&ok?criarHtml():''}
+    </div>${CRIAR.aberto&&ok?criarHtml():''}${pc?'':dsf}
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
-    <button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>
+    ${pc?tv:''}
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
   </section>
   <aside class="hm-lado">
-    <button class="hm-desafio" onclick="desafioAbre()"><span class="hm-dico">${ICO.desafio}</span><span class="hm-dtxt"><b>Desafio do dia</b><small id="dsfsub">${dsfResumo()}</small></span>${ICO.seta}</button>
+    ${pc?dsf:''}
     <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
+    ${pc?'':tv}
     <details class="hm-como"><summary>Como jogar</summary>${comoHtml()}</details>
   </aside>
   </div>`;
