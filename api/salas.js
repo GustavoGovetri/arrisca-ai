@@ -511,8 +511,14 @@ async function handle(acao, body) {
   if (acao === 'anunciar') {
     const code = String(body.sala || '').toUpperCase();
     if (!CODIGO.test(code)) throw Object.assign(new Error('Sala inválida'), { status: 400 });
+    // só um aparelho que entrou na sala pede para anunciar (antes qualquer um pedia, e cada pedido lê a sala inteira no banco).
+    // No simulador local o aparelho manda o retrato da sala em "dev" (objeto) e o servidor confia.
+    if (!DEV || typeof body.dev === 'string') {
+      const q = quem(body);
+      if ((await ST.ler('srv/chaves/' + code + '/' + q.dev)) !== q.h) throw erro(403, 'Só quem está na sala pode anunciar.');
+    }
     let r;
-    if (DEV) { const i = body.dev || {}; r = resumo(i.meta, i.g, i.jog, !!(await ST.ler('srv/senhas/' + code))) }
+    if (DEV) { const i = body.dev && typeof body.dev === 'object' ? body.dev : {}; r = resumo(i.meta, i.g, i.jog, !!(await ST.ler('srv/senhas/' + code))) }
     else r = await leSala(code);
     if (DEV) { if (r) MEM[code] = r; else delete MEM[code] }
     else if (r) await dbReq('PUT', 'publicas/' + code, r);

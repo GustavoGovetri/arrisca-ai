@@ -4675,7 +4675,7 @@ addEventListener('beforeunload',e=>{if(online()&&ROOM&&!TV&&G.phase&&G.phase!=='
 function leaveRoom(){
   if(UNWATCH){UNWATCH();UNWATCH=null}
   const saiu=ROOM,anunciada=ANUNCIO.foi;
-  if(NET&&ROOM&&G.phase==='setup')NET.removePlayer(ROOM,MYDEV).then(()=>{if(anunciada)apiSalas('anunciar',{sala:saiu,dev:URLP.get('net')==='local'?{}:undefined}).catch(()=>{})}).catch(()=>{});
+  if(NET&&ROOM&&G.phase==='setup')NET.removePlayer(ROOM,MYDEV).then(()=>{if(anunciada)apiSalas('anunciar',{sala:saiu,dev:URLP.get('net')==='local'?{}:MYDEV,chave:MYKEY}).catch(()=>{})}).catch(()=>{});
   ANUNCIO.foi=false;
   stopTimer();MODE=null;ROOM=null;HOST=null;LOBBY={};TITULOS={};RV=0;LASTSYNC='';UNDO=[];HOSTALL=false;VOTES={};chatZera();
   G=JSON.parse(G_DEFAULT);
@@ -4697,7 +4697,7 @@ function anuncia(){
   if(k===ANUNCIO.k&&Date.now()-ANUNCIO.t<60000)return;
   ANUNCIO.k=k;ANUNCIO.t=Date.now();ANUNCIO.foi=true;
   const sala=ROOM;clearTimeout(ANUNCIO.timer);
-  ANUNCIO.timer=setTimeout(()=>{if(ROOM===sala)apiSalas('anunciar',{sala,dev:devSala()}).catch(()=>{ANUNCIO.k=''})},1200);
+  ANUNCIO.timer=setTimeout(()=>{if(ROOM===sala)apiSalas('anunciar',{sala,dev:devSala()||MYDEV,chave:MYKEY}).catch(()=>{ANUNCIO.k=''})},1200);
 }
 setInterval(anuncia,20000);
 function precisaNome(){
@@ -6015,10 +6015,15 @@ function netReport(r){
   const env=Object.assign({},r,{aparelho:MYDEV});
   if(online()){env.sala=ROOM;const me=G.players&&G.players[myIdx()];if(me)env.quem=me.name}
   else if(myName())env.quem=myName();
-  if(!NET){filaReportes(env);return}
-  NET.report(env).catch(()=>filaReportes(env));
+  mandaReporte(env).catch(()=>filaReportes(env));
 }
-function reenviaFila(){if(!NET)return;const f=filaReportes();if(!f.length)return;try{localStorage.removeItem('arrisca-reportes-fila')}catch(e){}f.forEach(r=>NET.report(r).catch(()=>filaReportes(r)))}
+// vai pelo servidor (/api/bugs?acao=reporte, com limite por rede); no simulador local fica no aparelho. Recusado por
+// estar errado (400) não volta para a fila.
+function mandaReporte(r){
+  if(URLP.get('net')==='local')return NET?NET.report(r):Promise.reject(new Error('sem rede'));
+  return fetch('/api/bugs?acao=reporte',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(r)}).then(x=>{if(!x.ok&&x.status!==400)throw new Error('Erro '+x.status)});
+}
+function reenviaFila(){const f=filaReportes();if(!f.length)return;try{localStorage.removeItem('arrisca-reportes-fila')}catch(e){}f.forEach(r=>mandaReporte(r).catch(()=>filaReportes(r)))}
 
 // ----- conexão: Firebase, ou um simulador local para testes (?net=local) -----
 function localNet(){

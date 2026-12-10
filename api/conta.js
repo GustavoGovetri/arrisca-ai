@@ -304,8 +304,8 @@ async function usadas(u, body, get) {
 }
 
 // desafio do dia na conta, para valer em qualquer aparelho: o progresso de hoje (e de ontem, para quem
-// começou antes da meia-noite) e quantas acertou em cada dia, para a sequência. Sem ranking: o que vem do
-// aparelho só é conferido no formato. Resposta já dada não muda: fica a que chegou primeiro.
+// começou antes da meia-noite) e quantas acertou em cada dia, para a sequência. Sem ranking. Do aparelho vale só a
+// alternativa escolhida: a certa vem do desafio guardado do dia (desafio2/<dia>). Resposta já dada não muda: fica a que chegou primeiro.
 const DIA_OK = /^\d{4}-\d{2}-\d{2}$/;
 const parDe = s => String(s || '').match(/[0-3]{2}/g) || [];
 async function desafio(u, body, get) {
@@ -317,8 +317,10 @@ async function desafio(u, body, get) {
   if (get) return { hist, dias, hoje };
   const mapa = {};
   const d = body.dia;
-  if ((d === hoje || d === ontem) && Array.isArray(body.resp) && body.resp.length <= 12) {
-    const novas = body.resp.map(r => Array.isArray(r) && r.length === 2 && [0, 1, 2, 3].includes(r[0]) && [0, 1, 2, 3].includes(r[1]) ? '' + r[0] + r[1] : null);
+  const plano = (d === hoje || d === ontem) && Array.isArray(body.resp) ? await ler('desafio2/' + d) : null;
+  const certas = plano && Array.isArray(plano.itens) ? plano.itens.map(x => x && x.c) : [];
+  if (plano && body.resp.length <= certas.length) {
+    const novas = body.resp.map((r, i) => Array.isArray(r) && r.length === 2 && [0, 1, 2, 3].includes(r[0]) && [0, 1, 2, 3].includes(certas[i]) ? '' + r[0] + certas[i] : null);
     if (novas.every(Boolean)) {
       const ant = parDe(dias[d] && dias[d].r), r = ant.concat(novas.slice(ant.length)), fim = !!(dias[d] && dias[d].fim) || body.fim === true;
       if (r.length !== ant.length || fim !== !!(dias[d] && dias[d].fim)) {
@@ -331,7 +333,7 @@ async function desafio(u, body, get) {
   // dias jogados em outro aparelho, antes de entrar na conta
   if (body.hist && typeof body.hist === 'object') Object.entries(body.hist).slice(-400).forEach(([k, v]) => {
     const n = Math.floor(+v);
-    if (!DIA_OK.test(k) || k > hoje || !(n >= 0 && n <= 12) || k in hist) return;
+    if (!DIA_OK.test(k) || k > hoje || k < '2026-11-21' || !(n >= 0 && n <= 10) || k in hist) return; // o desafio começou em 21/11/2026 e tem 10 perguntas
     hist[k] = n; mapa[base + '/hist/' + k] = n;
   });
   Object.keys(dias).forEach(k => { if (k < ontem) { delete dias[k]; mapa[base + '/dias/' + k] = null } }); // só hoje e ontem

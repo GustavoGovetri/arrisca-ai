@@ -1,4 +1,4 @@
-// Conexão com o Firebase Realtime Database (salas online e reportes).
+// Conexão com o Firebase Realtime Database (salas online).
 // A configuração fica em config.js (window.FIREBASE_CONFIG).
 const V='10.12.2';
 const cfg=window.FIREBASE_CONFIG;
@@ -15,7 +15,7 @@ if(cfg&&cfg.databaseURL&&!sim){
     const d=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
     const db=d.getDatabase(salaApp);
     const R=p=>d.ref(db,p);
-    // Só fica conectado ao banco enquanto precisa (dentro de uma sala online ou mandando um reporte).
+    // Só fica conectado ao banco enquanto precisa (dentro de uma sala online).
     // Cada aba conectada conta no limite do plano grátis, então quem está só na tela inicial não ocupa vaga.
     d.goOffline(db);
     let USO=0,LIGADO=false,REAL=false,DESLIGA=null;const AVISA=[];
@@ -27,7 +27,7 @@ if(cfg&&cfg.databaseURL&&!sim){
     const solta=()=>{USO=Math.max(0,USO-1);if(USO)return;clearTimeout(DESLIGA);
       DESLIGA=setTimeout(()=>{if(!USO&&LIGADO){LIGADO=false;d.goOffline(db);conta()}},15000)}; // espera um pouco: dá tempo de gravar a saída e evita liga-desliga
     const op=async f=>{liga();try{return await f()}finally{solta()}};
-    let UID=null,AU=null;
+    let UID=null,AU=null,CHAT_ULT=0;
     const ANON=(async()=>{
       try{
         const a=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
@@ -88,8 +88,14 @@ if(cfg&&cfg.databaseURL&&!sim){
       // histórico de perguntas de cada aparelho na sala: quem sorteia evita o que qualquer um ali já viu
       async setUsadas(code,dev,obj){return op(async()=>{await ANON;await d.set(R('salas/'+code+'/usadas/'+dev),comId(obj))})},
       async getUsadas(code){return op(async()=>(await d.get(R('salas/'+code+'/usadas'))).val()||{})},
-      async chat(code,msg){return op(async()=>{await ANON;await d.push(R('salas/'+code+'/chat'),comId(Object.assign({},msg,{ts:d.serverTimestamp()})))})}, // hora do servidor: a ordem não depende do relógio de cada aparelho
-      async report(r){return op(async()=>{await ANON;await d.push(R('reportes'),comId(r))})},
+      // hora do servidor: a ordem não depende do relógio de cada aparelho. Junto vai chatult/<identidade> com a mesma hora:
+      // as regras do banco recusam mensagem a menos de meio segundo da anterior da mesma identidade.
+      async chat(code,msg){return op(async()=>{await ANON;
+        const espera=CHAT_ULT+700-Date.now();CHAT_ULT=Math.max(Date.now(),CHAT_ULT+700);if(espera>0)await new Promise(r=>setTimeout(r,espera));
+        const m=comId(Object.assign({},msg,{ts:d.serverTimestamp()})),k=d.push(R('salas/'+code+'/chat')).key;
+        try{await d.update(R('salas/'+code),{['chat/'+k]:m,['chatult/'+UID]:d.serverTimestamp()})}
+        catch(e){await d.push(R('salas/'+code+'/chat'),m)} // regras antigas, ainda sem chatult
+      })},
       onConnected(cb){AVISA.push(cb);cb(AVISADO===null?(AVISADO=REAL||!USO):AVISADO)},
       // token da identidade anônima: o servidor guarda de quem é este aparelho na sala (as regras conferem)
       async anonToken(){await ANON;try{return AU&&AU.currentUser?await AU.currentUser.getIdToken():null}catch(e){return null}}
