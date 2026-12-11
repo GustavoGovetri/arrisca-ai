@@ -942,18 +942,24 @@ button.tsouvir{position:absolute;left:12px;bottom:12px;height:34px;padding:0 12p
 .hl1 span,.hl2{font-size:12.5px;opacity:.85}
 .hl3{display:flex;gap:14px;font-size:14px;margin-top:3px}
 .hl3 b{margin-left:auto;color:var(--amarelo)}
-.rkper{text-align:center;margin:10px 0;font-weight:700;opacity:.9}
-.rklista{display:flex;flex-direction:column;gap:6px}
-.rk{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:14px;padding:8px 12px}
-.rk.top{background:linear-gradient(90deg,rgba(255,210,63,.18),rgba(0,0,0,.2))}
-.rk.eu{box-shadow:inset 0 0 0 2px #40c4ff}
-.rkpos{width:34px;text-align:center;font-weight:800;font-size:18px;flex:none}
-.rk .swatch{width:20px;height:20px;border-width:2px}
-.rknome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-.rk b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:19px;color:var(--amarelo)}
-.rk b small{font-size:12px;font-family:inherit;opacity:.8}
-.rkcta{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;text-align:center;font-weight:700}
-.rkregra{font-size:12.5px;opacity:.8;text-align:center;margin:14px 0 0;line-height:1.4}
+.rkper{text-align:center;margin:12px 0 10px;font-size:14px;color:var(--suave,#f2b8c2)}
+.rklista{display:flex;flex-direction:column;gap:2px}
+.rk{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px}
+.rk.eu{background:rgba(255,201,60,.12);box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.5)}
+.rk.rkfora{margin-top:8px}
+.rkpos{width:30px;flex:none;text-align:center;font:400 17px 'Lilita One',sans-serif;color:var(--suave,#f2b8c2)}
+.rkmed{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 16px 'Lilita One',sans-serif;color:#3A0612}
+.rkmed.m1{background:#FFC93C}.rkmed.m2{background:#D9D9E3}.rkmed.m3{background:#E39B5B}
+.rkav{width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#22040C}
+.rknome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600}
+.rk.eu .rknome{font-weight:700}
+.rk b{flex:none;font:400 19px 'Lilita One',sans-serif;color:#FFF3DE}
+.rk b small{font:400 12.5px 'Fredoka',sans-serif;color:var(--suave,#f2b8c2)}
+.rkcta{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,243,222,.05);text-align:center}
+.rkcta p{margin:0;font-size:14px;line-height:1.4}
+.rkregra{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.25);font-size:13px;line-height:1.5;color:var(--suave,#f2b8c2)}
+.rkregra b{color:#FFF3DE}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .containtro{font-size:15px;line-height:1.45;margin:0 0 14px;text-align:center}
 .btgoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f1f1f;padding:12px 14px;font-size:16px}
 .btgoogle:hover:not(:disabled){background:#f1f1f1}
@@ -2200,6 +2206,7 @@ button.escok.escperigo{--eb:linear-gradient(180deg,#E5484D,#B0123A);--ec:#FFF3DE
 @keyframes escIn{from{transform:scale(.96)}}
 @keyframes escSobe{from{transform:translateY(48px)}}
 /* janelas no padrão novo (design/JANELAS-BARRA-CRIAR.md, parte 1): a mesma cara das folhas, abrindo pelo modalAbre */
+@media(min-width:641px){.chatbox.modal.folha.rankbox{width:min(640px,calc(100vw - 48px))}}
 .chatbox.modal.folha{width:min(560px,calc(100vw - 48px));max-height:calc(100vh - 48px);border-radius:26px!important;background:linear-gradient(180deg,#3A0715,#22040C 60%)!important;border:1px solid rgba(255,201,60,.3)!important;box-shadow:0 20px 50px rgba(0,0,0,.5)!important;color:#FFF3DE;overflow:hidden}
 .folha .esccab h2{margin:0;font:400 28px/1.1 'Lilita One',sans-serif;color:#FFF3DE;text-shadow:none;letter-spacing:0}
 .folha .escmeio{padding-bottom:22px}
@@ -2350,7 +2357,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
   <button class="primary" onclick="abaFecha()">Entendi</button></div></div>
 <div id="modalfundo" onclick="modaisFecha()"></div>
 <div id="contabox" class="chatbox modal contabox" style="display:none"><div class="chathead"><b id="contatit">👤 Sua conta</b><button class="small" aria-label="Fechar" title="Fechar" onclick="contaFecha()">✕</button></div><div id="contacorpo" class="histcorpo"></div></div>
-<div id="rankbox" class="chatbox modal rankbox" style="display:none"><div class="chathead"><b>🏆 Ranking</b><div class="row"><button class="small" title="Atualizar" onclick="rankingCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="rankingFecha()">✕</button></div></div><div id="rankcorpo" class="histcorpo"></div></div>
+<div id="rankbox" class="chatbox modal rankbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="ranktit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="ranktit">Ranking</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="rankingFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rankcorpo" class="escmeio"></div></div>
 <div id="desafiobox" class="chatbox modal desafiobox" style="display:none" role="dialog" aria-label="Desafio do dia"><div id="desafiocorpo" class="histcorpo"></div></div>
 <div id="amigosbox" class="chatbox modal amigosbox" style="display:none"><div class="chathead"><b id="amigostit">👥 Amigos</b><div class="row"><button class="small" title="Atualizar" onclick="amigosCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="amigosFecha()">✕</button></div></div><div id="amigoscorpo" class="histcorpo"></div></div>
 <div id="duelobox" class="chatbox modal desafiobox duelobox" style="display:none"><div class="chathead"><b id="duelotit">⚔️ Duelos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="dueloFecha()">✕</button></div><div id="duelocorpo" class="histcorpo"></div></div>
@@ -2444,7 +2451,7 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={rankbox:'ranking',contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -5418,20 +5425,22 @@ async function rankingCarrega(){
   }catch(e){RANK.erro=e.message}
   rankingRender();
 }
+const rkPos=p=>p<=3?`<span class="rkmed m${p}">${p}</span>`:`<span class="rkpos">${p}</span>`;
+const rkAv=x=>{const c=x.c||'#b0b8c4';return fotoUrl(x.f)?bolinha(x.f,c,'rkav'):`<span class="rkav" style="background:${c}" aria-hidden="true">${esc(([...String(x.n||'?').trim()][0]||'?').toUpperCase())}</span>`};
 function rankingHtml(){
   const d=RANK.dados;
-  let h=`${CONTA.user?`<div class="abas"><button class="small${RANK.escopo!=='amigos'?' on':''}" onclick="RANK.escopo='todos';rankingCarrega()">Todos</button><button class="small${RANK.escopo==='amigos'?' on':''}" onclick="RANK.escopo='amigos';rankingCarrega()">Amigos</button></div>`:''}<div class="abas"><button class="small${RANK.periodo==='semana'?' on':''}" onclick="RANK.periodo='semana';rankingCarrega()">Semana</button><button class="small${RANK.periodo==='mes'?' on':''}" onclick="RANK.periodo='mes';rankingCarrega()">Mês</button></div>`;
+  let h=`<div class="abas"><button class="small${RANK.periodo==='semana'?' on':''}" aria-pressed="${RANK.periodo==='semana'}" onclick="RANK.periodo='semana';rankingCarrega()">Semana</button><button class="small${RANK.periodo==='mes'?' on':''}" aria-pressed="${RANK.periodo==='mes'}" onclick="RANK.periodo='mes';rankingCarrega()">Mês</button></div>${CONTA.user?`<div class="abas"><button class="small${RANK.escopo!=='amigos'?' on':''}" aria-pressed="${RANK.escopo!=='amigos'}" onclick="RANK.escopo='todos';rankingCarrega()">Todos</button><button class="small${RANK.escopo==='amigos'?' on':''}" aria-pressed="${RANK.escopo==='amigos'}" onclick="RANK.escopo='amigos';rankingCarrega()">Amigos</button></div>`:''}`;
   if(RANK.escopo==='amigos'&&!CONTA.user)RANK.escopo='todos';
   if(d&&d.soAmigos&&!d.amigos)return h+vazioHtml('amigos','Nenhum amigo para comparar','Adicione amigos pelo ID de 8 números e vejam quem faz mais pontos.',['Adicionar amigos','rankingFecha();amigosAbre()']);
   if(RANK.erro)return h+`<div class="contaerro">${esc(RANK.erro)}</div>`;
   if(!d)return h+carregandoHtml(6);
-  h+=`<p class="rkper">${esc(d.texto)}</p>`;
+  h+=`<p class="rkper">${esc(/^Semana de /.test(d.texto||'')?d.texto.replace(/^Semana de /,'De ')+' · termina domingo':d.texto)}</p>`;
   if(!d.lista.length)h+=vazioHtml('trofeu',`Ninguém pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}`,'Só contam partidas online de quem tem conta. A primeira vitória já te põe no topo.');
-  else h+=`<div class="rklista">${d.lista.map(x=>`<div class="rk${x.eu?' eu':''}${x.pos<=3?' top':''}"><span class="rkpos">${x.pos<=3?['🥇','🥈','🥉'][x.pos-1]:x.pos+'º'}</span>${bolinha(x.f,x.c||'#b0b8c4','swatch')}<span class="rknome">${esc(x.n)}${tituloChip(x.t)}${x.eu?' <span class="you">você</span>':''}</span><b>${x.p.toLocaleString('pt-BR')} <small>pts</small></b></div>`).join('')}</div>`;
-  if(d.minha&&!d.lista.some(x=>x.eu))h+=`<div class="rk eu"><span class="rkpos">${d.minha.pos}º</span><span class="rknome">Você</span><b>${d.minha.p} <small>pts</small></b></div>`;
-  if(!CONTA.user)h+=`<div class="rkcta"><span>Quer aparecer aqui?</span><button class="primary" onclick="contaAbre()">👤 Entrar ou criar conta</button></div>`;
-  else if(!d.minha)h+=`<p class="ctdica" style="text-align:center">Você ainda não pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}.</p>`;
-  return h+`<p class="rkregra">Só contam as partidas <b>online</b> de quem tem conta. Fácil 1 ponto · Médio 2 · Difícil 3 · Impossível 5 · Vitória +10.</p>`;
+  else h+=`<div class="rklista">${d.lista.map(x=>`<div class="rk${x.eu?' eu':''}">${rkPos(x.pos)}${rkAv(x)}<span class="rknome">${esc(x.n)}${tituloChip(x.t)}${x.eu?'<span class="vh"> (você)</span>':''}</span><b>${x.p.toLocaleString('pt-BR')}<small> pts</small></b></div>`).join('')}</div>`;
+  if(d.minha&&!d.lista.some(x=>x.eu))h+=`<div class="rk eu rkfora">${rkPos(d.minha.pos)}<span class="rknome">Você</span><b>${(+d.minha.p||0).toLocaleString('pt-BR')}<small> pts</small></b></div>`;
+  if(!CONTA.user)h+=`<div class="rkcta"><p>Quer aparecer aqui? Com conta, suas partidas online valem pontos.</p><button type="button" class="eb escok" onclick="contaAbre()">Entrar ou criar conta</button></div>`;
+  else if(!d.minha)h+=`<p class="rkper">Você ainda não pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}.</p>`;
+  return h+`<p class="rkregra">Só contam partidas online de quem tem conta. <b>Fácil 1 · Médio 2 · Difícil 3 · Impossível 5 · Vitória +10</b></p>`;
 }
 // ----- amigos: ID de 8 números, pedidos com aceite, convites para a sala, quem está online, ranking e perfil -----
 const AMIGOS={dados:null,erro:'',ok:'',ocupado:false,busca:'',achado:null,ver:null,perfil:null,ptab:'perfil',remover:null,vistos:new Set(),modo:null,chamados:new Set()};
