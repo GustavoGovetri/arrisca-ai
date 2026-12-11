@@ -1040,7 +1040,34 @@ html.leve .ring svg.lampadas,html.leve .letreiro::after,html.leve #fundo .ficha,
 .cm.me.emo .ch{text-align:right}
 .fora{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-weight:700;background:#ffcf4a;color:#2a1600;border:2px solid var(--k)}
 
-/* ===== confirmação de todos e largada ===== */
+/* ===== largada: 3, 2, 1, Valendo! numa tela própria que cobre tudo (design/telas/Largada.dc.html) ===== */
+.lg{position:fixed;inset:0;z-index:88;overflow:hidden;pointer-events:none;--r:min(82vw,50vh,440px);background:radial-gradient(70% 45% at 50% 46%,#8E1530 0%,#4A0817 55%,#16020A 100%);color:#FFF3DE;font-family:'Fredoka',sans-serif} /* entra já opaca: o jogo não aparece atrás */
+.lg.sai{opacity:0;transition:opacity .35s ease}
+body:has(.lg) #confetti{z-index:89}
+.lgluz{position:absolute;top:-10%;width:60%;height:120%;background:linear-gradient(180deg,rgba(255,230,170,.16),rgba(255,230,170,0) 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;animation:lgBalanca 3.2s ease-in-out infinite alternate}
+.lgluz.e{left:-10%}.lgluz.d{right:-10%;animation-direction:alternate-reverse}
+.lganel{position:absolute;left:50%;top:44%;width:var(--r);height:var(--r);transform:translate(-50%,-50%)}
+.lgfundo{position:absolute;inset:2%;border-radius:50%;background:radial-gradient(circle,#3A0715 0%,#22040C 70%);box-shadow:inset 0 0 0 3px rgba(255,201,60,.25),0 30px 60px rgba(0,0,0,.5)}
+.lghalo{position:absolute;inset:-5.6%;border-radius:50%;box-shadow:0 0 0 6px rgba(255,201,60,.55),0 0 60px 20px rgba(255,201,60,.35);opacity:0}
+.lg.vale .lghalo{animation:lgHalo 1.1s ease-out both}
+.lg .bl{position:absolute;width:4.4%;height:4.4%;border-radius:50%;background:#FFF6E0;box-shadow:0 0 10px 3px rgba(255,214,120,.75);opacity:.18;transform:translate(-50%,-50%);transition:opacity .12s}
+.lg.n3 .bl.k1,.lg.n2 .bl.k1,.lg.n2 .bl.k2,.lg.n1 .bl,.lg.vale .bl{opacity:1}
+.lgmeio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.lgnum{font-family:'Lilita One',sans-serif;font-weight:400;font-size:calc(var(--r)*.59);line-height:1;color:#FFC93C;text-shadow:0 .053em 0 #B9780A,0 .126em .21em rgba(0,0,0,.5);animation:lgNum var(--dur,750ms) linear both}
+.lgvale{animation:lgVale .9s cubic-bezier(.2,.9,.3,1.3) both}
+.lgvale span{display:block;padding:.28em .52em;border-radius:.44em;background:#2A0510;box-shadow:inset 0 0 0 4px #FFC93C,0 0 0 6px rgba(255,201,60,.25),0 20px 40px rgba(0,0,0,.5);font-family:'Lilita One',sans-serif;font-size:calc(var(--r)*.156);color:#FFC93C;white-space:nowrap}
+.lgtopo{position:absolute;left:0;right:0;top:max(20px,env(safe-area-inset-top));text-align:center;font-size:14px;color:#F2B8C2}
+.lgbaixo{position:absolute;left:0;right:0;bottom:max(70px,9vh);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 16px;text-align:center}
+.lgbaixo span{font-size:14px;color:#F2B8C2}
+.lgbaixo b{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700}
+.lgav{width:28px;height:28px;border-radius:50%;flex:none;color:#22040C;font:700 14px/28px 'Fredoka',sans-serif;font-style:normal;text-align:center}
+@keyframes lgBalanca{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes lgNum{0%{opacity:0;transform:scale(1.9)}20%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(.55)}}
+@keyframes lgVale{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.14)}70%{transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+@keyframes lgHalo{0%{opacity:0;transform:scale(.9)}20%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
+html.leve .lgluz{animation:none}
+@media (prefers-reduced-motion:reduce){.lgluz,.lgnum,.lgvale,.lghalo{animation:none!important}}
+/* ===== confirmação de todos ===== */
 .lname .pronto,.lname .espera{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-weight:700;border:2px solid var(--k)}
 .lname .pronto{background:#2fbf63;color:#fff}.lname .espera{background:#5a2a3a;color:#ffd79a}
 /* sala de espera: nome numa linha só (com "…" se não couber); pronto, confirmando e quem criou viram um símbolo redondo */
@@ -1055,12 +1082,6 @@ html.leve .ring svg.lampadas,html.leve .letreiro::after,html.leve #fundo .ficha,
 button.pronto{display:block;width:100%;margin:14px 0 6px;padding:14px 16px;font-size:20px;font-family:'Lilita One',sans-serif;font-weight:400;background:linear-gradient(180deg,#ffd23f,#ffb300);color:#2a0410;border-radius:16px}
 button.pronto.on{background:linear-gradient(180deg,#3ad07a,#1f9a52);color:#fff}
 button.pronto small{display:block;font-family:inherit;font-size:12px;opacity:.85}
-.largada{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(42,4,16,.6),rgba(42,4,16,0) 65%)}
-.largada .lc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.largada b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(110px,26vmin,300px);line-height:1;color:#ffd23f;-webkit-text-stroke:.035em #2a0410;text-shadow:0 .07em 0 #2a0410,0 0 .35em rgba(255,190,60,.65);animation:largadaPop .6s cubic-bezier(.2,.9,.3,1.3) both}
-.largada b.vale{font-size:clamp(60px,14vmin,180px);color:#fff;animation:largadaVale 1.15s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes largadaPop{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.18);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}
-@keyframes largadaVale{0%{transform:scale(.3) rotate(-8deg);opacity:0}25%{transform:scale(1.12) rotate(2deg);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
 
 /* ===== "sentido horário" dentro da roda (antes ficava por cima da cortina) ===== */
 .ring .arrow{left:50%!important;top:16.2cqw!important;transform:translateX(-50%);font-size:1.75cqw;opacity:.9;pointer-events:none;z-index:2}
@@ -1068,7 +1089,7 @@ button.pronto small{display:block;font-family:inherit;font-size:12px;opacity:.85
 /* ===== janela sem foco (outro monitor, outra janela, aba escondida): enfeites param e a placa de vídeo descansa ===== */
 html.parado *,html.parado *::before,html.parado *::after{animation-play-state:paused!important}
 /* as animações de entrada (curtas, que começam invisíveis) não pausam: senão a pergunta e os cartões ficam transparentes com a janela fora de foco */
-html.parado :is(.float,.qtext.reveal,.answer.reveal,.opts.reveal>button,.win,.resp.reveal,.chatbox,.chatprev,.emojivoa,.lob.novo,.card,.card button.big,.hbtns .pilula,.salarow,.silhmapa,.convite,.avisofundo,.avisocard,.dzbox,.largada b){animation-play-state:running!important}
+html.parado :is(.float,.qtext.reveal,.answer.reveal,.opts.reveal>button,.win,.resp.reveal,.chatbox,.chatprev,.emojivoa,.lob.novo,.card,.card button.big,.hbtns .pilula,.salarow,.silhmapa,.convite,.avisofundo,.avisocard,.dzbox){animation-play-state:running!important}
 html.parado #fundo .holofote,html.parado #fundo .ficha,html.parado #fundo .raios{will-change:auto}
 
 .regsub{margin:14px 0 2px;font-family:'Lilita One',sans-serif;font-weight:400;font-size:16px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
@@ -1346,8 +1367,6 @@ body.inicio #view-jogo>.card:not(#panel){background:rgba(0,0,0,.22)!important;bo
 /* temas: nome inteiro, quebrando a linha se precisar */
 .opts.optsgrade button{white-space:normal!important;text-overflow:clip!important;line-height:1.15;min-height:54px;display:flex;align-items:center;gap:8px;text-align:left;font-size:15.5px}
 .opts.optsgrade button .tic{flex:none}
-/* 3, 2, 1, Valendo!: a tela escurece por baixo para o aviso não brigar com a lista */
-.largada{background:radial-gradient(circle,rgba(20,2,8,.82),rgba(20,2,8,.55) 70%)!important}
 
 /* ----- Palco refinado, 2ª etapa: cartões, sala de espera e partida ----- */
 /* cartões: sem a moldura dourada dupla; painel escuro com borda fina */
@@ -3621,20 +3640,24 @@ function svRelogio(){
 }
 // 3, 2, 1, Valendo! antes de cada pergunta, no relógio do servidor (todo mundo vê junto); o mesmo visual da largada do tabuleiro
 var SV_ETAPA='',SV_CONTA_TXT='';
-function svContaFim(){SV_CONTA_TXT='';document.querySelectorAll('.largada.svconta').forEach(e=>e.remove())}
+function svContaFim(){if(!SV_CONTA_TXT)return;SV_CONTA_TXT='';lgFecha()}
 function svContagem(t){
   const so=G.so;
   if(!svOn()||G.phase!=='svq'||!so||!so.ini){svContaFim();return}
   const falta=so.ini-t;
   if(falta>4200||falta<=-700){svContaFim();return}
-  const txt=falta>3000?'3':falta>2000?'2':falta>1000?'1':'Valendo!';
-  if(txt===SV_CONTA_TXT)return;
+  const txt=falta>3000?'3':falta>2000?'2':falta>1000?'1':'vale';
+  if(txt===SV_CONTA_TXT||(REDUZ&&txt!=='vale'))return; // com menos movimento, só o Valendo!
   SV_CONTA_TXT=txt;
-  let fora=document.querySelector('.largada.svconta');
-  if(!fora){fora=document.createElement('div');fora.className='largada svconta';fora.innerHTML='<div class="lc"></div>';document.body.appendChild(fora)}
-  const el=fora.querySelector('.lc');
-  if(txt==='Valendo!'){el.innerHTML='<b class="vale">Valendo!</b>';SFX.start&&SFX.start();vib([60,40,60])}
-  else{el.innerHTML=`<b>${txt}</b>`;SFX.chip&&SFX.chip()}
+  let el=document.querySelector('.lg.svconta:not(.sai)');
+  if(!el){
+    const pi=!!so.pi,nj=(G.players||[]).length;
+    el=lgAbre(lgSub(online()?'Sala '+ROOM:'',so.n>1?'Rodada '+so.n:pi?'Todo mundo começa no nível 1':'Todo mundo responde junto',`${pi?'Pirâmide':'Sobrevivência'} · ${nj} jogadores`),1000);
+    el.classList.add('svconta');
+  }
+  lgPasso(el,txt);
+  if(txt==='vale'){SFX.start&&SFX.start();vib([60,40,60]);if(so.n===1)CONF.burst(120,innerWidth/2,innerHeight*.44,['#ffd23f','#ffffff','#ff4d6d','#3da5ff'],1.3);if(REDUZ)setTimeout(()=>{if(SV_CONTA_TXT==='vale')svContaFim()},600)}
+  else SFX.chip&&SFX.chip();
 }
 function svPasso(){
   if(!svOn()){clearInterval(SV_TICK);SV_TICK=null;svContaFim();return}
@@ -6855,17 +6878,31 @@ function fx(){
     setTimeout(()=>CONF.burst(120,innerWidth/2,innerHeight*.4,cores,1.4),1500);
   }
 }
-function largada(){ // 3, 2, 1, Valendo! quando a partida começa
-  if(REDUZ){SFX.start();turnPop();return}
-  document.querySelectorAll('.largada').forEach(e=>e.remove());
-  const fora=document.createElement('div');fora.className='largada';document.body.appendChild(fora);
-  const el=document.createElement('div');el.className='lc';fora.appendChild(el);
-  const r=document.getElementById('ring')&&document.getElementById('ring').getBoundingClientRect(); // no meio da roda, se ela estiver na tela
-  if(r&&r.width>200&&r.top+r.height/2>80&&r.top+r.height/2<innerHeight-80){el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px'}
-  const T0=620;
-  ['3','2','1'].forEach((t,i)=>setTimeout(()=>{el.innerHTML=`<b>${t}</b>`;SFX.chip&&SFX.chip()},i*T0));
-  setTimeout(()=>{el.innerHTML='<b class="vale">Valendo!</b>';SFX.start();turnPop();vib([60,40,60]);CONF.burst(120,parseFloat(el.style.left)||innerWidth/2,parseFloat(el.style.top)||innerHeight*.42,[...(G.players||[]).map(x=>x.color),'#ffd23f','#ffffff'],1.3)},3*T0);
-  setTimeout(()=>fora.remove(),3*T0+1250);
+// ----- largada: 3, 2, 1, Valendo! numa tela própria que cobre tudo (design/telas/Largada.dc.html) -----
+// o anel de 30 lâmpadas acende um terço por número. No Tabuleiro o tempo é do aparelho; na Sobrevivência e na Pirâmide vem do relógio do servidor (svContagem)
+function lgAbre(sub,dur){
+  lgFecha(true);
+  const l=Array.from({length:30},(_,i)=>{const a=(-90+i*12)*Math.PI/180;return `<span class="bl k${1+Math.floor(i/10)}" style="left:${(50+42.5*Math.cos(a)).toFixed(2)}%;top:${(50+42.5*Math.sin(a)).toFixed(2)}%"></span>`}).join('');
+  const el=document.createElement('div');el.className='lg';el.setAttribute('role','status');el.style.setProperty('--dur',dur+'ms');
+  el.innerHTML=`<span class="lgluz e"></span><span class="lgluz d"></span><div class="lganel"><span class="lgfundo"></span><span class="lghalo"></span>${l}<div class="lgmeio"></div></div>${sub}`;
+  document.body.appendChild(el);return el;
+}
+function lgPasso(el,t){ // '3', '2', '1' ou 'vale'
+  el.classList.remove('n3','n2','n1');el.classList.add(t==='vale'?'vale':'n'+t);
+  el.querySelector('.lgmeio').innerHTML=t==='vale'?'<div class="lgvale"><span>Valendo!</span></div>':`<b class="lgnum">${t}</b>`;
+}
+function lgFecha(ja){document.querySelectorAll('.lg').forEach(e=>{if(ja||REDUZ)e.remove();else if(!e.classList.contains('sai')){e.classList.add('sai');setTimeout(()=>e.remove(),380)}})}
+function lgSub(cima,meio,baixo){return `<div class="lgtopo">${esc(cima)}</div><div class="lgbaixo"><span>${esc(baixo)}</span><b>${meio}</b></div>`} // meio já vem em HTML
+function largada(){ // quando a partida do Tabuleiro começa
+  const p=G.players&&G.players[G.cur],nj=(G.players||[]).length,times=!!(p&&Array.isArray(p.membros));
+  const quem=p?`<i class="lgav" style="background:${p.color}">${esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</i>${esc(p.name)} começa`:'';
+  const el=lgAbre(lgSub(online()?'Sala '+ROOM:'Neste aparelho',quem,`Tabuleiro · ${nj} ${times?'times':'jogadores'}`),750);
+  const vale=()=>{lgPasso(el,'vale');SFX.start();turnPop();vib([60,40,60]);CONF.burst(120,innerWidth/2,innerHeight*.44,[...(G.players||[]).map(x=>x.color),'#ffd23f','#ffffff'],1.3)};
+  if(REDUZ){vale();setTimeout(()=>lgFecha(),600);return} // com menos movimento, só o Valendo!
+  const T0=750;
+  ['3','2','1'].forEach((t,i)=>setTimeout(()=>{lgPasso(el,t);SFX.chip&&SFX.chip()},i*T0));
+  setTimeout(vale,3*T0);
+  setTimeout(()=>lgFecha(),3*T0+900);
 }
 function turnPop(){anim(document.querySelector('#center .turn'),[{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:550,easing:'cubic-bezier(.2,.9,.3,1.4)'})}
 // som de toque e liberação do áudio (o navegador só deixa tocar depois do primeiro toque)
