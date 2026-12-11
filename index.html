@@ -1151,12 +1151,6 @@ details ul{margin-top:4px}
 .estrelas .ein svg.traco{width:14px;height:14px}
 .tic{font-size:1.1em}
 /* ===================== estilos do site (o jogador escolhe) ===================== */
-.estilos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.estcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:16px;background:rgba(0,0,0,.22);border:3px solid transparent;box-shadow:none;font-size:13px;line-height:1.2}
-.estcard.on{border-color:var(--amarelo);background:rgba(255,255,255,.08)}
-.estcard:hover:not(:disabled){background:rgba(255,255,255,.12)}
-.estprev{width:100%;aspect-ratio:16/10;border-radius:10px;border:2px solid var(--k);display:flex;align-items:center;justify-content:center;font-size:28px}
-@media(max-width:380px){.estilos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 html[data-estilo]:not([data-estilo="palco"]) #fundo .cortina,html[data-estilo]:not([data-estilo="palco"]) #fundo .bambinela,html[data-estilo]:not([data-estilo="palco"]) #fundo .holofote{display:none}
 #fundo .deco{position:absolute;inset:0;display:none}
@@ -2205,6 +2199,35 @@ button.escok.escperigo{--eb:linear-gradient(180deg,#E5484D,#B0123A);--ec:#FFF3DE
 @media(prefers-reduced-motion:no-preference) and (max-width:640px){html:not(.leve) .escfundo.entra .escjan{animation-name:escSobe}}
 @keyframes escIn{from{transform:scale(.96)}}
 @keyframes escSobe{from{transform:translateY(48px)}}
+/* janelas no padrão novo (design/JANELAS-BARRA-CRIAR.md, parte 1): a mesma cara das folhas, abrindo pelo modalAbre */
+.chatbox.modal.folha{width:min(560px,calc(100vw - 48px));max-height:calc(100vh - 48px);border-radius:26px!important;background:linear-gradient(180deg,#3A0715,#22040C 60%)!important;border:1px solid rgba(255,201,60,.3)!important;box-shadow:0 20px 50px rgba(0,0,0,.5)!important;color:#FFF3DE;overflow:hidden}
+.folha .esccab h2{margin:0;font:400 28px/1.1 'Lilita One',sans-serif;color:#FFF3DE;text-shadow:none;letter-spacing:0}
+.folha .escmeio{padding-bottom:22px}
+.folha .ctsub{margin:20px 0 8px;font:700 15px 'Fredoka',sans-serif;color:#FFF3DE;text-shadow:none;text-align:left;letter-spacing:0}
+.folha .ctsub:first-child{margin-top:4px}
+.fnota{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--suave,#f2b8c2)}
+button.flin{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border-radius:0;text-align:left;--eb:none;--es:inset 0 -1px 0 rgba(255,243,222,.08)}
+.flin:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;border-radius:10px}
+.flintx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.flintx b{font-size:15.5px;font-weight:600}.flintx span{font-size:13px;line-height:1.35;color:var(--suave,#f2b8c2)}
+.chave{width:50px;height:30px;flex:none;position:relative;border-radius:15px;background:rgba(255,243,222,.18)}
+.chave::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFF3DE;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .15s}
+.flin[aria-checked="true"] .chave{background:#2FD07F}
+.flin[aria-checked="true"] .chave::after{transform:translateX(20px)}
+.estams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+button.estam{display:flex;flex-direction:column;gap:6px;padding:0;min-width:0;--eb:none}
+.estamc{position:relative;height:74px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,243,222,.15);display:flex;align-items:flex-end;gap:5px;padding:8px}
+.estam.on .estamc{box-shadow:0 0 0 3px #FFC93C}
+.estamc i{width:12px;height:12px;border-radius:50%}
+.estok{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#FFC93C;color:#3A0612;display:flex;align-items:center;justify-content:center}
+.estok .bico{width:14px;height:14px;stroke-width:3.2}
+.estamn{font-size:14px;font-weight:500;text-align:center}.estam.on .estamn{font-weight:700}
+.estam:focus-visible{outline:none}.estam:focus-visible .estamc{outline:3px solid #FFC93C;outline-offset:3px}
+@media(max-width:640px){
+  .chatbox.modal.folha{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);border-radius:26px 26px 0 0!important;border-width:1px 0 0!important}
+  .folha .escalca{display:block}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:640px){html:not(.leve) .chatbox.modal.folha{animation:escSobe .22s ease-out}}
 /* TV: prévia grande à esquerda; QR, código e quem entrou à direita, com letras para ler do sofá */
 .tvpv{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,26px)}
 .tvpvqr{padding:clamp(16px,1.6vw,30px);border-radius:30px;background:#FFF3DE;color:#2A0510;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -2333,7 +2356,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 <div id="duelobox" class="chatbox modal desafiobox duelobox" style="display:none"><div class="chathead"><b id="duelotit">⚔️ Duelos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="dueloFecha()">✕</button></div><div id="duelocorpo" class="histcorpo"></div></div>
 <div id="convite" class="convite" style="display:none" role="alert"></div>
 <div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
-<div id="visualbox" class="chatbox modal" style="display:none"><div class="chathead"><b>🎨 Visual</b><button class="small" aria-label="Fechar" title="Fechar" onclick="modalFecha('visualbox')">✕</button></div><div id="visualcorpo" class="histcorpo"></div></div>
+<div id="visualbox" class="chatbox modal folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="visualtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="visualtit">Visual</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('visualbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="visualcorpo" class="escmeio"></div></div>
 <div id="sombox" class="chatbox modal sombox" style="display:none"><div class="chathead"><b>🔊 Sons e avisos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="modalFecha('sombox')">✕</button></div><div id="somcorpo" class="histcorpo"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
 <div id="histbox" class="chatbox histbox" style="display:none"><div class="chathead"><b>📜 Histórico</b><button class="small" aria-label="Fechar" title="Fechar" onclick="setTab('jogo')">✕</button></div><div id="hist" class="histcorpo"></div></div>
@@ -2421,7 +2444,7 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={visualbox:'visual',rankbox:'ranking',contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={rankbox:'ranking',contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -4375,8 +4398,8 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
   render();
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
-  const j=e.currentTarget.closest('.escjan'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const j=e.currentTarget.closest('.escjan,.folha'),y0=e.clientY;let dy=0;
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';modalFecha(j.id)}else if(dy>70)(j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
@@ -5254,6 +5277,7 @@ function modalAbre(id){
   chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();bugFecha();if(TAB==='hist')setTab('jogo');
   MODAIS.forEach(m=>{if(m!==id){const b=document.getElementById(m);if(b)b.style.display='none'}});
   document.getElementById(id).style.display='flex';document.getElementById('modalfundo').style.display='block';
+  const x=document.querySelector('#'+id+'.folha .escx');if(x)x.focus({preventScroll:true});
 }
 function modalFecha(id){
   const b=document.getElementById(id);if(b)b.style.display='none';
@@ -6090,7 +6114,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereVer
 window.addEventListener('focus',()=>confereVersao());
 function pintaEfx(){if(document.getElementById('visualbox')&&document.getElementById('visualbox').style.display!=='none')visualRender()}
 // ----- estilos do site: cada jogador escolhe o seu (fica salvo no aparelho) -----
-const ESTILOS=[['natal','🎄','Natal','#2b8a57','#c8102e'],['palco','🎭','Palco','#e3274f','#5c0519'],['neon','🕹️','Fliperama Neon','#ff2a8a','#26104f'],['praia','🏖️','Praia','#5cc8ef','#f2c27a'],
+const ESTILOS=[['natal','🎄','Natal','#2b8a57','#c8102e'],['palco','🎭','Palco','#e3274f','#5c0519'],['neon','🕹️','Fliperama','#ff2a8a','#26104f'],['praia','🏖️','Praia','#5cc8ef','#f2c27a'],
   ['arraia','🎉','Arraiá','#ffb347','#7a2208'],['galaxia','🪐','Galáxia','#6a3fbf','#0d0d33'],['lousa','📚','Lousa','#3c7a5d','#7a4a26']];
 // de 1º/12 até 6/1 o site abre no Natal, a não ser que a pessoa tenha escolhido outro estilo nesta temporada
 function temporadaNatal(){const d=new Date(),m=d.getMonth();return m===11?String(d.getFullYear()):(m===0&&d.getDate()<=6?String(d.getFullYear()-1):'')}
@@ -6099,14 +6123,16 @@ function corDaBarra(){const m=document.querySelector('meta[name=theme-color]');i
 function trocaEstilo(e){if(!ESTILOS.some(x=>x[0]===e))return;document.documentElement.dataset.estilo=e;try{localStorage.setItem('arrisca-estilo',e);if(temporadaNatal())localStorage.setItem('arrisca-estilo-natal',temporadaNatal())}catch(x){}corDaBarra();SFX.tap&&SFX.tap();visualRender()}
 corDaBarra();
 function visualAbre(){visualRender();modalAbre('visualbox')}
+const EST_AMOSTRA={palco:['linear-gradient(160deg,#8E1530,#22040C)','#FFC93C','#FFF3DE'],natal:['linear-gradient(160deg,#1E8A4C,#0B3A22)','#E5484D','#FFF3DE'],neon:['linear-gradient(160deg,#1B1150,#07051A)','#FF3DCB','#2EE6FF'],praia:['linear-gradient(180deg,#5BC8F5 55%,#FFE0A3 55%)','#FF7A59','#FFFFFF'],arraia:['linear-gradient(160deg,#F08C00,#9C3B00)','#FFD43B','#2F9E44'],galaxia:['linear-gradient(160deg,#4B2BB8,#120C33)','#B07CFF','#FFF3DE'],lousa:['linear-gradient(160deg,#2F5A3E,#18311F)','#FFF8E7','#FFD43B']};
+function chaveHtml(on,t,d,fn,f){return `<button type="button" class="eb flin" role="switch" aria-checked="${!!on}" data-f="${f}" onclick="${fn}"><span class="flintx"><b>${t}</b>${d?`<span>${d}</span>`:''}</span><span class="chave" aria-hidden="true"></span></button>`} // linha com chave liga/desliga (molde das janelas)
 function visualRender(){
   const c=document.getElementById('visualcorpo');if(!c)return;const at=estiloAtual(),leve=document.documentElement.classList.contains('leve');
-  c.innerHTML=`<h4 class="ctsub" style="margin-top:0">Estilo do site</h4><div class="estilos">${ESTILOS.map(([k,i,n,c1,c2])=>`<button class="estcard${k===at?' on':''}" onclick="trocaEstilo('${k}')" aria-pressed="${k===at}"><span class="estprev" style="background:linear-gradient(160deg,${c1},${c2})">${i}</span><b>${n}</b></button>`).join('')}</div>
-    <p class="muted" style="text-align:center;margin:6px 0 0;font-size:13px">Vale só para este aparelho; cada jogador escolhe o seu.</p>
-    <h4 class="ctsub">Efeitos</h4>
-    <label class="somck"><input type="checkbox" ${leve?'checked':''} onchange="trocaEfeitos()"><span>🍃 Efeitos leves<small>Fundo parado e menos animação. Bom para celulares mais simples e para o Firefox.</small></span></label>
-    <h4 class="ctsub">Acessibilidade</h4>
-    <label class="somck"><input type="checkbox" ${ordemToque()?'checked':''} onchange="trocaOrdemToque()"><span>👆 Ordenar jogadores sem arrastar<small>Toque no ⠿ de um jogador e depois no ⠿ do lugar para onde ele vai. No teclado, as setas no ⠿ já mudam a ordem.</small></span></label>`;
+  const foco=c.contains(document.activeElement)&&document.activeElement.dataset.f,top=c.scrollTop;
+  c.innerHTML=`<h4 class="ctsub">Estilo do site</h4><div class="estams">${ESTILOS.map(([k,,n,c1,c2])=>{const a=EST_AMOSTRA[k]||[`linear-gradient(160deg,${c1},${c2})`,'#FFC93C','#FFF3DE'],on=k===at;return `<button type="button" class="eb estam${on?' on':''}" aria-pressed="${on}" data-f="e-${k}" onclick="trocaEstilo('${k}')"><span class="estamc" style="background:${a[0]}"><i style="background:${a[1]}"></i><i style="background:${a[2]}"></i>${on?`<span class="estok">${BICO_OK}</span>`:''}</span><span class="estamn">${n}</span></button>`}).join('')}</div>
+    <p class="fnota">Vale só para este aparelho. Cada um escolhe o seu.</p>
+    <h4 class="ctsub">Efeitos e acessibilidade</h4>
+    ${chaveHtml(leve,'Efeitos leves','Fundo parado e menos animação. Bom para celulares simples e para o Firefox.','trocaEfeitos()','leve')}${chaveHtml(ordemToque(),'Ordenar jogadores sem arrastar','Toque num jogador e depois no lugar para onde ele vai.','trocaOrdemToque()','toque')}`;
+  c.scrollTop=top;if(foco){const x=c.querySelector(`[data-f="${foco}"]`);if(x)x.focus({preventScroll:true})}
 }
 function trocaEfeitos(){
   const l=!document.documentElement.classList.contains('leve');
