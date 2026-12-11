@@ -861,21 +861,15 @@ html.parado .silhmapa i{animation:none}
 .titop.on{border-color:var(--amarelo);background:rgba(255,208,0,.15)}
 .titop .titulo{margin-left:0}
 .rknome .titulo{font-size:10.5px}
-.somgeral{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.22);margin:0 0 6px}
-.somgeral .primary,.somgeral button{flex:none}
-.somgeral .somvol{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
-.somgeral input[type=range]{flex:1;min-width:0;accent-color:#ffd000}
-.somck{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer;line-height:1.3;font-weight:700;font-size:15px}
-.somck input,.somlin input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#22b558;cursor:pointer}
-.somck small{display:block;opacity:.8;font-weight:400;font-size:12.5px;margin-top:2px}
-.somgrupo{margin:12px 0 2px;font-size:12px;font-weight:800;opacity:.75;text-transform:uppercase;letter-spacing:.05em}
-.somlin{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid rgba(42,4,16,.35)}
-.somlin:last-child{border-bottom:0}
-.somlin label{flex:1;min-width:0;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:15px;padding:5px 0}
-.somlin.off label{opacity:.55}
-.somlin.trava label{cursor:not-allowed}
-.somlin small{opacity:.8;font-size:12px}
-.somlin button.small{flex:none;padding:4px 10px}
+.somvol{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font-size:15.5px;font-weight:600}
+.somvol input[type=range]{flex:1;min-width:0;accent-color:#FFC93C;height:28px}
+.somgrupo{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--suave,#f2b8c2);text-transform:uppercase;letter-spacing:.05em}
+.somlin{display:flex;align-items:center;gap:10px}
+.somlin button.flin{padding:8px 0}
+.somlin .flintx b{font-size:15px}
+button.somouvir{width:36px;height:36px;flex:none;border-radius:11px;padding:0;display:flex;align-items:center;justify-content:center;--eb:rgba(255,243,222,.08);--ec:#FFF3DE;--es:none}
+.somouvir svg{width:16px;height:16px;fill:currentColor}
+button.flin:disabled{opacity:.5;cursor:not-allowed}
 .tsgrade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tscard{position:relative;border-radius:18px;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px rgba(255,243,222,.14)}
 .tscard.on{box-shadow:0 0 0 3px #FFC93C}
@@ -887,9 +881,9 @@ button.tsesc{width:100%;display:flex;flex-direction:column;align-items:flex-star
 .tsok .bico{width:15px;height:15px;stroke-width:3.2}
 button.tsouvir{position:absolute;left:12px;bottom:12px;height:34px;padding:0 12px 0 9px;border-radius:11px;--eb:rgba(0,0,0,.28);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px}
 .tsouvir svg{width:16px;height:16px;fill:currentColor}
-.tsnota{margin:8px 0 0;font-size:13px;text-align:center}
-.somtodos{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
-.somoff .somlista{opacity:.5}
+.somtodos{display:flex;gap:8px;margin:14px 0 4px}
+.somtodos .eb{flex:1;height:44px;border-radius:14px;font-weight:600;--eb:rgba(255,243,222,.08);--ec:#FFF3DE;--es:none}
+.somlista.somoff{opacity:.55}
 .ctsub{margin:18px 0 8px;font-family:'Lilita One',sans-serif;font-weight:400;font-size:18px;color:var(--amarelo);text-shadow:var(--txt-contorno);text-align:center}
 /* ===== amigos ===== */
 .meuid{text-align:center;padding:12px 12px 10px;border-radius:16px;border:3px solid var(--k);background:linear-gradient(135deg,color-mix(in srgb,#ffd000 22%,var(--painel2)),var(--ladrilho))}
@@ -2378,7 +2372,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 <div id="convite" class="convite" style="display:none" role="alert"></div>
 <div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
 <div id="visualbox" class="chatbox modal folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="visualtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="visualtit">Visual</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('visualbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="visualcorpo" class="escmeio"></div></div>
-<div id="sombox" class="chatbox modal sombox" style="display:none"><div class="chathead"><b>🔊 Sons e avisos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="modalFecha('sombox')">✕</button></div><div id="somcorpo" class="histcorpo"></div></div>
+<div id="sombox" class="chatbox modal sombox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="somtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="somtit">Sons e avisos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('sombox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="somcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
 <div id="histbox" class="chatbox histbox" style="display:none"><div class="chathead"><b>📜 Histórico</b><button class="small" aria-label="Fechar" title="Fechar" onclick="setTab('jogo')">✕</button></div><div id="hist" class="histcorpo"></div></div>
 <div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Silenciar alguém" onclick="chatMudosTroca()">🔇</button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
@@ -2465,7 +2459,7 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -7333,33 +7327,34 @@ const SFX_ORIG={};
 SONS.forEach(([,l])=>l.forEach(([k,,aviso])=>{const f=SFX[k];if(typeof f!=='function')return;SFX_ORIG[k]=f;
   SFX[k]=function(){if(PREF.sonsOff.has(k)||(aviso&&!PREF[aviso]))return;return f.apply(SFX,arguments)}}));
 function somAbre(){SFX.unlock&&SFX.unlock();somRender();modalAbre('sombox')}
+const SOM_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 function somRender(){
-  const c=document.getElementById('somcorpo');if(!c)return;const top=c.scrollTop;
-  const ck=(id,on,txt,sub,fn)=>`<label class="somck"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="${fn}"><span>${txt}${sub?`<small>${sub}</small>`:''}</span></label>`;
-  let h=`<div class="somgeral"><button class="${SFX.on?'primary':''}" onclick="SFX.toggle(true);somRender()">${SFX.on?'🔊 Som ligado':'🔇 Som desligado'}</button>
-    <span class="somvol">Volume<input type="range" min="0" max="100" step="5" value="${Math.round(PREF.vol*100)}" aria-label="Volume" oninput="SFX.volume(this.value/100)" onchange="prefSalva();somTesta('chip')"></span></div>
-    <h4 class="ctsub">Tema de som</h4><div class="tsgrade" role="group" aria-label="Tema de som">${TEMAS_SOM.map(([k,n,d,c1,c2])=>`<div class="tscard${k===TEMA_SOM?' on':''}" style="--g1:${c1};--g2:${c2}"><button type="button" class="eb tsesc" aria-pressed="${k===TEMA_SOM}" onclick="somTema('${k}')"><b>${n}</b><span>${d}</span>${k===TEMA_SOM?`<i class="tsok">${BICO_OK}</i>`:''}</button><button type="button" class="eb tsouvir" aria-label="Ouvir o tema ${n}" onclick="somTrecho('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Ouvir</button></div>`).join('')}</div>
-    <p class="muted tsnota">Vale só para este aparelho. Cada um ouve o seu tema.</p>
+  const c=document.getElementById('somcorpo');if(!c)return;const top=c.scrollTop,fa=c.contains(document.activeElement)&&document.activeElement.dataset.f;
+  let h=`${chaveHtml(SFX.on,'Som ligado','',"SFX.toggle(true);somRender()",'somon')}
+    <label class="somvol">Volume<input type="range" min="0" max="100" step="5" value="${Math.round(PREF.vol*100)}" oninput="SFX.volume(this.value/100)" onchange="prefSalva();somTesta('chip')"></label>
+    <h4 class="ctsub">Tema de som</h4><div class="tsgrade" role="group" aria-label="Tema de som">${TEMAS_SOM.map(([k,n,d,c1,c2])=>`<div class="tscard${k===TEMA_SOM?' on':''}" style="--g1:${c1};--g2:${c2}"><button type="button" class="eb tsesc" aria-pressed="${k===TEMA_SOM}" onclick="somTema('${k}')"><b>${n}</b><span>${d}</span>${k===TEMA_SOM?`<i class="tsok">${BICO_OK}</i>`:''}</button><button type="button" class="eb tsouvir" aria-label="Ouvir o tema ${n}" onclick="somTrecho('${k}')">${SOM_PLAY}Ouvir</button></div>`).join('')}</div>
+    <p class="fnota">Vale só para este aparelho. Cada um ouve o seu tema.</p>
     <h4 class="ctsub">Avisos na tela</h4>
-    ${ck('avaba',PREF.avisoAba,'👀 Quando alguém sai da aba','Desligando, o som desse aviso também para. O “fora da aba” continua aparecendo na lista de jogadores.','somAviso(\'avisoAba\',this.checked)')}
-    ${ck('avsaiu',PREF.avisoSaiu,'🚪 Quando alguém sai do jogo','Quando alguém fecha o jogo ou perde a conexão (e quando volta). Desligando, o som desse aviso também para.','somAviso(\'avisoSaiu\',this.checked)')}
-    ${VOZ_OK?`<h4 class="ctsub">Leitura em voz alta</h4>${ck('avvoz',PREF.voz,'🗣 Ler a pergunta sozinho quando ela aparecer','Bom para criança pequena e para quem enxerga pouco. Se todo mundo joga no mesmo lugar, deixe ligado em um aparelho só. O botão 🔊 ao lado da pergunta lê a qualquer momento.','PREF.voz=this.checked;prefSalva();if(this.checked)falaTexto(\'Pronto! Vou ler as perguntas em voz alta.\')')}`:''}
-    <h4 class="ctsub">Quais sons tocam</h4><div class="somlista${SFX.on?'':' somoff'}">`;
-  if(!SFX.on)h+=`<p class="muted" style="text-align:center;margin:0 0 6px">O som está desligado. Ligue lá em cima para ouvir.</p>`;
+    ${chaveHtml(PREF.avisoAba,'Quando alguém sai da aba','O “fora da aba” continua aparecendo na lista. Desligando, o som desse aviso também para.',"somAviso('avisoAba')",'avaba')}
+    ${chaveHtml(PREF.avisoSaiu,'Quando alguém sai do jogo','Fechou o jogo ou perdeu a conexão (e quando volta). Desligando, o som desse aviso também para.',"somAviso('avisoSaiu')",'avsaiu')}
+    ${VOZ_OK?`<h4 class="ctsub">Leitura em voz alta</h4>${chaveHtml(PREF.voz,'Ler a pergunta sozinho','Bom para criança pequena e para quem enxerga pouco. Se todo mundo joga no mesmo lugar, deixe ligado em um aparelho só. O botão de som ao lado da pergunta lê a qualquer momento.','somVoz()','voz')}`:''}
+    <h4 class="ctsub">Quais sons tocam</h4>${SFX.on?'':'<p class="fnota">O som está desligado. Ligue lá em cima para ouvir.</p>'}<div class="somlista${SFX.on?'':' somoff'}">`;
   SONS.forEach(([g,l])=>{
     h+=`<div class="somgrupo">${g}</div>`;
     l.forEach(([k,t,aviso])=>{
       const trava=aviso&&!PREF[aviso],on=!PREF.sonsOff.has(k)&&!trava;
-      h+=`<div class="somlin${on?'':' off'}${trava?' trava':''}"><label><input type="checkbox" ${on?'checked':''} ${trava?'disabled':''} onchange="somLiga('${k}',this.checked)"><span>${t}${trava?' <small>(aviso desligado)</small>':''}</span></label><button class="small" title="Ouvir" aria-label="Ouvir: ${t}" onclick="somTesta('${k}')">▶</button></div>`;
+      h+=`<div class="somlin"><button type="button" class="eb somouvir" aria-label="Ouvir: ${t}" onclick="somTesta('${k}')">${SOM_PLAY}</button><button type="button" class="eb flin" role="switch" aria-checked="${on}" data-f="s-${k}" ${trava?'disabled':''} onclick="somLiga('${k}',${!on})"><span class="flintx"><b>${t}</b>${trava?'<span>Aviso desligado</span>':''}</span><span class="chave" aria-hidden="true"></span></button></div>`;
     });
   });
-  h+=`</div><div class="somtodos"><button class="small" onclick="somTodos(true)">Ligar todos</button><button class="small" onclick="somTodos(false)">Desligar todos</button></div>`;
+  h+=`</div><div class="somtodos"><button type="button" class="eb" onclick="somTodos(true)">Ligar todos</button><button type="button" class="eb" onclick="somTodos(false)">Desligar todos</button></div>`;
   c.innerHTML=h;c.scrollTop=top;
+  if(fa){const b=c.querySelector(`[data-f="${fa}"]`);if(b)b.focus({preventScroll:true})}
 }
+function somVoz(){PREF.voz=!PREF.voz;prefSalva();somRender();if(PREF.voz)falaTexto('Pronto! Vou ler as perguntas em voz alta.')}
 function somTema(k){SFX.tema(k);somRender();const b=document.querySelector('.tscard.on .tsesc');if(b)b.focus({preventScroll:true});SFX.trecho(k)}
 function somTrecho(k){if(!SFX.on){toast('🔇 O som está desligado');return}SFX.trecho(k)}
 function somLiga(k,v){if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k);prefSalva();somRender();if(v)somTesta(k)}
-function somAviso(qual,v){PREF[qual]=!!v;prefSalva();somRender()}
+function somAviso(qual){PREF[qual]=!PREF[qual];prefSalva();somRender()}
 function somTodos(v){SONS.forEach(([,l])=>l.forEach(([k])=>{if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k)}));prefSalva();somRender()}
 function somTesta(k){
   if(!SFX.on){toast('🔇 O som está desligado');return}
