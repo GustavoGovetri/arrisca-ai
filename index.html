@@ -375,39 +375,13 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 .bitem .bq{font-weight:600;overflow-wrap:anywhere}.bitem .ba{margin-top:3px;color:#55e08a;overflow-wrap:anywhere}.bitem .ba .muted{color:var(--suave)}
 .bpe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.bacoes{margin-left:auto;display:flex;gap:6px}
 .titulo.tn8{background:linear-gradient(180deg,#2fbf5b,#147a36);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45);box-shadow:0 1px 0 var(--k),0 0 0 1px #ffd23f inset,0 0 10px rgba(61,220,132,.45)}
-.hmnatal{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;margin:12px 0 0;padding:16px 20px 16px 32px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,#D81B34 0%,#A10F29 45%,#6E0A1E 100%);box-shadow:inset 0 0 0 1.5px rgba(255,216,102,.45),0 12px 30px rgba(194,20,47,.35);color:#FFF6EA;text-align:left}
-.hmnatal::before{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(-45deg,#FFF6EA 0 7px,#E31B3B 7px 14px)}
-.hmnatal>:not(.hmnneve){position:relative}
-.hmnneve{position:absolute;inset:0;pointer-events:none}
-.hmnneve i{position:absolute;border-radius:50%;background:#FFF6EA;opacity:.4;animation:hmnCai linear infinite}
-@keyframes hmnCai{from{transform:translateY(-150px)}to{transform:translateY(90px)}}
-@media(prefers-reduced-motion:reduce){.hmnneve i{animation:none}}
-html.leve .hmnneve i{animation:none}
-.hmnico{width:58px;height:58px;border-radius:18px;flex:none;background:rgba(255,246,234,.14);box-shadow:inset 0 0 0 1.5px rgba(255,216,102,.5);color:#FFD866;display:flex;align-items:center;justify-content:center}
-.hmnico svg{width:30px;height:30px}
-.hmntx{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:4px}
-.hmntit{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
-.hmntit b{font:400 23px/1.05 'Lilita One',sans-serif;color:#FFF6EA}
-.hmntag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:#2A0510;box-shadow:inset 0 0 0 1px rgba(255,216,102,.55);color:#FFD866;font-weight:700;font-size:14px;white-space:nowrap}
-.hmntag svg{width:15px;height:15px}
-.hmntx>span{font-size:14.5px;line-height:1.35;color:#FFD9DF}
-.hmnprog{display:flex;align-items:center;gap:10px;flex:none}
-.hmnprog b{font-size:14px;font-weight:700;color:#FFF6EA;white-space:nowrap}
-.hmnenf{display:flex;gap:4px;align-items:flex-end}
-.hmnenf i{position:relative;width:26px;height:26px;margin-top:7px;border-radius:50%;border:2px dashed rgba(255,246,234,.5);box-sizing:border-box}
-.hmnenf i::before{content:'';position:absolute;left:50%;top:-8px;width:8px;height:6px;margin-left:-4px;border-radius:1.5px;background:rgba(255,246,234,.35)}
-.hmnenf i.ok{border:0;background:radial-gradient(circle at 35% 30%,#FFE9A6 0,#FFC93C 55%,#B9780A 100%)}
-.hmnenf i.ok::before{top:-6px;background:#E7B53A}
-.hmnenf i.ok::after{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#FFF6EA;opacity:.55}
-button.hmnbt{flex:none;height:42px;padding:0 16px;border-radius:13px;font-weight:700;font-size:15px;white-space:nowrap;--eb:#FFF6EA;--ec:#8E0C24;--es:0 4px 0 rgba(0,0,0,.25)}
-.hmpc .hmnatal{margin:0}
-@media(max-width:640px){
-  .hmnatal{flex-wrap:wrap;align-items:flex-start;gap:12px 14px;padding:14px 16px 14px 28px;border-radius:20px}
-  .hmnico{width:48px;height:48px;border-radius:15px}.hmnico svg{width:26px;height:26px}
-  .hmntit b{font-size:21px}
-  .hmnprog{flex-basis:calc(100% - 62px);margin-left:62px}
-  button.hmnbt{margin-left:62px}
-}
+.natet{display:inline-flex;max-width:100%;box-sizing:border-box;padding:3px;border-radius:999px;background:repeating-linear-gradient(-45deg,#FFF6EA 0 6px,#E31B3B 6px 12px);box-shadow:0 4px 14px rgba(227,27,59,.35)}
+.natetin{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:7px 16px 7px 12px;border-radius:999px;background:#7A0A1F;color:#FFD9DF;font-size:15px;line-height:1.2}
+.natetin svg{width:17px;height:17px;flex:none;color:#FFD866}
+.natetin>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.natetin b{color:#FFF6EA}
+.homenatal{margin:12px auto 0;text-align:center;max-width:100%}
+@media (max-width:400px){.natetin{font-size:12.5px;padding:6px 11px 6px 9px;gap:5px}.natetin svg{width:15px;height:15px}}
 .conq.evento{--m:#3ddc84;border-color:#3ddc84}
 .notarow{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
 .notarow .muted{margin-right:2px}
@@ -1443,7 +1417,9 @@ html.parado .dsfponto{animation:none}
   .hmpc .hm-palco{gap:16px}
   .hm-marca{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0 10px}
   .hm-marca .homelogo{margin:0!important}
-  .hmpc .hm-perfil{display:flex;align-items:center;gap:14px;margin:0}
+  .hmpc .hm-perfil{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin:0}
+  .hmpc .hm-nome{flex:1 1 220px;min-width:0}
+  .hmpc .hm-natal{flex:none}
   .hmpc .hm-perfil .avatar.grande{width:56px;height:56px}
   .hmpc .hm-nome>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .hmpc .hm-jogar{min-height:84px;margin-top:0}
@@ -4946,30 +4922,19 @@ function homeCor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}HOME_COR
 const HM_PC=matchMedia('(min-width:900px)');
 const HM_PCL=matchMedia('(min-width:981px)'); // início no PC com a grade 7/5 (design/INICIO-PC.md)
 [HM_PC,HM_PCL].forEach(m=>(f=>m.addEventListener?m.addEventListener('change',f):m.addListener(f))(()=>{if(!MODE||ENTRANDO)render()}));
-// cartão do Natal no início (design/NATAL-DESTAQUE.md): convite do evento, progresso da conta ou título garantido
-const NATAL_NEVE=[[3.5,71,4,-4.9,6.9],[58,120,6,-2.6,6.9],[20,91,5,-1.2,6.3],[61,63,4,-3.5,5.5],[87,36,6,-3.8,6.1],[34,100,5,-3.7,6],[69,57,6,-2.1,6.3],[7,68,5,-4.8,7.5],[94,76,5,-.4,5.4],[52,14,4,-4.5,6.5],[34,23,5,-.5,6.8],[67,52,5,-2.9,7.8],[71,122,6,-.3,7.7],[35,37,5,-.7,6.8]].map(([l,t,w,d,v])=>`<i style="left:${l}%;top:${t}px;width:${w}px;height:${w}px;animation-delay:${d}s;animation-duration:${v}s"></i>`).join('');
-function natalCartaoHtml(){
-  if(!natalAtivo())return '';
-  const ev=eventoNatalAtivo(),alvo=EVENTO_NATAL.alvo,d=CONTA.user&&CONTA.dados,e=d&&(d.eventos||[]).find(x=>x.id===EVENTO_NATAL.id),prog=e?Math.min(alvo,+e.prog||0):0,ok=!!(e&&e.ok);
-  const enf=n=>`<span class="hmnenf">${Array.from({length:alvo},(_,i)=>`<i${i<n?' class="ok"':''}></i>`).join('')}</span>`;
-  let tit='Evento de Natal',txt,dir='';
-  if(!ev){tit='Tema de Natal';txt='Inclua o tema de Natal ao criar a sala.'}
-  else if(!CONTA.user){txt=`Entre na conta e jogue ${alvo} partidas online até 31/12. O título fica seu para sempre.`;dir=`<button type="button" class="eb hmnbt" onclick="contaAbre()">Entrar para participar</button>`}
-  else if(ok){tit='Título garantido!';txt='Ele fica no seu perfil e aparece no ranking para sempre.';dir=`<span class="hmnprog" role="img" aria-label="${alvo} de ${alvo} partidas">${enf(alvo)}</span>`}
-  else{txt=`Jogue ${alvo} partidas online até 31/12 e o título fica seu para sempre.`;if(d)dir=`<span class="hmnprog" role="img" aria-label="${prog} de ${alvo} partidas">${enf(prog)}<b aria-hidden="true">${prog} de ${alvo}</b></span>`}
-  return `<div id="hmnatal" class="hmnatal"><span class="hmnneve" aria-hidden="true">${NATAL_NEVE}</span><span class="hmnico" aria-hidden="true">${TRACO('<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10.5 4 7 3.5 7 5.8 7 7 12 7 12 7zM12 7c1.5-3 5-3.5 5-1.2C17 7 12 7 12 7z"/>')}</span><div class="hmntx"><div class="hmntit"><b>${tit}</b>${ev?`<span class="hmntag">${TRACO('<path d="M12 2.5l1.6 3.2L12 5l-1.6.7zM12 6l-5.5 6.5h3.2L5 18h14l-4.7-5.5h3.2zM12 18v3.5"/>')}${esc(EVENTO_NATAL.ti)}</span>`:''}</div><span>${txt}</span></div>${dir}</div>`;
-}
+// etiqueta do Natal no início (design/NATAL-DESTAQUE.md): borda de bengala doce parada, numa linha só
+function natalEtiqHtml(cls,txt){return natalAtivo()?`<span class="${cls} natet"><span class="natetin">${TRACO('<path d="M12 2.5l1.6 3.2L12 5l-1.6.7zM12 6l-5.5 6.5h3.2L5 18h14l-4.7-5.5h3.2zM12 18v3.5"/>')}<span><b>Natal:</b> ${txt}</span></span></span>`:''}
 function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 que começam e terminam juntas, atalhos embaixo e rodapé
+  const natal=natalEtiqHtml('hm-natal',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12`:'inclua o tema ao criar a sala');
   const at=(ico,t,l,f,dis)=>`<button type="button" class="eb hm-at" ${dis?'disabled':''} onclick="${f}"><span class="hm-atico">${ico}</span><span class="hm-attx"><b>${t}</b><small>${l}</small></span>${ICO.seta}</button>`;
   return `<div class="hm hmpc">
   <section class="hm-palco" aria-label="Jogar">
     <div class="hm-marca"><div class="homelogo">${LOGO_HTML}<div class="homesub">o jogo de perguntas da turma</div></div></div>
     <div class="perfil hm-perfil">
       <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
-      <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>
+      <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
-    ${natalCartaoHtml()}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-linha">
       <button class="hm-btn" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">Criar sala</button>
@@ -5013,7 +4978,7 @@ function homeHtml(){
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
-    ${natalCartaoHtml()}
+    ${natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12 dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:''}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
@@ -5367,7 +5332,6 @@ function contaPinta(){
   const b=document.getElementById('contabtn');
   if(b){b.classList.toggle('on',!!CONTA.user);b.title=CONTA.user?'Sua conta':'Entrar ou criar conta'}
   const h=document.getElementById('homeconta');if(h)h.innerHTML=contaCartoesHtml();
-  const hn=document.getElementById('hmnatal');if(hn)hn.outerHTML=natalCartaoHtml();
   if(document.getElementById('contabox').style.display!=='none')contaRender();
 }
 async function contaResumo(){ // pontos e conquistas para os cartões e para a janela da conta
