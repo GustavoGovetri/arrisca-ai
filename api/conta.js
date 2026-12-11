@@ -17,7 +17,7 @@ const ST = require('./_stats');
 const { freia } = require('./_limite');
 const temaOk = t => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(ST.TEMAS, t) || t === 'N'); // N: Natal
 
-const LIMITE_LISTA = 300, LIMITE_DIA = 400, HIST = 40;
+const LIMITE_LISTA = 300, LIMITE_DIA = 400, HIST = 40, MAX_PARTIDAS = 100;
 const txt = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const corOk = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c) ? c.toLowerCase() : null;
 const idOk = id => typeof id === 'string' && /^[-A-Za-z0-9_]{1,128}$/.test(id);
@@ -93,8 +93,11 @@ async function eu(u) {
   const base = 'usuarios/' + u.uid;
   const [perfil, st, conq, partidas] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats'), ler(base + '/conquistas'), ler(base + '/partidas')]);
   const s = ST.normaliza(st), per = ST.periodo();
-  const hist = Object.entries(partidas || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => Object.assign({ id }, v))
-    .sort((a, b) => String(b.fim || '').localeCompare(String(a.fim || ''))).slice(0, HIST);
+  const todas = Object.entries(partidas || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => Object.assign({ id }, v))
+    .sort((a, b) => String(b.fim || '').localeCompare(String(a.fim || '')));
+  // a tela mostra as 40 últimas; guardadas ficam só as 100 últimas (antes a lista crescia para sempre e era baixada inteira aqui)
+  if (todas.length > MAX_PARTIDAS) await gravaVarios(Object.fromEntries(todas.slice(MAX_PARTIDAS).map(x => [base + '/partidas/' + x.id, null])));
+  const hist = todas.slice(0, HIST);
   return {
     perfil: perfilPublico(perfil || {}, u), admin: ehAdmin(u),
     stats: { p: s.p, a: s.a, e: s.e, v: s.v, np: s.np, maxSeq: s.maxSeq, seq: s.seq, tema: s.tema,
@@ -154,6 +157,20 @@ async function resposta(u, body) {
   if (!(await gravaSe(regC, { u: u.uid, ok, n: nivel, w: agora }, reg.etag))) return { ja: true };
   await gravaVarios(mapaPontos(u, s, part, chave, perfil, ganhou, agora));
   return { pts, nivel, fim, total: s.p, semana: s.sem.p, novas: ganhou.map(c => ({ id: c.id, e: c.e, n: c.n, nivel: c.nivel })) };
+}
+// pontos de uma conta, um pedido de cada vez: cada um lê o total, soma e grava por cima, então dois juntos (a última rodada
+// e a vitória da Sobrevivência, ou dois aparelhos com a mesma conta) liam o mesmo total e um apagava o outro.
+// A trava fica em srv/trava/<conta>; se quem travou cair, ela vence sozinha em 10 s.
+async function umDeCadaVez(uid, f) {
+  const k = 'srv/trava/' + uid;
+  for (let i = 0; i < 30; i++) {
+    const t = await lerEtag(k);
+    if (!(+t.v > Date.now() - 10000) && await gravaSe(k, Date.now(), t.etag)) {
+      try { return await f() } finally { await grava('PUT', k, null).catch(() => {}) }
+    }
+    await new Promise(r => setTimeout(r, 200));
+  }
+  throw falha(503, 'Sua conta está ocupada contando outros pontos. Tente de novo.');
 }
 // estatísticas, partida, ranking da semana e do mês e conquistas novas, gravados juntos
 function mapaPontos(u, s, part, chave, perfil, ganhou, agora) {
@@ -410,9 +427,9 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'entrar') r = await entrar(u, body);
     else if (!get && acao === 'perfil') r = await mudaPerfil(u, body);
     else if (!get && acao === 'foto') r = await mudaFoto(u, body);
-    else if (!get && acao === 'resposta') r = await resposta(u, body);
-    else if (!get && acao === 'vitoria') r = await vitoriaTime(u, body);
-    else if (!get && acao === 'sobrevivencia') r = await sobrevivencia(u, body);
+    else if (!get && acao === 'resposta') r = await umDeCadaVez(u.uid, () => resposta(u, body));
+    else if (!get && acao === 'vitoria') r = await umDeCadaVez(u.uid, () => vitoriaTime(u, body));
+    else if (!get && acao === 'sobrevivencia') r = await umDeCadaVez(u.uid, () => sobrevivencia(u, body));
     else if (acao === 'baralho') r = await baralho(u, body, get);
     else if (acao === 'usadas') r = await usadas(u, body, get);
     else if (acao === 'desafio') r = await desafio(u, body, get);

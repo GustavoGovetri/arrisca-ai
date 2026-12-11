@@ -10,8 +10,9 @@ const MEM = DEV ? { usuarios: {}, ranking: {}, srv: {}, reportes: {
 const partes = c => String(c).split('/').filter(Boolean);
 const copia = v => v == null ? null : JSON.parse(JSON.stringify(v));
 
+function lerMem(caminho) { let o = MEM; for (const k of partes(caminho)) { if (o == null || typeof o !== 'object') return null; o = o[k] } return copia(o === undefined ? null : o) }
 async function ler(caminho, consulta) {
-  if (DEV) { let o = MEM; for (const k of partes(caminho)) { if (o == null || typeof o !== 'object') return null; o = o[k] } return copia(o === undefined ? null : o) }
+  if (DEV) return lerMem(caminho);
   const url = DB + '/' + caminho + '.json?access_token=' + encodeURIComponent(await token()) + (consulta ? '&' + consulta : '');
   const r = await fetch(url);
   if (!r.ok) throw Object.assign(new Error('O banco respondeu ' + r.status), { status: 502 });
@@ -46,7 +47,8 @@ async function lerEtag(caminho) {
   return { v: await r.json(), etag: r.headers.get('etag') };
 }
 async function gravaSe(caminho, valor, etag) {
-  if (DEV) { const v = await ler(caminho); if (JSON.stringify(v) !== etag) return false; memGrava(caminho, 'PUT', valor); return true }
+  // na memória, confere e grava sem pausa no meio (como o Firebase): duas gravações juntas não passam as duas
+  if (DEV) { if (JSON.stringify(lerMem(caminho)) !== etag) return false; memGrava(caminho, 'PUT', valor); return true }
   const r = await fetch(DB + '/' + caminho + '.json?access_token=' + encodeURIComponent(await token()), {
     method: 'PUT', headers: { 'content-type': 'application/json', 'if-match': etag || 'null_etag' }, body: JSON.stringify(valor) });
   if (r.status === 412) return false;

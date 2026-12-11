@@ -363,7 +363,8 @@ async function handle(acao, body, rede) {
     const r = sortear(B, t, body.nivel, fora, vistas, !!body.junta && CLASSICO.includes(t), sala ? 40 : 0);
     if (r.esgotado) return r;
     const s = r.s, q = B.temas[s].items[r.i], id = B.temas[s].ids[r.i];
-    const out = { id, t: s, q: textoQ(q[0]), b: bucketOf(s, q), d: qDiff(s, q), lvNote: r.lvNote, tk: assina({ i: id, t: s, m: sala ? 'o' : 'l', s: sala, e: Date.now() + 864e5 }) };
+    // o nível vai junto no recibo: a conta dá os pontos lendo daqui, sem baixar o banco inteiro (4 MB) só para isso
+    const out = { id, t: s, q: textoQ(q[0]), b: bucketOf(s, q), d: qDiff(s, q), lvNote: r.lvNote, tk: assina({ i: id, t: s, m: sala ? 'o' : 'l', s: sala, e: Date.now() + 864e5, n: Math.min(4, Math.max(1, +qDiff(s, q) || 2)) }) };
     if (s === 'V') out.opts = shuffle(q[1].slice());
     return out;
   }
@@ -418,6 +419,7 @@ module.exports._infoTk = async tk => {
   const x = confere(tk);
   if (!x || typeof x.i !== 'string' || typeof x.t !== 'string') return null;
   if (x.t === 'F') return { qid: x.i, t: 'F', m: x.m, s: x.s || null, e: +x.e || 0, nivel: 2 }; // perguntas da turma: não valem ranking
+  if ([1, 2, 3, 4].includes(x.n)) return { qid: x.i, t: x.t, m: x.m, s: x.s || null, e: +x.e || 0, nivel: x.n }; // recibo novo, com o nível
   const B = await banco(), T = B.temas[x.t];
   if (!T) return null;
   const i = T.idx.get(x.i);

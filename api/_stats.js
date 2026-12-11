@@ -38,7 +38,6 @@ function normaliza(s) {
   };
 }
 const soma = a => a.reduce((x, y) => x + y, 0);
-const temasCom = s => Object.values(s.tema).filter(x => x.a > 0).length;
 
 // Conquistas em 6 níveis: bronze, prata, ouro, platina, diamante e grão-mestre
 const NIVEIS_CONQ = ['Bronze', 'Prata', 'Ouro', 'Platina', 'Diamante', 'Grão-mestre'];

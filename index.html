@@ -2336,35 +2336,7 @@ async function initGameDb(ref){
     if(GAME_TS>remoteTs&&lastGameJson)flushGame();
   }catch(e){}
 }
-async function initDb(){
-  try{
-    if(!window.claude||!claude.use)return;
-    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!db||!user)return;
-    const uid=await user.id();
-    if(!uid)return;
-    const ref=db.doc('data/users/'+uid+'/quest');
-    initGameDb(db.doc('data/users/'+uid+'/partida'));
-    initReports(db.doc('data/users/'+uid+'/reportes'));
-    let timedOut=false;
-    const tm=setTimeout(()=>{timedOut=true;syncNote='Ainda não consegui acessar o histórico salvo na sua conta.';if(TAB==='hist')renderHist()},10000);
-    const snap=await ref.get();
-    clearTimeout(tm);
-    syncNote='';
-    const d=snap.exists?snap.data():null;
-    const remoteTs=(d&&d.atualizado)||0;
-    if(d&&remoteTs>HIST_TS){const mig=applyHist(d);saveLocal();dbRef=ref;if(mig)flush()}
-    else{dbRef=ref;if(HIST_TS>remoteTs)flush()}
-    render();
-  }catch(e){syncNote='O histórico fica salvo só neste navegador.';if(TAB==='hist')renderHist()}
-}
 function rndInt(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
-function bucketOf(t,q){return (t==='V'?q[3]:q[2])||'geral'}
-function qDiff(t,q){return (t==='V'?q[4]:q[3])||2}
-// ---------- pistas dentro da mesma partida ----------
-const nrm=x=>' '+String(x).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
-const STOPK=new Set(['sim','nao','verdadeiro','falso','nenhum','nenhuma','todos','todas','ambos','zero','agua','terra','fogo','ar']);
-const KCACHE=new Map();
 // ---------- perguntas vêm do servidor, uma por vez ----------
 async function api(acao,body){
   if(acao==='sortear'&&body&&body.t==='F'&&!body.sala&&AUTH&&CONTA.user){try{body=Object.assign({},body,{conta:await AUTH.token()})}catch(e){}}
@@ -2899,7 +2871,6 @@ function natalTemaHtml(on,acao){ // Natal em destaque, primeiro item dos temas (
 }
 let timerId=null;
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}G.timerLeft=null}
-function beep(f,d){try{const A=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.25,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.start();o.stop(A.currentTime+d)}catch(e){}}
 function paintTimer(){const el=document.getElementById('timer'),m=document.getElementById('timermsg');if(!el)return;el.style.display='';el.className='timer'+(G.timerLeft===0?' done':G.timerLeft<=3?' low':'');el.textContent=G.timerLeft===0?'⏰ 0':G.timerLeft;if(m)m.textContent=G.timerLeft===0?'Tempo esgotado!':''}
 function startTimer(){
   if(online())return; // na sala online o tempo começa sozinho
@@ -2926,18 +2897,6 @@ function usePular(){
   if(ajUsada('pular')||G.phase!=='question'||G.revealed||G.chosen!==null)return;
   snapshot('Pular');marcaAj('pular');stopTimer();G.revealed=false;G.chosen=null;
   pickTheme(G.theme,true);toast('⏭ Pergunta trocada. O Pular desse jogador já foi usado.');
-}
-function maskAnswer(a){
-  let m=String(a).replace(/\(.*?\)/g,' ').split(/[;\/]/)[0].replace(/\s+/g,' ').trim();
-  if(!m)m=String(a).trim();
-  let first=true,n=0,out='';
-  for(const ch of m){
-    if(/[0-9A-Za-zÀ-ÖØ-öø-ÿ]/.test(ch)){n++;if(first){out+=ch.toUpperCase();first=false}else out+='_'}
-    else if(ch===' ')out+='   ';
-    else out+=ch;
-  }
-  const words=m.split(' ').filter(w=>/[0-9A-Za-zÀ-ÖØ-öø-ÿ]/.test(w)).length;
-  return {mask:out,n,words};
 }
 async function useDica(){
   if(ajUsada('dica')||G.phase!=='question'||G.revealed||G.chosen!==null||G.hint)return;
@@ -3289,10 +3248,8 @@ function dragEnd(){
   if(d.to===d.from)return;
   moveRow(d.kind,d.from,d.to);
 }
-function moveSetup(i,d){const j=i+d;if(j<0||j>=G.count)return;[G.names[i],G.names[j]]=[G.names[j],G.names[i]];[G.colors[i],G.colors[j]]=[G.colors[j],G.colors[i]];if(G.pickColor===i)G.pickColor=j;else if(G.pickColor===j)G.pickColor=i;render()}
 function shuffleSetup(){const idx=[...Array(G.count).keys()];for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}const n=idx.map(i=>G.names[i]),c=idx.map(i=>G.colors[i]),tt=timesLocal(),t=idx.map(i=>tt[i]);n.forEach((x,i)=>G.names[i]=x);c.forEach((x,i)=>G.colors[i]=x);if(G.equipes)G.timesL=t;G.pickColor=null;render();toast('🔀 Ordem sorteada')}
 function setupColor(i,c){const j=G.colors.indexOf(c);if(j>=0&&j!==i)G.colors[j]=G.colors[i];G.colors[i]=c;G.pickColor=null;render()}
-function moveGame(k,d){const j=k+d;if(j<0||j>=G.players.length)return;snapshot('Mudar a ordem');[G.players[k],G.players[j]]=[G.players[j],G.players[k]];if(G.cur===k)G.cur=j;else if(G.cur===j)G.cur=k;if(G.pickColor===k)G.pickColor=j;else if(G.pickColor===j)G.pickColor=k;render()}
 function gameColor(k,c){snapshot('Trocar a cor');const o=G.players.find((x,i)=>i!==k&&x.color===c);if(o)o.color=G.players[k].color;G.players[k].color=c;G.pickColor=null;render()}
 function rematch(){UNDO=[];G.seen=[];G.jogo=Math.random().toString(36).slice(2,10);G.ult=null;G.inicio=Date.now();G.res={top:null};G.players.forEach(p=>{delete p.st;p.pos=0;p.used=[];p.forced=null;p.aj={pular:0,dica:0};p.estrelas=0;if(Array.isArray(p.membros))p.vez=0});G.cur=0;G.round=1;startTurn()}
 function newGame(){UNDO=[];G.seen=[];stopTimer();window.__c=0;G.so=null;G.players=null;G.board=null;G.themes=null;G.previewBoard=null;G.phase='setup';render()}
@@ -3362,7 +3319,6 @@ function premiosDados(venc){
   c.forEach(([,x,e,t,m])=>{if(dado.has(x)||saiu.has(t))return;dado.set(x,{e,t,m});saiu.add(t)});
   return ord.map(x=>{const a=st(x).a;return {p:x,...(dado.get(x)||{e:'🎟️',t:'Participação especial',m:a?`${a} ${a===1?'acerto':'acertos'}`:'veio pela diversão'})}});
 }
-const nomesE=(l,cor)=>{const n=l.map(x=>cor?`<b style="color:${x.color}">${esc(x.name)}</b>`:x.name);return n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0]||''};
 function resumoTexto(){
   const venc=G.players&&G.players[G.cur],d=resumoDados(venc),l=['Partida de Palpitão 🎲'];
   if(venc)l.push(`🏆 ${venc.name} venceu!`);
@@ -3787,7 +3743,6 @@ function piFaixa(n,N){return Math.min(4,Math.floor((n-1)*4/N)+1)} // 1 fácil �
 function piCor(n,N){return n>=N?PI_TOPO:PI_COR[piFaixa(n,N)]}
 function piLista(a){a=a.map(String);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
 function piCpsTxt(c){return c.length?(c.length===1?'No nível ':'Nos níveis ')+piLista(c):'Sem checkpoints'}
-function piDesc(){const c=piCfg(),cps=piCps(c.N,c.K);return `Todo mundo responde ao mesmo tempo, em ${c.T} segundos. Quem está no mesmo nível recebe a mesma pergunta. Acertou, sobe um nível; errou ou não respondeu, desce um${cps.length?`, mas o checkpoint segura (${cps.length===1?'nível':'níveis'} ${piLista(cps)})`:''}. Quem acertar a pergunta do nível ${c.N} vence. Se ninguém chegar lá em ${c.L} rodadas, vence quem estiver mais alto.`}
 function piRelogio(r){return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
 function piJoga(p){return !!p&&!(+p.desde>(G.so?G.so.n:0))}
 function piPerg(lv){return ((G.so&&G.so.qs)||[]).find(x=>x.k===lv)||null}
@@ -4000,7 +3955,6 @@ function escAbre(k,el){
   if(k==='temas'&&CONTA.user&&BAR.lista===null&&!BAR.carregando)baralhoCarrega();
   escRender();
 }
-function piTemas(){escAbre('temas')}
 function escFecha(){
   ESC=null;const el=document.getElementById('escjan');if(el)el.remove();document.documentElement.classList.remove('escaberta');
   const i=ESC_VOLTA;ESC_VOLTA=-1;setTimeout(()=>{const v=document.querySelectorAll('#panel [data-esc]')[i];if(v)v.focus({preventScroll:true})},0);
@@ -4281,7 +4235,6 @@ function fotoUrl(f){return typeof f==='string'&&f.length<=60000&&FOTO_OK.test(f)
 function fotoDe(dev){const t=TITULOS[dev];return (t&&t.f)||null}
 function bolinha(f,cor,cls,tag){f=fotoUrl(f);tag=tag||'span';return f?`<${tag} class="${cls} temfoto" style="--c:${cor};background:${cor} url(${f}) center/cover no-repeat"></${tag}>`:`<${tag} class="${cls}" style="background:${cor}"></${tag}>`}
 function carregaImg(file){return new Promise((ok,erro)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);erro(new Error('imagem'))};i.src=u})}
-function recortaImg(img,t,q){const c=document.createElement('canvas');c.width=c.height=t;const x=c.getContext('2d'),w=img.naturalWidth,h=img.naturalHeight,s=Math.min(w,h);x.fillStyle='#fff';x.fillRect(0,0,t,t);x.imageSmoothingQuality='high';x.drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,t,t);return c.toDataURL('image/jpeg',q)}
 // escolheu a imagem: abre o ajuste (arrastar para posicionar e zoom) antes de salvar
 let RECORTE=null;const REC_V=220;
 async function fotoEscolhe(inp){
@@ -4556,7 +4509,6 @@ function comoAnda(){if(COMO_T)return;COMO_T=setInterval(()=>{if(!document.hidden
 function comoPara(){clearInterval(COMO_T);clearTimeout(COMO_T);COMO_T=null}
 function comoToque(e){COMO_TOQUE=e.clientX}
 function comoSolta(e){if(COMO_TOQUE==null)return;const dx=e.clientX-COMO_TOQUE;COMO_TOQUE=null;if(Math.abs(dx)>40)comoVai(COMO_I+(dx<0?1:-1),true)}
-function avatarHtml(cor,cls){return `<span class="avatar ${cls||''}" style="--c:${cor||'#ffd23f'}"></span>`}
 let HOME_COR=false;
 function homeCor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}HOME_COR=false;contaSalvaDepois();render()}
 // o cartão do Desafio muda de lugar: no celular logo depois de Criar sala (e a TV desce), no PC no topo da coluna da direita
@@ -5349,15 +5301,6 @@ var APP={prompt:null,ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigato
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e))});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(MODE==null)render()});
 addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Palpitão está na sua tela inicial.');if(MODE==null)render()});
-function appHtml(){
-  if(!APP||APP.instalado())return '';
-  if(APP.prompt)return `<button class="small appbtn" onclick="appInstala()">📲 Instalar o app no aparelho</button>`;
-  if(APP.ios&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))return APP.iosAjuda
-    ?`<div class="appios">No Safari, toque em <b>Compartilhar</b> <span aria-hidden="true">⬆️</span> e depois em <b>Adicionar à Tela de Início</b>. Assim o jogo abre como app e pode avisar quando te chamarem.</div>`
-    :`<button class="small appbtn" onclick="APP.iosAjuda=true;render()">📲 Instalar o app no iPhone</button>`;
-  return '';
-}
-async function appInstala(){const p=APP.prompt;if(!p)return;APP.prompt=null;try{await p.prompt();await p.userChoice}catch(e){}render()}
 // notificações: cada aparelho liga as suas (fica na conta, só o servidor vê)
 var NOTIF={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,ligado:false,ocupado:false,chave:undefined};
 async function notifEstado(){
