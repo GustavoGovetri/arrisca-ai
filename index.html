@@ -764,13 +764,21 @@ input.chama{animation:chama .9s}
 @media(max-width:600px){.chatbox.modal,.chatbox.modal.largo{left:6px;right:6px;bottom:6px;top:auto;transform:none;width:auto;max-height:90vh;animation:pin .25s ease-out}.chatbox.modal.largo{height:86vh}}
 .chatbox.modal .chathead{justify-content:center;position:relative}
 .chatbox.modal .chathead>button,.chatbox.modal .chathead>.row{position:absolute;right:10px}
-.cthero{text-align:center;margin:2px 0 12px}
-.ctlogo{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(180deg,#ffe36e,#ffc21a);border:3px solid var(--k);box-shadow:0 3px 0 var(--k)}
-.cthero h3{margin:0;font-family:'Lilita One',sans-serif;font-weight:400;font-size:22px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
-.cthero p{margin:4px 0 0;font-size:14px;opacity:.9}
-.vantagens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px}
-.vantagens div{background:rgba(0,0,0,.22);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.25;font-weight:700}
-.vantagens span{display:block;font-size:22px;margin-bottom:3px}
+.ctvant{display:flex;gap:8px;padding:4px 0 14px}
+.ctvant div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.25}
+.ctvant span{width:44px;height:44px;border-radius:14px;background:rgba(255,201,60,.14);color:#FFC93C;display:flex;align-items:center;justify-content:center}
+.ctvant svg{width:22px;height:22px}
+.folha .btgoogle{height:52px;border-radius:15px;font-weight:600}
+.folha .ou{color:var(--suave,#f2b8c2);opacity:1}.folha .ou:before,.folha .ou:after{border-top:1px solid rgba(255,243,222,.15)}
+.folha .ctform label{font-size:13.5px;font-weight:600;margin:6px 0 -2px}
+.ctesq{align-self:center;margin-top:8px;font-weight:600}
+.olho svg{width:20px;height:20px}
+#contape .escok{flex:1}
+#ctform input{height:50px;border-radius:14px;border:1.5px solid rgba(255,243,222,.18);background:rgba(0,0,0,.25);color:#FFF3DE;font:500 16px 'Fredoka',sans-serif;padding:0 14px;box-shadow:none}
+#ctform .senhawrap input{padding-right:50px}
+#ctform input::placeholder{color:rgba(255,243,222,.4)}
+#ctform input:focus{border-color:#FFC93C;outline:2px solid rgba(255,201,60,.35);outline-offset:1px}
+#ctform .olho{color:#F2B8C2}
 .ctform{display:flex;flex-direction:column;gap:8px}
 .ctform label{font-size:13px;font-weight:700;margin:2px 0 -3px}
 .ctform input{width:100%;font-size:16px;padding:11px 12px}
@@ -2356,7 +2364,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
   <label class="avisonao"><input type="checkbox" id="avisonao"><span>Não mostrar de novo<small class="muted">Volta a aparecer quando você abrir o site de novo.</small></span></label>
   <button class="primary" onclick="abaFecha()">Entendi</button></div></div>
 <div id="modalfundo" onclick="modaisFecha()"></div>
-<div id="contabox" class="chatbox modal contabox" style="display:none"><div class="chathead"><b id="contatit">👤 Sua conta</b><button class="small" aria-label="Fechar" title="Fechar" onclick="contaFecha()">✕</button></div><div id="contacorpo" class="histcorpo"></div></div>
+<div id="contabox" class="chatbox modal contabox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="contatit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="contatit">Sua conta</h2><p id="contasub">Opcional e grátis. Sem conta, você joga normalmente.</p></div><button type="button" class="eb escx" aria-label="Fechar" onclick="contaFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="contacorpo" class="escmeio"></div><div id="contape"></div></div>
 <div id="rankbox" class="chatbox modal rankbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="ranktit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="ranktit">Ranking</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="rankingFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rankcorpo" class="escmeio"></div></div>
 <div id="desafiobox" class="chatbox modal desafiobox" style="display:none" role="dialog" aria-label="Desafio do dia"><div id="desafiocorpo" class="histcorpo"></div></div>
 <div id="amigosbox" class="chatbox modal amigosbox" style="display:none"><div class="chathead"><b id="amigostit">👥 Amigos</b><div class="row"><button class="small" title="Atualizar" onclick="amigosCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="amigosFecha()">✕</button></div></div><div id="amigoscorpo" class="histcorpo"></div></div>
@@ -2451,7 +2459,7 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={contabox:'conta',amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -5312,7 +5320,8 @@ async function contaResumo(){ // pontos e conquistas para os cartões e para a j
   try{const j=await contaApi('GET',{acao:'eu'});CONTA.dados=j;CONTA.resumo={semana:j.stats.semana,mes:j.stats.mes,total:j.stats.p};contaPinta()}catch(e){console.warn(e)}
 }
 function contaMsgs(){return (CONTA_UI.erro?`<div class="contaerro">${esc(CONTA_UI.erro)}${CONTA_UI.naoConf?` <button type="button" class="linkbtn" ${CONTA_UI.ocupado?'disabled':''} onclick="contaReenviaCom()">Mandar o link de novo</button>`:''}</div>`:'')+(CONTA_UI.ok?`<div class="contaok">${esc(CONTA_UI.ok)}</div>`:'')}
-function olhoSenha(){const i=document.getElementById('ctsenha'),b=document.getElementById('ctolho');if(!i)return;const v=i.type==='password';i.type=v?'text':'password';if(b){b.textContent=v?'🙈':'👁️';b.title=v?'Esconder a senha':'Mostrar a senha'}}
+const OLHO=[TRACO('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),TRACO('<path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/>')];
+function olhoSenha(){const i=document.getElementById('ctsenha'),b=document.getElementById('ctolho');if(!i)return;const v=i.type==='password';i.type=v?'text':'password';if(b){b.innerHTML=OLHO[v?1:0];b.setAttribute('aria-label',v?'Esconder a senha':'Mostrar a senha')}}
 function contaHtml(){
   if(!AUTH&&!CONTA.pronto)return `<p class="containtro">Carregando o login…</p>`;
   if(!AUTH)return `<p class="containtro">O login não carregou neste navegador. Recarregue a página e tente de novo.</p>${window.AUTH_ERRO?`<div class="contaerro">Detalhe: ${esc(window.AUTH_ERRO)}</div>`:''}<button class="primary" style="width:100%;margin-top:12px" onclick="location.reload()">Recarregar a página</button>`;
@@ -5320,17 +5329,15 @@ function contaHtml(){
   const u=CONTA.user;
   if(!u){
     const criar=CONTA_UI.aba==='criar';
-    return `<div class="cthero"><div class="ctlogo">👤</div><h3>Sua conta no Palpitão</h3><p>Opcional e grátis. Sem conta, você joga normalmente como convidado.</p></div>
-    <div class="vantagens"><div><span>🏆</span>Ranking da semana e do mês</div><div><span>🏅</span>Conquistas</div><div><span>📊</span>Histórico e estatísticas</div></div>
-    <button class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
+    return `<div class="ctvant">${[[ICO.ranking,'Ranking da semana e do mês'],[TRACO('<path d="M8 3l4 6 4-6M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>'),'Conquistas'],[ICO.hist,'Histórico em qualquer aparelho']].map(([i,t])=>`<div><span>${i}</span>${t}</div>`).join('')}</div>
+    <button type="button" class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
     <div class="ou">ou com e-mail</div>
-    <div class="abas"><button class="small${criar?'':' on'}" onclick="contaAba('entrar')">Entrar</button><button class="small${criar?' on':''}" onclick="contaAba('criar')">Criar conta</button></div>
-    <form class="ctform" onsubmit="event.preventDefault();contaEmail()">
+    <div class="abas"><button type="button" class="small${criar?'':' on'}" aria-pressed="${!criar}" onclick="contaAba('entrar')">Entrar</button><button type="button" class="small${criar?' on':''}" aria-pressed="${criar}" onclick="contaAba('criar')">Criar conta</button></div>
+    <form id="ctform" class="ctform" onsubmit="event.preventDefault();contaEmail()">
       ${criar?`<label for="ctnome">Nome no jogo</label><input id="ctnome" maxlength="16" autocomplete="nickname" value="${esc(CONTA_UI.nome||myName())}" oninput="CONTA_UI.nome=this.value">`:''}
       <label for="ctemail">E-mail</label><input id="ctemail" type="email" autocomplete="${criar?'email':'username'}" placeholder="voce@exemplo.com" value="${esc(CONTA_UI.email)}" oninput="CONTA_UI.email=this.value">
-      <label for="ctsenha">Senha${criar?' <small>(pelo menos 8 caracteres, com letras e números)</small>':''}</label><div class="senhawrap"><input id="ctsenha" type="password" autocomplete="${criar?'new-password':'current-password'}"><button type="button" id="ctolho" class="olho" title="Mostrar a senha" onclick="olhoSenha()">👁️</button></div>
-      <button class="primary" type="submit" ${dis}>${CONTA_UI.ocupado?'Aguarde…':criar?'Criar conta':'Entrar'}</button>
-      ${criar?'':`<button type="button" class="linkbtn" ${dis} onclick="contaEsqueci()">Esqueci minha senha</button>`}
+      <label for="ctsenha">Senha${criar?' <small>(pelo menos 8 caracteres, com letras e números)</small>':''}</label><div class="senhawrap"><input id="ctsenha" type="password" autocomplete="${criar?'new-password':'current-password'}"><button type="button" id="ctolho" class="olho" aria-label="Mostrar a senha" onclick="olhoSenha()">${OLHO[0]}</button></div>
+      ${criar?'':`<button type="button" class="linkbtn ctesq" ${dis} onclick="contaEsqueci()">Esqueci minha senha</button>`}
     </form>${contaMsgs()}`;
   }
   const p=CONTA.perfil||{},d=CONTA.dados;
@@ -5398,7 +5405,8 @@ function contaRender(){
   const s=document.getElementById('ctsenha'),sv=s?s.value:'',tipo=s?s.type:'password';
   el.innerHTML=contaHtml();
   const s2=document.getElementById('ctsenha');if(s2){if(sv)s2.value=sv;if(tipo==='text')olhoSenha()}
-  const t=document.getElementById('contatit');tituloSet(t,'conta',CONTA.user?'Sua conta':'Entrar ou criar conta');
+  const sub=document.getElementById('contasub');if(sub)sub.hidden=!!CONTA.user;
+  const pe=document.getElementById('contape');if(pe){const f=!!AUTH&&!CONTA.user;pe.className=f?'escpe':'';pe.innerHTML=f?`<button type="submit" form="ctform" class="eb escok" ${CONTA_UI.ocupado?'disabled':''}>${CONTA_UI.ocupado?'Aguarde…':CONTA_UI.aba==='criar'?'Criar conta':'Entrar'}</button>`:''}
 }
 function contaAbre(tab){
   Object.assign(CONTA_UI,{erro:'',ok:'',apagar:0,pnome:null,pcor:null,ptit:null,tab:tab||'perfil'});
