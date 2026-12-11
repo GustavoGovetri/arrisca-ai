@@ -738,18 +738,6 @@ input.chama{animation:chama .9s}
 .ponto.on{background:var(--amarelo);transform:scale(1.25)}
 .ponto:hover:not(:disabled){background:#fff;transform:scale(1.15)}
 /* lista de salas */
-.salasbox{display:none;flex-direction:column}
-.salasbox .chathead .row{gap:6px}
-.salarow{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border-radius:14px;background:var(--ladrilho);border:3px solid var(--k);box-shadow:0 3px 0 var(--k);animation:pin .3s ease-out both}
-.salainfo{flex:1;min-width:0}
-.salainfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.salainfo .muted{font-size:12.5px}
-.salan{font-family:'Lilita One',sans-serif;font-size:15px;color:var(--suave);white-space:nowrap}
-.salan b{font-weight:400;font-size:20px;color:#fff}
-.salavazia{text-align:center;padding:24px 10px}
-.salavazia b{display:block;font-size:17px;margin:6px 0}
-.salaicone{font-size:46px}
-.salaspe{padding:10px 12px;border-top:2px solid rgba(42,4,16,.5)}
 .salaspe button{width:100%}
 .visib{display:flex;gap:6px;margin:6px 0 2px}
 .visib button{flex:1;padding:9px 8px;font-size:14px;opacity:.65}
@@ -1124,7 +1112,7 @@ button.pronto small{display:block;font-family:inherit;font-size:12px;opacity:.85
 /* ===== janela sem foco (outro monitor, outra janela, aba escondida): enfeites param e a placa de vídeo descansa ===== */
 html.parado *,html.parado *::before,html.parado *::after{animation-play-state:paused!important}
 /* as animações de entrada (curtas, que começam invisíveis) não pausam: senão a pergunta e os cartões ficam transparentes com a janela fora de foco */
-html.parado :is(.float,.qtext.reveal,.answer.reveal,.opts.reveal>button,.win,.resp.reveal,.chatbox,.chatprev,.emojivoa,.lob.novo,.card,.card button.big,.hbtns .pilula,.salarow,.silhmapa,.convite,.avisofundo,.avisocard,.dzbox){animation-play-state:running!important}
+html.parado :is(.float,.qtext.reveal,.answer.reveal,.opts.reveal>button,.win,.resp.reveal,.chatbox,.chatprev,.emojivoa,.lob.novo,.card,.card button.big,.hbtns .pilula,.silhmapa,.convite,.avisofundo,.avisocard,.dzbox){animation-play-state:running!important}
 html.parado #fundo .holofote,html.parado #fundo .ficha,html.parado #fundo .raios{will-change:auto}
 
 .regsub{margin:14px 0 2px;font-family:'Lilita One',sans-serif;font-weight:400;font-size:16px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
@@ -1814,6 +1802,41 @@ button.eb,button.eb:hover:not(:disabled),button.eb:active:not(:disabled){backgro
 button.eb:hover:not(:disabled){filter:brightness(1.12)}
 button.eb:disabled{opacity:.45;cursor:default}
 .escjan button:focus-visible,.escjan input:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+/* Salas abertas (design/SALAS-ABERTAS.md) */
+.escjan.salasjan{width:min(640px,100%)}
+.escjan .esccab h2.salastit{font:400 30px/1.1 'Lilita One',sans-serif}
+.esccab p.salasvivo{display:flex;align-items:center;gap:7px;margin-top:6px}
+.salasvivo i{width:8px;height:8px;border-radius:50%;background:#2FD07F;flex:none;animation:salasPisca 2s ease-in-out infinite}
+@keyframes salasPisca{50%{opacity:.35}}
+html.leve .salasvivo i{animation:none}@media(prefers-reduced-motion:reduce){.salasvivo i{animation:none}}
+#salascorpo:has(.vazio){display:flex;flex-direction:column;justify-content:center}
+.salalista{display:flex;flex-direction:column;gap:10px}
+.salacard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:rgba(255,243,222,.05);box-shadow:inset 0 0 0 1px rgba(255,243,222,.08)}
+.salaav{width:52px;height:52px;border-radius:50%;flex:none;color:#22040C;font:700 20px/52px 'Fredoka',sans-serif;text-align:center}
+.salatx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.salanome{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.salanome b{font-size:18px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.salaetq{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,201,60,.16);color:#FFC93C;white-space:nowrap}
+.salaetq.senha{background:rgba(255,243,222,.1);color:#F2B8C2;padding-left:7px}
+.salaic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.salaetq .salaic{width:13px;height:13px;stroke-width:2.4}
+.salajogo{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.salajogo span{overflow:hidden;text-overflow:ellipsis}.salajogo small{font-size:14px;font-weight:400;color:#F2B8C2}
+.saladet{font-size:13px;color:#F2B8C2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.salanc{display:none;color:#FFF3DE}
+.salalado{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.salalot{display:flex;align-items:center;gap:5px;font-size:13.5px;color:#F2B8C2}.salalot b{color:#FFF3DE;font-size:15px}
+.salabar{width:56px;height:5px;border-radius:3px;background:rgba(255,243,222,.12);overflow:hidden;display:block}.salabar i{display:block;height:100%;background:#FFC93C}
+button.salaentra{height:38px;padding:0 16px;border-radius:12px;--ed:1.5px solid rgba(255,201,60,.6);--eb:rgba(255,201,60,.1);--ec:#FFC93C;font-weight:700;font-size:15px}
+.salaerro{margin:10px 0 0;font-size:13px;color:#F2B8C2}
+button.escok.salascria{flex:1;height:58px;border-radius:18px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.salascria svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@media(max-width:640px){
+  .escjan.salasjan{height:calc(100vh - 40px);height:calc(100dvh - 40px)}
+  .escjan .esccab h2.salastit{font-size:28px}
+  .salaav{width:46px;height:46px;font-size:18px;line-height:46px}
+  .salanome b{font-size:16.5px}
+  .salalot,.salabar{display:none}.salanc{display:inline}
+}
 button.escx{width:40px;height:40px;flex:none;padding:0;border-radius:12px;--eb:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center}
 .escx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 button.escok{height:52px;padding:0 22px;border-radius:16px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 5px 0 #B9780A;font-weight:700;font-size:17px}
@@ -2172,7 +2195,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 </div>
 <div id="toast"></div>
 <div id="chatprev" class="chatprev" style="display:none" onclick="chatAbre()"></div>
-<div id="salasbox" class="chatbox histbox salasbox" style="display:none"><div class="chathead"><b>🌍 Salas</b><div class="row"><button class="small" onclick="carregaSalas()">↻ Atualizar</button><button class="small" aria-label="Fechar" title="Fechar" onclick="fechaSalas()">✕</button></div></div><div id="salascorpo" class="histcorpo"></div><div class="salaspe"><button class="primary" onclick="fechaSalas();createRoom(true)">＋ Criar sala aberta</button></div></div>
+<div id="salasbox" class="escfundo" style="display:none" onclick="if(event.target===this)fechaSalas()"><div class="escjan salasjan" role="dialog" aria-modal="true" aria-labelledby="salastit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="salastit" class="salastit">Salas abertas</h2><p class="salasvivo"><i aria-hidden="true"></i>Atualiza sozinha a cada 5 segundos</p></div><button type="button" class="eb escx" aria-label="Fechar" onclick="fechaSalas()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="salascorpo" class="escmeio"></div><div class="escpe"><button type="button" class="eb escok salascria" onclick="fechaSalas();createRoom(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Criar sala aberta</button></div></div></div>
 <div id="avisoaba" class="avisofundo" style="display:none" onclick="if(event.target===this)abaFecha()"><div class="avisocard" role="dialog" aria-modal="true" aria-labelledby="avisotit">
   <div class="avisoico">👀</div><h3 id="avisotit">Ei, você saiu da aba!</h3><p id="avisotxt"></p>
   <p class="muted avisodica">Dica: deixe o Palpitão aberto na tela durante a partida.</p>
@@ -4141,12 +4164,12 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
-  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan');if(!el)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():maisFecha();return}
+  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():fechaSalas();return}
   if(e.key!=='Tab')return;
   const f=[...el.querySelectorAll('button:not(:disabled),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
   const a=f[0],z=f[f.length-1],at=document.activeElement;
@@ -4763,7 +4786,7 @@ async function carregaSalas(){
   return SALAS;
 }
 function abreSalas(){
-  SALAS_ABERTO=true;SALAS=null;renderSalas();document.getElementById('salasbox').style.display='flex';SFX.whoosh&&SFX.whoosh();
+  SALAS_ABERTO=true;SALAS=null;renderSalas();const b=document.getElementById('salasbox');b.classList.add('entra');b.style.display='flex';b.querySelector('.escjan').style.transform='';SFX.whoosh&&SFX.whoosh();setTimeout(()=>{const x=b.querySelector('.escx');if(x&&SALAS_ABERTO)x.focus({preventScroll:true})},60);
   carregaSalas();clearInterval(SALAS_TIMER);SALAS_TIMER=setInterval(()=>{if(SALAS_ABERTO&&!document.hidden)carregaSalas()},5000);
 }
 function fechaSalas(){SALAS_ABERTO=false;clearInterval(SALAS_TIMER);const b=document.getElementById('salasbox');if(b)b.style.display='none'}
@@ -4778,13 +4801,30 @@ function infoSalaJogo(s){
   const nv=nivelNorm(s.nivel),nivel=nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + ');
   return `${m.e} ${m.n} · ${temas} · ${nivel}`;
 }
+// Salas abertas no padrão das janelas (design/SALAS-ABERTAS.md): cartão com rostinho, jogo, detalhe, lotação e Entrar
+const SALA_ICO={tab:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/>',sv:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',pi:'<path d="M12 3l9 17H3zM7.8 12h8.4M5.6 16.2h12.8"/>',gente:'<path d="M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0M5 20a7 7 0 0 1 14 0"/>',cadeado:'<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'};
+const salaSvg=k=>`<svg class="salaic" viewBox="0 0 24 24" aria-hidden="true">${SALA_ICO[k]}</svg>`;
+function salaCard(s){
+  const cor=/^#[0-9a-f]{6}$/i.test(s.cor||'')?s.cor:'#ffd23f',ini=([...String(s.dono||'?').trim()][0]||'?').toUpperCase();
+  const jogo=s.pi?['pi','Pirâmide',s.piN?s.piN+' níveis':'']:s.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',(MODOS[s.modo]||MODOS.classico).n];
+  const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+(s.temas===1?' tema':' temas');
+  const nv=nivelNorm(s.nivel),det=s.sv?temas:temas+' · '+(nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + '));
+  const etq=(s.jogando?'<span class="salaetq">Em partida</span>':'')+(s.privada?`<span class="salaetq senha">${salaSvg('cadeado')}Com senha</span>`:'');
+  const pct=Math.min(100,Math.round(100*(+s.n||0)/(+s.max||1)));
+  return `<div class="salacard"><span class="salaav" style="background:${cor}" aria-hidden="true">${esc(ini)}</span>
+  <div class="salatx"><div class="salanome"><b>Sala de ${esc(s.dono||'alguém')}</b>${etq}</div>
+  <div class="salajogo">${salaSvg(jogo[0])}<span>${jogo[1]}${jogo[2]?` <small>· ${esc(jogo[2])}</small>`:''}</span></div>
+  <div class="saladet"><b class="salanc">${s.n} de ${s.max} · </b>${esc(det)}</div></div>
+  <div class="salalado"><span class="salalot">${salaSvg('gente')}<b>${s.n}</b>/${s.max}</span><span class="salabar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+  <button type="button" class="eb salaentra" aria-label="Entrar na sala de ${esc(s.dono||'alguém')}" onclick="entraSala('${sSala(s.sala)}')">Entrar</button></div></div>`;
+}
 function renderSalas(){
   const el=document.getElementById('salascorpo');if(!el)return;
   let h='';
   if(SALAS===null)h=carregandoHtml(3);
   else if(!SALAS.length)h=vazioHtml('sala','Nenhuma sala aberta agora','Crie uma sala aberta e ela aparece aqui para quem entrar no site.');
-  else h=SALAS.map(s=>`<div class="salarow"><span class="avatar mini" style="--c:${s.cor}"></span><div class="salainfo"><b>${s.privada?'🔒 ':''}Sala de ${esc(s.dono)}</b><div class="muted">${infoSala(s)}</div></div><div class="salan"><b>${s.n}</b>/${s.max}</div><button class="small primary" onclick="entraSala('${s.sala}')">Entrar</button></div>`).join('');
-  if(SALAS_ERRO)h+=`<p class="muted" style="margin-top:10px">Não consegui atualizar a lista agora (${esc(SALAS_ERRO)}).</p>`;
+  else h=`<div class="salalista">${SALAS.map(salaCard).join('')}</div>`;
+  if(SALAS_ERRO)h+=`<p class="salaerro">Não consegui atualizar a lista agora (${esc(SALAS_ERRO)}).</p>`;
   el.innerHTML=h;
 }
 function entraSala(code){if(!precisaNome())return;fechaSalas();enterRoom(code,false)}

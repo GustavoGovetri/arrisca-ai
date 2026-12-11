@@ -42,6 +42,7 @@ function resumo(meta, g, jog, comSenha) {
     nivel: String(g.level || 'misto').slice(0, 6),
     sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi)
     pi: !!(g.sv && g.pi),
+    piN: g.sv && g.pi ? PI.config(g).N : 0, // níveis da Pirâmide (aparece na lista de salas)
     privada: !g.publica, senha: !!comSenha, jogando: g.phase !== 'setup',
     ts: Date.now()
   };
