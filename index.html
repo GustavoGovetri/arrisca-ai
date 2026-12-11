@@ -1525,8 +1525,6 @@ span.eqpill{cursor:default}
 .entrando .contaerro{max-width:420px;margin:8px auto}
 .tvsenha{font-size:20px!important;margin-top:4px}.tvsenha b{font-family:'Fredoka',sans-serif;font-size:30px;letter-spacing:2px;color:#fff3de}
 .lobsenha{margin:0 0 10px;font-size:14px;color:var(--suave,#f2b8c2)}.lobsenha b{font-family:'Fredoka',sans-serif;font-size:18px;letter-spacing:1px;color:#fff3de}
-.hm-criar{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:14px;border-radius:16px;background:rgba(255,243,222,.06);border:1px solid rgba(255,243,222,.14)}
-.hm-criar>b{font:700 16px 'Fredoka',sans-serif}.hm-criar small{color:var(--suave);font-size:12.5px}.hm-criar .row{gap:8px;align-items:center}
 /* Desafio do dia: dias anteriores */
 .dsfarqtxt{margin:4px 0 12px;font-size:14px}
 .dsfdias{display:flex;flex-direction:column;gap:8px}
@@ -1880,6 +1878,24 @@ button.cvok{width:100%;height:62px;border-radius:20px;--eb:linear-gradient(180de
 #cvtela .cvfechou h1{font-size:32px;line-height:1.1}.cvfechou p{margin:0;font-size:16px;line-height:1.45;color:#F2B8C2}
 /* Salas abertas (design/SALAS-ABERTAS.md) */
 .escjan.salasjan{width:min(640px,100%)}
+.criarform{display:flex;flex-direction:column;gap:12px}
+.criarq{margin:0 0 -2px;font-size:15px;font-weight:700}
+button.criarop{width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;text-align:left;--eb:rgba(255,243,222,.04);--es:inset 0 0 0 1.5px rgba(255,243,222,.16)}
+button.criarop.on{--eb:rgba(255,201,60,.1);--es:inset 0 0 0 2.5px #FFC93C}
+.criarop:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.criarico{width:48px;height:48px;flex:none;border-radius:15px;background:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center}
+.criarop.on .criarico{color:#FFC93C}
+.criarico svg{width:26px;height:26px}
+.criartx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.criartx b{font-size:17px;font-weight:700}.criartx span{font-size:13.5px;color:var(--suave,#f2b8c2)}
+.criarmarca{width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,243,222,.3);display:flex;align-items:center;justify-content:center}
+.criarop.on .criarmarca{background:#FFC93C;color:#3A0612;box-shadow:none}
+.criarmarca .bico{width:16px;height:16px;stroke-width:3.2}
+.criarsenha{margin:4px 0 -4px;font-size:15px;font-weight:700}
+#criarsenha{width:100%;height:52px;font-size:17px}
+.criarajuda{font-size:13px;line-height:1.4;color:var(--suave,#f2b8c2)}
+.criarjan .escpe .escok{flex:1}
+.criarnota{margin:4px 0 0;font-size:13.5px;text-align:center;color:var(--suave,#f2b8c2)}
 .escjan .esccab h2.salastit{font:400 30px/1.1 'Lilita One',sans-serif}
 .esccab p.salasvivo{display:flex;align-items:center;gap:7px;margin-top:6px}
 .salasvivo i{width:8px;height:8px;border-radius:50%;background:#2FD07F;flex:none;animation:salasPisca 2s ease-in-out infinite}
@@ -4360,12 +4376,12 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#infobox')?infoFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
-  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan');if(!el)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():infoFecha();return}
+  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan')||CRIAR.aberto&&document.querySelector('#criarbox .escjan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():INFO?infoFecha():criarFecha();return}
   if(e.key!=='Tab')return;
   const f=[...el.querySelectorAll('button:not(:disabled),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
   const a=f[0],z=f[f.length-1],at=document.activeElement;
@@ -4865,10 +4881,10 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-linha">
-      <button class="hm-btn${CRIAR.aberto?' on':''}" ${ok?'':'disabled'} onclick="criarAbre()" aria-expanded="${CRIAR.aberto}">Criar sala</button>
+      <button class="hm-btn" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">Neste aparelho</button>
       <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
-    </div>${CRIAR.aberto&&ok?criarHtml():''}
+    </div>
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
   </section>
   <aside class="hm-lado">${dsf}
@@ -4909,9 +4925,9 @@ function homeHtml(){
     ${natalAtivo()?`<div class="homenatal">🎄 <b>Natal:</b> ${eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12 dão um título`:'inclua o tema de Natal ao criar a sala'}</div>`:''}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-sec">
-      <button class="hm-btn ouro${CRIAR.aberto?' on':''}" ${ok?'':'disabled'} onclick="criarAbre()" aria-expanded="${CRIAR.aberto}">${ICO.mais}Criar sala</button>
+      <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>${CRIAR.aberto&&ok?criarHtml():''}${pc?'':dsf}
+    </div>${pc?'':dsf}
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
@@ -4941,18 +4957,29 @@ async function homeSalasCarrega(forca){
   const el=document.getElementById('homesalas');if(el)el.innerHTML=homeSalasHtml();
 }
 setInterval(()=>{if(!MODE&&!ENTRANDO&&!document.hidden)homeSalasCarrega(true)},30000);
-function criarAbre(){if(!precisaNome())return;CRIAR.aberto=!CRIAR.aberto;render();if(CRIAR.aberto&&CRIAR.tipo==='privada')setTimeout(()=>{const i=document.getElementById('criarsenha');if(i)i.focus()},60)}
-function criarHtml(){
-  const priv=CRIAR.tipo==='privada';
-  return `<form class="hm-criar" onsubmit="event.preventDefault();criarConfirma()"><b>Quem pode entrar?</b>
-    <div class="visib"><button type="button" class="${priv?'on':''}" aria-pressed="${priv}" onclick="CRIAR.tipo='privada';render();setTimeout(()=>{const i=document.getElementById('criarsenha');if(i)i.focus()},60)">🔒 Privada, com senha</button><button type="button" class="${priv?'':'on'}" aria-pressed="${!priv}" onclick="CRIAR.tipo='aberta';render()">🌍 Aberta a todos</button></div>
-    ${priv?`<input id="criarsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(CRIAR.senha)}" oninput="CRIAR.senha=this.value" placeholder="Senha (4 a 20 letras ou números)" aria-label="Senha da sala"><small>O link de convite já leva a senha. Em Salas ela aparece com cadeado: quem tocar ou digitar só o código vai precisar dela.</small>`:'<small>A sala aparece em Salas para qualquer pessoa entrar.</small>'}
-    <div class="row"><button class="primary">Criar sala</button><button type="button" class="small" onclick="CRIAR.aberto=false;render()">Cancelar</button></div></form>`;
+function criarAbre(){if(!precisaNome())return;CRIAR.aberto=true;criarRender()}
+function criarFecha(){CRIAR.aberto=false;criarRender()}
+function criarTipo(k){CRIAR.tipo=k;criarRender();const i=k==='privada'&&document.getElementById('criarsenha'),o=document.querySelector('#criarbox .criarop.on');(i||o)&&(i||o).focus({preventScroll:true})}
+const CRIAR_ICO={aberta:TRACO('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),privada:TRACO('<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>')};
+function criarRender(){ // Criar sala numa janela (design/JANELAS-BARRA-CRIAR.md, parte 3)
+  let el=document.getElementById('criarbox');
+  if(!CRIAR.aberto){if(el){el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}return}
+  const priv=CRIAR.tipo==='privada',novo=!el;
+  const op=(k,t,d)=>{const on=CRIAR.tipo===k;return `<button type="button" class="eb criarop${on?' on':''}" aria-pressed="${on}" onclick="criarTipo('${k}')"><span class="criarico">${CRIAR_ICO[k]}</span><span class="criartx"><b>${t}</b><span>${d}</span></span><span class="criarmarca">${on?BICO_OK:''}</span></button>`};
+  if(novo){el=document.createElement('div');el.id='criarbox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)criarFecha()};document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
+  el.innerHTML=`<div class="escjan criarjan" role="dialog" aria-modal="true" aria-labelledby="criartit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
+  <div class="esccab"><div><h2 id="criartit">Criar sala</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
+  <form id="criarform" class="escmeio criarform" onsubmit="event.preventDefault();criarConfirma()"><p class="criarq">Quem pode entrar?</p>
+  ${op('aberta','Aberta a todos','Aparece em Salas para qualquer pessoa entrar')}${op('privada','Privada, com senha','Só entra quem tem o link ou a senha')}
+  ${priv?`<label class="criarsenha" for="criarsenha">Senha da sala</label><input id="criarsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(CRIAR.senha)}" oninput="CRIAR.senha=this.value" placeholder="De 4 a 20 letras ou números"><small class="criarajuda">O link de convite já leva a senha. Em Salas ela aparece com cadeado: quem tocar ou digitar só o código vai precisar dela.</small>`:''}
+  <p class="criarnota">Jogo, temas e tamanho você escolhe na sala.</p></form>
+  <div class="escpe"><button type="submit" form="criarform" class="eb escok">Criar sala</button></div></div>`;
+  if(novo){const f=priv?el.querySelector('#criarsenha'):el.querySelector('.criarop.on');if(f)setTimeout(()=>f.focus({preventScroll:true}),60)}
 }
 function criarConfirma(){
   const priv=CRIAR.tipo==='privada',v=String(CRIAR.senha||'').trim();
   if(priv&&!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');const i=document.getElementById('criarsenha');if(i)i.focus();return}
-  CRIAR.aberto=false;CRIAR.senha='';createRoom(!priv,priv?v:null);
+  CRIAR.aberto=false;CRIAR.senha='';criarRender();createRoom(!priv,priv?v:null);
 }
 function joinFromInput(){if(!precisaNome())return;const v=((document.getElementById('joincode')||{}).value||'').trim();if(v.length<4){toast('Digite o código da sala');return}enterRoom(v,false)}
 function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[rndInt(A.length)];return s} // 6 letras e números (sem I, O, 0 e 1 para não confundir): mais de 1 bilhão de códigos; salas antigas de 4 continuam valendo
