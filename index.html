@@ -1377,6 +1377,40 @@ html.parado .dsfponto{animation:none}
   .hm-como[open]{padding-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.hm-jogar::after,.hm-aovivo i::after{animation:none}}
+/* Início no PC (design/INICIO-PC.md): conteúdo até 1280 px, colunas 7/5 alinhadas, atalhos embaixo, "!" vira link no rodapé */
+@media(min-width:981px){
+  body.inicio .wrap{max-width:1376px;padding-left:48px;padding-right:48px;box-sizing:border-box}
+  body.inicio .toolbar{justify-content:flex-end}
+  body.inicio .bugflut{display:none}
+  body.inicio #view-jogo>.card:not(#panel){display:none}
+  .hm.hmpc{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:stretch;padding-top:6px}
+  .hmpc .hm-palco{gap:16px}
+  .hm-marca{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0 10px}
+  .hm-marca .homelogo{margin:0!important}
+  .hmpc .hm-perfil{display:flex;align-items:center;gap:14px;margin:0}
+  .hmpc .hm-perfil .avatar.grande{width:56px;height:56px}
+  .hmpc .hm-nome>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hm-natal{flex:none;max-width:260px;font-size:14px;line-height:1.3;padding:8px 14px;border-radius:999px;background:rgba(30,138,76,.18);box-shadow:inset 0 0 0 1px rgba(47,208,127,.35);color:#A8E6C6}
+  .hm-natal b{color:#FFF3DE}
+  .hmpc .hm-jogar{min-height:84px;margin-top:0}
+  .hm-linha{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;align-items:stretch}
+  .hm-linha .hm-btn{min-height:56px;justify-content:center}
+  .hm-linha .joinrow{margin:0;display:flex;gap:8px}.hm-linha .joinrow input{flex:1;min-width:0}
+  .hmpc .hm-lado{display:flex;flex-direction:column;gap:18px;min-height:0}
+  .hmpc .hm-salas{flex:1;display:flex;flex-direction:column;min-height:0}
+  .hmpc #homesalas{flex:1;overflow:auto;min-height:0}
+  .hm-atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+  button.hm-at{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;--eb:rgba(0,0,0,.25);--es:inset 0 0 0 1px rgba(255,243,222,.07);text-align:left;min-width:0}
+  .hm-atico{width:46px;height:46px;border-radius:14px;flex:none;background:rgba(255,201,60,.14);color:#FFC93C;display:flex;align-items:center;justify-content:center}
+  .hm-atico svg.traco{width:24px;height:24px}
+  .hm-attx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.hm-attx b{font:700 17px 'Fredoka',sans-serif}.hm-attx small{font-size:14px;color:#F2B8C2}
+  button.hm-at>svg.traco:last-child{width:18px;height:18px;flex:none;color:#F2B8C2}
+  button.hm-at:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+  .hm-rodape{display:flex;justify-content:center;align-items:center;gap:22px;margin:22px 0 0;font-size:13.5px;color:#F2B8C2}
+  .hm-rodape .hm-link{color:#F2B8C2!important;font-size:13.5px!important}
+}
+@media(min-width:1800px){body.inicio .wrap{max-width:1416px}.hm.hmpc{font-size:18px}}
+.infojan .escmeio h4{margin:14px 0 6px}.infojan .escmeio ul{margin:0;padding-left:20px;line-height:1.45}
 html.leve .hm-jogar::after,html.parado .hm-jogar::after{animation:none}
 
 .hm .homesub{text-transform:none!important;letter-spacing:.2px!important;font-size:15px!important;font-weight:600;opacity:.9}
@@ -2176,7 +2210,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
     <div class="card" id="panel"></div>
     <div class="card" id="scores" style="display:none"></div>
     <div class="card">
-      <details><summary>Regras</summary>
+      <details id="regrasdet"><summary>Regras</summary>
       <h4 class="regsub">Tabuleiro</h4>
       <ul>
         <li>De 2 a 10 jogadores. Cada um tem fichas numeradas (de 1 a 5, 6 ou 7, conforme o tabuleiro).</li>
@@ -4286,12 +4320,12 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70)(j.closest('#infobox')?infoFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
-  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan');if(!el)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():fechaSalas();return}
+  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():infoFecha();return}
   if(e.key!=='Tab')return;
   const f=[...el.querySelectorAll('button:not(:disabled),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
   const a=f[0],z=f[f.length-1],at=document.activeElement;
@@ -4756,9 +4790,48 @@ let HOME_COR=false;
 function homeCor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}HOME_COR=false;contaSalvaDepois();render()}
 // o cartão do Desafio muda de lugar: no celular logo depois de Criar sala (e a TV desce), no PC no topo da coluna da direita
 const HM_PC=matchMedia('(min-width:900px)');
-(f=>HM_PC.addEventListener?HM_PC.addEventListener('change',f):HM_PC.addListener(f))(()=>{if(!MODE||ENTRANDO)render()});
+const HM_PCL=matchMedia('(min-width:981px)'); // início no PC com a grade 7/5 (design/INICIO-PC.md)
+[HM_PC,HM_PCL].forEach(m=>(f=>m.addEventListener?m.addEventListener('change',f):m.addListener(f))(()=>{if(!MODE||ENTRANDO)render()}));
+function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 que começam e terminam juntas, atalhos embaixo e rodapé
+  const at=(ico,t,l,f,dis)=>`<button type="button" class="eb hm-at" ${dis?'disabled':''} onclick="${f}"><span class="hm-atico">${ico}</span><span class="hm-attx"><b>${t}</b><small>${l}</small></span>${ICO.seta}</button>`;
+  const natal=natalAtivo()?`<span class="hm-natal"><b>Natal:</b> ${eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12`:'inclua o tema ao criar a sala'}</span>`:'';
+  return `<div class="hm hmpc">
+  <section class="hm-palco" aria-label="Jogar">
+    <div class="hm-marca"><div class="homelogo">${LOGO_HTML}<div class="homesub">o jogo de perguntas da turma</div></div></div>
+    <div class="perfil hm-perfil">
+      <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
+      <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
+    </div>
+    ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
+    <div class="hm-linha">
+      <button class="hm-btn${CRIAR.aberto?' on':''}" ${ok?'':'disabled'} onclick="criarAbre()" aria-expanded="${CRIAR.aberto}">Criar sala</button>
+      <button class="hm-btn" onclick="playLocal()">Neste aparelho</button>
+      <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
+    </div>${CRIAR.aberto&&ok?criarHtml():''}
+    ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
+  </section>
+  <aside class="hm-lado">${dsf}
+    <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
+  </aside>
+  </div>
+  <div class="hm-atalhos">${at(ICO.tv,'Abrir como TV','Tela grande na sala, cada um no celular','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os três jogos em poucos passos',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos, prêmios e desempates',"infoAbre('regras')")}</div>
+  <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
+}
+// janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
+let INFO=null;
+function infoAbre(k){INFO=k;infoRender()}
+function infoFecha(){INFO=null;infoRender()}
+function infoRender(){
+  let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):comoHtml();
+  if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
+  el.innerHTML=`<div class="escjan infojan" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${INFO==='regras'?'Regras':'Como jogar'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
+}
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
+  if(HM_PCL.matches){setTimeout(homeSalasCarrega,0);return homePcHtml(ok,cor,dsf)}
   const tv=`<button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>`;
   setTimeout(homeSalasCarrega,0);
   return `<div class="hm">
