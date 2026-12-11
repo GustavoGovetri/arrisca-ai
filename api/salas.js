@@ -11,7 +11,7 @@ const ST = require('./_store');
 const juiz = require('./_juiz');
 const STATS = require('./_stats');
 const { freia } = require('./_limite');
-const FREIO = { criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400, senha: 100 };
+const FREIO = { ver: 200, criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400, senha: 100 };
 
 const MAX = 10;              // jogadores por partida
 const VIVA = 3 * 60 * 1000;  // sem notícia do dono por 3 minutos, a sala sai da lista
@@ -43,6 +43,9 @@ function resumo(meta, g, jog, comSenha) {
     sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi)
     pi: !!(g.sv && g.pi),
     piN: g.sv && g.pi ? PI.config(g).N : 0, // níveis da Pirâmide (aparece na lista de salas)
+    tam: g.sv ? 0 : ({ curto: 30, normal: 40, longo: 50 })[g.size || 'normal'] || 0, // casas do tabuleiro (aparece no convite)
+    // quem está na sala (aparece no convite); numa sala privada, ninguém
+    quem: g.publica ? lista.slice(0, 8).map(([, p]) => ({ n: semPalavrao(String(p.nome || '').trim().slice(0, 16)) || 'Sem nome', c: COR.test(p.cor || '') ? p.cor : '#ffd23f' })) : [],
     privada: !g.publica, senha: !!comSenha, jogando: g.phase !== 'setup',
     ts: Date.now()
   };
@@ -499,7 +502,7 @@ async function handle(acao, body) {
     const agora = Date.now(), out = [], velhas = [];
     for (const [code, s] of Object.entries(todas)) {
       if (!s || !CODIGO.test(code) || agora - (s.ts || 0) > VIVA) { velhas.push(code); continue }
-      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando });
+      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando, piN: +s.piN || 0 });
     }
     if (velhas.length) { // limpa as que ninguém atualizou
       if (DEV) velhas.forEach(c => delete MEM[c]);
@@ -508,6 +511,14 @@ async function handle(acao, body) {
     // primeiro as abertas esperando gente, depois as privadas e as que já estão jogando
     out.sort((a, b) => (a.privada || a.jogando) - (b.privada || b.jogando) || b.n - a.n || a.sala.localeCompare(b.sala));
     return { salas: out.slice(0, 50) };
+  }
+  if (acao === 'ver') { // convite (?sala=): só o que a lista de salas já mostra; sala privada mostra só que tem senha
+    const code = String(body.sala || '').toUpperCase();
+    if (!CODIGO.test(code)) throw erro(400, 'Sala inválida');
+    const s = DEV ? MEM[code] : await dbGet('publicas/' + code);
+    if (!s || Date.now() - (s.ts || 0) > VIVA) return { sala: null };
+    if (s.privada) return { sala: code, privada: true };
+    return { sala: code, privada: false, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, piN: +s.piN || 0, tam: +s.tam || 0, jogando: !!s.jogando, quem: Array.isArray(s.quem) ? s.quem.slice(0, 8) : [] };
   }
   if (acao === 'anunciar') {
     const code = String(body.sala || '').toUpperCase();

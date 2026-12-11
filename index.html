@@ -1804,6 +1804,38 @@ button.eb,button.eb:hover:not(:disabled),button.eb:active:not(:disabled){backgro
 button.eb:hover:not(:disabled){filter:brightness(1.12)}
 button.eb:disabled{opacity:.45;cursor:default}
 .escjan button:focus-visible,.escjan input:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+/* Chegada pelo convite (design/telas/ConviteCel.dc.html): tela própria antes de entrar na sala */
+body:has(#cvtela) #toast{z-index:93}
+#cvtela{position:fixed;inset:0;z-index:92;overflow:auto;overscroll-behavior:contain;background:radial-gradient(120% 55% at 50% -10%,#8E1530 0%,#4A0817 45%,#22040C 100%);color:#FFF3DE;font-family:'Fredoka',sans-serif}
+.cvcol{max-width:440px;min-height:100%;margin:0 auto;padding:18px 16px 0;box-sizing:border-box;display:flex;flex-direction:column}
+.cvcol>form{display:flex;flex-direction:column;flex:1}
+.cvmarca{display:flex;align-items:center;justify-content:center;gap:10px}.cvmarca span{font:400 30px 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 3px 0 #B9780A}
+.cvcab{padding-top:22px;text-align:center}.cvcab p{margin:0;font-size:15px;color:#F2B8C2}
+#cvtela h1{margin:6px 0 0;font:400 36px/1.05 'Lilita One',sans-serif;color:#FFF3DE;text-shadow:none;letter-spacing:0}
+.cvcard{margin-top:18px;padding:18px;border-radius:24px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,201,60,.18);display:flex;flex-direction:column;gap:16px}
+.cvlin{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cvjogo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;min-width:0}.cvjogo small{font-size:15px;font-weight:500;color:#F2B8C2}
+.cvcod{font:400 18px 'Lilita One',sans-serif;letter-spacing:2px;color:#FFC93C;flex:none}
+.cvgente{display:flex;align-items:center;gap:14px;padding-left:10px}
+.cvavs{display:flex;flex:none}.cvavs i{width:44px;height:44px;border-radius:50%;margin-left:-10px;color:#22040C;font:700 18px/44px 'Fredoka',sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 3px #3A0715}
+.cvgente>span:last-child{display:flex;flex-direction:column;line-height:1.25;min-width:0}.cvgente b{font-size:15px}.cvgente small{font-size:13px;color:#F2B8C2}
+.cvform{padding-top:20px;gap:12px}
+.cvcampo{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#F2B8C2}
+.cvcampo input{height:54px;border-radius:16px;border:2px solid #FFC93C;background:#FFF3DE;color:#2A0510;font:600 19px 'Fredoka',sans-serif;padding:0 16px;box-sizing:border-box;width:100%}
+.cvcampo input:focus-visible{outline:3px solid #FFF3DE;outline-offset:2px}
+.cvcores{display:flex;align-items:center;gap:10px}.cvcores>span{font-size:14px;color:#F2B8C2;flex:none}.cvcores>div{display:flex;gap:9px;flex-wrap:wrap}
+button.cvcor{width:30px;height:30px;border-radius:50%;padding:0;flex:none}button.cvcor.on{--es:0 0 0 3px #22040C,0 0 0 5px #FFC93C}
+.cvpassos{margin-top:10px;display:flex;flex-direction:column;gap:10px}.cvpassos>b{font-size:14px;color:#F2B8C2}
+.cvpassos>div{display:flex;align-items:center;gap:12px}.cvpassos i{width:30px;height:30px;border-radius:50%;flex:none;background:rgba(255,201,60,.16);color:#FFC93C;font:400 16px/30px 'Lilita One',sans-serif;font-style:normal;text-align:center}
+.cvpassos span{display:flex;flex-direction:column;line-height:1.25}.cvpassos span b{font-size:15px;font-weight:600}.cvpassos small{font-size:13px;color:#F2B8C2}
+.cvpe{margin-top:auto;position:sticky;bottom:0;padding:18px 0 calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,rgba(34,4,12,0),#22040C 40%)}
+button.cvok{width:100%;height:62px;border-radius:20px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 5px 0 #B9780A;font-weight:700;font-size:20px}
+.cvsecs{display:flex;gap:10px}button.cvsec{flex:1;height:50px;border-radius:15px;--ed:1.5px solid rgba(255,243,222,.22);--eb:rgba(255,243,222,.06);font-weight:600;font-size:15px}
+#cvtela button:focus-visible{outline:3px solid #FFF3DE;outline-offset:3px}
+.cvfechou{padding:70px 10px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.cvfechou .vzico{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,201,60,.2),rgba(255,201,60,.04) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.3);color:#FFC93C;display:flex;align-items:center;justify-content:center}
+.cvfechou .vzico svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cvtela .cvfechou h1{font-size:32px;line-height:1.1}.cvfechou p{margin:0;font-size:16px;line-height:1.45;color:#F2B8C2}
 /* Salas abertas (design/SALAS-ABERTAS.md) */
 .escjan.salasjan{width:min(640px,100%)}
 .escjan .esccab h2.salastit{font:400 30px/1.1 'Lilita One',sans-serif}
@@ -2601,7 +2633,7 @@ function restoreLocalGame(){
   let ok=false;
   try{const r=JSON.parse(localStorage.getItem(GAME_KEY)||'null');if(r&&r.json)ok=applyGame(r)}catch(e){}
   gameReady=true;
-  if(ok)toast('♻ Partida retomada de onde parou');
+  if(ok&&!PENDING_ROOM)toast('♻ Partida retomada de onde parou'); // chegando por link de sala, o jogo deste aparelho não aparece
 }
 function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4000)}
 function undoBtn(){
@@ -3240,12 +3272,13 @@ async function fimImagem(venc){
   return c;
 }
 const imgBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
-async function imgEnvia(blob,nome,texto){ // celular: manda a imagem com o texto; sem isso (Firefox no PC): baixa o PNG e copia o texto
+async function imgEnvia(blob,nome,texto){ // manda a imagem com o texto; onde não dá para mandar arquivo, só o texto (baixar fica no ícone do canto)
   const f=blob&&typeof File==='function'?new File([blob],nome,{type:'image/png'}):null;
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
-  if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-  copyText(texto,blob?'Imagem baixada e texto copiado. É só colar na conversa!':'Resultado copiado');
+  if(navigator.share){try{await navigator.share({text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
+  copyText(texto,'Resultado copiado. É só colar na conversa!');
 }
+async function dsfBaixa(){const st=DSF.st;if(!st)return;try{const d=await dsfImgPronta(st);if(!d.url)throw 0;const a=document.createElement('a');a.href=d.url;a.download='palpitao-desafio-'+st.n+'.png';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Não consegui fazer a imagem agora.')}}
 let DSF_IMG={k:'',url:'',blob:null};
 async function dsfImgPronta(st){
   const k=[st.dia,st.n,st.resp.map(r=>r&&r.o===r.c?1:0).join(''),st.arq?0:dsfSeq().seq,myName(),location.host].join('|');
@@ -3297,8 +3330,8 @@ function dsfHoje(){DSF.tela=null;DSF.erro='';const st=dsfLe();if(st&&st.dia===di
 // Desafio do dia em tela própria (design/telas/DesafioJogo.dc.html): verde, tela inteira no celular e janela de 560 px no PC
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function dataLonga(d){return (+d.slice(8,10))+' de '+MESES[+d.slice(5,7)-1]}
-function dsfCab(tit,sub,voz){
-  return `<div class="dsfcab"><button type="button" class="dsfbt" aria-label="Fechar" title="Fechar" onclick="desafioFecha()">${BICO_X}</button><div class="dsfcabt"><b>${tit}</b>${sub?`<small>${sub}</small>`:''}</div>${voz?`<button type="button" class="dsfbt" aria-label="Ler em voz alta" title="Ler em voz alta" onclick="dsfFala()">${ICO.som}</button>`:'<span class="dsfbt vazio"></span>'}</div>`;
+function dsfCab(tit,sub,dir){ // dir: 'voz' (ler em voz alta), 'baixar' (imagem do resultado) ou nada
+  return `<div class="dsfcab"><button type="button" class="dsfbt" aria-label="Fechar" title="Fechar" onclick="desafioFecha()">${BICO_X}</button><div class="dsfcabt"><b>${tit}</b>${sub?`<small>${sub}</small>`:''}</div>${dir==='voz'?`<button type="button" class="dsfbt" aria-label="Ler em voz alta" title="Ler em voz alta" onclick="dsfFala()">${ICO.som}</button>`:dir==='baixar'?`<button type="button" class="dsfbt" aria-label="Baixar a imagem do resultado" title="Baixar a imagem" onclick="dsfBaixa()">${TRACO('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',' stroke-width="2.2"')}</button>`:'<span class="dsfbt vazio"></span>'}</div>`;
 }
 function dsfQuadros(st,cls){return `<div class="${cls}">${st.itens.map((x,j)=>{const r=st.resp[j];return `<i class="${r?(r.o===r.c?'ok':'err'):''}${!st.fim&&j===DSF.ver?' cur':''}">${cls==='dsfqd'&&r?(r.o===r.c?BICO_OK:BICO_X):''}</i>`}).join('')}</div>`}
 function desafioHtml(){
@@ -3307,9 +3340,9 @@ function desafioHtml(){
   if(DSF.carregando)return dsfCab('Desafio do dia','',false)+'<p class="pvazio">Preparando o desafio…</p>';
   if(DSF.erro)return dsfCab('Desafio do dia','',false)+`<div class="contaerro">${esc(DSF.erro)}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="small" onclick="dsfCarrega()">Tentar de novo</button></div>`;
   if(!st)return dsfCab('Desafio do dia','',false);
-  if(st.fim)return dsfCab('Desafio do dia',sub,false)+dsfFimHtml();
+  if(st.fim)return dsfCab('Desafio do dia',sub,'baixar')+dsfFimHtml();
   const x=st.itens[DSF.ver],r=st.resp[DSF.ver],tema=T[x.t]||{n:x.t,c:'#555'};
-  let h=dsfCab('Desafio do dia',sub,VOZ_OK)+dsfQuadros(st,'dsftr');
+  let h=dsfCab('Desafio do dia',sub,VOZ_OK?'voz':'')+dsfQuadros(st,'dsftr');
   h+=`<div class="dsfetq"><span class="dsfchip" style="background:${tema.c}">${ic(x.t)}${esc(tema.n)}</span>${LEVELS[x.nv]?`<span class="dsfchip" style="background:${LVCOLOR[x.nv]}">${LEVELS[x.nv]}</span>`:''}<span class="dsfnum">${DSF.ver+1} de ${st.itens.length}</span></div>
   <div class="dsfcard">${esc(x.q)}</div>
   ${r?altsHtml(x.o,{certa:r.c,minha:r.o,fn:'dsfMarca'}):dsfAltsHtml(st,x)}`;
@@ -3691,6 +3724,13 @@ function sha256hex(str){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3
 // id do aparelho: sai da chave secreta, então ninguém consegue usar o id de outro aparelho numa sala.
 // Ids antigos (sorteados) trocam pelo novo quando o site abre fora de uma sala; dentro de uma sala o antigo continua, para não perder o lugar.
 const MYDEV=(()=>{const novo='k'+sha256hex(MYKEY).slice(0,16);if(EU_TESTE)return novo;try{let d=localStorage.getItem('arrisca-dev');if(!d||(d!==novo&&!URLP.get('sala'))){d=novo;localStorage.setItem('arrisca-dev',d)}return d}catch(e){return novo}})();
+// chegada pelo convite (design/CONVITE-LARGADA-DESAFIO.md parte 1): quem abre ?sala= vê a sala antes de entrar.
+// Quem já estava nessa sala neste aparelho (recarregou a página) entra direto.
+const SALAS_REC='arrisca-salas-recentes';
+function salaRecente(code){try{const x=JSON.parse(localStorage.getItem(SALAS_REC)||'{}')[code];return !!x&&x.dev===MYDEV&&Date.now()-x.ts<12*36e5}catch(e){return false}}
+function salaRecenteGuarda(code){try{const m=JSON.parse(localStorage.getItem(SALAS_REC)||'{}');m[code]={dev:MYDEV,ts:Date.now()};localStorage.setItem(SALAS_REC,JSON.stringify(Object.fromEntries(Object.entries(m).sort((a,b)=>b[1].ts-a[1].ts).slice(0,10))))}catch(e){}}
+let CONVITE=null,CV_SENHA=null;
+if(PENDING_ROOM&&!salaRecente(PENDING_ROOM)){CONVITE={code:PENDING_ROOM,nome:myName(),cor:myColor()};ENTRANDO=null;setTimeout(()=>{conviteRender();tryAutoJoin()},0)}
 const LOCALSIM=URLP.get('net')==='local';
 async function servidorSala(acao,body){ // criar, entrar, jogada e votar: quem grava na sala é o servidor, depois de conferir
   const corpo=Object.assign({dev:MYDEV,chave:MYKEY},body,LOCALSIM?{lobby:LOBBY}:{});
@@ -4801,6 +4841,7 @@ async function enterRoom(code,created,publica,senha){
     if(!SENHA_OK.test(senha||''))senha=created?null:senhaDe(code);
     if(created){const j=syncJson();await servidorSala('criar',{sala:code,g:j,senha:senha||undefined});senhaGuarda(code,senha);if(NET.espelha){NET.espelha('salas/'+code+'/meta',{host:MYDEV,criada:Date.now()});NET.espelha('salas/'+code+'/estado',{v:1,g:j,por:MYDEV,ts:Date.now()})}RV=Math.max(RV,1);LASTSYNC=j;CREATING=false}
     else{await servidorSala('entrar',{sala:code,senha:senha||undefined});if(senha)senhaGuarda(code,senha)}
+    salaRecenteGuarda(code);
     VOTES={};chatZera();
     UNWATCH=NET.watch(code,{onMeta:m=>{HOST=(m&&m.host)||null;render()},onLobby:l=>{LOBBY=limpaLobby(l);lobbyChanged()},onState:applyRemote,onVotes:v=>{VOTES=v||{};render()},onChat:chatRecebido,onTitulos:t=>{TITULOS=limpaTitulos(t);render()},onRespostas:recebeRespostas});
     await NET.setMe(code,MYDEV,{nome:myName(),cor:myColor(),on:true,fora:false,pronto:false,ts:Date.now()});
@@ -5918,7 +5959,52 @@ function trocaEfeitos(){
   pintaEfx();toast(l?'🍃 Efeitos leves ligados.':'✨ Todos os efeitos ligados.');
 }
 pintaEfx();
-function tryAutoJoin(){if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
+const CV_CORES=['#ff1f4b','#1e90ff','#00d65c','#ffd000','#a64dff','#ff7a00'];
+async function conviteCarrega(){
+  const cv=CONVITE;if(!cv||cv.pedido)return;cv.pedido=true;
+  const [ex,info]=await Promise.all([NET?NET.exists(cv.code).catch(()=>null):Promise.resolve(null),apiSalas('ver',{sala:cv.code}).catch(()=>null)]);
+  if(CONVITE!==cv)return;
+  cv.fechou=ex===false;cv.info=info&&info.sala?info:null;cv.lido=true;conviteRender();
+}
+function cvNomes(l,n){const a=l.map(x=>esc(x.n));if(n>a.length)a.push('mais '+(n-a.length));return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a.join('')}
+function conviteHtml(){
+  const cv=CONVITE,c=esc(cv.code),i=cv.info;
+  const topo=`<div class="cvmarca"><img src="/icones/simbolo.svg" alt="" width="34" height="35"><span>Palpitão</span></div>`;
+  if(cv.fechou)return `${topo}<div class="cvfechou"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><h1>Essa sala já fechou</h1><p>A sala ${c} não existe mais. Peça um link novo para quem te chamou ou entre numa sala aberta.</p></div>
+  <div class="cvpe"><button type="button" class="eb cvok" onclick="conviteSai('rapido')">Jogar numa sala aberta</button><div class="cvsecs"><button type="button" class="eb cvsec" onclick="conviteSai('criar')">Criar sala</button><button type="button" class="eb cvsec" onclick="conviteSai('codigo')">Digitar código</button></div></div>`;
+  const dono=i&&!i.privada&&i.dono?esc(i.dono):'';
+  let card=`<div class="cvcard"><div class="cvlin"><span class="cvjogo">${i&&!i.privada?(()=>{const j=i.pi?['pi','Pirâmide',i.piN?i.piN+' níveis':'']:i.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',[(MODOS[i.modo]||MODOS.classico).n,i.tam?i.tam+' casas':''].filter(Boolean).join(' · ')];return salaSvg(j[0])+j[1]+(j[2]?` <small>· ${esc(j[2])}</small>`:'')})():i&&i.privada?salaSvg('cadeado')+'Sala com senha':'Código da sala'}</span><b class="cvcod">${c}</b></div>`;
+  if(dono&&i.n){const q=(i.quem||[]).slice(0,5);card+=`<div class="cvgente"><span class="cvavs">${q.map(x=>`<i style="background:${/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'#ffd23f'}" title="${esc(x.n)}">${esc(([...String(x.n||'?').trim()][0]||'?').toUpperCase())}</i>`).join('')}</span><span><b>${i.n} ${i.n===1?'pessoa':'pessoas'} ${i.jogando?'jogando':'esperando'}</b>${q.length?`<small>${cvNomes(q,i.n)}</small>`:''}</span></div>`}
+  card+='</div>';
+  const cores=CV_CORES.map(k=>`<button type="button" class="eb cvcor${cv.cor===k?' on':''}" style="background:${k}" aria-label="Cor" aria-pressed="${cv.cor===k}" onclick="conviteCor('${k}')"></button>`).join('');
+  const senha=i&&i.privada?`<label class="cvcampo">Senha da sala<input id="cvsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Peça para quem te chamou" value="${esc(CV_SENHA||PENDING_SENHA||'')}"></label>`:'';
+  const passos=[['Entre com seu nome','Não precisa de conta nem de app.'],[dono?'Espere '+dono+' começar':'Espere quem criou a sala começar','A sala mostra quem já chegou.'],['Responda no seu celular','Cada um joga no seu, todo mundo junto.']];
+  return `${topo}<div class="cvcab"><p>${dono?dono+' chamou você para jogar':'Chamaram você para jogar'}</p><h1>${dono?'Sala de '+dono:'Sala '+c}</h1></div>${card}
+  <form class="cvform" onsubmit="event.preventDefault();conviteEntra()"><label class="cvcampo">Como a turma vai te chamar<input id="cvnome" maxlength="16" autocomplete="nickname" placeholder="Seu nome" value="${esc(cv.nome||'')}" oninput="CONVITE&&(CONVITE.nome=this.value)"></label>
+  <div class="cvcores"><span>Sua cor</span><div>${cores}</div></div>${senha}
+  <div class="cvpassos"><b>Primeira vez? É assim:</b>${passos.map((x,k)=>`<div><i>${k+1}</i><span><b>${x[0]}</b><small>${x[1]}</small></span></div>`).join('')}</div>
+  <div class="cvpe"><button class="eb cvok">Entrar na sala</button></div></form>`;
+}
+function conviteRender(){
+  let el=document.getElementById('cvtela');if(!CONVITE){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='cvtela';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Convite para jogar');document.body.appendChild(el)}
+  const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#cvtela')?document.activeElement.id:'';
+  const sv=document.getElementById('cvsenha');if(sv)CV_SENHA=sv.value;
+  el.innerHTML=`<div class="cvcol">${conviteHtml()}</div>`;
+  if(f){const x=document.getElementById(f);if(x)x.focus({preventScroll:true})}
+}
+function conviteCor(k){if(!CONVITE)return;CONVITE.cor=k;try{localStorage.setItem('arrisca-cor',k)}catch(e){}conviteRender()}
+function conviteEntra(){
+  const cv=CONVITE;if(!cv)return;const ni=document.getElementById('cvnome'),n=((ni&&ni.value)||'').trim();
+  if(!n){toast('Escolha seu nome primeiro');if(ni)ni.focus();return}
+  if(cv.info&&cv.info.privada){const si=document.getElementById('cvsenha'),v=((si&&si.value)||'').trim();if(!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');if(si)si.focus();return}CV_SENHA=v}
+  setMyName(n);CONVITE=null;conviteRender();PENDING_ROOM=cv.code;ENTRANDO={code:cv.code};render();tryAutoJoin();
+}
+function conviteSai(k){
+  CONVITE=null;PENDING_ROOM=null;conviteRender();try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(e){}render();
+  if(k==='rapido')jogarRapido();else if(k==='criar')criarAbre();else if(k==='codigo')setTimeout(()=>{const x=document.getElementById('joincode');if(x){x.scrollIntoView({block:'center'});x.focus()}},60);
+}
+function tryAutoJoin(){if(CONVITE){if(NETREADY)conviteCarrega();return}if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,CV_SENHA||PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
 const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','so','nF'];
