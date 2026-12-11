@@ -331,6 +331,8 @@ button:active:not(:disabled){transform:scale(.94)}
 .dsfsec{all:unset;box-sizing:border-box;flex:1;height:50px;border-radius:15px;border:1.5px solid rgba(168,230,198,.35);background:rgba(255,255,255,.07);color:#FFF3DE;font:600 16px 'Fredoka',sans-serif;text-align:center;cursor:pointer}
 .dsfsec.on{background:rgba(168,230,198,.16)}
 .dsfrevl{margin-top:10px;text-align:left}
+.dsfprev{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}.dsfprev small{font-size:12.5px;color:#A8E6C6}
+.dsfprev img{width:164px;height:205px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:rgba(0,0,0,.2)}
 .dsfprox{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:#A8E6C6;margin:14px 0 0}.dsfprox svg.traco{width:16px;height:16px}
 .dsftopo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;opacity:.95;margin-bottom:8px;flex-wrap:wrap}
 .dsfquad{display:flex;gap:4px}.dq{width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.14);border:2px solid rgba(0,0,0,.25)}
@@ -3173,13 +3175,93 @@ function dsfTermina(quieto){
 function dsfFala(){const st=DSF.st;if(!st||st.fim)return;const x=st.itens[DSF.ver];if(x)falaTexto(x.q+'. As alternativas são: '+x.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. ')+'.')}
 function faltaTxt(){const br=Date.now()-3*3600e3,ms=Math.ceil(br/864e5)*864e5-br,h=Math.floor(ms/36e5),m=Math.max(1,Math.ceil(ms%36e5/6e4));return h?`${h}h ${m}min`:`${m} min`}
 setInterval(()=>{const e=document.getElementById('dsfconta');if(e)e.textContent=faltaTxt();const f=document.getElementById('dsfcfalta');if(f)f.textContent=faltaTxt();if(DSF_DIA_VISTO&&DSF_DIA_VISTO!==diaBrasilia())dsfCartaoAtualiza()},30000); // virou o dia: o cartão volta para "falta jogar"
+// ----- imagens de resultado para o grupo (design/telas/Compartilhar.dc.html): 1080 × 1350 desenhadas aqui no canvas -----
+const IMG_D={estrela:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z',fogo:'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.6 2 3 0-3-.5-5.5.5-8z',lanterna:'M9 3h6l-1 4h-4zM8 7h8l-1 13a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM12 11v4',ok:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18'};
+let IMG_SIMB=null;
+function imgSimbolo(){return IMG_SIMB||(IMG_SIMB=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{IMG_SIMB=null;r(null)};i.src='/icones/simbolo.svg'}))}
+function imgRR(x,X,Y,w,h,r,rb){rb=rb==null?r:rb;x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,rb);x.arcTo(X,Y+h,X,Y,rb);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function imgTraco(x,d,cx,cy,t,cor,lw){x.save();x.translate(cx-t/2,cy-t/2);x.scale(t/24,t/24);x.strokeStyle=cor;x.lineWidth=lw||2.2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(d));x.restore()}
+function imgCorta(x,t,w){if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
+function imgTxt(x,t,y,font,cor,max){x.font=font;x.fillStyle=cor;x.textAlign='center';x.textBaseline='middle';x.fillText(max?imgCorta(x,t,max):t,270,y)}
+async function imgBase(c0,c1,s1,c2){ // fundo, marca no topo; desenha em 540 × 675 com escala 2
+  try{await Promise.all(["40px 'Lilita One'","700 20px Fredoka","600 20px Fredoka","400 20px Fredoka"].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
+  const simb=await imgSimbolo(),c=document.createElement('canvas');c.width=1080;c.height=1350;
+  const x=c.getContext('2d');x.scale(2,2);x.fillStyle=c2;x.fillRect(0,0,540,675);
+  x.save();x.translate(270,0);x.scale(594/472.5,1);const g=x.createRadialGradient(0,0,0,0,0,472.5);g.addColorStop(0,c0);g.addColorStop(s1,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(-300,0,600,700);x.restore();
+  x.font="40px 'Lilita One'";const tw=x.measureText('Palpitão').width,sw=simb?46:0,gap=simb?12:0,X=270-(sw+gap+tw)/2;
+  if(simb)x.drawImage(simb,X,35,46,46.8);
+  x.textAlign='left';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText('Palpitão',X+sw+gap,62);x.fillStyle='#FFC93C';x.fillText('Palpitão',X+sw+gap,58);
+  return {c,x};
+}
+function imgRodape(x,a){
+  x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,605,540,70);x.font="600 19px Fredoka";x.textBaseline='middle';x.textAlign='left';
+  const b=location.host,w1=x.measureText(a+' ').width,X=270-(w1+x.measureText(b).width)/2;
+  x.fillStyle='#FFF3DE';x.fillText(a+' ',X,640);x.fillStyle='#FFC93C';x.fillText(b,X+w1,640);
+}
+function imgPlacar(x,a,b,cy,g,p,ca,cb){ // "9/10": número grande e o total menor, na mesma linha de base
+  x.textAlign='left';x.textBaseline='alphabetic';x.font=g+"px 'Lilita One'";const m=x.measureText(a),wa=m.width;x.font=p+"px 'Lilita One'";const wb=x.measureText(b).width;
+  const X=270-(wa+wb)/2,base=cy+(m.actualBoundingBoxAscent||g*.7)/2;
+  x.font=g+"px 'Lilita One'";x.fillStyle=ca;x.fillText(a,X,base);x.font=p+"px 'Lilita One'";x.fillStyle=cb;x.fillText(b,X+wa,base);
+}
+async function dsfImagem(st){
+  const {c,x}=await imgBase('#1F6B47','#123B2B',.45,'#071A12'),ac=dsfAcertos(st),tot=st.itens.length,nome=myName(),{seq}=dsfSeq();
+  imgTxt(x,'Desafio do dia nº '+st.n,119,"700 24px Fredoka",'#FFF3DE');
+  imgTxt(x,dataLonga(st.dia)+(nome?' · '+nome:''),146,"400 18px Fredoka",'#A8E6C6',470);
+  imgPlacar(x,String(ac),'/'+tot,233,132,64,'#FFF3DE','#A8E6C6');
+  st.itens.forEach((_,j)=>{const r=st.resp[j]||{},ok=r.o===r.c,X=46+(j%5)*92,Y=321+Math.floor(j/5)*76;
+    if(ok){imgRR(x,X,Y,80,64,16);x.fillStyle='#2FD07F';x.fill();imgTraco(x,IMG_D.ok,X+40,Y+32,30,'#0B2A1C',3.2)}
+    else{imgRR(x,X+1.5,Y+1.5,77,61,14.5);x.strokeStyle='#F08AA0';x.lineWidth=3;x.stroke();imgTraco(x,IMG_D.x,X+40,Y+32,26,'#F08AA0',3.2)}});
+  if(!st.arq&&seq>1){x.font="700 22px Fredoka";const t=seq+' dias seguidos',w=x.measureText(t).width,X=270-(w+34)/2;imgTraco(x,IMG_D.fogo,X+12,498,24,'#FFB547',2.2);x.fillStyle='#FFF3DE';x.textAlign='left';x.textBaseline='middle';x.fillText(t,X+34,498)}
+  imgRodape(x,'Jogue o de hoje:');
+  return c;
+}
+function imgPremioIco(e){const k=ORDER.find(k=>T[k]&&T[k].i===e);return k&&TEMA_D[k]?TEMA_D[k]:e==='🔥'?IMG_D.fogo:e==='🔦'?IMG_D.lanterna:IMG_D.estrela}
+async function fimImagem(venc){
+  const {c,x}=await imgBase('#8E1530','#4A0817',.5,'#22040C'),d=resumoDados(venc),pr=premiosDados(venc),ord=pr.map(p=>p.p);
+  let f=58;x.font=f+"px 'Lilita One'";const tit=venc.name+' venceu!';while(f>30&&x.measureText(tit).width>500){f-=2;x.font=f+"px 'Lilita One'"}
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText(tit,270,138);x.fillStyle='#FFC93C';x.fillText(tit,270,133);
+  const n=(G.players||[]).length;imgTxt(x,['Tabuleiro',n+(G.equipes?' times':' jogadores'),d.min?d.min+' min':''].filter(Boolean).join(' · '),184,"400 19px Fredoka",'#F2B8C2');
+  const lug=ord.length>=3?[1,0,2]:ord.length===2?[1,0]:[0],cw=(440-12*(lug.length-1))/lug.length,B=484;
+  lug.forEach((i,col)=>{const p=ord[i],g=i===0,X=50+col*(cw+12),cx=X+cw/2,bh=g?138:i===1?92:64,av=g?78:62,fs=g?22:19,lh=g?27:23;
+    imgRR(x,X,B-bh,cw,bh,16,0);if(g){const gr=x.createLinearGradient(0,B-bh,0,B);gr.addColorStop(0,'#FFD866');gr.addColorStop(1,'#FFB81F');x.fillStyle=gr}else x.fillStyle='rgba(255,243,222,.16)';x.fill();
+    x.font=(g?44:34)+"px 'Lilita One'";x.fillStyle=g?'#3A0612':'#FFF3DE';x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),cx,B-bh+8+(g?26:21));
+    const ny=B-bh-8-lh/2,ay=ny-lh/2-8-av/2;x.font="700 "+fs+"px Fredoka";x.fillStyle='#FFF3DE';x.fillText(imgCorta(x,p.name||'',cw-4),cx,ny);
+    x.beginPath();x.arc(cx,ay,av/2+(g?5:3),0,7);x.fillStyle=g?'#FFC93C':'rgba(255,243,222,.35)';x.fill();
+    x.beginPath();x.arc(cx,ay,av/2,0,7);x.fillStyle=/^#[0-9a-f]{3,8}$/i.test(p.color||'')?p.color:'#5AB8FF';x.fill();
+    x.font="700 "+(g?30:24)+"px Fredoka";x.fillStyle='#22040C';x.fillText(([...String(p.name||'?').trim()][0]||'?').toUpperCase(),cx,ay+1)});
+  x.fillStyle='rgba(255,243,222,.2)';x.fillRect(50,B,440,2);
+  if(d.tot){ // até 2 prêmios, em pílulas centralizadas
+    const ps=pr.filter(p=>p.t!=='Participação especial').slice(0,2).map(p=>{x.font="700 17px Fredoka";const wt=x.measureText(p.t).width;x.font="400 17px Fredoka";const nm=' '+imgCorta(x,p.p.name||'',140),wn=x.measureText(nm).width;return {p,nm,wt,w:12+20+8+wt+wn+16}});
+    const linhas=[];ps.forEach(q=>{const l=linhas[linhas.length-1];if(l&&l.w+10+q.w<=480){l.a.push(q);l.w+=10+q.w}else linhas.push({a:[q],w:q.w})});
+    linhas.forEach((l,li)=>{let X=270-l.w/2;const Y=506+li*52;l.a.forEach(q=>{imgRR(x,X,Y,q.w,42,21);x.fillStyle='rgba(255,243,222,.08)';x.fill();imgTraco(x,imgPremioIco(q.p.e),X+22,Y+21,20,'#FFC93C',2.2);
+      x.textAlign='left';x.textBaseline='middle';x.fillStyle='#FFF3DE';x.font="700 17px Fredoka";x.fillText(q.p.t,X+40,Y+22);x.font="400 17px Fredoka";x.fillText(q.nm,X+40+q.wt,Y+22);X+=q.w+10})});
+  }
+  imgRodape(x,'Jogue com a gente:');
+  return c;
+}
+const imgBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+async function imgEnvia(blob,nome,texto){ // celular: manda a imagem com o texto; sem isso (Firefox no PC): baixa o PNG e copia o texto
+  const f=blob&&typeof File==='function'?new File([blob],nome,{type:'image/png'}):null;
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  copyText(texto,blob?'Imagem baixada e texto copiado. É só colar na conversa!':'Resultado copiado');
+}
+let DSF_IMG={k:'',url:'',blob:null};
+async function dsfImgPronta(st){
+  const k=[st.dia,st.n,st.resp.map(r=>r&&r.o===r.c?1:0).join(''),st.arq?0:dsfSeq().seq,myName(),location.host].join('|');
+  if(DSF_IMG.k===k&&DSF_IMG.blob)return DSF_IMG;
+  const blob=await imgBlob(await dsfImagem(st));if(DSF_IMG.url)URL.revokeObjectURL(DSF_IMG.url);
+  DSF_IMG={k,blob,url:blob?URL.createObjectURL(blob):''};return DSF_IMG;
+}
+function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('dsfprevimg'))return;dsfImgPronta(st).then(d=>{const i=document.getElementById('dsfprevimg');if(i&&d.url&&DSF.st===st)i.src=d.url}).catch(()=>{})}
+async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'palpitao-partida.png',t)}
 function dsfTexto(){
   const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
   if(st.arq)return `Desafio do dia #${st.n} do Palpitão (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
   return `Desafio do dia #${st.n} do Palpitão 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
 }
-function dsfCompartilha(){const t=dsfTexto();if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyText(t,'📋 Resultado copiado')}
-function desafioRender(){const el=document.getElementById('desafiocorpo');if(el)el.innerHTML=desafioHtml()}
+async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'palpitao-desafio-'+st.n+'.png',t)}
+function desafioRender(){const el=document.getElementById('desafiocorpo');if(el){el.innerHTML=desafioHtml();dsfPrevia()}}
 function dsfDias(){ // do mais recente (ontem) ao dia 1
   const out=[];let d=diaAntes(diaBrasilia());
   while(d>=DSF_INICIO&&out.length<400){out.push(d);d=diaAntes(d)}
@@ -3245,7 +3327,8 @@ function dsfFimHtml(){
   const bts=`<button type="button" class="dsfshare" onclick="dsfCompartilha()">${ICO.compartilhar}Compartilhar resultado</button>
   <div class="dsfsecs"><button type="button" class="dsfsec${DSF.rev?' on':''}" aria-expanded="${!!DSF.rev}" onclick="DSF.rev=!DSF.rev;desafioRender()">${DSF.rev?'Esconder respostas':'Ver respostas'}</button>${st.arq?`<button type="button" class="dsfsec" onclick="dsfHoje()">Voltar para hoje</button>`:dias}</div>`;
   const pe=st.arq?'':`<p class="dsfprox">${DSF_ICO.relogio}Próximo desafio em <b id="dsfconta">${faltaTxt()}</b></p>${CONTA.user?'':'<p class="muted dsfvolta">Sem conta, a sequência fica só neste aparelho. <button type="button" class="small" onclick="desafioFecha();contaAbre()">Entrar</button></p>'}`;
-  return `<div class="dsffim">${topo}${card}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
+  const prev=`<div class="dsfprev"><small>Vai assim para o grupo</small><img id="dsfprevimg" alt="Imagem do resultado para mandar no grupo" width="164" height="205"></div>`;
+  return `<div class="dsffim">${topo}${card}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
 }
 
 // ----- 👍/👎 em cada pergunta (vai para o painel do dono; uma nota por aparelho) -----
@@ -3434,7 +3517,6 @@ function resumoTexto(){
   l.push('Joga com a gente: '+location.origin);
   return l.join('\n');
 }
-function resumoCompartilha(){const t=resumoTexto();if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyText(t,'📋 Resumo copiado')}
 function reiHtml(){
   if(!regra('bonus')||!G.players)return '';
   const max=Math.max(0,...G.players.map(x=>x.estrelas||0));if(!max)return '';
@@ -4513,7 +4595,7 @@ function fimHtml(venc){
   <div class="podio">${podio}</div>${resto}<div class="fimextra">${reiHtml()}${palpiteiroHtml()}</div>${premios}${ult}${fimAcoes()}</div>`;
 }
 function fimAcoes(){
-  const comp=`<button type="button" class="eb fimsec" onclick="resumoCompartilha()">${ICO.compartilhar}Compartilhar</button>`;
+  const comp=`<button type="button" class="eb fimsec" onclick="fimCompartilha()">${ICO.compartilhar}Compartilhar</button>`;
   if(TV)return `<div class="fimacoes"><p class="wait">Quem criou a sala decide se vocês jogam de novo.</p></div>`;
   if(can('host')){const ub=undoBtn();return `${ub?`<div class="fimdesf">${ub}</div>`:''}<div class="fimacoes"><button type="button" class="eb fimjoga" onclick="rematch()">Jogar de novo</button><div class="fimsecs">${comp}<button type="button" class="eb fimsec" onclick="newGame()">Mudar jogadores</button></div></div>`}
   return `<div class="fimacoes"><p class="wait">Quem criou a sala decide se vocês jogam de novo.</p><div class="fimsecs">${comp}<button type="button" class="eb fimsec" onclick="menuPSair()">Sair da sala</button></div></div>`;
