@@ -397,6 +397,11 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 @media(max-width:600px){.focolbl{font-size:3.4cqw}}
 .toolbar{display:flex;gap:6px;justify-content:flex-end;margin-bottom:12px}
 .histbox{width:min(480px,calc(100vw - 24px));height:min(640px,82vh)}
+.chatbox.modal.folha.histbox{height:min(720px,calc(100vh - 48px))}
+.folha #hist details{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.25)}
+.folha #hist summary{cursor:pointer;font-weight:600}
+.folha .hv .badge{font-size:12px}
+.folha .hv .hq,.folha .hv .ha{overflow-wrap:anywhere}
 @media(max-width:600px){.histbox{height:82vh}}
 .histcorpo{flex:1;overflow:auto;padding:12px 14px}
 .hv{padding:9px 0;border-bottom:1px solid #2a2e3a}
@@ -2374,7 +2379,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 <div id="visualbox" class="chatbox modal folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="visualtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="visualtit">Visual</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('visualbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="visualcorpo" class="escmeio"></div></div>
 <div id="sombox" class="chatbox modal sombox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="somtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="somtit">Sons e avisos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('sombox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="somcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
-<div id="histbox" class="chatbox histbox" style="display:none"><div class="chathead"><b>📜 Histórico</b><button class="small" aria-label="Fechar" title="Fechar" onclick="setTab('jogo')">✕</button></div><div id="hist" class="histcorpo"></div></div>
+<div id="histbox" class="chatbox modal histbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="histtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="histtit">Histórico</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="setTab('jogo')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hist" class="escmeio"></div></div>
 <div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Silenciar alguém" onclick="chatMudosTroca()">🔇</button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
 <script>
 window.ARRISCA_JS=1; // o jogo começou a rodar (o aviso de navegador antigo, logo depois deste bloco, confere isto)
@@ -2459,7 +2464,7 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',bugbox:'bug',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -2769,7 +2774,13 @@ function undoBtn(){
   const l=UNDO[UNDO.length-1].label;
   return `<button title="Desfazer: ${esc(l)}" onclick="desfazerClick()">↩ Desfazer</button>`;
 }
-function setTab(t){TAB=t;const b=document.getElementById('histbox');if(b)b.style.display=t==='hist'?'':'none';const hb=document.getElementById('histbtn');if(hb)hb.classList.toggle('on',t==='hist');if(t==='hist'){HIST_N=40;if(typeof CHAT_OPEN!=='undefined'&&CHAT_OPEN)chatFecha();renderHist()}}
+function setTab(t){
+  if(t==='hist'&&TAB!=='hist')modaisFecha(); // uma janela por vez
+  TAB=t;const b=document.getElementById('histbox');if(b)b.style.display=t==='hist'?'flex':'none';
+  const f=document.getElementById('modalfundo');if(f){if(t==='hist')f.style.display='block';else if(!MODAIS.some(m=>{const x=document.getElementById(m);return x&&x.style.display!=='none'}))f.style.display='none'}
+  const hb=document.getElementById('histbtn');if(hb)hb.classList.toggle('on',t==='hist');
+  if(t==='hist'){HIST_N=40;if(typeof CHAT_OPEN!=='undefined'&&CHAT_OPEN)chatFecha();renderHist();const x=b&&b.querySelector('.escx');if(x)x.focus({preventScroll:true})}
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&TAB==='hist')setTab('jogo')});
 function renderTabCount(){}
 let HIST_N=40;
@@ -2786,10 +2797,10 @@ function renderHist(){
     const conf=G.confirmReset===k;
     return `<div class="hrow"><span class="badge tico" style="background:${T[k].c}">${ic(k)}</span><div class="hinfo"><div class="hname">${T[k].n}</div><div class="muted">${u.toLocaleString('pt-BR')} já saíram · ${(n-u).toLocaleString('pt-BR')} disponíveis</div><div class="bar"><i style="width:${n?(u/n*100).toFixed(1):0}%;background:${T[k].c}"></i></div></div><button class="small${conf?' bad':''}" ${u?'':'disabled'} onclick="resetTheme('${k}')">${conf?'Confirmar?':'Liberar'}</button></div>`}).join('');
   const confAll=G.confirmReset==='ALL';
-  el.innerHTML=`<p class="muted" style="margin-top:0">Já saíram <b>${totU.toLocaleString('pt-BR')}</b> de ${tot.toLocaleString('pt-BR')} perguntas neste aparelho. Elas não voltam a cair.</p>
+  el.innerHTML=`<p class="fnota" style="margin:0 0 6px">Já saíram <b>${totU.toLocaleString('pt-BR')}</b> de ${tot.toLocaleString('pt-BR')} perguntas neste aparelho. Elas não voltam a cair.</p>
   ${itens||vazioHtml('hist',totU?'Nenhuma pergunta para mostrar':'Nenhuma pergunta saiu ainda','As perguntas aparecem aqui depois que a resposta é mostrada.',MODE?null:['Jogar agora',"setTab('jogo');jogarRapido()"])}
   ${vistas.length>HIST_N?`<div class="row" style="justify-content:center;margin-top:10px"><button class="small" onclick="HIST_N+=100;renderHist()">Mostrar mais (${(vistas.length-HIST_N).toLocaleString('pt-BR')})</button></div>`:''}
-  ${REPORTS.length?`<details data-k="rep"><summary>⚑ Perguntas que você reportou (${REPORTS.length})</summary><p class="muted">Enviadas para revisão. Quando a correção entrar no jogo, elas saem desta lista.</p><ol class="hlist">${REPORTS.map((r,i)=>`<li>${esc(r.q)} <span class="muted">— ${esc(r.a)} · <b>${esc(r.motivo)}</b></span> <button class="small" aria-label="Tirar da lista" title="Tirar da lista" onclick="removeReport(${i})">✕</button></li>`).join('')}</ol></details>`:''}
+  ${REPORTS.length?`<details data-k="rep"><summary>Perguntas que você reportou (${REPORTS.length})</summary><p class="muted">Enviadas para revisão. Quando a correção entrar no jogo, elas saem desta lista.</p><ol class="hlist">${REPORTS.map((r,i)=>`<li>${esc(r.q)} <span class="muted">— ${esc(r.a)} · <b>${esc(r.motivo)}</b></span> <button class="small" aria-label="Tirar da lista" title="Tirar da lista" onclick="removeReport(${i})">Tirar</button></li>`).join('')}</ol></details>`:''}
   <details data-k="liberar"><summary>Avançado: liberar perguntas</summary>
   <p class="muted">Liberar faz as perguntas de um tema voltarem a cair neste aparelho. Quando um tema acaba, o jogo já pergunta se você quer liberar.</p>
   ${linhas}
@@ -5295,10 +5306,11 @@ function modalAbre(id){
   const x=document.querySelector('#'+id+'.folha .escx');if(x)x.focus({preventScroll:true});
 }
 function modalFecha(id){
+  if(id==='histbox'){setTab('jogo');return} // puxar a folha para baixo
   const b=document.getElementById(id);if(b)b.style.display='none';
   if(!MODAIS.some(m=>{const x=document.getElementById(m);return x&&x.style.display!=='none'})){const f=document.getElementById('modalfundo');if(f)f.style.display='none'}
 }
-function modaisFecha(){MODAIS.forEach(modalFecha)}
+function modaisFecha(){MODAIS.forEach(modalFecha);if(TAB==='hist')setTab('jogo')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalfundo').style.display==='block')modaisFecha()});
 
 function contaCartoesHtml(){ // tela inicial: conta e ranking, lado a lado
