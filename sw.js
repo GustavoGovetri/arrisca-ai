@@ -1,8 +1,8 @@
 // Service worker do Palpitão: deixa o site instalável, guarda uma cópia para abrir sem internet
 // e mostra as notificações (convite para sala e pedido de amizade).
 // A página sempre vem da internet primeiro, para a atualização automática continuar funcionando.
-const CACHE = 'arrisca-v1';
-const FIXOS = ['/', '/index.html', '/config.js', '/net-firebase.js', '/manifest.webmanifest',
+const CACHE = 'arrisca-v2'; // v2: marca nova (ícones trocados com o mesmo nome)
+const FIXOS = ['/', '/index.html', '/config.js', '/net-firebase.js',
   '/fonts/fredoka.woff2', '/fonts/lilita-one.woff2', '/icones/icone-192.png', '/icones/badge-96.png'];
 
 self.addEventListener('install', e => {
