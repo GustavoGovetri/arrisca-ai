@@ -1645,6 +1645,30 @@ body.sobrev .wrap>.ringwrap{display:none}
 .piavs .piav{width:24px;height:24px;font-size:11px;border:2px solid #22040C}
 .piavs .piav+.piav{margin-left:-8px}
 .pialts{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.pidicas{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#panel .pidica{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 6px;border-radius:14px;border:2px solid rgba(255,201,60,.35);background:rgba(0,0,0,.28);color:#FFC93C;font:700 13.5px/1.15 'Fredoka',sans-serif;text-align:center;cursor:pointer;position:relative}
+#panel .pidica .traco{width:22px;height:22px}
+#panel .pidica:hover:not(:disabled){background:rgba(255,201,60,.1)}
+#panel .pidica:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+#panel .pidica.arma{border-color:#FFC93C;background:#FFC93C;color:#3A0612}
+#panel .pidica:disabled{cursor:default;opacity:.5}
+#panel .pidica.usada{opacity:.38;border-style:dashed;color:#FFF3DE}
+#panel .pidica.usada>span{text-decoration:line-through}
+.pidica small{font-size:11px;font-weight:600}
+.pidgira{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:pidgira .8s linear infinite}
+@keyframes pidgira{to{transform:rotate(1turn)}}
+.pidicav{margin:8px 2px 0;font-size:13px;line-height:1.35;color:#F2DFA8}
+.pidicav b{color:#FFC93C}
+.piuniv{margin-top:10px;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px 0;border-radius:16px;background:rgba(0,0,0,.22);overflow:hidden}
+.piub{display:flex;flex-direction:column;align-items:center;width:46px}
+.piub svg{width:40px;height:50px;display:block}
+.pibal{position:relative;min-width:28px;height:26px;margin-bottom:5px;border-radius:9px;background:#FFF3DE;color:#2A0510;font:700 15px/26px 'Fredoka',sans-serif;text-align:center}
+.pibal::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#FFF3DE;border-bottom:0}
+.pipct{flex:none;width:54px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pipct b{font:700 15px/1 'Fredoka',sans-serif;color:#FFC93C}
+.pipct i{display:block;width:100%;height:6px;border-radius:3px;background:rgba(255,243,222,.14);overflow:hidden}
+.pipct i::before{content:'';display:block;height:100%;width:var(--p);border-radius:3px;background:#FFC93C}
+
 :is(#panel,#desafiobox,#duelobox) .pialt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:16px;border:2px solid rgba(255,243,222,.14);background:rgba(0,0,0,.3);color:#FFF3DE;font:600 17px/1.25 'Fredoka',sans-serif;cursor:pointer;overflow-wrap:anywhere}
 :is(#panel,#desafiobox,#duelobox) .pialt:hover:not(:disabled){background:rgba(255,243,222,.08)}
 :is(#panel,#desafiobox,#duelobox) .pialt:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
@@ -2338,7 +2362,8 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
         <li>Só online. Todo mundo começa no nível 1 e responde ao mesmo tempo, cada um a pergunta do seu nível (múltipla escolha). Quanto mais alto, mais difícil.</li>
         <li>Acertou, sobe um nível. Errou ou não respondeu, desce um, mas nunca abaixo do último checkpoint que alcançou.</li>
         <li>Vence quem acertar a pergunta do topo (se mais de um acertar na mesma rodada, o mais rápido). Se acabarem as rodadas, vence quem estiver mais alto.</li>
-        <li>Quem cria a sala escolhe quantos níveis, os checkpoints, o tempo e o limite de rodadas.</li>
+        <li>Dicas, uma de cada por partida, antes de responder: 50/50 tira duas erradas; os Universitários dão cinco palpites (nas difíceis eles erram mais); Pular troca a pergunta por outra do mesmo nível, com o tempo que sobrou.</li>
+        <li>Quem cria a sala escolhe quantos níveis, os checkpoints, o tempo, o limite de rodadas e se tem dicas.</li>
       </ul>
       <h4 class="regsub">Online</h4>
       <ul>
@@ -3990,6 +4015,7 @@ function svPasso(){
   const etapa=so.qid+'|'+G.phase+'|'+(G.phase==='svq'&&t<(so.ini||0)?'conta':'vale'); // a pergunta aparece quando a contagem acaba
   if(etapa!==SV_ETAPA){const virou=SV_ETAPA.startsWith(so.qid+'|svq|conta')&&etapa.endsWith('|vale');SV_ETAPA=etapa;if(virou){forcePanel();render();return}}
   svContagem(t);
+  if(so.pi&&G.phase==='svq'&&t>=(so.ini||0))piDicaRecupera();
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
     if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=r;el.className='timer'+(r===0?' done':r<=5?' low':'')}}
@@ -4109,7 +4135,7 @@ function svConta(){
 var PI_COR={1:'#1E8A4C',2:'#B88A00',3:'#C4510F',4:'#B0123A'},PI_TOPO='#FFC93C',PI_SEL={};
 function piCfg(){ // opções da sala, com as mesmas regras do servidor (api/_piramide.js)
   const n=+G.piN,k=G.piCp==null||G.piCp===''?NaN:+G.piCp;
-  return {N:Number.isInteger(n)&&n>=6&&n<=25?n:15,K:[3,5,0].includes(k)?k:3,T:[15,20,30].includes(+G.piT)?+G.piT:20,L:[20,40,60].includes(+G.piLim)?+G.piLim:40};
+  return {N:Number.isInteger(n)&&n>=6&&n<=25?n:15,K:[3,5,0].includes(k)?k:3,T:[15,20,30].includes(+G.piT)?+G.piT:20,L:[20,40,60].includes(+G.piLim)?+G.piLim:40,D:G.piDi===0||G.piDi===false?0:1};
 }
 function piCps(N,K){const o=[];if(K)for(let c=K;c<N;c+=K)o.push(c);return o} // múltiplos de K abaixo do topo
 function piFaixa(n,N){return Math.min(4,Math.floor((n-1)*4/N)+1)} // 1 fácil … 4 impossível
@@ -4119,19 +4145,22 @@ function piCpsTxt(c){return c.length?(c.length===1?'No nível ':'Nos níveis ')+
 function piRelogio(r){return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
 function piJoga(p){return !!p&&!(+p.desde>(G.so?G.so.n:0))}
 function piPerg(lv){return ((G.so&&G.so.qs)||[]).find(x=>x.k===lv)||null}
+function piPergDo(p,lv){const so=G.so;return (so&&so.tr&&p&&so.tr[p.dev])||piPerg(lv===undefined?p&&p.lv:lv)} // quem pulou responde a pergunta nova (so.tr)
 function piMinha(){ // a pergunta deste aparelho: a do nível dele (no resultado, a do nível em que ele estava)
   const eu=svEu(),so=G.so;if(!eu||!so)return null;
-  if(G.phase==='svq')return piJoga(eu)?piPerg(eu.lv):null;
-  return piPerg(so.ant&&MYDEV in so.ant?so.ant[MYDEV]:-1);
+  if(G.phase==='svq')return piJoga(eu)?piPergDo(eu):null;
+  return so.ant&&MYDEV in so.ant?piPergDo(eu,so.ant[MYDEV]):null;
 }
 function svAcertei(){const so=G.so,o=so.esc?so.esc[MYDEV]:undefined;if(!so.pi)return o===so.c;const x=piMinha();return !!x&&o===x.c}
 function piLimpa(so){
   const N=sInt(so.N,6,25,15),num=x=>Number.isFinite(+x)?+x:0,ids=a=>Array.isArray(a)?a.map(sId).filter(Boolean).slice(0,10):null;
-  const qs=(Array.isArray(so.qs)?so.qs:[]).slice(0,25).map(x=>{x=x&&typeof x==='object'?x:{};return {k:sInt(x.k,1,25,1),qid:sId(x.qid),t:sTema(x.t),nv:sInt(x.nv,1,4,1),q:semPalavrao(sStr(x.q,500)),o:Array.isArray(x.o)?x.o.slice(0,4).map(y=>sStr(y,200)):[],c:x.c==null?null:sInt(x.c,0,3,null)}}).filter(x=>x.qid&&x.o.length===4);
+  const q1=x=>{x=x&&typeof x==='object'?x:{};return {k:sInt(x.k,1,25,1),qid:sId(x.qid),t:sTema(x.t),nv:sInt(x.nv,1,4,1),q:semPalavrao(sStr(x.q,500)),o:Array.isArray(x.o)?x.o.slice(0,4).map(y=>sStr(y,200)):[],c:x.c==null?null:sInt(x.c,0,3,null)}},boa=x=>x.qid&&x.o.length===4;
+  const qs=(Array.isArray(so.qs)?so.qs:[]).slice(0,25).map(q1).filter(boa);
   const o={pi:1,N,cps:(Array.isArray(so.cps)?so.cps:[]).map(c=>sInt(c,1,N-1,0)).filter(Boolean).slice(0,12),T:[15,20,30].includes(+so.T)?+so.T:20,lim:sInt(so.lim,1,999,40),
-    n:sInt(so.n,1,999,1),qid:sId(so.qid),qs,t0:num(so.t0),ini:num(so.ini),ate:num(so.ate),prox:num(so.prox),esc:null,ant:null,fim:ids(so.fim),topo:ids(so.topo),cls:ids(so.cls),el:[]};
+    n:sInt(so.n,1,999,1),qid:sId(so.qid),qs,di:so.di?1:0,t0:num(so.t0),ini:num(so.ini),ate:num(so.ate),prox:num(so.prox),esc:null,ant:null,fim:ids(so.fim),topo:ids(so.topo),cls:ids(so.cls),el:[]};
   if(so.esc&&typeof so.esc==='object'){o.esc={};Object.keys(so.esc).slice(0,12).forEach(d=>{if(sId(d))o.esc[d]=sInt(so.esc[d],-1,3,-1)})}
   if(so.ant&&typeof so.ant==='object'){o.ant={};Object.keys(so.ant).slice(0,12).forEach(d=>{if(sId(d))o.ant[d]=sInt(so.ant[d],1,25,1)})}
+  if(so.tr&&typeof so.tr==='object'){o.tr={};Object.keys(so.tr).slice(0,12).forEach(d=>{const x=q1(so.tr[d]);if(sId(d)&&boa(x))o.tr[d]=x})}
   return o.qid&&qs.length?o:null;
 }
 function piOrdem(a,b){return b.lv-a.lv||(b.ac||0)-(a.ac||0)||(a.tm||0)-(b.tm||0)}
@@ -4153,8 +4182,54 @@ function piMov(p){ // a última mudança de nível, no resultado da rodada
   return p.lv>a?{t:'Subiu +1',c:'sobe'}:p.lv<a?{t:'Desceu −1',c:'desce'}:a>1?{t:'Checkpoint segurou',c:'segura'}:{t:'Ficou no 1',c:'desce'};
 }
 function piCont(){const vo=(G.players||[]).filter(p=>piJoga(p)&&piPerg(p.lv)),f=vo.filter(p=>svRespondeu(p.dev)).length;return `${f} de ${vo.length} já ${f===1?'respondeu':'responderam'}`}
-function piEscolhe(k){const so=G.so;if(!so||G.phase!=='svq'||SV_MEU[so.qid]!==undefined)return;PI_SEL[so.qid]=k;SFX.tap&&SFX.tap();vib(15);forcePanel();renderPanel()}
-function piConfirma(){const so=G.so;if(so&&PI_SEL[so.qid]!==undefined)svResponde(PI_SEL[so.qid])}
+function piEscolhe(k){const so=G.so;if(!so||G.phase!=='svq'||SV_MEU[so.qid]!==undefined||piDicaDe(piMinha()).fora.includes(k))return;PI_ARMA='';PI_SEL[so.qid]=k;SFX.tap&&SFX.tap();vib(15);forcePanel();renderPanel()}
+function piConfirma(){const so=G.so;if(so&&PI_SEL[so.qid]!==undefined&&!piDicaDe(piMinha()).fora.includes(PI_SEL[so.qid]))svResponde(PI_SEL[so.qid])}
+// ----- dicas (uma de cada por partida, antes de responder): m = 50/50, u = universitários, p = pular (troca a pergunta).
+// O servidor sorteia e guarda (api/salas.js, op "dica"); o resultado do 50/50 e dos universitários só vem para quem pediu.
+var PI_DICA={},PI_ARMA='',PI_DENV='',PI_DREC=new Set();
+const PI_DICAS=[{k:'m',n:'50/50',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/>'},
+  {k:'u',n:'Universitários',ic:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5"/>'},
+  {k:'p',n:'Pular',ic:'<path d="M4 8.5h13.5l-3.5-3.5M20 15.5H6.5l3.5 3.5"/>'}];
+function piDicaDe(x){ // o que a dica deu para esta pergunta (o 50/50 e os universitários valem só para a pergunta em que foram usados)
+  const d=(G.so&&PI_DICA[G.so.qid])||{},q=x&&x.qid;
+  return {fora:d.m&&d.m.q===q?d.m.v:[],votos:d.u&&d.u.q===q?d.u.v:null};
+}
+function piDicaGuarda(rid,t,r){if(!r||!r.q||t==='p')return;const d=PI_DICA[rid]=PI_DICA[rid]||{};d[t]={q:r.q,v:(Array.isArray(r.v)?r.v:[]).map(k=>sInt(k,0,3,0)).slice(0,5)}}
+function piDicasHtml(eu,trava){
+  const so=G.so;if(!so||!so.di)return '';
+  const di=eu.di||{},arma=PI_DICAS.find(d=>d.k===PI_ARMA&&!di[d.k]);
+  return `<div class="pidicas" role="group" aria-label="Dicas">${PI_DICAS.map(d=>{const usou=!!di[d.k];
+    return `<button type="button" class="pidica${usou?' usada':''}${arma===d?' arma':''}" ${usou||trava||PI_DENV?'disabled':''} aria-pressed="${arma===d}" ${usou?`aria-label="${d.n}, já usada"`:''} onclick="piDica('${d.k}')">${PI_DENV===d.k?'<span class="pidgira" aria-hidden="true"></span>':TRACO(d.ic)}<span>${d.n}</span>${usou?'<small>usada</small>':''}</button>`}).join('')}</div>
+  ${arma&&!trava?`<p class="pidicav">Toque de novo em <b>${arma.n}</b> para usar. ${arma.k==='p'?'Vem outra pergunta do mesmo nível, com o tempo que sobrou.':arma.k==='m'?'Saem duas alternativas erradas.':'Cinco universitários dão palpite.'} Só uma vez por partida.</p>`:''}`;
+}
+async function piDica(t){
+  const so=G.so,eu=svEu();
+  if(!svOn()||!so||!so.di||G.phase!=='svq'||!svVivo(eu)||SV_MEU[so.qid]!==undefined||PI_DENV||(eu.di&&eu.di[t]))return;
+  if(PI_ARMA!==t){PI_ARMA=t;SFX.tap&&SFX.tap();vib(15);forcePanel();renderPanel();return}
+  const rid=so.qid;PI_ARMA='';PI_DENV=t;forcePanel();renderPanel();
+  try{
+    const r=await svChama('dica',{qid:rid,tipo:t});
+    piDicaGuarda(rid,t,r);
+    if(t==='p'){delete PI_SEL[rid];SFX.start&&SFX.start()}else SFX.ok&&SFX.ok();
+    vib([30,30,30]);
+    if(t==='m'&&r&&Array.isArray(r.v)&&r.v.includes(PI_SEL[rid]))delete PI_SEL[rid];
+  }catch(e){toast('⚠️ '+e.message)}
+  finally{PI_DENV='';forcePanel();render()}
+}
+function piDicaRecupera(){ // recarregou a página no meio da rodada: pede de novo (o servidor devolve o mesmo resultado)
+  const so=G.so,eu=svEu();if(!so||!so.pi||!so.di||G.phase!=='svq'||!eu||!eu.di)return;
+  ['m','u'].forEach(t=>{const k=so.qid+'|'+t;if(eu.di[t]!==so.n||(PI_DICA[so.qid]||{})[t]||PI_DREC.has(k))return;PI_DREC.add(k);
+    svChama('dica',{qid:so.qid,tipo:t}).then(r=>{piDicaGuarda(so.qid,t,r);forcePanel();render()}).catch(()=>{})});
+}
+const PI_UCOR=['#3DA5FF','#FF4D6D','#2FD07F','#B07CFF','#FF9F1C'];
+function piBoneco(cor){ // universitário: silhueta simples com capelo
+  return `<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M5 50c0-10.5 6.7-17 15-17s15 6.5 15 17z" fill="${cor}"/><circle cx="20" cy="22" r="8" fill="#FFF3DE"/><path d="M20 5.5 34 11l-14 5.5L6 11z" fill="#2A0510"/><path d="M13 13.5v4.2c2 1.4 4.4 2 7 2s5-.6 7-2v-4.2" fill="#2A0510"/><path d="M33 11.5v7" stroke="#FFC93C" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+}
+function piUnivHtml(v){
+  const L='ABCD',cont=[0,1,2,3].map(k=>v.filter(x=>x===k).length).map((n,k)=>n?`${n} em ${L[k]}`:'').filter(Boolean).join(', ');
+  return `<div class="piuniv" role="img" aria-label="Universitários: ${cont}">${v.map((k,i)=>`<span class="piub"><b class="pibal">${L[k]}</b>${piBoneco(PI_UCOR[i%5])}</span>`).join('')}</div>`;
+}
+function piPctHtml(v,k,fora){if(fora.includes(k))return '';const p=Math.round(v.filter(x=>x===k).length*100/v.length);return `<span class="pipct"><b>${p}%</b><i style="--p:${p}%"></i></span>`}
 function piCorpo(){ // o fundo da tela pega a cor do nível (na pergunta) ou do resultado (subiu, desceu, segurou)
   const b=document.body.classList,on=svOn()&&!!G.so&&!!G.so.pi&&!ENTRANDO;let k='';
   b.toggle('piram',on);
@@ -4174,15 +4249,16 @@ function piPerguntaHtml(x){
   const so=G.so,eu=svEu(),N=so.N,cps=so.cps||[],lv=eu.lv,prox=cps.find(c=>c>lv),tm=T[x.t]||{n:'',c:'#555'};
   const meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid],r=Math.min(so.T||20,Math.max(0,Math.ceil((so.ate-agora())/1000)));
   const sub=prox?`Próximo checkpoint no nível ${prox}`:eu.piso>1?`Checkpoint garantido: ${eu.piso}`:'Sem checkpoints nesta partida';
-  let tr='';for(let n=1;n<=N;n++)tr+=`<i class="${n===lv?'eu':''}${cps.includes(n)?' cp':''}" style="height:${10+Math.round(n*30/N)}px${n<=lv?';background:'+piCor(n,N):''}"></i>`;
-  const mesmos=(G.players||[]).filter(p=>p.dev!==MYDEV&&p.lv===lv&&piJoga(p)),nm=mesmos.map(p=>esc(p.name));
+  let tri='';for(let n=1;n<=N;n++)tri+=`<i class="${n===lv?'eu':''}${cps.includes(n)?' cp':''}" style="height:${10+Math.round(n*30/N)}px${n<=lv?';background:'+piCor(n,N):''}"></i>`;
+  const tr=so.tr||{},mesmos=tr[MYDEV]?[]:(G.players||[]).filter(p=>p.dev!==MYDEV&&p.lv===lv&&piJoga(p)&&!tr[p.dev]),nm=mesmos.map(p=>esc(p.name));
+  const dk=piDicaDe(x),fora=dk.fora,votos=dk.votos;
   const quem=!mesmos.length?'':`<div class="pimesmo"><span class="piavs">${mesmos.slice(0,4).map(piAv).join('')}</span><span>${mesmos.length===1?nm[0]+' também está':(mesmos.length<=3?piLista(nm):nm.slice(0,2).join(', ')+' e mais '+(mesmos.length-2))+' também estão'} no nível ${lv} e ${mesmos.length===1?'responde':'respondem'} esta mesma pergunta</span></div>`;
   return `<div class="picab"><div class="pinivel"><small>nível</small><b>${lv}</b></div><div class="pifalta"><b>${lv<N?`Faltam ${N-lv} para o topo`:'Acerte esta e você vence!'}</b><span>${sub}</span></div><div class="pirel"><b id="svseg" class="pitempo${r<=5?' low':''}">${piRelogio(r)}</b><span>Rodada ${so.n}</span></div></div>
-  <div class="pitrilha" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="Sua posição: nível ${lv} de ${N}">${tr}</div>
+  <div class="pitrilha" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="Sua posição: nível ${lv} de ${N}">${tri}</div>
   <div class="pitrilhal"><span>1</span><span>${cps.length?'checkpoints em '+piLista(cps):'sem checkpoints'}</span><span>${N}</span></div>
   <div class="pichips"><span style="background:${tm.c}">${ic(x.t)} ${esc(tm.n)}</span><span class="fx">${LEVELS[x.nv]}</span></div>
-  <div class="piqcard">${esc(x.q)}</div>${quem}
-  ${altsHtml(x.o,{sel,fn:'piEscolhe',trava:meu!==undefined||r===0})}
+  <div class="piqcard${tr[MYDEV]?' nova':''}">${esc(x.q)}</div>${quem}${piDicasHtml(eu,meu!==undefined||r===0)}${votos?piUnivHtml(votos):''}
+  ${altsHtml(x.o,{sel:fora.includes(sel)?undefined:sel,fn:'piEscolhe',trava:meu!==undefined||r===0,elim:fora,quem:votos?k=>piPctHtml(votos,k,fora):null})}
   ${meu===undefined?confirmaHtml(x.o,sel,'piConfirma',SV_ENV||r===0):`<p class="msg svmsg">Resposta enviada. ${piCont()}.</p>`}`;
 }
 function piSeta(c){return c==='sobe'?'<svg class="piseta sobe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>':c==='segura'?`<span class="piseta segura" aria-hidden="true">${ICO.bandeira}</span>`:'<svg class="piseta desce" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'}
@@ -4208,8 +4284,9 @@ function piAssisteHtml(conta){ // quem assiste (e a TV, e quem entrou no meio es
     h+=`<div class="piagora"><div class="piagt"><b>Respondendo agora</b><span id="svseg" class="pitempo${r<=5?' low':''}">${piRelogio(r)}</span></div><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${Math.max(0,Math.min(100,(so.ate-agora())/dur*100))}%"></i></div>
     <p>${nq===1?'Todo mundo está no mesmo nível e responde a mesma pergunta':`${nq} perguntas nesta rodada, uma para cada nível ocupado. Quem está no mesmo nível responde a mesma`}. ${piCont()}.</p><small class="muted">Rodada ${so.n}</small></div>`;
   }else h+=`<div class="piagora"><div class="piagt"><b>Rodada ${so.n}</b><span class="muted">Próxima em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span></div></div>`;
-  return h+`<div class="piqs">${so.qs.slice().reverse().map(q=>{const tm=T[q.t]||{n:'',c:'#555'},ok=G.phase==='svr'&&q.c!=null?(G.players||[]).filter(p=>so.ant&&so.ant[p.dev]===q.k&&so.esc&&so.esc[p.dev]===q.c):[];
-    return `<div class="piq"><div class="pichips"><span class="nvl" style="background:${piCor(q.k,N)}">Nível ${q.k}</span><span style="background:${tm.c}">${ic(q.t)} ${esc(tm.n)}</span><span class="fx">${LEVELS[q.nv]}</span></div><div class="piqt">${esc(q.q)}</div>${q.c!=null&&q.o[q.c]!=null?`<div class="piqc">${esc(q.o[q.c])}${ok.length?` <span class="muted">· ${ok.map(p=>esc(p.name)).join(', ')} ${ok.length===1?'acertou':'acertaram'}</span>`:''}</div>`:''}</div>`}).join('')}</div>`;
+  const lq=so.qs.slice().reverse().concat(Object.keys(so.tr||{}).map(d=>Object.assign({quem:d},so.tr[d])));
+  return h+`<div class="piqs">${lq.map(q=>{const tm=T[q.t]||{n:'',c:'#555'},ok=G.phase==='svr'&&q.c!=null?(G.players||[]).filter(p=>so.ant&&p.dev in so.ant&&(piPergDo(p,so.ant[p.dev])||{}).qid===q.qid&&so.esc&&so.esc[p.dev]===q.c):[];
+    return `<div class="piq"><div class="pichips"><span class="nvl" style="background:${piCor(q.k,N)}">Nível ${q.k}</span><span style="background:${tm.c}">${ic(q.t)} ${esc(tm.n)}</span><span class="fx">${q.quem?esc(svNome(q.quem))+' pulou':LEVELS[q.nv]}</span></div><div class="piqt">${esc(q.q)}</div>${q.c!=null&&q.o[q.c]!=null?`<div class="piqc">${esc(q.o[q.c])}${ok.length?` <span class="muted">· ${ok.map(p=>esc(p.name)).join(', ')} ${ok.length===1?'acertou':'acertaram'}</span>`:''}</div>`:''}</div>`}).join('')}</div>`;
 }
 function piPlacarHtml(){ // painel "Jogadores": nível em número grande, checkpoint garantido e a última mudança
   const so=G.so,P=(G.players||[]).slice().sort(piOrdem);
@@ -4239,7 +4316,8 @@ function piSalaHtml(){ // opções de quem criou a sala (tela PirSala)
   return `<div class="piop"><span class="piopt"><b>Níveis</b><small>De 6 a 25</small></span><span class="pimm"><button class="pimais" aria-label="Menos níveis" ${c.N<=6?'disabled':''} onclick="G.piN=${c.N-1};render()">−</button><b class="pinn" aria-live="polite">${c.N}</b><button class="pimais" aria-label="Mais níveis" ${c.N>=25?'disabled':''} onclick="G.piN=${c.N+1};render()">+</button></span></div>
   <div class="piop"><span class="piopt"><b>Checkpoints</b><small>${piCpsTxt(cps)}</small></span>${seg('Checkpoint a cada',[3,5,0],c.K,'piCp',v=>v?'a cada '+v:'Nenhum')}</div>
   <div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${seg('Tempo para responder',[15,20,30],c.T,'piT',v=>v+' s')}</div>
-  <div class="piop"><span class="piopt"><b>Limite de rodadas</b><small>Se ninguém chegar ao topo, vence o mais alto</small></span>${seg('Limite de rodadas',[20,40,60],c.L,'piLim',v=>v)}</div>`;
+  <div class="piop"><span class="piopt"><b>Limite de rodadas</b><small>Se ninguém chegar ao topo, vence o mais alto</small></span>${seg('Limite de rodadas',[20,40,60],c.L,'piLim',v=>v)}</div>
+  <div class="piop"><span class="piopt"><b>Dicas</b><small>50/50, Universitários e Pular, uma vez cada</small></span>${seg('Dicas',[1,0],c.D,'piDi',v=>v?'Ligadas':'Desligadas')}</div>`;
 }
 function piFimHtml(){
   const so=G.so,W=so.fim||[],P=G.players||[],topo=so.topo||[],nome=d=>esc(svNome(d));
@@ -4265,7 +4343,7 @@ function previaHtml(){
   if(G.pi){
     const c=piCfg(),N=c.N,cps=piCps(N,c.K);let d='';
     for(let n=N;n>=1;n--){const topo=n===N,cp=cps.includes(n);d+=`<div class="pvdeg${topo?' topo':''}${cp?' cp':''}" style="width:${Math.round(38+62*(N-n)/(N-1))}%;--c:${piCor(n,N)}">${cp?'<i>Checkpoint</i>':''}<span>${topo?`Nível ${N}, campeão`:'Nível '+n}</span></div>`}
-    return `<section class="previa" aria-label="Prévia da Pirâmide"><div class="pvcab"><h2>Pirâmide</h2><span>${N} níveis, ${c.K?'checkpoint a cada '+c.K:'sem checkpoints'}</span></div>
+    return `<section class="previa" aria-label="Prévia da Pirâmide"><div class="pvcab"><h2>Pirâmide</h2><span>${N} níveis, ${c.K?'checkpoint a cada '+c.K:'sem checkpoints'}${c.D?'':', sem dicas'}</span></div>
     <div class="pvpir" style="--n:${N}" role="img" aria-label="Pirâmide de ${N} níveis${cps.length?', checkpoints nos níveis '+piLista(cps):''}">${d}</div>
     <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Todo mundo começa no nível 1</span></div>
     <div class="pvleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div></section>`;
@@ -4308,7 +4386,7 @@ function opcoesHtml(pode){
       +opLinha('niv','Dificuldades','Quais perguntas podem cair',s.length===4?'Todas':s.map(l=>LEVELS[l]).join(', '),pode)
       +(online()?opLinha('tvoto','Tempo para aprovar','Para a turma aceitar a resposta digitada',tvotoS()?tvotoS()+' s':'Sem limite',pode):'');
   }else if(G.pi){const c=piCfg();
-    h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L);
+    h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L)+opLinha('','Dicas','50/50, Universitários e Pular, uma vez cada',c.D?'Ligadas':'Desligadas');
   }else h+=opLinha('','Vidas','',3)+opLinha('','Tempo para responder','','15 s')+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
   const l=temasEscolha(),n=G.selThemes.filter(k=>l.includes(k)).length,s=senhaDe(ROOM);
   const tem=pode?(l.includes('N')?(G.selThemes.includes('N')?'Natal ligado, ':'Natal desligado, '):'')+n+' de '+l.length:G.selThemes.map(k=>T[k]?T[k].n:'').filter(Boolean).join(', ');
@@ -4721,9 +4799,9 @@ const ALT_SEL={}; // escolhida e ainda não confirmada, por pergunta (só neste 
 function altsHtml(o,c){
   const res=Number.isInteger(c.certa)&&c.certa>=0;
   return `<div class="pialts">${o.map((t,k)=>{
-    const cl=res?(k===c.certa?' certa':k===c.minha?' errada':' apaga'):(c.sel===k?' sel':c.elim===k?' apaga':'');
+    const fora=[].concat(c.elim==null?[]:c.elim),cl=res?(k===c.certa?' certa':k===c.minha?' errada':' apaga'):(c.sel===k?' sel':fora.includes(k)?' apaga':'');
     const sub=!res?'':k===c.minha?'Sua resposta':k===c.certa&&Number.isInteger(c.minha)&&c.minha>=0?'Resposta certa':'';
-    return `<button type="button" class="pialt${cl}" aria-pressed="${!res&&c.sel===k}" ${res||c.trava||c.elim===k?'disabled':''} onclick="${c.fn}(${k})"><span class="pil">${'ABCD'[k]}</span><span class="pitx">${esc(t)}${sub?`<small>${sub}</small>`:''}</span>${c.quem?c.quem(k):''}${res&&k===c.certa?BICO_OK:res&&k===c.minha?BICO_X:''}</button>`}).join('')}</div>`;
+    return `<button type="button" class="pialt${cl}" aria-pressed="${!res&&c.sel===k}" ${res||c.trava||fora.includes(k)?'disabled':''} onclick="${c.fn}(${k})"><span class="pil">${'ABCD'[k]}</span><span class="pitx">${esc(t)}${sub?`<small>${sub}</small>`:''}</span>${c.quem?c.quem(k):''}${res&&k===c.certa?BICO_OK:res&&k===c.minha?BICO_X:''}</button>`}).join('')}</div>`;
 }
 function confirmaHtml(o,sel,fn,trava){return `<button type="button" class="piconfirma" ${sel==null||trava?'disabled':''} onclick="${fn}()">${sel==null?'Escolha uma alternativa':'Confirmar '+esc(o[sel])}</button>`}
 function rostos(l){ // bolinhas com a inicial de quem marcou
@@ -4894,7 +4972,7 @@ const COMO=[
   {i:'⭐',t:'Arrisque nas difíceis',d:'Nos modos Bônus e Arriscado, difícil e impossível valem casas a mais, e cada impossível acertada vira uma estrela.'},
   {i:'🏆',t:'Chegue ao fim',d:'Na última casa, os outros votam no tema da pergunta final. Acertou, ganhou!'},
   {i:'❤️',t:'Sobreviva',d:'Na Sobrevivência relâmpago, todo mundo responde a mesma pergunta em 15 segundos. Errou, perde uma das 3 vidas. Quem sobrar por último ganha.'},
-  {i:'🔺',t:'Suba a pirâmide',d:'Na Pirâmide, acertou sobe um nível, errou desce um, sem cair abaixo do último checkpoint. Quem acertar a pergunta do topo ganha.'},
+  {i:'🔺',t:'Suba a pirâmide',d:'Na Pirâmide, acertou sobe um nível, errou desce um, sem cair abaixo do último checkpoint. Dá para usar 50/50, Universitários e Pular uma vez cada. Quem acertar a pergunta do topo ganha.'},
   {i:'🏅',t:'Ganhe títulos',d:'Com conta, as partidas online valem pontos no ranking e conquistas. Coloque sua foto, mostre um título ao lado do nome e desafie os amigos para um duelo.'}
 ];
 let COMO_I=0,COMO_T=null,COMO_TOQUE=null;
@@ -6225,7 +6303,7 @@ function conviteSai(k){
 function tryAutoJoin(){if(CONVITE){if(NETREADY)conviteCarrega();return}if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,CV_SENHA||PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
-const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','so','nF'];
+const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','piDi','so','nF'];
 function syncJson(){const o={};SYNC_KEYS.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return JSON.stringify(o)}
 let PUSHING=false,PUSH_AGAIN=false,SENT=null;
 async function netPush(){
@@ -6291,7 +6369,7 @@ function sJogador(p,i){
     aj:{pular:aj.pular?1:0,dica:aj.dica?1:0},dev:sId(p.dev)||undefined,estrelas:sInt(p.estrelas,0,999,0),
     st:p.st&&typeof p.st==='object'?{a:sInt(p.st.a,0,9999,0),e:sInt(p.st.e,0,9999,0),s:sInt(p.st.s,0,9999,0),ms:sInt(p.st.ms,0,9999,0),d:sInt(p.st.d,0,9999,0),mx:sInt(p.st.mx,0,4,0),...(p.st.t&&typeof p.st.t==='object'?{t:Object.fromEntries(Object.entries(p.st.t).filter(([k])=>T[k]).map(([k,v])=>[k,sInt(v,0,999,0)]))}:{})}:undefined,
     ...(p.vidas!=null?{vidas:sInt(p.vidas,0,3,0),ac:sInt(p.ac,0,999,0)}:{}), // Sobrevivência relâmpago
-    ...(p.lv!=null?{lv:sInt(p.lv,1,25,1),piso:sInt(p.piso,1,25,1),ac:sInt(p.ac,0,999,0),tm:sInt(p.tm,0,1e8,0),...(p.desde!=null?{desde:sInt(p.desde,1,999,1)}:{})}:{}), // Pirâmide
+    ...(p.lv!=null?{lv:sInt(p.lv,1,25,1),piso:sInt(p.piso,1,25,1),ac:sInt(p.ac,0,999,0),tm:sInt(p.tm,0,1e8,0),...(p.desde!=null?{desde:sInt(p.desde,1,999,1)}:{}),...(p.di&&typeof p.di==='object'?{di:{m:sInt(p.di.m,0,999,0),u:sInt(p.di.u,0,999,0),p:sInt(p.di.p,0,999,0)}}:{})}:{}), // Pirâmide (di: rodada em que usou cada dica)
     ...(Array.isArray(p.membros)&&p.membros.length?(()=>{const membros=p.membros.slice(0,10).map((m,j)=>{m=m&&typeof m==='object'?m:{};const o={name:semPalavrao(sStr(m.name,16).trim())||'Jogador '+(j+1),color:sCor(m.color,PCOLORS[j%PCOLORS.length])};const d=sId(m.dev);if(d)o.dev=d;return o});return {membros,vez:sInt(p.vez,0,membros.length-1,0)}})():{})};
 }
 function sCasa(s){s=s&&typeof s==='object'?s:{};const type=['start','final','normal'].includes(s.type)?s.type:'normal';return type==='normal'?{type,themes:sTemas(s.themes).slice(0,2)}:{type}}
@@ -6328,7 +6406,7 @@ function limpaEstado(o){
   g.board=Array.isArray(o.board)?o.board.slice(0,80).map(sCasa):null;
   g.previewBoard=Array.isArray(o.previewBoard)?o.previewBoard.slice(0,80).map(sCasa):null;
   g.ordem=Array.isArray(o.ordem)?o.ordem.map(sId).filter(Boolean).slice(0,30):[];
-  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
+  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.piDi=o.piDi===0||o.piDi===false?0:1;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
   g.equipes=!!o.equipes;g.nEq=sInt(o.nEq,2,4,2);g.times={};if(o.times&&typeof o.times==='object')Object.keys(o.times).slice(0,40).forEach(d=>{if(sId(d))g.times[d]=sInt(o.times[d],0,3,0)});
   const ex=o.expulsar;g.expulsar=ex&&typeof ex==='object'&&sId(ex.id)&&sId(ex.dev)&&sId(ex.alvo)?{id:ex.id,dev:ex.dev,alvo:ex.alvo,nome:semPalavrao(sStr(ex.nome,16)),nomeAlvo:semPalavrao(sStr(ex.nomeAlvo,16)),ate:Number(ex.ate)||0}:null;
   const vt=o.vt;g.vt=vt&&typeof vt==='object'&&sId(vt.id)&&Number.isFinite(+vt.ate)?{id:vt.id,ate:+vt.ate,sem:sTemas(vt.sem)}:null;

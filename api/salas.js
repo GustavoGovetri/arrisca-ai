@@ -282,6 +282,8 @@ async function votar(body) {
 //   POST sv {sala, dev, chave, op:'responde', qid, o} a alternativa escolhida (a primeira é a que vale)
 //   POST sv {sala, dev, chave, op:'avanca'}         fecha a rodada (tempo esgotado ou todo mundo respondeu) ou sorteia a próxima
 //   POST sv {sala, dev, chave, op:'admite', alvo}   Pirâmide: quem criou aceita quem pediu para entrar no meio
+//   POST sv {sala, dev, chave, op:'dica', qid, tipo} Pirâmide: m = 50/50 (devolve fora), u = universitários (devolve votos),
+//                                                    p = pular (troca a pergunta de quem pediu). Uma de cada por partida.
 // A certa fica em srv/sv/<sala>/<qid> e as respostas em srv/svresp/<sala>/<qid>/<aparelho> até a rodada fechar.
 // Em salas/<sala>/votos/<aparelho>_s fica só que o aparelho já respondeu (sem dizer o quê).
 const SV = require('./_sobrev');
@@ -362,7 +364,8 @@ async function piAvanca(code, atual, est, g, lobby) {
     const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
     if (!PI.podeFechar(g, resp, on, agora)) return { cedo: true };
     const seg = await ST.ler('srv/sv/' + code + '/' + g.so.qid);
-    if (!seg || !seg.pi || !g.so.qs.every(x => seg.pi[x.qid] && Number.isInteger(seg.pi[x.qid].c))) throw erro(500, 'Rodada sem a resposta guardada');
+    const todas = g.so.qs.concat(Object.values(g.so.tr || {}));
+    if (!seg || !seg.pi || !todas.every(x => seg.pi[x.qid] && Number.isInteger(seg.pi[x.qid].c))) throw erro(500, 'Rodada sem a resposta guardada');
     const certas = Object.fromEntries(Object.entries(seg.pi).map(([q, v]) => [q, v.c]));
     const r = PI.fecha(g, resp, certas, agora), nj = g.players.length, depois = {};
     for (const [qid, rr] of Object.entries(r.reg)) depois['srv/svreg/' + code + '/' + qid] = { jogo: g.jogo, t: seg.pi[qid].t, nv: seg.pi[qid].nv, r: rr, nj, w: agora, m: 'pi' };
@@ -421,13 +424,42 @@ async function sobrev(body) {
     const cam = 'srv/svresp/' + code + '/' + qid + '/' + q.dev, ja = await ST.lerEtag(cam);
     if (ja.v) return { ok: true, o: ja.v.o, ja: true }; // a primeira resposta é a que vale
     // na Pirâmide, junto vai qual pergunta foi respondida (a do nível de quem respondeu)
-    const v = pi ? { o, q: PI.pergDe(g.so, g.players.find(p => p.dev === q.dev).lv).qid, ts: agora } : { o, ts: agora };
+    const v = pi ? { o, q: PI.pergDo(g.so, g.players.find(p => p.dev === q.dev)).qid, ts: agora } : { o, ts: agora };
     if (!(await ST.gravaSe(cam, v, ja.etag))) { const v2 = await ST.ler(cam); return { ok: true, o: v2 ? v2.o : o, ja: true } }
     const marca = { k: 's:' + qid, ts: agora };
     await ST.grava('PUT', 'salas/' + code + '/votos/' + q.dev + '_s', marca);
     // foi a última resposta que faltava: a rodada fecha agora (se duas chegarem juntas, o próximo "avanca" fecha)
     const r = await svAvanca(code, atual, est, g, lobby).catch(() => null);
     return Object.assign({ ok: true, o, marca }, r && r.v ? { estado: r } : {});
+  }
+  if (op === 'dica') { // Pirâmide: 50/50, universitários ou pular, antes de responder
+    const tipo = String(body.tipo || ''), qid = String(body.qid || ''), agora = Date.now(), so = g && g.so;
+    const comEstado = { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } };
+    const d = PI.dicaOk(g, q.dev, tipo, qid, agora);
+    if (d.erro) throw erro(409, d.erro, comEstado);
+    const cam = 'srv/svdica/' + code + '/' + qid + '/' + q.dev;
+    const [resp, guard] = await Promise.all([ST.ler('srv/svresp/' + code + '/' + qid + '/' + q.dev), ST.ler(cam)]);
+    const ja = guard && guard[tipo];
+    if (ja && ja.q === d.x.qid) return { ok: true, tipo, q: ja.q, v: ja.v }; // pediu de novo (recarregou a página): o mesmo resultado
+    if (resp) throw erro(409, 'Você já respondeu esta pergunta', comEstado);
+    if (d.usada) throw erro(409, 'Você já usou essa dica nesta partida', comEstado);
+    if (tipo === 'p') {
+      const nova = await svSorteiaSemRepetir(code, g, PI.faixa(d.eu.lv, so.N));
+      if (!nova) throw erro(503, 'Não consegui sortear outra pergunta. Tente de novo.');
+      await ST.grava('PUT', 'srv/sv/' + code + '/' + qid + '/pi/' + nova.qid, { c: nova.c, t: nova.t, nv: nova.nv }); // a certa antes de a pergunta aparecer
+      const w = await svGrava(code, atual, est, PI.usaDica(g, q.dev, 'p', nova), null, null);
+      if (!w.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.', comEstado);
+      await ST.grava('PUT', cam + '/p', { q: d.x.qid, v: nova.qid });
+      return { ok: true, tipo, q: nova.qid, estado: w };
+    }
+    const seg = await ST.ler('srv/sv/' + code + '/' + qid + '/pi/' + d.x.qid);
+    if (!seg || !Number.isInteger(seg.c)) throw erro(500, 'Rodada sem a resposta guardada');
+    const n = (d.x.o || []).length, fora = guard && guard.m && guard.m.q === d.x.qid ? guard.m.v : [];
+    const val = tipo === 'm' ? PI.meio(n, seg.c) : PI.univ(n, seg.c, d.x.nv, fora);
+    const w = await svGrava(code, atual, est, PI.usaDica(g, q.dev, tipo), null, null); // primeiro marca como usada (uma por partida)
+    if (!w.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.', comEstado);
+    await ST.grava('PUT', cam + '/' + tipo, { q: d.x.qid, v: val });
+    return { ok: true, tipo, q: d.x.qid, v: val, estado: w };
   }
   if (op === 'admite') { // Pirâmide: quem criou aceita quem pediu para entrar no meio (entra no nível 1 na próxima rodada)
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala aceita quem quer entrar');
