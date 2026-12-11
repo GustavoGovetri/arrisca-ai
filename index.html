@@ -868,6 +868,18 @@ html.parado .silhmapa i{animation:none}
 .somlin.trava label{cursor:not-allowed}
 .somlin small{opacity:.8;font-size:12px}
 .somlin button.small{flex:none;padding:4px 10px}
+.tsgrade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tscard{position:relative;border-radius:18px;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px rgba(255,243,222,.14)}
+.tscard.on{box-shadow:0 0 0 3px #FFC93C}
+button.tsesc{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 56px;border-radius:18px;text-align:left;--eb:none}
+.tsesc b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px;line-height:1;padding-right:26px}
+.tsesc span{font-size:12.5px;line-height:1.25;color:rgba(255,243,222,.85);min-height:32px}
+.tsesc:focus-visible,.tsouvir:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.tsok{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:#FFC93C;color:#3A0612;display:flex;align-items:center;justify-content:center}
+.tsok .bico{width:15px;height:15px;stroke-width:3.2}
+button.tsouvir{position:absolute;left:12px;bottom:12px;height:34px;padding:0 12px 0 9px;border-radius:11px;--eb:rgba(0,0,0,.28);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px}
+.tsouvir svg{width:16px;height:16px;fill:currentColor}
+.tsnota{margin:8px 0 0;font-size:13px;text-align:center}
 .somtodos{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
 .somoff .somlista{opacity:.5}
 .ctsub{margin:18px 0 8px;font-family:'Lilita One',sans-serif;font-weight:400;font-size:18px;color:var(--amarelo);text-shadow:var(--txt-contorno);text-align:center}
@@ -3900,7 +3912,7 @@ function svContagem(t){
   }
   lgPasso(el,txt);
   if(txt==='vale'){SFX.start&&SFX.start();vib([60,40,60]);if(so.n===1)CONF.burst(120,innerWidth/2,innerHeight*.44,['#ffd23f','#ffffff','#ff4d6d','#3da5ff'],1.3);if(REDUZ)setTimeout(()=>{if(SV_CONTA_TXT==='vale')svContaFim()},600)}
-  else SFX.chip&&SFX.chip();
+  else SFX.conta&&SFX.conta();
 }
 function svPasso(){
   if(!svOn()){clearInterval(SV_TICK);SV_TICK=null;svContaFim();return}
@@ -7006,11 +7018,15 @@ function falaPergunta(){
   if(ehMC())t+='. As alternativas são: '+G.q[1].map((o,i)=>'ABCDEF'[i]+'. '+o).join('. ')+'.';
   falaTexto(t);
 }
+const TEMAS_SOM=[['auditorio','Auditório','Sinos, marimba e metais','#C42A5A','#5A0A22'],['aconchego','Aconchego','Madeira e kalimba','#A0622D','#4A2410'],['cristal','Cristal','Vidro e sinos leves','#4F8FD9','#1B2D5A'],['batucada','Batucada','Agogô, pandeiro e surdo','#1E8A4C','#0B3A22']];
+let TEMA_SOM='auditorio'; // vale só neste aparelho; quem nunca escolheu ouve o Auditório
+try{const t=localStorage.getItem('arrisca-som-tema');if(TEMAS_SOM.some(x=>x[0]===t))TEMA_SOM=t}catch(e){}
 const SFX=(()=>{
   let A=null,M=null,NB=null,on=true;
   try{on=localStorage.getItem('arrisca-som')!=='0'}catch(e){}
   function ctx(){
-    if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A=new C();M=A.createGain();M.gain.value=.55*PREF.vol;M.connect(A.destination)}
+    if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A=new C();M=A.createGain();M.gain.value=ganho();
+      const LIM=A.createDynamicsCompressor();LIM.threshold.value=-10;LIM.knee.value=6;LIM.ratio.value=8;LIM.attack.value=.003;LIM.release.value=.15;M.connect(LIM);LIM.connect(A.destination)} // limitador: vários sons juntos não estouram
     if(A.state==='suspended')A.resume().catch(()=>{});
     return A;
   }
@@ -7030,6 +7046,123 @@ const SFX=(()=>{
     s.connect(f);f.connect(g);g.connect(M);s.start(t);s.stop(t+d+.05);
   }
   const arp=(fs,dt,d,o)=>fs.forEach((f,i)=>tone(f,i*dt,d,o));
+  // ---- temas sintetizados: Auditório, Aconchego e Cristal (design/SONS-TEMAS.md; vieram de design/sons/laboratorio.html) ----
+  let REV=null,MUL=1,PM=1;const KS={};
+  const ganho=()=>(TEMA_SOM==='batucada'?.55:.7)*PREF.vol;
+  const leve=()=>document.documentElement.classList.contains('leve');
+  function eco(){ // impulso do eco gerado uma vez
+    if(!REV){REV=A.createConvolver();const L=Math.floor(A.sampleRate*1.8),ir=A.createBuffer(2,L,A.sampleRate);
+      for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}
+      REV.buffer=ir;const rg=A.createGain();rg.gain.value=.5;REV.connect(rg);rg.connect(M)}
+    return REV;
+  }
+  function sai(n,wet){n.connect(M);if(wet&&!leve()){const s=A.createGain();s.gain.value=wet;n.connect(s);s.connect(eco())}} // efeitos leves: sem eco
+  function env(g,t,a,d,p){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,p*MUL),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)} // nunca rampa até 0
+  function tom(f,t,d,o={}){const os=A.createOscillator(),g=A.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f*PM,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2*PM,t+(o.fd||d));
+    let n=os;if(o.lp){const fl=A.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(o.lp,t);if(o.lp2)fl.frequency.exponentialRampToValueAtTime(o.lp2,t+d);os.connect(fl);n=fl}
+    n.connect(g);env(g,t,o.a||.005,d,o.v||.2);sai(g,o.wet);os.start(t);os.stop(t+d+.1)}
+  function bell(f,t,d,o={}){f*=PM;const c=A.createOscillator(),m=A.createOscillator(),mg=A.createGain(),g=A.createGain();c.frequency.value=f;m.frequency.value=f*(o.r||3.5);
+    mg.gain.setValueAtTime(f*(o.i||2),t);mg.gain.exponentialRampToValueAtTime(f*.01,t+d);m.connect(mg);mg.connect(c.frequency);c.connect(g);env(g,t,.004,d,o.v||.18);sai(g,o.wet??.3);c.start(t);m.start(t);c.stop(t+d+.1);m.stop(t+d+.1)}
+  function mallet(f,t,o={}){tom(f,t,o.d||.35,{v:o.v||.22,wet:o.wet??.12});tom(f*4,t,.06,{v:(o.v||.22)*.25})}
+  function ruido(t,d,f1,f2,o={}){if(!NB){NB=A.createBuffer(1,A.sampleRate,A.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+    const s=A.createBufferSource(),fl=A.createBiquadFilter(),g=A.createGain();s.buffer=NB;fl.type=o.type||'bandpass';fl.Q.value=o.q||1.4;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);
+    s.connect(fl);fl.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((o.v||.15)*MUL,t+d*(o.pk||.4));g.gain.exponentialRampToValueAtTime(.0001,t+d);sai(g,o.wet);s.start(t);s.stop(t+d+.05)}
+  function pluck(f,t,o={}){f*=PM;const sr=A.sampleRate,k=Math.round(f)+'_'+(o.d||1);let b=KS[k];
+    if(!b){const n=Math.floor(sr*(o.d||1)),N=Math.round(sr/f);b=A.createBuffer(1,n,sr);const y=b.getChannelData(0);let p=0;
+      for(let i=0;i<N;i++){p=p*.5+(Math.random()*2-1)*.5;y[i]=p}
+      for(let i=N+1;i<n;i++)y[i]=.497*(y[i-N]+y[i-N-1]); /* começa em N+1: y[-1] dava NaN e calava todo o som no Firefox */KS[k]=b}
+    const s=A.createBufferSource(),g=A.createGain(),fl=A.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp||5000;s.buffer=b;s.connect(fl);fl.connect(g);g.gain.value=(o.v||.35)*MUL;sai(g,o.wet??.15);s.start(t)}
+  function kal(f,t,o={}){pluck(f,t,{v:o.v||.32,d:o.d||.9,lp:3200,wet:o.wet});tom(f*5.4,t,.04,{v:.04})}
+  function thump(t,o={}){tom(o.f||150,t,o.d||.22,{f2:45,v:o.v||.35})}
+  function brass(fs,t,d,o={}){fs.forEach(f=>{tom(f,t,d,{type:'sawtooth',v:(o.v||.07),lp:600,lp2:2600,a:.02,wet:.2});tom(f*1.004,t,d,{type:'sawtooth',v:(o.v||.07)*.6,lp:900,a:.02})})}
+  function pad(fs,t,d,v){fs.forEach(f=>{const os=A.createOscillator(),g=A.createGain(),fl=A.createBiquadFilter();os.type='sawtooth';os.frequency.value=f*PM;os.detune.value=(Math.random()-.5)*14;fl.type='lowpass';fl.frequency.value=1400;os.connect(fl);fl.connect(g);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((v||.03)*MUL,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);sai(g,.4);os.start(t);os.stop(t+d+.1)})}
+  const PENTA=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5,1567.98,1760,2093];
+  const vari=()=>.97+Math.random()*.06;
+  const TS={
+   auditorio:{tap:t=>{tom(1400*vari(),t,.035,{type:'triangle',v:.08});ruido(t,.02,2500,3500,{v:.04})},
+    chip:t=>{tom(988,t,.06,{type:'triangle',v:.16,lp:5000});tom(1318.5,t+.06,.16,{type:'triangle',v:.16,lp:5000,wet:.15})},
+    whoosh:t=>{ruido(t,.38,350,2600,{v:.12});mallet(783.99,t+.3)},
+    flip:t=>{brass([523.25,659.25],t,.1);brass([783.99,987.77,1174.66],t+.13,.42,{v:.08})},
+    pop:t=>tom(480,t,.09,{f2:1150,fd:.06,v:.22}),
+    step:(t,i=0)=>mallet(PENTA[i%PENTA.length],t,{d:.25}),
+    correct:t=>[1046.5,1318.5,1567.98,2093].forEach((f,i)=>bell(f,t+i*.07,.6,{v:.12,r:3.5,i:1.5})),
+    wrong:t=>{tom(311,t,.18,{type:'sawtooth',v:.07,lp:900});tom(233,t+.17,.38,{type:'sawtooth',v:.07,lp:700,lp2:300});thump(t+.17,{v:.2})},
+    win:t=>{[[523.25,0],[523.25,.13],[523.25,.26],[659.25,.39],[783.99,.62],[659.25,.82],[783.99,.95]].forEach(([f,d])=>brass([f,f/2],t+d,.18,{v:.06}));brass([523.25,659.25,783.99,1046.5],t+1.12,1.1,{v:.06});[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+1.15+i*.06,1,{v:.08}));pad([261.6,329.6,392],t+1.1,1.8,.025)},
+    start:t=>{[0,.75,1.5].forEach(d=>mallet(523.25,t+d,{v:.28}));brass([523.25,659.25,783.99,1046.5],t+2.25,.9,{v:.07});[1567.98,2093,2637].forEach((f,i)=>bell(f,t+2.28+i*.05,.9,{v:.07}))},
+    tick:t=>{tom(1200,t,.03,{v:.07});ruido(t,.015,1800,2200,{v:.05})},
+    hurry:t=>{tom(1600,t,.04,{v:.1});tom(1600,t+.09,.04,{v:.08})},
+    timeup:t=>{bell(196,t,2,{r:1.41,i:3,v:.22,wet:.4});thump(t,{f:110,v:.3})},
+    myturn:t=>[783.99,1046.5,1318.5].forEach((f,i)=>bell(f,t+i*.09,.7,{v:.13})),
+    join:t=>{bell(1318.5,t,.9,{v:.14,r:3});bell(1046.5,t+.32,1.2,{v:.14,r:3})},
+    msg:t=>{tom(700,t,.06,{f2:1100,v:.12});mallet(1760,t+.05,{v:.1,d:.2})}},
+   aconchego:{tap:t=>pluck(1180*vari(),t,{v:.12,d:.12,lp:2400}),
+    chip:t=>{pluck(1318.5,t,{v:.28,d:.3,lp:3600});pluck(1567.98,t+.07,{v:.25,d:.4,lp:3600})},
+    whoosh:t=>{ruido(t,.45,250,1400,{v:.09,type:'lowpass',q:.7});kal(783.99,t+.32)},
+    flip:t=>{kal(880,t);kal(1318.5,t+.12,{d:1.2})},
+    pop:t=>kal(1046.5,t,{v:.3,d:.4}),
+    step:(t,i=0)=>kal(PENTA[i%PENTA.length]/2,t,{d:.5}),
+    correct:t=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>kal(f,t+i*.075,{d:1.1})),
+    wrong:t=>{kal(440,t,{v:.28});kal(349.23,t+.2,{v:.28,d:1.2});thump(t+.2,{f:120,v:.18})},
+    win:t=>{[523.25,659.25,783.99,1046.5,1318.5,1567.98,2093].forEach((f,i)=>kal(f,t+i*.08,{d:1.4}));[261.6,329.6,392,523.25].forEach((f,i)=>pluck(f,t+.7+i*.03,{v:.25,d:2,lp:2600}));pad([261.6,329.6,392],t+.7,2.2,.02)},
+    start:t=>{[0,.75,1.5].forEach(d=>kal(392,t+d,{v:.36}));[261.6,329.6,392,523.25,659.25].forEach((f,i)=>pluck(f,t+2.25+i*.025,{v:.28,d:1.8,lp:3000}))},
+    tick:t=>pluck(900,t,{v:.1,d:.08,lp:1800}),
+    hurry:t=>{pluck(1200,t,{v:.14,d:.08,lp:2400});pluck(1200,t+.09,{v:.12,d:.08,lp:2400})},
+    timeup:t=>{[523.25,392,261.6].forEach((f,i)=>kal(f,t+i*.18,{d:1.2}));thump(t+.36,{f:100,v:.22})},
+    myturn:t=>[783.99,1046.5,1318.5].forEach((f,i)=>kal(f,t+i*.09,{d:1})),
+    join:t=>{kal(1046.5,t);kal(783.99,t+.22,{d:1.2})},
+    msg:t=>kal(1318.5,t,{v:.22,d:.4})},
+   cristal:{tap:t=>tom(2093*vari(),t,.04,{v:.045,wet:.25}),
+    chip:t=>{bell(2637,t,.35,{v:.08,r:2.76,i:1.2});bell(3136,t+.05,.45,{v:.07,r:2.76,i:1.2})},
+    whoosh:t=>{ruido(t,.5,1500,6000,{v:.05,type:'highpass',q:.5,wet:.3});bell(1567.98,t+.35,.8,{v:.08})},
+    flip:t=>{bell(1046.5,t,.7,{v:.1});bell(1567.98,t+.14,1,{v:.1})},
+    pop:t=>bell(2093,t,.4,{v:.09,i:1}),
+    step:(t,i=0)=>bell(PENTA[i%PENTA.length]*1.5,t,.4,{v:.07,i:1}),
+    correct:t=>[1046.5,1318.5,1567.98,2093].forEach((f,i)=>bell(f,t+i*.09,1.2,{v:.09,i:1.2,wet:.45})),
+    wrong:t=>{tom(220,t,.5,{v:.12,f2:174.6,fd:.45,lp:800,wet:.3});tom(110,t,.5,{v:.08})},
+    win:t=>{for(let i=0;i<14;i++)bell(PENTA[(i*3)%PENTA.length]*(i>7?2:1),t+i*.07,1.2,{v:.06,i:1,wet:.5});pad([523.25,659.25,783.99],t+.3,2.4,.018)},
+    start:t=>{[0,.75,1.5].forEach(d=>bell(1046.5,t+d,.6,{v:.12}));[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+2.25+i*.04,1.6,{v:.08,wet:.5}))},
+    tick:t=>tom(2637,t,.025,{v:.035,wet:.2}),
+    hurry:t=>{tom(3136,t,.03,{v:.06});tom(3136,t+.09,.03,{v:.05})},
+    timeup:t=>[392,329.6,261.6].forEach((f,i)=>bell(f,t+i*.25,1.4,{v:.12,r:2,i:1.5,wet:.5})),
+    myturn:t=>{bell(1567.98,t,.9,{v:.1});bell(2093,t+.12,1.1,{v:.1})},
+    join:t=>[0,1,2,3,4].forEach(i=>bell(PENTA[5+Math.floor(Math.random()*6)],t+i*.06+Math.random()*.03,1,{v:.06,i:1,wet:.5})),
+    msg:t=>bell(1760,t,.5,{v:.08,i:1})}};
+  // os que o laboratório não tinha, com os instrumentos de cada tema; o "start" do laboratório virou conta (3, 2, 1) + start (Valendo!)
+  Object.assign(TS.auditorio,{
+    conta:t=>mallet(523.25,t,{v:.28}),
+    start:t=>{brass([523.25,659.25,783.99,1046.5],t,.9,{v:.07});[1567.98,2093,2637].forEach((f,i)=>bell(f,t+.03+i*.05,.9,{v:.07}))},
+    go:t=>{mallet(523.25,t,{v:.2});mallet(783.99,t+.08,{v:.2})},
+    turn:t=>bell(1046.5,t,.6,{v:.065}),
+    magic:t=>[1567.98,2093,2637,3136,3520].forEach((f,i)=>bell(f,t+i*.045,.5,{v:.06,i:1})),
+    final:t=>{TS.auditorio.flip(t);bell(2093,t+.6,1.6,{v:.1,wet:.4})},
+    impossivel:t=>{TS.auditorio.correct(t);brass([523.25,659.25,783.99,1046.5],t+.35,1.1,{v:.06});[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+.38+i*.06,1,{v:.08}))},
+    fora:t=>mallet(261.6,t,{v:.12,d:.2}),
+    saiu:t=>{bell(783.99,t,.7,{v:.11,r:3});bell(587.33,t+.28,1,{v:.11,r:3})}});
+  Object.assign(TS.aconchego,{
+    conta:t=>kal(392,t,{v:.36}),
+    start:t=>[261.6,329.6,392,523.25,659.25].forEach((f,i)=>pluck(f,t+i*.025,{v:.28,d:1.8,lp:3000})),
+    go:t=>{kal(523.25,t,{v:.26,d:.5});kal(783.99,t+.08,{v:.26,d:.6})},
+    turn:t=>kal(1046.5,t,{v:.16,d:.8}),
+    magic:t=>[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>kal(f,t+i*.05,{v:.2,d:.6})),
+    final:t=>{TS.aconchego.flip(t);kal(2093,t+.45,{d:1.6})},
+    impossivel:t=>{TS.aconchego.correct(t);[261.6,329.6,392,523.25].forEach((f,i)=>pluck(f,t+.35+i*.03,{v:.25,d:2,lp:2600}));pad([261.6,329.6,392],t+.35,2,.02)},
+    fora:t=>kal(261.6,t,{v:.18,d:.4}),
+    saiu:t=>{kal(783.99,t,{v:.24});kal(523.25,t+.22,{v:.24,d:1.2})}});
+  Object.assign(TS.cristal,{
+    conta:t=>bell(1046.5,t,.6,{v:.12}),
+    start:t=>[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+i*.04,1.6,{v:.08,wet:.5})),
+    go:t=>{bell(1046.5,t,.5,{v:.09,i:1});bell(1567.98,t+.08,.6,{v:.09,i:1})},
+    turn:t=>bell(1567.98,t,.8,{v:.05}),
+    magic:t=>[2093,2637,3136,3520,4186].forEach((f,i)=>bell(f,t+i*.045,.7,{v:.05,i:1,wet:.4})),
+    final:t=>{TS.cristal.flip(t);bell(3136,t+.5,1.6,{v:.08,wet:.5})},
+    impossivel:t=>{TS.cristal.correct(t);pad([523.25,659.25,783.99],t+.4,2.2,.018);[2093,2637,3136].forEach((f,i)=>bell(f,t+.45+i*.07,1.2,{v:.06,i:1,wet:.5}))},
+    fora:t=>bell(523.25,t,.4,{v:.05,i:1}),
+    saiu:t=>{bell(1567.98,t,.7,{v:.07,i:1});bell(1046.5,t+.25,1,{v:.07,i:1})}});
+  Object.values(TS).forEach(X=>Object.assign(X,{ // iguais nos três: voto = ficha mais baixa; rasteira = errou meio tom abaixo; dobro = ficha duas vezes
+    vote:t=>{MUL=.7;try{X.chip(t)}finally{MUL=1}},
+    rasteira:t=>{PM=.944;try{X.wrong(t)}finally{PM=1}thump(t+.05,{v:.3})},
+    dobro:t=>{X.chip(t);PM=1.26;try{X.chip(t+.16)}finally{PM=1}}}));
   // ---- sons gravados (batucada brasileira, Freesound CC0; veja sons/CREDITOS.md) ----
   const NOMES=['toque','ficha1','ficha2','passo','ganza','triangulo','agogo_agudo','agogo_grave','pandeiro','pandeiro_curto','cuica','clave','apito','batucada','tantan','surdo','chat'];
   // volume de cada um (os arquivos têm intensidades diferentes)
@@ -7052,15 +7185,22 @@ const SFX=(()=>{
   }
   const varia=()=>.94+Math.random()*.12;
   let fichaAlt=0;
-  return {
+  const ficha=()=>som((fichaAlt++)%2?'ficha2':'ficha1',{rate:varia()})||(tone(1300,0,.05,{type:'square',vol:.05}),tone(1750,.05,.09,{type:'square',vol:.05}));
+  const R={
     get on(){return on},
-    unlock(){if(on){ctx();carrega()}},
-    toggle(quieto){on=!on;try{localStorage.setItem('arrisca-som',on?'1':'0')}catch(e){}const b=document.getElementById('snd');if(b)b.innerHTML=(on?ICO.som:ICO.mudo)+TBN_SOM;if(on){ctx();carrega();som('agogo_agudo')||arp([660,990],.07,.12,{vol:.15})}if(!quieto)toast(on?'🔊 Som ligado':'🔇 Som desligado')},
-    volume(v){PREF.vol=v;if(M)M.gain.value=.55*v},
+    unlock(){if(on){ctx();if(TEMA_SOM==='batucada')carrega()}},
+    toggle(quieto){on=!on;try{localStorage.setItem('arrisca-som',on?'1':'0')}catch(e){}const b=document.getElementById('snd');if(b)b.innerHTML=(on?ICO.som:ICO.mudo)+TBN_SOM;if(on){const c=ctx();if(TEMA_SOM==='batucada'){carrega();som('agogo_agudo')||arp([660,990],.07,.12,{vol:.15})}else if(c)TS[TEMA_SOM].pop(c.currentTime+.02)}if(!quieto)toast(on?'🔊 Som ligado':'🔇 Som desligado')},
+    volume(v){PREF.vol=v;if(M)M.gain.value=ganho()},
+    tema(k){if(!TEMAS_SOM.some(x=>x[0]===k))return;TEMA_SOM=k;try{localStorage.setItem('arrisca-som-tema',k)}catch(e){}if(M)M.gain.value=ganho();if(k==='batucada'&&A)carrega()},
+    trecho(k){ // prévia do tema: largada curta e acertou
+      if(!on||!ctx())return;if(k==='batucada')carrega();
+      [['conta',0],['conta',380],['start',760],['correct',1650]].forEach(([n,ms])=>setTimeout(()=>{if(!on)return;if(k==='batucada')BAT[n]();else if(TS[k])TS[k][n](A.currentTime+.02)},ms));
+    },
     fora(){som('pandeiro_curto',{rate:.9})||tone(260,0,.14,{vol:.28,f2:880})},
     saiu(){som('surdo',{vol:.8})?som('agogo_grave',{t:.16,rate:.85,vol:.6}):tone(440,0,.28,{vol:.15,f2:220})},
     tap(){som('toque',{rate:varia()})||tone(700,0,.045,{type:'triangle',vol:.07})},
-    chip(){som((fichaAlt++)%2?'ficha2':'ficha1',{rate:varia()})||(tone(1300,0,.05,{type:'square',vol:.05}),tone(1750,.05,.09,{type:'square',vol:.05}))},
+    chip(){ficha()},
+    conta(){ficha()},
     whoosh(){som('ganza')||noise(0,.38,{vol:.22,f:350,f2:3200})},
     flip(){som('triangulo',{vol:.8,dur:.8})||(noise(0,.18,{vol:.15,f:1500,f2:4000}),tone(880,.05,.12,{type:'triangle',vol:.12}))},
     pop(){som('pandeiro_curto',{rate:varia()})||tone(260,0,.14,{vol:.28,f2:880})},
@@ -7100,11 +7240,16 @@ const SFX=(()=>{
     dobro(){som('tantan',{vol:.8})||tone(300,0,.2,{vol:.2,f2:600})},
     teste(n,o){return som(n,o)}
   };
+  // a mesma chamada (SFX.tap() etc.) toca o tema escolhido; a batucada é o que já existia
+  const BAT={};
+  Object.keys(TS.auditorio).forEach(k=>{const b=R[k];if(typeof b!=='function')return;BAT[k]=b;
+    R[k]=function(...a){if(TEMA_SOM==='batucada')return b.apply(R,a);if(!on)return;const c=ctx();if(!c)return;try{TS[TEMA_SOM][k](c.currentTime+.02,...a)}catch(e){}}});
+  return R;
 })();
 // cada som pode ser desligado separado; os avisos de aba e de saída levam o som junto
 const SONS=[
-  ['No jogo',[['tap','Toque em botão'],['chip','Apostar ficha'],['whoosh','Pergunta aparece'],['flip','Mostrar resposta'],['pop','Escolher tema e pronto'],['step','Peão andando'],['correct','Acertou'],['wrong','Errou'],['magic','Dica'],['dobro','Arriscar o dobro'],['impossivel','Acertou uma impossível'],['final','Chegou na última casa'],['start','Começar partida'],['win','Vitória']]],
-  ['Tempo',[['go','Timer começa'],['tick','Timer (segundos)'],['hurry','Timer (3 últimos)'],['timeup','Tempo esgotado']]],
+  ['No jogo',[['tap','Toque em botão'],['chip','Apostar ficha'],['whoosh','Pergunta aparece'],['flip','Mostrar resposta'],['pop','Escolher tema e pronto'],['step','Peão andando'],['correct','Acertou'],['wrong','Errou'],['magic','Dica'],['dobro','Arriscar o dobro'],['impossivel','Acertou uma impossível'],['final','Chegou na última casa'],['start','Valendo! (começo da partida)'],['win','Vitória']]],
+  ['Tempo',[['conta','Contagem 3, 2, 1'],['go','Timer começa'],['tick','Timer (segundos)'],['hurry','Timer (3 últimos)'],['timeup','Tempo esgotado']]],
   ['Sala online',[['myturn','Sua vez'],['turn','Vez de outro'],['join','Alguém entrou na sala'],['fora','Alguém saiu da aba','avisoAba'],['saiu','Alguém saiu do jogo','avisoSaiu'],['msg','Mensagem no chat'],['vote','Voto']]]
 ];
 const SFX_ORIG={};
@@ -7116,6 +7261,8 @@ function somRender(){
   const ck=(id,on,txt,sub,fn)=>`<label class="somck"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="${fn}"><span>${txt}${sub?`<small>${sub}</small>`:''}</span></label>`;
   let h=`<div class="somgeral"><button class="${SFX.on?'primary':''}" onclick="SFX.toggle(true);somRender()">${SFX.on?'🔊 Som ligado':'🔇 Som desligado'}</button>
     <span class="somvol">Volume<input type="range" min="0" max="100" step="5" value="${Math.round(PREF.vol*100)}" aria-label="Volume" oninput="SFX.volume(this.value/100)" onchange="prefSalva();somTesta('chip')"></span></div>
+    <h4 class="ctsub">Tema de som</h4><div class="tsgrade" role="group" aria-label="Tema de som">${TEMAS_SOM.map(([k,n,d,c1,c2])=>`<div class="tscard${k===TEMA_SOM?' on':''}" style="--g1:${c1};--g2:${c2}"><button type="button" class="eb tsesc" aria-pressed="${k===TEMA_SOM}" onclick="somTema('${k}')"><b>${n}</b><span>${d}</span>${k===TEMA_SOM?`<i class="tsok">${BICO_OK}</i>`:''}</button><button type="button" class="eb tsouvir" aria-label="Ouvir o tema ${n}" onclick="somTrecho('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Ouvir</button></div>`).join('')}</div>
+    <p class="muted tsnota">Vale só para este aparelho. Cada um ouve o seu tema.</p>
     <h4 class="ctsub">Avisos na tela</h4>
     ${ck('avaba',PREF.avisoAba,'👀 Quando alguém sai da aba','Desligando, o som desse aviso também para. O “fora da aba” continua aparecendo na lista de jogadores.','somAviso(\'avisoAba\',this.checked)')}
     ${ck('avsaiu',PREF.avisoSaiu,'🚪 Quando alguém sai do jogo','Quando alguém fecha o jogo ou perde a conexão (e quando volta). Desligando, o som desse aviso também para.','somAviso(\'avisoSaiu\',this.checked)')}
@@ -7132,6 +7279,8 @@ function somRender(){
   h+=`</div><div class="somtodos"><button class="small" onclick="somTodos(true)">Ligar todos</button><button class="small" onclick="somTodos(false)">Desligar todos</button></div>`;
   c.innerHTML=h;c.scrollTop=top;
 }
+function somTema(k){SFX.tema(k);somRender();const b=document.querySelector('.tscard.on .tsesc');if(b)b.focus({preventScroll:true});SFX.trecho(k)}
+function somTrecho(k){if(!SFX.on){toast('🔇 O som está desligado');return}SFX.trecho(k)}
 function somLiga(k,v){if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k);prefSalva();somRender();if(v)somTesta(k)}
 function somAviso(qual,v){PREF[qual]=!!v;prefSalva();somRender()}
 function somTodos(v){SONS.forEach(([,l])=>l.forEach(([k])=>{if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k)}));prefSalva();somRender()}
@@ -7260,7 +7409,7 @@ function largada(){ // quando a partida do Tabuleiro começa
   const vale=()=>{lgPasso(el,'vale');SFX.start();turnPop();vib([60,40,60]);CONF.burst(120,innerWidth/2,innerHeight*.44,[...(G.players||[]).map(x=>x.color),'#ffd23f','#ffffff'],1.3)};
   if(REDUZ){vale();setTimeout(()=>lgFecha(),600);return} // com menos movimento, só o Valendo!
   const T0=750;
-  ['3','2','1'].forEach((t,i)=>setTimeout(()=>{lgPasso(el,t);SFX.chip&&SFX.chip()},i*T0));
+  ['3','2','1'].forEach((t,i)=>setTimeout(()=>{lgPasso(el,t);SFX.conta&&SFX.conta()},i*T0));
   setTimeout(vale,3*T0);
   setTimeout(()=>lgFecha(),3*T0+900);
 }
