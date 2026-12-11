@@ -897,8 +897,14 @@ button.tsouvir{position:absolute;left:12px;bottom:12px;height:34px;padding:0 12p
 .meuid>b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:34px;letter-spacing:3px;color:var(--amarelo);text-shadow:var(--txt-contorno);margin:2px 0 8px;font-variant-numeric:tabular-nums}
 .meuid .row{justify-content:center}
 .meuid p{margin:8px 0 0;font-size:13px;opacity:.85;line-height:1.35}
-.notifrow{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;border:3px solid var(--k);background:var(--ladrilho)}
-.notifrow>span{flex:1;font-size:14px;line-height:1.3}.notifrow small{display:block;opacity:.8;font-size:12px}
+.notifrow{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.35}.notifrow b{display:block}.notifrow small{display:block;color:var(--suave,#f2b8c2);font-size:13px}
+.folha .meuid{border:0;background:rgba(255,201,60,.1);box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.45)}
+.folha .meuid>b{text-shadow:none;color:#FFC93C}
+.folha .amg{background:rgba(255,243,222,.05)}
+.folha .amgst.on:before,.folha .amgst.jogo:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#2FD07F}
+.folha .amgst.jogo:before{background:#FFC93C}
+.folha .amgadd input{height:50px;border-radius:14px;border:1.5px solid rgba(255,243,222,.18);background:rgba(0,0,0,.25);color:#FFF3DE;box-shadow:none}
+.folha .amgadd input:focus{border-color:#FFC93C;outline:2px solid rgba(255,201,60,.35);outline-offset:1px}
 .appbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}
 .appios{margin-top:10px;padding:10px 12px;border-radius:14px;border:3px solid var(--k);background:var(--ladrilho);font-size:14px;line-height:1.4;text-align:center}
 .amg{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:14px;padding:8px 10px;margin-bottom:6px}
@@ -2367,7 +2373,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 <div id="contabox" class="chatbox modal contabox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="contatit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="contatit">Sua conta</h2><p id="contasub">Opcional e grátis. Sem conta, você joga normalmente.</p></div><button type="button" class="eb escx" aria-label="Fechar" onclick="contaFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="contacorpo" class="escmeio"></div><div id="contape"></div></div>
 <div id="rankbox" class="chatbox modal rankbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="ranktit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="ranktit">Ranking</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="rankingFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rankcorpo" class="escmeio"></div></div>
 <div id="desafiobox" class="chatbox modal desafiobox" style="display:none" role="dialog" aria-label="Desafio do dia"><div id="desafiocorpo" class="histcorpo"></div></div>
-<div id="amigosbox" class="chatbox modal amigosbox" style="display:none"><div class="chathead"><b id="amigostit">👥 Amigos</b><div class="row"><button class="small" title="Atualizar" onclick="amigosCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="amigosFecha()">✕</button></div></div><div id="amigoscorpo" class="histcorpo"></div></div>
+<div id="amigosbox" class="chatbox modal amigosbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="amigostit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="amigostit">Amigos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="amigosFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="amigoscorpo" class="escmeio"></div></div>
 <div id="duelobox" class="chatbox modal desafiobox duelobox" style="display:none"><div class="chathead"><b id="duelotit">⚔️ Duelos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="dueloFecha()">✕</button></div><div id="duelocorpo" class="histcorpo"></div></div>
 <div id="convite" class="convite" style="display:none" role="alert"></div>
 <div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
@@ -2459,7 +2465,7 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={amigosbox:'amigos',desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
+const JANELA_ICO={desafiobox:'desafio',duelobox:'duelo',painelbox:'ferramenta',sombox:'som',bugbox:'bug',histbox:'hist',chatbox:'chat',salasbox:'globo'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
@@ -5511,39 +5517,39 @@ function chamarHtml(){
     const id=idAm(a.id),bt=a.sala===ROOM?'<small>Já está aqui</small>':AMIGOS.chamados.has(ROOM+'|'+id)?`<small class="amgchamado">${ICO.ok}Chamado</small>`:`<button class="small primary" onclick="amigoChama('${id}')">Chamar</button>`;
     return `<div class="amg">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b>${amigoStatus(a)}</div><div class="amgbts">${bt}</div></div>`}).join('')+`<div class="row" style="justify-content:center;margin-top:10px">${todos()}</div>`;
 }
-function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;el.innerHTML=amigosHtml();const t=document.getElementById('amigostit');tituloSet(t,'amigos',AMIGOS.ver?'Perfil do amigo':AMIGOS.modo==='chamar'&&online()&&ROOM?'Chamar amigos':'Amigos')}
+function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;const fa=el.contains(document.activeElement)&&document.activeElement.dataset.f;el.innerHTML=amigosHtml();if(fa){const b=el.querySelector(`[data-f="${fa}"]`);if(b)b.focus()}const t=document.getElementById('amigostit');if(t)t.textContent=(AMIGOS.ver?'Perfil do amigo':AMIGOS.modo==='chamar'&&online()&&ROOM?'Chamar amigos':'Amigos')}
 function amigosMsgs(){return (AMIGOS.erro?`<div class="contaerro">${esc(AMIGOS.erro)}</div>`:'')+(AMIGOS.ok?`<div class="contaok">${esc(AMIGOS.ok)}</div>`:'')}
 function vistoTxt(ts){if(!ts)return 'Offline';const m=Math.round((Date.now()-ts)/60000);if(m<60)return 'Visto há '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'Visto há '+h+' h';const d=Math.round(h/24);return 'Visto há '+d+(d===1?' dia':' dias')}
 function amigoStatus(a){
-  if(a.sala)return a.sala===ROOM?'<span class="amgst jogo">🎮 Na sua sala</span>':`<span class="amgst jogo">🎮 Numa sala · ${esc(sSala(a.sala))}</span>`;
-  return a.on?'<span class="amgst on">🟢 Online agora</span>':`<span class="amgst">${vistoTxt(a.visto)}</span>`;
+  if(a.sala)return a.sala===ROOM?'<span class="amgst jogo">Na sua sala</span>':`<span class="amgst jogo">Numa sala · ${esc(sSala(a.sala))}</span>`;
+  return a.on?'<span class="amgst on">Online agora</span>':`<span class="amgst">${vistoTxt(a.visto)}</span>`;
 }
 function amigoBotoes(a,dis){
   const id=idAm(a.id);
-  if(online()&&ROOM&&a.sala!==ROOM)return `<button class="small primary" ${dis} onclick="event.stopPropagation();amigoChama('${id}')">📣 Chamar</button>`;
+  if(online()&&ROOM&&a.sala!==ROOM)return `<button class="small primary" ${dis} onclick="event.stopPropagation();amigoChama('${id}')">Chamar</button>`;
   if(a.sala&&a.sala!==ROOM)return `<button class="small" onclick="event.stopPropagation();conviteEntra('${id}','${sSala(a.sala)}')">Entrar na sala</button>`;
   return `<button class="small" onclick="event.stopPropagation();dueloNovo('${id}')">Desafiar</button>`;
 }
 function amigosHtml(){
   if(!CONTA.user)return vazioHtml('amigos','Jogue com seus amigos','Com conta você ganha um ID de 8 números para adicionar amigos e chamar para a sala.',['Entrar ou criar conta','contaAbre()',true]);
-  if(!contaEmailOk())return `<div class="contaerro">📩 Confirme seu e-mail para usar os amigos.</div>`;
+  if(!contaEmailOk())return `<div class="contaerro">Confirme seu e-mail para usar os amigos.</div>`;
   if(AMIGOS.ver)return amigoPerfilHtml();
   if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
   const d=AMIGOS.dados,dis=AMIGOS.ocupado?'disabled':'',id=meuIdAmigo();
-  let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">📋 Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">🔗 Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">📤 Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
+  let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
   if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
   h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
-  if(d.convites.length)h+=`<h4 class="ctsub">🎮 Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
-  if(d.pedidos.length)h+=`<h4 class="ctsub">📨 Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
+  if(d.convites.length)h+=`<h4 class="ctsub">Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
+  if(d.pedidos.length)h+=`<h4 class="ctsub">Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
   const a=AMIGOS.achado;
-  h+=`<h4 class="ctsub">➕ Adicionar amigo</h4>
+  h+=`<h4 class="ctsub">Adicionar amigo</h4>
   <form class="amgadd" onsubmit="event.preventDefault();amigoProcura()"><input id="amgid" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-label="ID do amigo" value="${fmtId(AMIGOS.busca)}" oninput="AMIGOS.busca=this.value.replace(/\\D/g,'').slice(0,8);this.value=fmtId(AMIGOS.busca);AMIGOS.achado=null"><button class="small primary" type="submit" ${dis}>Procurar</button></form>
-  <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>📋</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
-  if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você 🙂</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
-  h+=`<h4 class="ctsub">👥 Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
+  <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>Copiar ID</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
+  if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
+  h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
   h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
-  if(d.enviados.length)h+=`<h4 class="ctsub">⏳ Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
+  if(d.enviados.length)h+=`<h4 class="ctsub">Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
   return h;
 }
 async function amigoProcura(){
@@ -5776,7 +5782,8 @@ function notifHtml(){
   if(NOTIF.chave===null)return '';
   const neg=Notification.permission==='denied';
   let religa=false;try{religa=!NOTIF.ligado&&localStorage.getItem('arrisca-religar-avisos')==='1'}catch(e){}
-  return `<div class="notifrow"><span>🔔 <b>Avisos neste aparelho</b><small>${neg?'As notificações estão bloqueadas nas configurações do navegador para este site.':religa?'O jogo mudou de endereço. Ligue os avisos de novo para continuar recebendo.':'Convite para sala e pedido de amizade, mesmo com o jogo fechado.'}</small></span>${neg?'':`<button class="small${NOTIF.ligado?'':' primary'}" ${NOTIF.ocupado?'disabled':''} onclick="notifTroca()">${NOTIF.ligado?'Desligar':'Ligar'}</button>`}</div>`;
+  const txt=neg?'As notificações estão bloqueadas nas configurações do navegador para este site.':religa?'O jogo mudou de endereço. Ligue os avisos de novo para continuar recebendo.':'Convite para sala e pedido de amizade, mesmo com o jogo fechado.';
+  return neg?`<div class="notifrow"><b>Avisos neste aparelho</b><small>${txt}</small></div>`:chaveHtml(NOTIF.ligado,'Avisos neste aparelho',txt,'notifTroca()','notif');
 }
 async function notifChave(){if(NOTIF.chave===undefined){try{NOTIF.chave=(await amigosApi('GET',{acao:'push'})).chave||null}catch(e){return null}}return NOTIF.chave}
 const b64uBytes=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
