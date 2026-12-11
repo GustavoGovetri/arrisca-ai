@@ -1442,10 +1442,6 @@ body.inicio #view-jogo>.card:not(#panel){background:rgba(0,0,0,.22)!important;bo
 .pl{background:rgba(255,243,222,.05)!important;border-radius:14px!important;box-shadow:none!important}
 .pl.cur{background:color-mix(in srgb,var(--amarelo) 13%,transparent)!important;box-shadow:inset 0 0 0 2px var(--amarelo)!important}
 /* sala de espera */
-.lobtopo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.lobcod{display:flex;flex-direction:column}
-.lobcod small{font-size:13px;font-weight:600;color:var(--suave,#f2b8c2)}
-.lobcod b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,11vw,54px);line-height:1.05;letter-spacing:5px;color:var(--amarelo);text-shadow:0 3px 0 var(--k)}
 .lobacoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px;margin:12px 0 4px}
 .lobac{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;border-radius:16px!important;border:2px solid rgba(255,243,222,.16)!important;background:rgba(255,243,222,.05)!important;box-shadow:none!important;color:#fff3de!important;font:600 14px 'Fredoka',sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:6px!important}
 .lobac.prim{background:#fff3de!important;color:#4a0817!important;border-color:#fff3de!important;font-weight:700!important}
@@ -1516,7 +1512,7 @@ span.eqpill{cursor:default}
 .entrando .senharow{margin:14px auto 8px}
 .entrando .contaerro{max-width:420px;margin:8px auto}
 .tvsenha{font-size:20px!important;margin-top:4px}.tvsenha b{font-family:'Fredoka',sans-serif;font-size:30px;letter-spacing:2px;color:#fff3de}
-.lobsenha{margin-top:4px;font-size:14px!important}.lobsenha b{font-family:'Fredoka',sans-serif;font-size:18px;letter-spacing:1px;color:#fff3de}
+.lobsenha{margin:0 0 10px;font-size:14px;color:var(--suave,#f2b8c2)}.lobsenha b{font-family:'Fredoka',sans-serif;font-size:18px;letter-spacing:1px;color:#fff3de}
 .hm-criar{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:14px;border-radius:16px;background:rgba(255,243,222,.06);border:1px solid rgba(255,243,222,.14)}
 .hm-criar>b{font:700 16px 'Fredoka',sans-serif}.hm-criar small{color:var(--suave);font-size:12.5px}.hm-criar .row{gap:8px;align-items:center}
 /* Desafio do dia: dias anteriores */
@@ -1969,6 +1965,37 @@ button.escmem{display:flex;align-items:center;gap:8px;width:100%;padding:4px;bor
 .escsenha input{flex:1;min-width:0;height:48px;box-sizing:border-box;border-radius:12px;border:2px solid rgba(255,243,222,.16);background:rgba(0,0,0,.25);color:#FFF3DE;padding:0 12px;font:600 17px 'Fredoka',sans-serif;letter-spacing:1px}
 .escsenha small{display:block;margin-top:6px;font-size:12px;color:#F2B8C2}
 /* partida do Tabuleiro no celular (design/REVISAO-GERAL.md, passo 2): trilha no lugar da roda, barra de cima própria, ação presa embaixo */
+/* barra da sala e da partida (design/JANELAS-BARRA-CRIAR.md): sair, código, chat e menu */
+.sbarra{display:none}
+body.nasala .sbarra{display:flex;align-items:center;gap:8px;grid-column:1/-1;min-width:0}
+body.nasala .toolbar,body.nasala .bugflut,body.nasala #panel .hdbtns{display:none}
+button.sbbt{position:relative;height:44px;min-width:44px;flex:none;padding:0;border-radius:14px;--eb:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+.sbbt>svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sbbt:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.sbtx,button.sbpc{display:none}
+.sbtit{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15}
+.sbtit b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px;letter-spacing:2px;color:var(--amarelo)}
+.sbtit b.sblocal{font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;letter-spacing:0;color:inherit}
+.sbtit span{font-size:12.5px;color:var(--suave,#f2b8c2)}
+button.escsair{flex:1;height:52px;border-radius:16px;--eb:rgba(176,18,58,.15);--es:inset 0 0 0 1.5px rgba(224,86,110,.6);--ec:#FF9DB0;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.escsair svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.infotv{display:flex;flex-direction:column;align-items:center;padding:16px;border-radius:18px;background:rgba(255,243,222,.06)}
+.infotv small{font-size:13px;font-weight:600;color:var(--suave,#f2b8c2)}
+.infotv b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:44px;letter-spacing:5px;line-height:1.1;color:var(--amarelo)}
+.infopassos{margin:16px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.45}
+@media(max-width:980px){body.partidatab .sbarra,body.fimtab .sbarra{display:none!important}}
+@media(min-width:981px){
+  body.nasala .sbarra{gap:12px;padding:0 0 16px;border-bottom:1px solid rgba(255,243,222,.08)}
+  button.sbbt{height:48px;padding:0 16px;border-radius:15px;--eb:rgba(255,243,222,.07)}
+  button.sbsair{padding:0 16px 0 12px;--eb:none;--es:inset 0 0 0 1.5px rgba(255,243,222,.2)}
+  .sbtx,button.sbpc{display:inline-flex}
+  .sbtit{flex:0 1 auto;align-items:flex-start;text-align:left;margin:0 auto 0 6px}
+  .sbtit b{font-size:24px}.sbtit b.sblocal{font-size:18px}.sbtit span{font-size:13.5px}
+  .sbbt .chatn{position:static;border:0;min-width:20px;height:20px;line-height:20px;font-size:12px;padding:0 5px}
+  body.nasala:not(.tv) .wrap>.ringwrap{margin-top:0;top:18px}
+  body.nasala:not(.tv) .ring{max-width:calc((100vh - 36px) / var(--z,1) - 86px)}
+  body.salaprevia.nasala:not(.tv) #previa{margin-top:0;top:18px;min-height:calc(100vh / var(--z,1) - 134px)}
+}
 .ptopo,.trilha,.vertabx{display:none}
 button.ptbt{width:42px;height:42px;flex:none;padding:0;border-radius:13px;--eb:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center;position:relative}
 .ptbt svg,.trver svg,.trico svg,.trfim svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -2201,6 +2228,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 <div id="fundo" aria-hidden="true"></div>
 <button id="bugbtn" class="bugflut" title="Reportar um problema no site" aria-label="Reportar um problema no site" onclick="bugAbre()"><span>!</span><em>Reportar problema</em></button>
 <div class="wrap">
+  <div id="sbarra" class="sbarra" role="toolbar" aria-label="Sala"></div>
   <div class="ringwrap"><div class="ring" id="ring"></div></div>
   <div id="pirpalco" class="pirpalco"></div>
   <div id="previa"></div>
@@ -2822,7 +2850,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -4554,7 +4582,10 @@ function plTag(p){if(!online())return '';let s='';if(Array.isArray(p.membros)){i
 function editBtn(ed){return can('host')?`<button class="small" onclick="G.editPl=!G.editPl;G.pickColor=null;renderScores()">${ed?'✓ Pronto':'✎ Ordem e cores'}</button>`:''}
 // ----- menu da partida (design/REVISAO-GERAL.md, item 8): o "Novo jogo" saiu do lado do "Sair", onde era fácil tocar sem querer, e veio para cá com confirmação -----
 let MENU_P=0; // 0 fechado, 1 menu, 2 confirmando o jogo novo
-const MENU_ICO={menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+const MENU_ICO={como:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/></svg>',
+  regras:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  tv:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v11H3zM8 21h8M12 17v4"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   novo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg>',
   som:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
   desfaz:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
@@ -4568,14 +4599,16 @@ function menuPAbre(){MENU_P=1;menuPRender()}
 function menuPFecha(){MENU_P=0;menuPRender();const b=[...document.querySelectorAll('#menupbtn,#menupbtn2')].find(x=>x.offsetParent);if(b)b.focus({preventScroll:true})}
 function menuPVai(f){MENU_P=0;menuPRender();f()}
 function menuPHtml(){
-  const item=(ico,t,d,faz,f)=>`<button type="button" class="eb esccart" data-f="${f}" onclick="${faz}"><span class="escico">${ico}</span><span class="esctx"><b>${t}</b><span>${d}</span></span></button>`;
-  let t='Menu da partida',s='',c='',pe='';
+  const item=(ico,t,d,faz,f)=>`<button type="button" class="eb esccart" data-f="${f}" onclick="${faz}"><span class="escico">${ico}</span><span class="esctx"><b>${t}</b>${d?`<span>${d}</span>`:''}</span></button>`;
+  const lobby=online()&&(!G.phase||G.phase==='setup');
+  let t=lobby?'Menu da sala':'Menu da partida',s='',c='',pe='';
   const conf=(tt,ss,sim,faz)=>{t=tt;s=ss;pe=`<div class="escpe"><button type="button" class="eb esccanc mpvolta" data-f="volta" onclick="MENU_P=1;menuPRender()">Voltar</button><button type="button" class="eb escok escperigo" data-f="sim" onclick="${faz}">${sim}</button></div>`};
   if(MENU_P===2)conf('Começar um jogo novo?',online()?'A partida de agora acaba para todo mundo na sala, e não dá para voltar.':'A partida de agora acaba, e não dá para voltar.','Sim, jogo novo','menuPVai(newGame)');
-  else if(MENU_P===3)conf('Sair da partida?','Você sai da sala e volta para o início.','Sim, sair','menuPVai(leaveRoom)');
+  else if(MENU_P===3)conf(lobby?'Sair da sala?':'Sair da partida?','Você sai da sala e volta para o início.','Sim, sair','menuPVai(leaveRoom)');
   else{
     const ul=!online()&&UNDO.length?UNDO[UNDO.length-1].label:'';
-    c=`<div class="esclista">${ul?item(MENU_ICO.desfaz,'Desfazer',esc(ul),'menuPVai(desfazerClick)','desfaz'):''}${podeNovoJogo()?item(MENU_ICO.novo,'Novo jogo',online()?'Encerra esta partida e volta para a sala.':'Encerra esta partida e volta para a escolha dos jogadores.','MENU_P=2;menuPRender()','novo'):''}${item(MENU_ICO.som,'Sons e avisos','Volume e leitura em voz alta','menuPVai(somAbre)','som')}${item(MENU_ICO.visual,'Visual do site','Estilo do site e efeitos','menuPVai(visualAbre)','visual')}${item(MENU_ICO.hist,'Histórico de perguntas','O que já saiu neste aparelho',"menuPVai(()=>setTab('hist'))",'hist')}${item(MENU_ICO.bug,'Reportar um problema','Algo travou ou ficou estranho','menuPVai(bugAbre)','bug')}${online()?item(MENU_ICO.sair,'Sair da partida','Volta para o início','MENU_P=3;menuPRender()','sair'):''}</div>`;
+    c=`<div class="esclista">${ul?item(MENU_ICO.desfaz,'Desfazer',esc(ul),'menuPVai(desfazerClick)','desfaz'):''}${!lobby&&podeNovoJogo()?item(MENU_ICO.novo,'Novo jogo',online()?'Encerra esta partida e volta para a sala.':'Encerra esta partida e volta para a escolha dos jogadores.','MENU_P=2;menuPRender()','novo'):''}${item(MENU_ICO.visual,'Visual do site','Só neste aparelho','menuPVai(visualAbre)','visual')}${item(MENU_ICO.som,'Sons e avisos','Volume, leitura em voz alta','menuPVai(somAbre)','som')}${item(MENU_ICO.como,'Como jogar','',"menuPVai(()=>infoAbre('como'))",'como')}${item(MENU_ICO.regras,'Regras','',"menuPVai(()=>infoAbre('regras'))",'regras')}${online()?item(MENU_ICO.tv,'Abrir como TV','Mostra o código para a TV entrar',"menuPVai(()=>infoAbre('tv'))",'tv'):''}${item(MENU_ICO.bug,'Reportar um problema','','menuPVai(bugAbre)','bug')}</div>`;
+    if(online())pe=`<div class="escpe"><button type="button" class="eb escsair" data-f="sair" onclick="MENU_P=3;menuPRender()">${MENU_ICO.sair}Sair da sala</button></div>`;
   }
   return `<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="mptit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
   <div class="esccab"><div><h2 id="mptit">${t}</h2>${s?`<p>${s}</p>`:''}</div><button type="button" class="eb escx" data-f="x" aria-label="Fechar" onclick="menuPFecha()">${ESC_X}</button></div>
@@ -4583,8 +4616,8 @@ function menuPHtml(){
 }
 function menuPRender(){
   let el=document.getElementById('menujan');
-  if(MENU_P&&(TV||!MODE||ENTRANDO||!G.phase||G.phase==='setup'))MENU_P=0;
-  if(MENU_P===2&&!podeNovoJogo()||MENU_P===3&&!online())MENU_P=1;
+  if(MENU_P&&!naSala())MENU_P=0;
+  if(MENU_P===2&&(!podeNovoJogo()||!G.phase||G.phase==='setup')||MENU_P===3&&!online())MENU_P=1;
   if(!MENU_P){if(el){el.remove();if(!document.getElementById('escjan'))document.documentElement.classList.remove('escaberta')}return}
   const h=menuPHtml(),novo=!el;
   if(novo){el=document.createElement('div');el.id='menujan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)menuPFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
@@ -4625,6 +4658,22 @@ function verTab(on){
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&VERTAB){e.preventDefault();verTab(false)}});
 function menuPSair(){MENU_P=3;menuPRender()}
+function naSala(){return !!MODE&&!ENTRANDO&&!TV&&(online()||!!G.phase&&G.phase!=='setup'&&Array.isArray(G.players))}
+function barraHtml(){ // barra da sala e da partida (design/JANELAS-BARRA-CRIAR.md, parte 2)
+  const on=online(),lobby=on&&(!G.phase||G.phase==='setup'),n=lobby?lobbyOrder().length:(G.players||[]).length,nc=on?chatNaoLidas():0;
+  const sub=lobby?`Sala de espera · ${n} pessoa${n===1?'':'s'}`:G.phase==='won'?'Fim de jogo':svOn()?(G.pi?'Pirâmide':'Sobrevivência'):'Rodada '+G.round;
+  const bt=(cls,ico,t,rot,faz,extra='')=>`<button type="button" class="eb sbbt ${cls}" aria-label="${rot}" onclick="${faz}">${ico}<span class="sbtx">${t}</span>${extra}</button>`;
+  return (on?bt('sbsair',PT_ICO.sair,'Sair','Sair da sala','menuPSair()'):bt('sbsair',PT_ICO.casa,'Início','Início (a partida fica salva)','goHome()'))
+    +`<div class="sbtit"><b${on?'':' class="sblocal"'}>${on?esc(ROOM):'Neste aparelho'}</b><span>${sub}</span></div>`
+    +(on?bt('sbchat',PT_ICO.chat,'Chat','Chat da sala','chatAbre()',`<span class="chatn" id="sbchatn">${nc?(nc>9?'9+':nc):''}</span>`):'')
+    +bt('sbpc',MENU_ICO.som,'Sons','Sons e avisos','somAbre()')+bt('sbpc',MENU_ICO.visual,'Visual','Visual do site','visualAbre()')
+    +bt('sbmenu',MENU_ICO.menu,'Menu',lobby?'Menu da sala':'Menu da partida','menuPAbre()');
+}
+function barraRender(){
+  const el=document.getElementById('sbarra'),ns=naSala();
+  document.body.classList.toggle('nasala',ns);if(!el)return;
+  const h=ns?barraHtml():'';if(el.__h!==h){el.__h=h;el.innerHTML=h}
+}
 function ptopoHtml(){
   const n=online()?chatNaoLidas():0;
   const sair=online()?`<button type="button" class="eb ptbt" aria-label="Sair da partida" onclick="menuPSair()">${PT_ICO.sair}</button>`:`<button type="button" class="eb ptbt" aria-label="Início (a partida fica salva)" onclick="goHome()">${PT_ICO.casa}</button>`;
@@ -4729,8 +4778,7 @@ function maisRender(){
 function headBtns(){
   if(TV)return `<button class="small hb" onclick="tvSai()">Sair do modo TV</button>`;
   if(!online())return `<button class="hb" title="Voltar para a tela inicial (a partida fica salva)" onclick="goHome()">${ICON_CASA}Início</button>`+menuPBtn();
-  const h=menuPBtn();
-  return h+`<button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button>`;
+  return menuPBtn();
 }
 function resultBtns(){
   if(G.desfazer)return '';
@@ -4822,11 +4870,15 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
 let INFO=null;
 function infoAbre(k){INFO=k;infoRender()}
 function infoFecha(){INFO=null;infoRender()}
+function tvInfoHtml(){
+  const c=esc(ROOM||''),sn=!G.publica&&senhaDe(ROOM);
+  return `<div class="infotv"><small>Código da sala</small><b>${c}</b></div><ol class="infopassos"><li>Na TV, abra <b>${esc(location.host)}</b> no navegador.</li><li>Digite o código <b>${c}</b> e toque em <b>Abrir como TV</b>.${sn?` Se pedir a senha, é <b>${esc(sn)}</b>.`:''}</li><li>A TV mostra o jogo em tela grande, e cada um continua jogando pelo próprio celular.</li></ol>`;
+}
 function infoRender(){
   let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
-  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):comoHtml();
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():comoHtml();
   if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
-  el.innerHTML=`<div class="escjan infojan" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${INFO==='regras'?'Regras':'Como jogar'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  el.innerHTML=`<div class="escjan infojan" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV'}[INFO]||'Como jogar'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
   const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
 }
 function homeHtml(){
@@ -4930,15 +4982,6 @@ async function enterRoom(code,created,publica,senha){
     console.error(e);CREATING=false;ENTRANDO=null;toast(e&&e.status&&e.status!==500?e.message:'Sem conexão com a sala. Tente de novo.');if(e&&e.status===404||e&&e.status===403){if(UNWATCH){UNWATCH();UNWATCH=null}MODE=null;ROOM=null;render()}}
 }
 // sair da sala pede um segundo toque (igual ao Novo jogo), para ninguém sair sem querer
-var SAIR_T=0;
-function sairConfirma(b){
-  if(Date.now()-SAIR_T<3000){SAIR_T=0;leaveRoom();return}
-  SAIR_T=Date.now();sairPinta();setTimeout(sairPinta,3050);
-}
-function sairPinta(){ // o botão pode ter sido redesenhado no meio: pinta todos os "Sair" que estiverem na tela
-  const on=Date.now()-SAIR_T<3000;
-  document.querySelectorAll('button[onclick^="sairConfirma"]').forEach(x=>{x.textContent=on?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair';x.classList.toggle('confirma',on)});
-}
 // fechar ou recarregar a aba no meio de uma partida online: o navegador pergunta antes
 addEventListener('beforeunload',e=>{if(online()&&ROOM&&!TV&&G.phase&&G.phase!=='setup'&&G.phase!=='won'){e.preventDefault();e.returnValue=''}});
 function leaveRoom(){
@@ -6277,7 +6320,7 @@ function lobbyHtml(){
   const ord=lobbyOrder();
   const me=LOBBY[MYDEV]||{};
   const usadas=ord.filter(d=>d!==MYDEV).map(d=>LOBBY[d].cor).filter(Boolean);
-  let h=`<div class="salagrid${G.sv?'':' semprevia'}"><div class="sg-cod"><div class="lobtopo"><div class="lobcod"><small>Código da sala</small><b>${ROOM}</b>${!G.publica&&senhaDe(ROOM)?`<small class="lobsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div><button class="small hb${Date.now()-SAIR_T<3000?' confirma':''}" onclick="sairConfirma(this)">${Date.now()-SAIR_T<3000?(G.phase&&G.phase!=='setup'?'Sair da partida?':'Sair da sala?'):'Sair'}</button></div>
+  let h=`<div class="salagrid${G.sv?'':' semprevia'}"><div class="sg-cod">${!G.publica&&senhaDe(ROOM)?`<p class="lobsenha">Senha da sala: <b>${esc(senhaDe(ROOM))}</b></p>`:''}
   <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
   ${amHost()?`<p class="muted tvdica">${ICO.tv}<span>Tem TV? Abra o site nela, digite o código <b>${ROOM}</b> e toque em <b>Abrir como TV</b>.</span></p>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button><button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
   </div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="sg-gente"><h2 style="margin-top:16px">Você</h2>
@@ -6759,7 +6802,7 @@ function chatAbre(){CHAT_OPEN=true;chatViu();const pv=document.getElementById('c
 function chatFecha(){CHAT_OPEN=false;CHAT_MUDOS_VER=false;chatViu();chatBadge();chatVis()}
 function chatViu(){CHAT.filter(chatDaAba).forEach(m=>CHAT_VISTAS.add(m.id))}
 function chatNaoLidas(){return CHAT.filter(m=>!CHAT_VISTAS.has(m.id)&&m.dev!==MYDEV&&!mudo(m.dev)).length}
-function chatBadge(){const n=chatNaoLidas(),t=n?(n>9?'9+':n):'';['chatn','ptchatn'].forEach(i=>{const el=document.getElementById(i);if(el)el.textContent=t})}
+function chatBadge(){const n=chatNaoLidas(),t=n?(n>9?'9+':n):'';['chatn','ptchatn','sbchatn'].forEach(i=>{const el=document.getElementById(i);if(el)el.textContent=t})}
 function chatPinta(){
   if(!CHAT_OPEN)return;const el=document.getElementById('chatlist');if(!el)return;
   const bx=document.getElementById('chatbox');if(bx)bx.classList.toggle('mudos',CHAT_MUDOS_VER);
