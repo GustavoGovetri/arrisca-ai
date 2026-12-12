@@ -357,15 +357,32 @@ async function piSorteia(code, g, n, hist) { // uma pergunta para cada nível oc
   }
   return out;
 }
-const piCertas = (xs, jogo) => ({ jogo, pi: Object.fromEntries(xs.map(x => [x.qid, { c: x.c, t: x.t, nv: x.nv }])) });
+// cada certa num caminho próprio (srv/sv/<sala>/<rodada>/pi/<pergunta>): se dois aparelhos pedirem a próxima rodada juntos,
+// os dois sorteios ficam guardados e quem ganhar a gravação do estado acha as suas (antes um apagava o do outro e a rodada travava)
+const piCertas = (code, rid, xs, jogo) => Object.assign({ ['srv/sv/' + code + '/' + rid + '/jogo']: jogo },
+  Object.fromEntries(xs.map(x => ['srv/sv/' + code + '/' + rid + '/pi/' + x.qid, { c: x.c, t: x.t, nv: x.nv }])));
+let SV_CERTA = null;
+async function piRecupera(code, g, seg) { // rodada que travou sem a certa guardada: busca no banco pelo texto das alternativas na tela
+  if (!SV_CERTA) SV_CERTA = require('./perguntas.js')._svCerta;
+  const pi = Object.assign({}, seg && seg.pi), falta = {};
+  for (const x of g.so.qs.concat(Object.values(g.so.tr || {}))) {
+    if (pi[x.qid] && Number.isInteger(pi[x.qid].c)) continue;
+    const c = await SV_CERTA(x.t, x.qid, x.o).catch(() => -1);
+    if (c < 0) return null;
+    pi[x.qid] = falta['srv/sv/' + code + '/' + g.so.qid + '/pi/' + x.qid] = { c, t: x.t, nv: x.nv };
+  }
+  if (Object.keys(falta).length) await ST.gravaVarios(falta);
+  return { jogo: g.jogo, pi };
+}
 async function piAvanca(code, atual, est, g, lobby) {
   const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false;
   if (g.phase === 'svq') {
     const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
     if (!PI.podeFechar(g, resp, on, agora)) return { cedo: true };
-    const seg = await ST.ler('srv/sv/' + code + '/' + g.so.qid);
+    let seg = await ST.ler('srv/sv/' + code + '/' + g.so.qid);
     const todas = g.so.qs.concat(Object.values(g.so.tr || {}));
-    if (!seg || !seg.pi || !todas.every(x => seg.pi[x.qid] && Number.isInteger(seg.pi[x.qid].c))) throw erro(500, 'Rodada sem a resposta guardada');
+    if (!seg || !seg.pi || !todas.every(x => seg.pi[x.qid] && Number.isInteger(seg.pi[x.qid].c))) seg = await piRecupera(code, g, seg);
+    if (!seg) throw erro(500, 'Rodada sem a resposta guardada');
     const certas = Object.fromEntries(Object.entries(seg.pi).map(([q, v]) => [q, v.c]));
     const r = PI.fecha(g, resp, certas, agora), nj = g.players.length, depois = {};
     for (const [qid, rr] of Object.entries(r.reg)) depois['srv/svreg/' + code + '/' + qid] = { jogo: g.jogo, t: seg.pi[qid].t, nv: seg.pi[qid].nv, r: rr, nj, w: agora, m: 'pi' };
@@ -377,7 +394,7 @@ async function piAvanca(code, atual, est, g, lobby) {
     const n = (+g.so.n || 1) + 1, xs = await piSorteia(code, g, n);
     if (!xs) throw erro(503, 'Não consegui sortear as próximas perguntas. Tente de novo.');
     const next = PI.rodada(g, xs, agora, n);
-    return svGrava(code, atual, est, next, { ['srv/sv/' + code + '/' + next.so.qid]: piCertas(xs, g.jogo) }, null);
+    return svGrava(code, atual, est, next, piCertas(code, next.so.qid, xs, g.jogo), null);
   }
   return { nada: true };
 }
@@ -406,7 +423,7 @@ async function sobrev(body) {
       const xs = await piSorteia(code, base, 1, hist);
       if (!xs) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
       const next = PI.rodada(base, xs, Date.now(), 1);
-      const r = await svGrava(code, atual, est, next, { ['srv/sv/' + code + '/' + next.so.qid]: piCertas(xs, jogo), ['srv/svhist/' + code]: hist.join(' ') || null }, null);
+      const r = await svGrava(code, atual, est, next, Object.assign(piCertas(code, next.so.qid, xs, jogo), { ['srv/svhist/' + code]: hist.join(' ') || null }), null);
       if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
       return { estado: r };
     }

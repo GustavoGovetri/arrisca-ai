@@ -485,6 +485,13 @@ module.exports._svFiltra = async (temas, ids) => {
   for (let k = (ids || []).length - 1; k >= 0; k--) { const id = String(ids[k]); if (ok.has(id) && !vistos.has(id)) { vistos.add(id); out.push(id) } }
   return out.reverse();
 };
+// Pirâmide: a certa de uma pergunta que já está na tela (alternativas o, na ordem da tela), pelo banco. -1 se não achar.
+module.exports._svCerta = async (t, id, o) => {
+  const B = await banco(), T = B.temas[t], i = T && T.idx.get(String(id));
+  if (i === undefined) return -1;
+  const x = DSF.opcoes(B, FX, t, i);
+  return x && Array.isArray(o) ? o.indexOf(x.certa) : -1;
+};
 // para o painel do dono: texto, resposta e nível de uma pergunta pelo tema e id
 module.exports._pergId = async (t, id) => {
   const B = await banco(), T = B.temas[t];
