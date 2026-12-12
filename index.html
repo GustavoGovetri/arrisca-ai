@@ -3939,7 +3939,7 @@ function svEu(){return (G.players||[]).find(p=>p.dev===MYDEV)||null}
 function svLimpa(so){ // o que chega da sala passa por aqui (qualquer um com o código consegue escrever lá)
   if(!so||typeof so!=='object')return null;
   if(so.pi)return piLimpa(so);
-  const o={n:sInt(so.n,1,999,1),nv:sInt(so.nv,1,4,1),t:sTema(so.t),qid:sId(so.qid),q:semPalavrao(sStr(so.q,500)),o:Array.isArray(so.o)?so.o.slice(0,4).map(x=>sStr(x,200)):[],
+  const o={n:sInt(so.n,1,999,1),nv:sInt(so.nv,1,4,1),t:sTema(so.t),qid:sId(so.qid),q:sStr(so.q,500),o:Array.isArray(so.o)?so.o.slice(0,4).map(x=>sStr(x,200)):[],
     ini:Number.isFinite(+so.ini)?+so.ini:0,ate:Number.isFinite(+so.ate)?+so.ate:0,prox:Number.isFinite(+so.prox)?+so.prox:0,c:so.c==null?null:sInt(so.c,0,3,null),esc:null,fim:null,
     el:Array.isArray(so.el)?so.el.slice(0,12).map(g=>Array.isArray(g)?g.map(sId).filter(Boolean).slice(0,10):[]):[]};
   if(so.esc&&typeof so.esc==='object'){o.esc={};Object.keys(so.esc).slice(0,12).forEach(d=>{if(sId(d))o.esc[d]=sInt(so.esc[d],-1,3,-1)})}
@@ -4154,7 +4154,7 @@ function piMinha(){ // a pergunta deste aparelho: a do nível dele (no resultado
 function svAcertei(){const so=G.so,o=so.esc?so.esc[MYDEV]:undefined;if(!so.pi)return o===so.c;const x=piMinha();return !!x&&o===x.c}
 function piLimpa(so){
   const N=sInt(so.N,6,25,15),num=x=>Number.isFinite(+x)?+x:0,ids=a=>Array.isArray(a)?a.map(sId).filter(Boolean).slice(0,10):null;
-  const q1=x=>{x=x&&typeof x==='object'?x:{};return {k:sInt(x.k,1,25,1),qid:sId(x.qid),t:sTema(x.t),nv:sInt(x.nv,1,4,1),q:semPalavrao(sStr(x.q,500)),o:Array.isArray(x.o)?x.o.slice(0,4).map(y=>sStr(y,200)):[],c:x.c==null?null:sInt(x.c,0,3,null)}},boa=x=>x.qid&&x.o.length===4;
+  const q1=x=>{x=x&&typeof x==='object'?x:{};return {k:sInt(x.k,1,25,1),qid:sId(x.qid),t:sTema(x.t),nv:sInt(x.nv,1,4,1),q:sStr(x.q,500),o:Array.isArray(x.o)?x.o.slice(0,4).map(y=>sStr(y,200)):[],c:x.c==null?null:sInt(x.c,0,3,null)}},boa=x=>x.qid&&x.o.length===4;
   const qs=(Array.isArray(so.qs)?so.qs:[]).slice(0,25).map(q1).filter(boa);
   const o={pi:1,N,cps:(Array.isArray(so.cps)?so.cps:[]).map(c=>sInt(c,1,N-1,0)).filter(Boolean).slice(0,12),T:[15,20,30].includes(+so.T)?+so.T:20,lim:sInt(so.lim,1,999,40),
     n:sInt(so.n,1,999,1),qid:sId(so.qid),qs,di:so.di?1:0,t0:num(so.t0),ini:num(so.ini),ate:num(so.ate),prox:num(so.prox),esc:null,ant:null,fim:ids(so.fim),topo:ids(so.topo),cls:ids(so.cls),el:[]};
@@ -6401,7 +6401,7 @@ function limpaEstado(o){
   g.modo=o.modo==='semdo'?'arriscado':Object.prototype.hasOwnProperty.call(MODOS,o.modo)?o.modo:'classico';
   g.jogo=sId(o.jogo);
   g.inicio=Number.isFinite(+o.inicio)&&+o.inicio>0?+o.inicio:0;
-  const rt=o.res&&o.res.top;g.res={top:rt&&typeof rt==='object'&&typeof rt.q==='string'?{q:semPalavrao(sStr(rt.q,160)),lv:sInt(rt.lv,1,4,1),i:sInt(rt.i,0,29,0)}:null};
+  const rt=o.res&&o.res.top;g.res={top:rt&&typeof rt==='object'&&typeof rt.q==='string'?{q:sStr(rt.q,160),lv:sInt(rt.lv,1,4,1),i:sInt(rt.i,0,29,0)}:null};
   const ul=o.ult;g.ult=ul&&typeof ul==='object'&&sId(ul.q)?{q:ul.q,ok:!!ul.ok,d:sId(ul.d),tk:typeof ul.tk==='string'&&/^[A-Za-z0-9._-]{1,800}$/.test(ul.tk)?ul.tk:null,fim:!!ul.fim}:null;
   g.board=Array.isArray(o.board)?o.board.slice(0,80).map(sCasa):null;
   g.previewBoard=Array.isArray(o.previewBoard)?o.previewBoard.slice(0,80).map(sCasa):null;
