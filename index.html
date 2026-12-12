@@ -774,6 +774,7 @@ input.chama{animation:chama .9s}
 @media(max-width:600px){.chatbox.modal,.chatbox.modal.largo{left:6px;right:6px;bottom:6px;top:auto;transform:none;width:auto;max-height:90vh;animation:pin .25s ease-out}.chatbox.modal.largo{height:86vh}}
 .chatbox.modal .chathead{justify-content:center;position:relative}
 .chatbox.modal .chathead>button,.chatbox.modal .chathead>.row{position:absolute;right:10px}
+.chatbox.modal.painelbox .chathead{justify-content:space-between;gap:8px}.chatbox.modal.painelbox .chathead>.row{position:static;flex:none} /* painel do dono: três botões não cabem com o título no meio (celular) */
 .ctvant{display:flex;gap:8px;padding:4px 0 14px}
 .ctvant div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.25}
 .ctvant span{width:44px;height:44px;border-radius:14px;background:rgba(255,201,60,.14);color:#FFC93C;display:flex;align-items:center;justify-content:center}
@@ -4731,7 +4732,11 @@ function fotoSalvaRecorte(){
 }
 function fotoTira(){return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto:null});CONTA.perfil=j.perfil;CONTA_UI.ok='Foto tirada.';if(ROOM)tituloSala();if(!MODE)render()})}
 function tituloChip(t){return t&&t.x?` <span class="titulo tn${t.n}" title="Título · ${NIVEIS_TIT[t.n-1]||''}">${esc(t.x)}</span>`:''}
-async function tituloSala(){ // mostra (ou tira) o título da conta para quem está na sala
+// mostra (ou tira) o título e a foto da conta para quem está na sala. Um pedido de cada vez, na ordem: quem entra na sala antes
+// de o login carregar manda um pedido sem conta e, logo depois, outro com a conta; se o primeiro chegasse por último, apagava a foto.
+let TIT_FILA=Promise.resolve();
+function tituloSala(){return TIT_FILA=TIT_FILA.then(tituloSalaJa,tituloSalaJa)}
+async function tituloSalaJa(){
   if(!ROOM||!NET||MODE!=='online')return;
   try{
     const token=CONTA.user&&AUTH?await AUTH.token():null;
