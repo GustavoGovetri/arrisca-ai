@@ -2362,7 +2362,7 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
         <li>Só online. Todo mundo começa no nível 1 e responde ao mesmo tempo, cada um a pergunta do seu nível (múltipla escolha). Quanto mais alto, mais difícil.</li>
         <li>Acertou, sobe um nível. Errou ou não respondeu, desce um, mas nunca abaixo do último checkpoint que alcançou.</li>
         <li>Vence quem acertar a pergunta do topo (se mais de um acertar na mesma rodada, o mais rápido). Se acabarem as rodadas, vence quem estiver mais alto.</li>
-        <li>Dicas, uma de cada por partida, antes de responder: 50/50 tira duas erradas; os Universitários dão cinco palpites (nas difíceis eles erram mais); Pular troca a pergunta por outra do mesmo nível, com o tempo que sobrou.</li>
+        <li>Dicas, uma de cada por partida, antes de responder (menos na pergunta do topo): 50/50 tira duas erradas; os Universitários dão cinco palpites (nas difíceis eles erram mais); Pular troca a pergunta por outra do mesmo nível, com o tempo que sobrou.</li>
         <li>Quem cria a sala escolhe quantos níveis, os checkpoints, o tempo, o limite de rodadas e se tem dicas.</li>
       </ul>
       <h4 class="regsub">Online</h4>
@@ -4197,6 +4197,7 @@ function piDicaDe(x){ // o que a dica deu para esta pergunta (o 50/50 e os unive
 function piDicaGuarda(rid,t,r){if(!r||!r.q||t==='p')return;const d=PI_DICA[rid]=PI_DICA[rid]||{};d[t]={q:r.q,v:(Array.isArray(r.v)?r.v:[]).map(k=>sInt(k,0,3,0)).slice(0,5)}}
 function piDicasHtml(eu,trava){
   const so=G.so;if(!so||!so.di)return '';
+  if(eu.lv>=so.N)return '<p class="pidicav">Na pergunta do topo não vale dica.</p>';
   const di=eu.di||{},arma=PI_DICAS.find(d=>d.k===PI_ARMA&&!di[d.k]);
   return `<div class="pidicas" role="group" aria-label="Dicas">${PI_DICAS.map(d=>{const usou=!!di[d.k];
     return `<button type="button" class="pidica${usou?' usada':''}${arma===d?' arma':''}" ${usou||trava||PI_DENV?'disabled':''} aria-pressed="${arma===d}" ${usou?`aria-label="${d.n}, já usada"`:''} onclick="piDica('${d.k}')">${PI_DENV===d.k?'<span class="pidgira" aria-hidden="true"></span>':TRACO(d.ic)}<span>${d.n}</span>${usou?'<small>usada</small>':''}</button>`}).join('')}</div>
@@ -4204,7 +4205,7 @@ function piDicasHtml(eu,trava){
 }
 async function piDica(t){
   const so=G.so,eu=svEu();
-  if(!svOn()||!so||!so.di||G.phase!=='svq'||!svVivo(eu)||SV_MEU[so.qid]!==undefined||PI_DENV||(eu.di&&eu.di[t]))return;
+  if(!svOn()||!so||!so.di||G.phase!=='svq'||!svVivo(eu)||eu.lv>=so.N||SV_MEU[so.qid]!==undefined||PI_DENV||(eu.di&&eu.di[t]))return;
   if(PI_ARMA!==t){PI_ARMA=t;SFX.tap&&SFX.tap();vib(15);forcePanel();renderPanel();return}
   const rid=so.qid;PI_ARMA='';PI_DENV=t;forcePanel();renderPanel();
   try{

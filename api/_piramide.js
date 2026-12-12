@@ -11,7 +11,7 @@
 //   e limite de rodadas (20, 40 ou 60). Quem entra no meio (aceito por quem criou) começa no nível 1 na rodada seguinte.
 // - Dicas (ligadas por padrão; quem cria pode desligar): cada jogador usa uma de cada por partida, antes de responder.
 //   50/50 tira duas erradas; Universitários: 5 palpites (acertam mais nas fáceis); Pular troca a pergunta por outra da
-//   mesma dificuldade, só para quem pulou, com o tempo que sobrou.
+//   mesma dificuldade, só para quem pulou, com o tempo que sobrou. Na pergunta do topo (nível N) não vale dica.
 // Quem conduz é o servidor (api/salas.js, ação "sv" numa sala com g.pi), com as mesmas fases e a mesma contagem da
 // Sobrevivência (svq, svr, svfim; api/_sobrev.js). A certa e as respostas ficam em srv/ até a rodada fechar.
 // Arquivo com "_" no começo: a Vercel não publica como rota.
@@ -134,6 +134,7 @@ function dicaOk(g, dev, tipo, id, agora) {
   const eu = (g.players || []).find(p => p.dev === dev);
   if (!eu) return { erro: 'Só quem está na partida usa dica' };
   if (!joga(eu, g.so.n)) return { erro: 'Você entra na próxima rodada' };
+  if (eu.lv >= g.so.N) return { erro: 'Na pergunta do topo não vale dica' };
   const x = pergDo(g.so, eu);
   if (!x) return { erro: 'Você não tem pergunta nesta rodada' };
   return { eu, x, usada: !!(eu.di && eu.di[tipo]) };
