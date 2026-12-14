@@ -1454,6 +1454,7 @@ body.inicio #view-jogo>.card:not(#panel){background:rgba(0,0,0,.22)!important;bo
 .center .turn:first-child{margin-top:0;font-size:6.4cqw;line-height:1.1;color:var(--amarelo);display:flex;align-items:center;justify-content:center;gap:2cqw;flex-wrap:wrap}
 .center .turn:first-child .pawn{width:7cqw;height:7cqw}
 .center .turn:first-child+.turninfo{font-size:2.9cqw;margin-top:2cqw;line-height:1.5}
+.turninfo .tin{white-space:nowrap}.turninfo b[style*="color"]{display:inline-block;white-space:nowrap}.center .turninfo.tintema{font-size:2.9cqw;margin-top:.8cqw;line-height:1.3}
 /* temas: nome inteiro, quebrando a linha se precisar */
 .opts.optsgrade button{white-space:normal!important;text-overflow:clip!important;line-height:1.15;min-height:54px;display:flex;align-items:center;gap:8px;text-align:left;font-size:15.5px}
 .opts.optsgrade button .tic{flex:none}
@@ -2885,9 +2886,10 @@ function renderBoard(){
   if(jogando){
     const p=G.players[G.cur];
     c+=`<div class="turn">${bolinha(online()?fotoDe(p.dev):null,p.color,'pawn')}${G.phase==='won'?ICI('ranking')+' '+esc(p.name)+' venceu!':(online()&&myIdx()===G.cur?(Array.isArray(p.membros)?'Vez do seu time!':'Sua vez!'):(Array.isArray(p.membros)?'Vez do ':'Vez de ')+esc(p.name))}</div>`;
-    let info=(online()?'Sala '+ROOM+' · ':'')+`Rodada ${G.round}`+(modo()!=='classico'?` · ${ICI(MODOS[modo()].ico)} ${MODOS[modo()].n}`:'');
-    if((G.phase==='question'||G.phase==='result')&&G.theme)info+=` · <b style="color:${T[G.theme].c}">${T[G.theme].n}</b>`;
-    c+=`<div class="turninfo">${info}</div>`;
+    // cada pedaço numa peça que não quebra no meio; o tema vai numa linha só dele (antes a etiqueta partia ao meio na roda)
+    const info=[...(online()?['Sala '+ROOM]:[]),`Rodada ${G.round}`,...(modo()!=='classico'?[`${ICI(MODOS[modo()].ico)} ${MODOS[modo()].n}`]:[])];
+    c+=`<div class="turninfo">${info.map(x=>`<span class="tin">${x}</span>`).join(' · ')}</div>`;
+    if((G.phase==='question'||G.phase==='result')&&G.theme)c+=`<div class="turninfo tintema"><b style="color:${T[G.theme].c}">${T[G.theme].n}</b></div>`;
   }else if(!Q){c+='<div class="turninfo dots" style="margin-top:3cqw">Carregando perguntas</div>'}
   const legT=G.phase==='setup'?G.selThemes:activeThemes();
   if(!jogando&&!espera)c+='<div class="leg">'+legT.map(k=>`<span>${bolaTema(k)} ${T[k].n}</span>`).join('')+'</div>';
@@ -7547,7 +7549,7 @@ function fx(){
   if(typeof s.ras==='number'&&a.ras==='pendente'){SFX.rasteira();vib(80);floatAt(s.ras,'🦶 -1','#c77dff')}
   if(s.resp&&s.resp!==a.resp&&s.phase==='question'){SFX.flip();const r=panel.querySelector('.resp');if(r)r.classList.add('reveal');if(myIdx()>=0&&myIdx()!==G.cur)vib(40)}
   if(s.phase==='result'&&a.phase!=='result'){
-    const ok=s.msg.includes('✔');
+    const ok=s.msg.includes('Acertou!'); // antes procurava o ✔, que saiu da mensagem no passo 4 da revisão (bb67ab2): o acerto tremia e soava como erro
     if(ok){
       SFX.correct();flash(true);vib([30,40,60]);
       const cores=[p.color,'#ffd23f','#ffffff',T[G.theme]?T[G.theme].c:'#55e08a'];requestAnimationFrame(()=>{const [x,y]=centro(panel);CONF.burst(70,x,y,cores)});
