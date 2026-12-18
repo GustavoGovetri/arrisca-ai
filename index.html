@@ -6350,7 +6350,7 @@ function conviteSai(k){
 function tryAutoJoin(){if(CONVITE){if(NETREADY)conviteCarrega();return}if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,CV_SENHA||PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
-const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','piDi','so','nF'];
+const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','piDi','svV','svT','so','nF']; // svV/svT: vidas e tempo da Sobrevivência
 function syncJson(){const o={};SYNC_KEYS.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return JSON.stringify(o)}
 let PUSHING=false,PUSH_AGAIN=false,SENT=null;
 async function netPush(){
@@ -6453,7 +6453,7 @@ function limpaEstado(o){
   g.board=Array.isArray(o.board)?o.board.slice(0,80).map(sCasa):null;
   g.previewBoard=Array.isArray(o.previewBoard)?o.previewBoard.slice(0,80).map(sCasa):null;
   g.ordem=Array.isArray(o.ordem)?o.ordem.map(sId).filter(Boolean).slice(0,30):[];
-  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.piDi=o.piDi===0||o.piDi===false?0:1;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
+  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.piDi=o.piDi===0||o.piDi===false?0:1;g.svV=[1,3,5].includes(+o.svV)?+o.svV:3;g.svT=[10,15,20,30].includes(+o.svT)?+o.svT:15;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
   g.equipes=!!o.equipes;g.nEq=sInt(o.nEq,2,4,2);g.times={};if(o.times&&typeof o.times==='object')Object.keys(o.times).slice(0,40).forEach(d=>{if(sId(d))g.times[d]=sInt(o.times[d],0,3,0)});
   const ex=o.expulsar;g.expulsar=ex&&typeof ex==='object'&&sId(ex.id)&&sId(ex.dev)&&sId(ex.alvo)?{id:ex.id,dev:ex.dev,alvo:ex.alvo,nome:semPalavrao(sStr(ex.nome,16)),nomeAlvo:semPalavrao(sStr(ex.nomeAlvo,16)),ate:Number(ex.ate)||0}:null;
   const vt=o.vt;g.vt=vt&&typeof vt==='object'&&sId(vt.id)&&Number.isFinite(+vt.ate)?{id:vt.id,ate:+vt.ate,sem:sTemas(vt.sem)}:null;
