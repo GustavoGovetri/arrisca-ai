@@ -1,6 +1,7 @@
 // Recebe os avisos de problema ("Reportar bug") do Palpitão (função da Vercel).
 //   POST /api/bugs   {tipo, texto, nome, info}
 //   POST /api/bugs?acao=reporte   {t, id, q, a, motivo, nota, quando, nivelAtual, nivelCerto, aparelho, sala, quem}
+//   POST /api/bugs?acao=erro      {msg, onde, modo, fase, nav, tela, v}   erro que aconteceu sozinho na tela (vai agrupado para /erros)
 // Guarda em /bugs (e os reportes de pergunta em /reportes) no Firebase, que só esta função escreve e ninguém de fora lê.
 // Para ler: console do Firebase → Realtime Database → Dados → bugs.
 const { dbReq } = require('./_fb');
@@ -11,6 +12,7 @@ const DEV = !!process.env.ARRISCA_DEV_SALAS; // testes locais: guarda em memóri
 const MEM = [];
 const JANELA = 10 * 60 * 1000, LIMITE = 6;   // até 6 avisos por aparelho a cada 10 minutos (melhor esforço)
 const LIMITE_REP = 20;                        // reportes de pergunta: até 20 por rede a cada 10 minutos
+const LIMITE_ERRO = 10;                       // erros automáticos da tela: até 10 por rede a cada 10 minutos
 const VISTOS = new Map();
 function conta(k, max) {
   const agora = Date.now(), lista = (VISTOS.get(k) || []).filter(t => agora - t < JANELA);
@@ -58,6 +60,13 @@ async function reporte(body, quem) {
   return { ok: true };
 }
 
+async function erroTela(body, quem) {
+  if (!txt(body.msg, 300)) throw Object.assign(new Error('Faltou a mensagem do erro.'), { status: 400 });
+  conta('e|' + quem, LIMITE_ERRO);
+  await require('./_erros').registra(Object.assign({}, body, { origem: 'tela', acao: '' }));
+  return { ok: true };
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -67,7 +76,8 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
   const quem = DEV ? String((body && body.dev) || 'x').slice(0, 64) : ip(req);
-  try { res.status(200).json(await (req.query && req.query.acao === 'reporte' ? reporte : handle)(body || {}, quem)) }
+  const acao = req.query && req.query.acao;
+  try { res.status(200).json(await (acao === 'reporte' ? reporte : acao === 'erro' ? erroTela : handle)(body || {}, quem)) }
   catch (e) { res.status(e.status || 500).json({ erro: e.message || 'Erro' }) }
 };
 

@@ -36,6 +36,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ periodo, id, texto: periodo === 'semana' ? 'Semana de ' + per.semanaTxt : nomeMes(per.mes), lista: top.slice(0, TOP), minha, total: top.length });
   } catch (e) {
+    await require('./_erros').doServidor(req, e, 'ranking');
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });
   }
 };

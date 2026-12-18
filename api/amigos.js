@@ -263,6 +263,7 @@ module.exports = async (req, res) => {
     else throw falha(400, 'Ação desconhecida.');
     res.status(200).json(r);
   } catch (e) {
+    await require('./_erros').doServidor(req, e, 'amigos');
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });
   }
 };

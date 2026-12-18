@@ -5,7 +5,7 @@
 // Arquivo com "_" no começo: a Vercel não publica como rota.
 
 const VIDAS = 3;
-const DUR = 15000;          // tempo para responder
+const DUR = 15000;          // tempo para responder (padrão; a sala pode mudar, ver config)
 const CONTA = 4000;         // antes de cada pergunta, a tela conta 3, 2, 1, Valendo! (um segundo cada)
 const CARGA = 1000;         // a pergunta leva um instante para chegar em todos os aparelhos
 const FOLGA = 1500;         // resposta que saiu no último segundo ainda chega
@@ -19,8 +19,16 @@ const PALETA = ['#ff4d6d', '#3da5ff', '#2fd07f', '#ffc93c', '#b06bff', '#ff8a3d'
 const nivelDa = n => n <= 3 ? 1 : n <= 7 ? 2 : n <= 11 ? 3 : 4; // rodada → nível da pergunta
 const emJogo = p => (+p.vidas || 0) > 0;
 
+// opções da sala, escolhidas por quem criou (svV: vidas, svT: segundos para responder); o que vier fora do permitido vira o padrão
+const OP_VIDAS = [1, 3, 5], OP_TEMPOS = [10, 15, 20, 30];
+function config(g) {
+  g = g || {};
+  return { V: OP_VIDAS.includes(+g.svV) ? +g.svV : VIDAS, T: OP_TEMPOS.includes(+g.svT) ? +g.svT : DUR / 1000 };
+}
+const opcoes = g => { const c = config(g); return { svV: c.V, svT: c.T } };
+
 // quem está na sala e conectado, na ordem da sala de espera
-function jogadores(lobby, ordem, limpaNome) {
+function jogadores(lobby, ordem, limpaNome, vidas) {
   lobby = lobby && typeof lobby === 'object' ? lobby : {};
   const devs = (Array.isArray(ordem) ? ordem : []).filter(d => lobby[d]);
   Object.keys(lobby).sort((a, b) => (+lobby[a].ts || 0) - (+lobby[b].ts || 0)).forEach(d => { if (!devs.includes(d)) devs.push(d) });
@@ -31,7 +39,7 @@ function jogadores(lobby, ordem, limpaNome) {
     let c = COR.test(String(l.cor || '')) && !usadas.has(l.cor.toLowerCase()) ? l.cor.toLowerCase() : PALETA.find(x => !usadas.has(x)) || '#ffffff';
     usadas.add(c);
     const nome = (limpaNome || (x => x))(String(l.nome || '').trim().slice(0, 16));
-    out.push({ dev: d, name: nome || 'Jogador ' + (out.length + 1), color: c, vidas: VIDAS, ac: 0 });
+    out.push({ dev: d, name: nome || 'Jogador ' + (out.length + 1), color: c, vidas: vidas || VIDAS, ac: 0 });
   }
   return out;
 }
@@ -41,7 +49,7 @@ function jogadores(lobby, ordem, limpaNome) {
 // continua o mesmo, contado dali. Nas outras, a pergunta aparece logo depois do resultado.
 function rodada(g, x, agora, n) {
   const conta = n === 1 ? CONTA : 0;
-  const so = { n, nv: x.nv, t: x.t, qid: x.qid, q: x.q, o: x.o, ate: agora + conta + CARGA + DUR, el: (g.so && Array.isArray(g.so.el)) ? g.so.el : [] };
+  const so = { n, nv: x.nv, t: x.t, qid: x.qid, q: x.q, o: x.o, ate: agora + conta + CARGA + config(g).T * 1000, el: (g.so && Array.isArray(g.so.el)) ? g.so.el : [] };
   if (conta) so.ini = agora + conta;
   return Object.assign({}, g, { phase: 'svq', round: n, so, seen: (Array.isArray(g.seen) ? g.seen : []).concat([[x.t, x.qid]]).slice(-200) });
 }
@@ -91,4 +99,4 @@ function respostaOk(g, dev, qid, o, agora) {
   return null;
 }
 
-module.exports = { VIDAS, CONTA, DUR, CARGA, FOLGA, MOSTRA, MAX_RODADAS, FASES, nivelDa, jogadores, rodada, podeFechar, fecha, respostaOk };
+module.exports = { VIDAS, CONTA, DUR, config, opcoes, CARGA, FOLGA, MOSTRA, MAX_RODADAS, FASES, nivelDa, jogadores, rodada, podeFechar, fecha, respostaOk };

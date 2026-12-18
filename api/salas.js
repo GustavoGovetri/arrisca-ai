@@ -411,14 +411,14 @@ async function sobrev(body) {
   if (op === 'comeca') {
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala começa a partida');
     if (g.phase !== 'setup' && g.phase !== 'svfim') throw erro(409, 'A partida já começou');
-    const pi = !!g.pi, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao);
+    const pi = !!g.pi, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
     const hist = await svMontaHist(code, g, P);
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
       theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null },
-      pi ? Object.assign({ pi: true }, PI.opcoes(g)) : { pi: false });
+      pi ? Object.assign({ pi: true }, PI.opcoes(g)) : Object.assign({ pi: false }, SV.opcoes(g)));
     if (pi) {
       const xs = await piSorteia(code, base, 1, hist);
       if (!xs) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
@@ -599,6 +599,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json(out);
   } catch (e) {
+    await require('./_erros').doServidor(req, e, 'salas');
     res.setHeader('Cache-Control', 'no-store');
     res.status(e.status || 500).json(Object.assign({ erro: e.message || 'Erro' }, e.estado !== undefined ? { estado: e.estado } : {}, e.senha ? { senha: true } : {}));
   }

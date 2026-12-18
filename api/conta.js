@@ -372,8 +372,13 @@ function lista(obj) {
 }
 async function painel() {
   const q = 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + LIMITE_LISTA;
-  const [bugs, reportes, notas] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('notas')]);
-  return { bugs: lista(bugs), reportes: lista(reportes), notas: await notasPiores(notas) };
+  const [bugs, reportes, notas, erros] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('notas'), ler('erros')]);
+  return { bugs: lista(bugs), reportes: lista(reportes), notas: await notasPiores(notas), erros: listaErros(erros) };
+}
+// erros automáticos (api/_erros.js): os mais recentes primeiro
+function listaErros(obj) {
+  return Object.entries(obj || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => Object.assign({}, v, { _id: id }))
+    .sort((a, b) => String(b.ultimo || '').localeCompare(String(a.ultimo || ''))).slice(0, 100);
 }
 // 👍/👎 das perguntas: as que mais levaram 👎 primeiro (só as que têm pelo menos um 👎)
 async function notasPiores(notas) {
@@ -391,6 +396,11 @@ async function notasPiores(notas) {
   return { votos, bons, lista: top };
 }
 async function resolver(body) {
+  if (body.lista === 'erros') { // erro arrumado: apaga a linha (se voltar a acontecer, aparece de novo)
+    if (!require('./_erros').idOk(body.id)) throw falha(400, 'Erro inválido.');
+    await grava('PUT', 'erros/' + body.id, null);
+    return { ok: true };
+  }
   if (body.lista === 'notas') { // pergunta arrumada: zera as notas dela
     const [t, id] = String(body.id || '').split('|');
     if (!/^[A-Z]{1,3}$/.test(t || '') || !/^[a-z0-9]{1,20}$/.test(id || '')) throw falha(400, 'Pergunta inválida.');
@@ -439,6 +449,7 @@ module.exports = async (req, res) => {
     else throw falha(400, 'Ação desconhecida.');
     res.status(200).json(r);
   } catch (e) {
+    await require('./_erros').doServidor(req, e, 'conta');
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });
   }
 };

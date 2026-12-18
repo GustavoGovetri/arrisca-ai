@@ -409,6 +409,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', acao === 'meta' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
     res.status(200).json(out);
   } catch (e) {
+    await require('./_erros').doServidor(req, e, 'perguntas');
     res.setHeader('Cache-Control', 'no-store');
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });
   }

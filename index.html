@@ -2415,6 +2415,24 @@ body.tv.salaespera.salaprevia .wrap{max-width:none}
 <div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Silenciar alguém" onclick="chatMudosTroca()">🔇</button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
 <script>
 window.ARRISCA_JS=1; // o jogo começou a rodar (o aviso de navegador antigo, logo depois deste bloco, confere isto)
+// ----- erros que acontecem sozinhos: vão agrupados para o Painel do dono (aba Erros), sem nome, conta nem aparelho -----
+const ERR_VISTOS=new Set();
+function erroManda(msg,pilha,arq,lin){
+  try{
+    msg=String(msg||'').replace(/^Uncaught /,'').slice(0,300); // o Chrome põe "Uncaught" na frente; assim o mesmo erro junta em todos os navegadores
+    if(!msg||/^Script error\.?$|ResizeObserver loop|Failed to fetch|NetworkError|Load failed|AbortError|aborted/i.test(msg))return; // rede caindo não é bug
+    if(!arq){const m=new RegExp(location.origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/([^\\s):?#]*)[^\\s):]*:(\\d+):\\d+').exec(String(pilha||''));if(m){arq=location.origin+'/'+m[1];lin=m[2]}else if(pilha&&/:\d+:\d+/.test(pilha))return} // pilha toda de fora: não é nosso
+    if(arq&&!String(arq).startsWith(location.origin+'/'))return; // extensões do navegador e scripts de outros sites
+    const onde=arq?(String(arq).slice(location.origin.length+1).split(/[?#]/)[0]||'index.html')+(lin?':'+lin:''):'';
+    const k=msg+'|'+onde;if(ERR_VISTOS.has(k)||ERR_VISTOS.size>=5)return;ERR_VISTOS.add(k); // no máximo 5 por visita
+    const t=f=>{try{return f()}catch(e){return ''}},nav=/(Firefox|Edg|OPR|SamsungBrowser|Chrome|Version)\/(\d+)/.exec(navigator.userAgent);
+    const corpo={msg,onde,v:t(()=>VERSAO),fase:t(()=>G.phase),tela:innerWidth+'x'+innerHeight,nav:nav?(nav[1]==='Version'?'Safari':nav[1])+' '+nav[2]:'',
+      modo:t(()=>!G.players||G.phase==='setup'?'início':svOn()?(G.pi?'pirâmide':'sobrevivência'):'tabuleiro')};
+    fetch('/api/bugs?acao=erro',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+window.addEventListener('error',e=>{if(e&&e.message)erroManda(e.message,e.error&&e.error.stack,e.filename,e.lineno)});
+window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;erroManda(r&&r.message||String(r),r&&r.stack)});
 // ----- filtro de palavrão (o mesmo do servidor, em api/_palavrao.js) -----
 // Confere palavra por palavra, sem acento, com números no lugar de letras (p0rr4) e letras repetidas (porraaa).
 const PAL_EXATO=new Set('cu cus cuzinho cuzao cuzona cuzoes fdp vsf vtnc tnc tmnc pqp pnc crl cct prr poha pora poras porinha krl kct karai karaio puta putas puto putos putinha putinho putao viado viados viadinho viadao bicha bichas boiola baitola traveco sapatao corno cornos cornao vadia vadias otario otaria otarios otarias babaca babacas retardado retardada retardados mongoloide bosta bostas merda merdas cacete cacetes carai caraio xota xotas xereca shit shits shity cunt cunts dick dicks pusy ashole whore whores slut sluts fag fags fagot niga nigas'.split(' '));
@@ -4022,7 +4040,7 @@ function svPasso(){
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
     if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=r;el.className='timer'+(r===0?' done':r<=5?' low':'')}}
-    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/(so.pi?(so.T||20)*10:150)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
+    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/((so.pi?(so.T||20):svCfg().T)*10)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
     if(r!==SV_ULT){if(SV_ULT!==null&&r>0&&r<=5&&svVivo(eu)&&SV_MEU[so.qid]===undefined)SFX.hurry();SV_ULT=r}
   }else if(G.phase==='svr'){const el=document.getElementById('svprox');if(el)el.textContent=Math.max(0,Math.ceil((so.prox-t)/1000))}
   let quando=null;
@@ -4035,7 +4053,9 @@ function svPasso(){
   svChama('avanca').catch(e=>{if(Date.now()-AVISO_ERRO>8000&&e.status!==409){AVISO_ERRO=Date.now();toast('Sem conexão com a sala: '+e.message)}});
 }
 var SV_CORACAO='<path d="M12 20.5s-7.6-4.6-9.8-9.2C.6 7.9 2.6 4 6.3 4c2.2 0 3.7 1.3 4.6 2.7L12 8.3l1.1-1.6C14 5.3 15.5 4 17.7 4c3.7 0 5.7 3.9 4.1 7.3-2.2 4.6-9.8 9.2-9.8 9.2z"/>';
-function svVidas(p){return `<span class="svvidas" title="${p.vidas} ${p.vidas===1?'vida':'vidas'}" aria-label="${p.vidas} ${p.vidas===1?'vida':'vidas'}">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<p.vidas?'on':''}" aria-hidden="true">${SV_CORACAO}</svg>`).join('')}</span>`}
+function svVidas(p){return `<span class="svvidas" title="${p.vidas} ${p.vidas===1?'vida':'vidas'}" aria-label="${p.vidas} ${p.vidas===1?'vida':'vidas'}">${Array.from({length:Math.max(svCfg().V,+p.vidas||0)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<p.vidas?'on':''}" aria-hidden="true">${SV_CORACAO}</svg>`).join('')}</span>`}
+// opções da Sobrevivência que quem cria a sala escolhe, com as mesmas regras do servidor (api/_sobrev.js, config)
+function svCfg(){return {V:[1,3,5].includes(+G.svV)?+G.svV:3,T:[10,15,20,30].includes(+G.svT)?+G.svT:15}}
 function svNome(d){const p=(G.players||[]).find(x=>x.dev===d);return p?p.name:'Alguém'}
 function svMsg(){
   const so=G.so,eu=svEu();
@@ -4054,7 +4074,7 @@ function svMsg(){
   return h+`<br><span class="muted">Próxima pergunta em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span>`;
 }
 function svTempoHtml(){
-  const so=G.so,r=Math.max(0,Math.ceil((so.ate-agora())/1000)),pct=Math.max(0,Math.min(100,(so.ate-agora())/150));
+  const so=G.so,r=Math.max(0,Math.ceil((so.ate-agora())/1000)),pct=Math.max(0,Math.min(100,(so.ate-agora())/(svCfg().T*10))); // a barra enche com o tempo da sala
   return `<div class="timerbox tempo"><div id="svseg" class="timer${r===0?' done':r<=5?' low':''}">${r}</div><div class="tempoinfo"><span class="muted">segundos para responder</span><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${pct}%"></i></div></div></div>`;
 }
 function svHtml(){
@@ -4315,8 +4335,9 @@ function piPalco(){ // a pirâmide grande, no PC e na TV (no celular fica escond
   h+=`</ol><div class="ppleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div>`;
   if(el.__h!==h){el.__h=h;el.innerHTML=h}
 }
+function opSeg(nome,vals,atual,campo,fmt){return `<div class="piseg" role="radiogroup" aria-label="${nome}">${vals.map(v=>`<button role="radio" aria-checked="${v===atual}" class="${v===atual?'on':''}" onclick="G.${campo}=${v};render()">${fmt(v)}</button>`).join('')}</div>`}
 function piSalaHtml(){ // opções de quem criou a sala (tela PirSala)
-  const c=piCfg(),cps=piCps(c.N,c.K),seg=(nome,vals,atual,campo,fmt)=>`<div class="piseg" role="radiogroup" aria-label="${nome}">${vals.map(v=>`<button role="radio" aria-checked="${v===atual}" class="${v===atual?'on':''}" onclick="G.${campo}=${v};render()">${fmt(v)}</button>`).join('')}</div>`;
+  const c=piCfg(),cps=piCps(c.N,c.K),seg=opSeg;
   return `<div class="piop"><span class="piopt"><b>Níveis</b><small>De 6 a 25</small></span><span class="pimm"><button class="pimais" aria-label="Menos níveis" ${c.N<=6?'disabled':''} onclick="G.piN=${c.N-1};render()">−</button><b class="pinn" aria-live="polite">${c.N}</b><button class="pimais" aria-label="Mais níveis" ${c.N>=25?'disabled':''} onclick="G.piN=${c.N+1};render()">+</button></span></div>
   <div class="piop"><span class="piopt"><b>Checkpoints</b><small>${piCpsTxt(cps)}</small></span>${seg('Checkpoint a cada',[3,5,0],c.K,'piCp',v=>v?'a cada '+v:'Nenhum')}</div>
   <div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${seg('Tempo para responder',[15,20,30],c.T,'piT',v=>v+' s')}</div>
@@ -4352,10 +4373,10 @@ function previaHtml(){
     <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Todo mundo começa no nível 1</span></div>
     <div class="pvleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div></section>`;
   }
-  const cor=`<svg viewBox="0 0 24 24" aria-hidden="true">${SV_CORACAO}</svg>`;
-  return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência relâmpago</h2><span>3 vidas, 15 s por pergunta</span></div>
+  const cor=`<svg viewBox="0 0 24 24" aria-hidden="true">${SV_CORACAO}</svg>`,sc=svCfg(),vd=sc.V+(sc.V===1?' vida':' vidas');
+  return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência relâmpago</h2><span>${vd}, ${sc.T} s por pergunta</span></div>
   <p class="pvtxt">Todo mundo responde a mesma pergunta. Errou ou não respondeu, perde uma vida. Quem sobrar por último ganha.</p>
-  <div class="pvpalco">${ps.map(d=>`<div class="pvcart">${pvAv(d)}<b>${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</b><span class="pvcor" role="img" aria-label="3 vidas">${cor+cor+cor}</span></div>`).join('')}</div>
+  <div class="pvpalco">${ps.map(d=>`<div class="pvcart">${pvAv(d)}<b>${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</b><span class="pvcor" role="img" aria-label="${vd}">${cor.repeat(sc.V)}</span></div>`).join('')}</div>
   <div class="pvrampa"><h3>As perguntas vão ficando mais difíceis</h3><div class="pvfx" role="img" aria-label="Rodadas 1 a 3 fáceis, 4 a 7 médias, 8 a 11 difíceis, 12 em diante impossíveis">${[[1,'rodadas 1 a 3'],[2,'4 a 7'],[3,'8 a 11'],[4,'12 a 30']].map(([f,r])=>`<div style="background:${PI_COR[f]}"><b>${LEVELS[f]}</b><small>${r}</small></div>`).join('')}</div>
   <p class="pvregra">Se todos fossem eliminados na mesma pergunta, ninguém sai: todo mundo continua com 1 vida. Na rodada 30, vence quem tiver mais vidas.</p></div></section>`;
 }
@@ -4391,7 +4412,10 @@ function opcoesHtml(pode){
       +(online()?opLinha('tvoto','Tempo para aprovar','Para a turma aceitar a resposta digitada',tvotoS()?tvotoS()+' s':'Sem limite',pode):'');
   }else if(G.pi){const c=piCfg();
     h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L)+opLinha('','Dicas','50/50, Universitários e Pular, uma vez cada',c.D?'Ligadas':'Desligadas');
-  }else h+=opLinha('','Vidas','',3)+opLinha('','Tempo para responder','','15 s')+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
+  }else{const c=svCfg();
+    h+=(pode?`<div class="piop"><span class="piopt"><b>Vidas</b><small>Errou ou não respondeu, perde uma</small></span>${opSeg('Vidas',[1,3,5],c.V,'svV',v=>v)}</div><div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${opSeg('Tempo para responder',[10,15,20,30],c.T,'svT',v=>v+' s')}</div>`
+      :opLinha('','Vidas','',c.V)+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s'))+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
+  }
   const l=temasEscolha(),n=G.selThemes.filter(k=>l.includes(k)).length,s=senhaDe(ROOM);
   const tem=pode?(l.includes('N')?(G.selThemes.includes('N')?'Natal ligado, ':'Natal desligado, '):'')+n+' de '+l.length:G.selThemes.map(k=>T[k]?T[k].n:'').filter(Boolean).join(', ');
   return `<div class="piops">${h}${opLinha('temas','Temas',tem,pode?'Mudar':'',pode)}${online()?opLinha('entrada','Quem pode entrar',G.publica?'Aparece em Salas para qualquer pessoa':s?'Só entra quem tiver o código e a senha':'Ainda sem senha: quem tiver o código entra',G.publica?'Aberta a todos':'Privada',pode):''}</div>`;
@@ -4812,8 +4836,8 @@ function altsHtml(o,c){
     return `<button type="button" class="pialt${cl}" aria-pressed="${!res&&c.sel===k}" ${res||c.trava||fora.includes(k)?'disabled':''} onclick="${c.fn}(${k})"><span class="pil">${'ABCD'[k]}</span><span class="pitx">${esc(t)}${sub?`<small>${sub}</small>`:''}</span>${c.quem?c.quem(k):''}${res&&k===c.certa?BICO_OK:res&&k===c.minha?BICO_X:''}</button>`}).join('')}</div>`;
 }
 function confirmaHtml(o,sel,fn,trava){return `<button type="button" class="piconfirma" ${sel==null||trava?'disabled':''} onclick="${fn}()">${sel==null?'Escolha uma alternativa':'Confirmar '+esc(o[sel])}</button>`}
-function rostos(l){ // bolinhas com a inicial de quem marcou
-  return l.length?`<span class="altav">${l.slice(0,5).map(p=>`<i style="background:${p.color||'#ccc'}" title="${esc(p.name||'')}">${esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</i>`).join('')}${l.length>5?`<i class="mais">+${l.length-5}</i>`:''}</span>`:'';
+function rostos(l){ // bolinhas de quem marcou: a foto da conta, ou a inicial para quem não tem foto (antes era sempre a inicial)
+  return l.length?`<span class="altav">${l.slice(0,5).map(p=>{const f=fotoUrl(fotoDe(p.dev));return f?`<i style="background:${p.color||'#ccc'} url(${f}) center/cover no-repeat" title="${esc(p.name||'')}"></i>`:`<i style="background:${p.color||'#ccc'}" title="${esc(p.name||'')}">${esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</i>`}).join('')}${l.length>5?`<i class="mais">+${l.length-5}</i>`:''}</span>`:'';
 }
 const BICO_OK='<svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',BICO_X='<svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function partidaTab(){return !!MODE&&!ENTRANDO&&!TV&&Array.isArray(G.players)&&!!G.phase&&G.phase!=='setup'&&G.phase!=='won'&&!svOn()}
@@ -6076,17 +6100,18 @@ async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();t
 async function painelRevisao(){
   const b=document.getElementById('revisaobtn');if(b){b.disabled=true;b.textContent='Enviando…'}
   try{const r=await contaApi('POST',{acao:'revisao'});
-    toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.notas} com 👎${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.${r.backup?(r.backup.erro?' Cópia de segurança falhou: '+r.backup.erro:' Cópia de segurança em dia.'):''}`);
+    toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.notas} com 👎${r.erros?`, ${r.erros} erro${r.erros===1?'':'s'}`:''}${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.${r.backup?(r.backup.erro?' Cópia de segurança falhou: '+r.backup.erro:' Cópia de segurança em dia.'):''}`);
     if(r.aplicadas)painelCarrega()}
   catch(e){toast('Não consegui mandar para revisão: '+e.message)}
   if(b){b.disabled=false;b.textContent='📤 Revisão'}
 }
 function painelHtml(){
   const d=PAINEL.dados,abertos=k=>d?d[k].filter(x=>!x.resolvido).length:0;
-  let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px"><button class="small${PAINEL.aba==='bugs'?' on':''}" onclick="PAINEL.aba='bugs';painelRender()">🐞 Bugs${d?' ('+abertos('bugs')+')':''}</button><button class="small${PAINEL.aba==='reportes'?' on':''}" onclick="PAINEL.aba='reportes';painelRender()">⚑ Perguntas${d?' ('+abertos('reportes')+')':''}</button><button class="small${PAINEL.aba==='notas'?' on':''}" onclick="PAINEL.aba='notas';painelRender()">👎 Notas${d&&d.notas?' ('+d.notas.lista.length+')':''}</button></div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
+  let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px"><button class="small${PAINEL.aba==='bugs'?' on':''}" onclick="PAINEL.aba='bugs';painelRender()">🐞 Bugs${d?' ('+abertos('bugs')+')':''}</button><button class="small${PAINEL.aba==='reportes'?' on':''}" onclick="PAINEL.aba='reportes';painelRender()">⚑ Perguntas${d?' ('+abertos('reportes')+')':''}</button><button class="small${PAINEL.aba==='notas'?' on':''}" onclick="PAINEL.aba='notas';painelRender()">👎 Notas${d&&d.notas?' ('+d.notas.lista.length+')':''}</button><button class="small${PAINEL.aba==='erros'?' on':''}" onclick="PAINEL.aba='erros';painelRender()">⚠️ Erros${d&&d.erros?' ('+d.erros.length+')':''}</button></div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
   if(PAINEL.erro)return h+`<div class="contaerro">${esc(PAINEL.erro)}</div>`;
   if(!d)return h+carregandoHtml();
   if(PAINEL.aba==='notas')return h+notasPainelHtml(d.notas);
+  if(PAINEL.aba==='erros')return h+errosPainelHtml(d.erros||[]);
   const lista=d[PAINEL.aba].filter(x=>PAINEL.resolvidos||!x.resolvido);
   if(!lista.length)return h+`<p class="pvazio">${PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
   return h+lista.map(x=>PAINEL.aba==='bugs'?bugItemHtml(x):repItemHtml(x)).join('');
@@ -6109,6 +6134,20 @@ function notasPainelHtml(n){
   return h+n.lista.map(x=>{const k=String(x.t+'|'+x.id).replace(/[^A-Za-z0-9|_-]/g,'');/* só letras, números e | _ - : vai dentro do onclick */return `<div class="pitem"><div class="phead"><b>👎 ${x.r} · 👍 ${x.b}</b><span>${esc(x.tema||x.t)}</span>${x.nivel?`<span>${esc(LEVELS[x.nivel]||'')}</span>`:''}<span>id ${esc(x.id)}</span></div>
   ${x.sumiu?'<div class="ptexto muted">Essa pergunta não está mais no banco.</div>':`<div class="ptexto pq">${esc(x.q||'')}</div><div class="ptexto">Resposta: ${esc(x.a||'')}</div>`}
   <div class="row"><button class="small" onclick="notaZera('${k}')">✔ Já arrumei (zerar as notas)</button></div></div>`}).join('');
+}
+// erros que aconteceram sozinhos (api/_erros.js), agrupados: o mesmo erro soma em "vezes"
+function errosPainelHtml(l){
+  let h=`<p class="muted" style="margin:4px 0 8px">Erros que aconteceram sozinhos na tela de alguém ou no servidor, sem precisar de aviso. O mesmo erro fica numa linha só; se voltar depois de apagado, aparece de novo.</p>`;
+  if(!l.length)return h+`<p class="pvazio">Nenhum erro anotado. 🎉</p>`;
+  return h+l.map(x=>{const id=String(x._id||'').replace(/[^0-9a-f]/g,''),extra=[x.acao&&'ação '+x.acao,x.modo,x.fase&&'fase '+x.fase,x.nav,x.tela].filter(Boolean).join(' · ');
+    return `<div class="pitem"><div class="phead"><b>${x.origem==='servidor'?'Servidor':'Tela'} · ${+x.vezes||1}×</b><span>última ${quandoTxt(x.ultimo)}</span>${x.onde?`<span>${esc(x.onde)}</span>`:''}<span>versão ${esc(String(x.versao||'?').slice(0,7))}</span></div>
+  <div class="ptexto">${esc(x.msg||'')}</div>${extra?`<div class="ptexto muted">${esc(extra)}</div>`:''}
+  <div class="row"><button class="small" onclick="erroApaga('${id}')">✔ Resolvido (apagar)</button></div></div>`}).join('');
+}
+async function erroApaga(id){
+  const l=PAINEL.dados&&PAINEL.dados.erros;if(!l)return;const i=l.findIndex(x=>x._id===id);if(i<0)return;
+  const [x]=l.splice(i,1);painelRender();
+  try{await contaApi('POST',{acao:'resolver',lista:'erros',id})}catch(e){l.splice(i,0,x);painelRender();toast('Não consegui salvar: '+e.message)}
 }
 async function notaZera(k){
   const n=PAINEL.dados&&PAINEL.dados.notas;if(!n)return;const i=n.lista.findIndex(x=>x.t+'|'+x.id===k);if(i<0)return;
@@ -6376,7 +6415,7 @@ function sJogador(p,i){
     used:Array.isArray(p.used)?p.used.map(v=>sInt(v,1,9,0)).filter(Boolean).slice(0,9):[],forced:sTema(p.forced),
     aj:{pular:aj.pular?1:0,dica:aj.dica?1:0},dev:sId(p.dev)||undefined,estrelas:sInt(p.estrelas,0,999,0),
     st:p.st&&typeof p.st==='object'?{a:sInt(p.st.a,0,9999,0),e:sInt(p.st.e,0,9999,0),s:sInt(p.st.s,0,9999,0),ms:sInt(p.st.ms,0,9999,0),d:sInt(p.st.d,0,9999,0),mx:sInt(p.st.mx,0,4,0),...(p.st.t&&typeof p.st.t==='object'?{t:Object.fromEntries(Object.entries(p.st.t).filter(([k])=>T[k]).map(([k,v])=>[k,sInt(v,0,999,0)]))}:{})}:undefined,
-    ...(p.vidas!=null?{vidas:sInt(p.vidas,0,3,0),ac:sInt(p.ac,0,999,0)}:{}), // Sobrevivência relâmpago
+    ...(p.vidas!=null?{vidas:sInt(p.vidas,0,5,0),ac:sInt(p.ac,0,999,0)}:{}), // Sobrevivência relâmpago (até 5 vidas)
     ...(p.lv!=null?{lv:sInt(p.lv,1,25,1),piso:sInt(p.piso,1,25,1),ac:sInt(p.ac,0,999,0),tm:sInt(p.tm,0,1e8,0),...(p.desde!=null?{desde:sInt(p.desde,1,999,1)}:{}),...(p.di&&typeof p.di==='object'?{di:{m:sInt(p.di.m,0,999,0),u:sInt(p.di.u,0,999,0),p:sInt(p.di.p,0,999,0)}}:{})}:{}), // Pirâmide (di: rodada em que usou cada dica)
     ...(Array.isArray(p.membros)&&p.membros.length?(()=>{const membros=p.membros.slice(0,10).map((m,j)=>{m=m&&typeof m==='object'?m:{};const o={name:semPalavrao(sStr(m.name,16).trim())||'Jogador '+(j+1),color:sCor(m.color,PCOLORS[j%PCOLORS.length])};const d=sId(m.dev);if(d)o.dev=d;return o});return {membros,vez:sInt(p.vez,0,membros.length-1,0)}})():{})};
 }
