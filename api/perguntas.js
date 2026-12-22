@@ -60,7 +60,12 @@ function monta(raw, versao, erradas) {
     B.temas[t] = { items, ids, idx, lv, info: new Map() };
   });
   // alternativas erradas escritas à mão (nó banco/erradas: [pergunta, errada1, errada2, errada3]), usadas em api/_desafio.js
-  ORDER.forEach(t => { B.temas[t].alt = new Map(arr(erradas && erradas[t]).map(r => { r = arr(r); return [String(r[0]), r.slice(1, 4)] })) });
+  // (com um 1 no fim, a pergunta é de um lote que já nasce com as erradas: não entra nos moldes que geram erradas para as outras)
+  ORDER.forEach(t => {
+    const l = arr(erradas && erradas[t]).map(arr);
+    B.temas[t].alt = new Map(l.map(r => [String(r[0]), r.slice(1, 4)]));
+    B.temas[t].lote = new Set(l.filter(r => r[4]).map(r => String(r[0])));
+  });
   // perguntas emprestadas para a partida clássica: extra[destino] = [[tema de origem, índice]]; rotas[origem][destino] = {n, lv}
   B.extra = {}; B.rotas = {};
   CLASSICO.forEach(d => B.extra[d] = []);
@@ -465,7 +470,7 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
       const [t, l1, l2] = cands[k], l = l1.length && (!l2.length || rnd(2) === 0) ? l1 : l2, i = l[rnd(l.length)], o = DSF.opcoes(B, FX, t, i);
       if (!o) { l.splice(l.indexOf(i), 1); if (!l1.length && !l2.length) cands.splice(k, 1); continue }
       const q = B.temas[t].items[i], ops = shuffle(o.ops.slice());
-      return { qid: B.temas[t].ids[i], t, q: textoQ(q[0]), o: ops, c: ops.indexOf(o.certa), nv: Math.min(4, Math.max(1, +qDiff(t, q) || 2)) };
+      return { qid: B.temas[t].ids[i], t, q: DSF.semLista(textoQ(q[0]), ops), o: ops, c: ops.indexOf(o.certa), nv: Math.min(4, Math.max(1, +qDiff(t, q) || 2)) };
     }
   }
   return null;

@@ -4,7 +4,8 @@
 //  - perguntas "de molde" (ex.: "Qual é a capital deste país: X?", "Quem dirigiu o filme X?"), em que as
 //    alternativas erradas são respostas de outras perguntas do mesmo molde (sempre o mesmo tipo de coisa);
 //  - perguntas de ano ou de quantidade, que recebem números próximos.
-// Perguntas escritas à mão, cheias de detalhes ("herói negro da Marvel", "cidade mineira"), ficam de fora.
+//  - perguntas que têm as 3 erradas escritas à mão (banco/erradas).
+// As outras escritas à mão, cheias de detalhes ("herói negro da Marvel", "cidade mineira"), ficam de fora.
 const crypto = require('crypto');
 
 const INICIO = Date.UTC(2026, 10, 21);           // dia 1 do desafio (lançado em 21/11/2026)
@@ -71,6 +72,7 @@ function indice(B, fx) {
     if (t === 'V') return;
     T.items.forEach((q, i) => {
       if (fx.tipoDe(q)) return; // silhuetas e bandeiras precisam de imagem
+      if (T.lote && T.lote.has(String(q[0]))) return; // já vem com as erradas à mão: não mexe nas geradas das outras
       const resp = fx.resposta(t, q), a = principal(resp), nr = norm(a), nq = norm(q[0]);
       // lugares: para preferir alternativas do mesmo país ou continente
       let x;
@@ -212,15 +214,18 @@ function siglaErradas(B, fx, t, q, resp, semente) {
 }
 
 // as 3 alternativas erradas (ou null se a pergunta não serve); com "so", só diz se serve.
-// Se a pergunta tem erradas escritas à mão (banco/erradas, do mesmo país, época ou estilo da certa), valem elas;
-// quem serve continua decidido pelas geradas, então as escritas à mão não mudam quais perguntas entram no desafio.
+// Se a pergunta tem erradas escritas à mão (banco/erradas, do mesmo país, época ou estilo da certa), valem elas.
 function erradas(B, fx, t, i, so) {
-  const r = geradas(B, fx, t, i, so), T = B.temas[t];
-  if (so || !r || !T.alt) return r;
-  const m = T.alt.get(String(T.items[i][0]));
-  if (!m || m.length !== 3) return r;
-  const proibidas = new Set(alternativas(fx.resposta(t, T.items[i]))), ns = m.map(norm);
-  return new Set(ns).size === 3 && ns.every(n => n && !proibidas.has(n)) ? m.map(String) : r;
+  const m = manuais(B, fx, t, i);
+  return m ? (so ? true : m) : geradas(B, fx, t, i, so);
+}
+function manuais(B, fx, t, i) {
+  const T = B.temas[t], q = T.items[i], m = T.alt && T.alt.get(String(q[0]));
+  if (!m || m.length !== 3 || fx.tipoDe(q)) return null;
+  const resp = fx.resposta(t, q), a = principal(resp);
+  if (!a || a.length > 60) return null;
+  const proibidas = new Set(alternativas(resp)), ns = m.map(norm);
+  return new Set(ns).size === 3 && ns.every(n => n && !proibidas.has(n)) ? m.map(String) : null;
 }
 function geradas(B, fx, t, i, so) {
   const nao = so ? false : null;
@@ -344,10 +349,16 @@ function monta(B, fx, dia, temas, evitar) {
     if (t === 'V') { certa = q[1][q[2]]; ops = q[1].slice() }
     else { certa = principal(fx.resposta(t, q)); ops = [certa, ...erradas(B, fx, t, i)] }
     ops = embaralha(ops, sem + '|' + id);
-    itens.push({ t, id, q: fx.textoQ(q[0]), o: ops, c: ops.indexOf(certa), nv });
+    itens.push({ t, id, q: semLista(fx.textoQ(q[0]), ops), o: ops, c: ops.indexOf(certa), nv });
   }
   itens.sort((x, y) => x.nv - y.nv);
   return { dia, n, itens };
+}
+
+// "Qual destes é um felino: A, B, C ou D?" com as 4 alternativas embaixo: a lista não precisa aparecer duas vezes
+function semLista(q, ops) {
+  const m = /^(.+?): (.+) ou (.+)\?$/.exec(q), o = m && [...m[2].split(', '), m[3]];
+  return o && o.length === ops.length && new Set([...o, ...ops].map(norm)).size === ops.length ? m[1] + '?' : q;
 }
 
 // as 4 alternativas de uma pergunta que serve (a certa primeiro), para a Sobrevivência relâmpago; null se não serve
@@ -360,4 +371,4 @@ function opcoes(B, fx, t, i) {
   return { certa, ops: [certa, ...e] };
 }
 
-module.exports = { monta, erradas, pool, opcoes, molde, diaN, diaDe, NIVEIS, siglaErradas, siglaDe };
+module.exports = { monta, erradas, pool, opcoes, semLista, molde, diaN, diaDe, NIVEIS, siglaErradas, siglaDe };
