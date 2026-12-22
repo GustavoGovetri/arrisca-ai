@@ -1570,14 +1570,16 @@ body.tv .toolbar,body.tv #bugbtn,body.tv #chatbox,body.tv #chatbtn,body.tv #view
 .tventra{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .tvqr .qr{display:block;width:min(230px,40vw);height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .tvcod{display:flex;flex-direction:column;gap:2px;min-width:min(220px,100%);flex:1}
-.tvcod small{color:var(--suave);font-size:15px}
+.tvcod small,.tvcodl small{color:var(--suave);font-size:15px}
 .tvsite{font-size:22px;color:#fff3de;overflow-wrap:break-word;word-break:normal}
-.tvcodigo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(48px,6vw,84px);letter-spacing:8px;line-height:1.05;color:var(--amarelo);text-shadow:0 3px 0 var(--k)}
+.tvcodl{flex:1 0 100%;min-width:0;container-type:inline-size;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px} /* o código tem uma linha só dele; 16cqw cabe até com seis letras largas */
+.tvcodigo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:48px;font-size:min(16cqw,110px);letter-spacing:.06em;line-height:1.05;white-space:nowrap;color:var(--amarelo);text-shadow:0 3px 0 var(--k)}
 .tvjog{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .tvj{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,243,222,.06);font-size:18px;min-width:0}
 .tvj b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tvj .pawn{width:30px;height:30px;border-radius:50%;flex:none}
-.tvj small{font-size:13px;color:var(--suave)}.tvj small.ok{color:#55e08a}.tvj.off{opacity:.5}
+.tvj small{font-size:13px;color:var(--suave)}.tvj small.ok{color:#55e08a;background:none}.tvj.off{opacity:.5}
+.tvjog.cheia .tvj{padding:5px 12px} /* mais de 8: a lista inteira ainda cabe na altura da TV */
 .tvinfo{margin-top:16px}
 .hm-tv{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:14px;cursor:pointer;color:#fff3de;background:rgba(255,243,222,.05);border:1px dashed rgba(255,243,222,.22)}
 .hm-tv:hover:not(:disabled){background:rgba(255,243,222,.1);transform:none}.hm-tv:focus-visible{outline:2px solid var(--amarelo);outline-offset:2px}
@@ -2391,9 +2393,9 @@ button.estam{display:flex;flex-direction:column;gap:6px;padding:0;min-width:0;--
 .tvpvqr{padding:clamp(16px,1.6vw,30px);border-radius:30px;background:#FFF3DE;color:#2A0510;display:flex;flex-direction:column;align-items:center;gap:16px}
 .tvpvqr .qr{display:block;width:min(300px,22vw);height:auto;border-radius:12px}
 .tvpvqr p{margin:0;font-size:clamp(16px,1.25vw,24px);font-weight:600;text-align:center;line-height:1.3;overflow-wrap:anywhere}
-.tvpvcod{text-align:center;display:flex;flex-direction:column;align-items:center}
+.tvpvcod{container-type:inline-size;text-align:center;display:flex;flex-direction:column;align-items:center}
 .tvpvcod small{font-size:clamp(16px,1.25vw,24px);font-weight:600;color:var(--suave)}
-.tvpvcod b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(56px,5.7vw,110px);line-height:1;letter-spacing:10px;color:#FFC93C;text-shadow:0 6px 0 #8E1530}
+.tvpvcod b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(56px,5.7vw,110px);font-size:min(clamp(56px,5.7vw,110px),16cqw);line-height:1;letter-spacing:.08em;white-space:nowrap;color:#FFC93C;text-shadow:0 6px 0 #8E1530}
 .tvpvcod small b{font:inherit;color:#FFF3DE;letter-spacing:2px;text-shadow:none}
 .tvpvgente{padding:clamp(16px,1.4vw,26px);border-radius:26px;background:rgba(26,3,10,.7);border:1px solid rgba(255,201,60,.18)}
 .tvpvn{font-size:clamp(18px,1.25vw,24px);font-weight:700}
@@ -5130,8 +5132,8 @@ function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem 
   if(G.sv)return tvPreviaHtml();
   const ord=lobbyOrder(),hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
   const jog=ord.map(d=>{const l=LOBBY[d]||{};return `<div class="tvj${l.on===false?' off':''}${NOVOS[d]?' novo':''}">${bolinha(fotoDe(d),l.cor||'#3a4054','pawn','span')}<b>${esc((l.nome||'').trim()||'Sem nome')}</b>${d===HOST?'<small>criou a sala</small>':l.pronto?'<small class="ok">pronto</small>':''}</div>`}).join('');
-  return `<div class="tvlob"><div class="tventra"><div class="tvqr">${QR.svg(linkSala())}</div><div class="tvcod"><small>Aponte a câmera do celular para o QR code, ou entre em</small><b class="tvsite">${esc(location.host)}</b><small>e digite o código da sala${!G.publica&&senhaDe(ROOM)?' e a senha':''}</small><b class="tvcodigo">${esc(ROOM)}</b>${!G.publica&&senhaDe(ROOM)?`<small class="tvsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div></div>
-  <h2>Jogadores <span class="muted">(${ord.length})</span></h2>${jog?`<div class="tvjog">${jog}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}
+  return `<div class="tvlob"><div class="tventra"><div class="tvqr">${QR.svg(linkSala())}</div><div class="tvcod"><small>Aponte a câmera do celular para o QR code, ou entre em</small><b class="tvsite">${esc(location.host)}</b><small>e digite o código da sala${!G.publica&&senhaDe(ROOM)?' e a senha':''}</small></div><div class="tvcodl"><b class="tvcodigo">${esc(ROOM)}</b>${!G.publica&&senhaDe(ROOM)?`<small class="tvsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div></div>
+  <h2>Jogadores <span class="muted">(${ord.length})</span></h2>${jog?`<div class="tvjog${ord.length>8?' cheia':''}">${jog}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}
   <p class="muted tvinfo">${G.sv?`Jogo: <b>${jogoNome()}</b>`:`Modo: <b>${MODOS[modo()].n}</b>${G.equipes?' · em equipes':''}`} · ${esc(resumoTemas())}</p>
   <p class="wait">Esperando ${hn} começar a partida…</p><div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
 }
