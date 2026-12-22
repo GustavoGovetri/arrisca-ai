@@ -1590,7 +1590,6 @@ body.tv .toolbar,body.tv #bugbtn,body.tv #chatbox,body.tv #chatbtn,body.tv #view
 /* Sobrevivência relâmpago: sem tabuleiro, uma coluna só */
 body.sobrev .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
 body.sobrev .wrap>.ringwrap{display:none}
-.svbadges{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
 .svmsg{text-align:center;line-height:1.5}
 .fimbox .svultima{margin:4px 0 14px;text-align:left}.svultima .svmarcou{font-size:13px;margin-top:6px;color:#a3263a}
 .svprepara{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 12px 26px;text-align:center}
@@ -1599,17 +1598,137 @@ body.sobrev .wrap>.ringwrap{display:none}
 .svvidas{display:inline-flex;gap:3px;flex:none}
 .svvidas svg{width:18px;height:18px;fill:none;stroke:rgba(255,243,222,.35);stroke-width:2}
 .svvidas svg.on{fill:#ff4d6d;stroke:#ff4d6d}
-.svpl{align-items:center}
-.svpl .nm{flex:1;min-width:0}
-.svpl.fora{opacity:.5}
-.svst{flex:none;font:600 12.5px 'Fredoka',sans-serif;color:var(--suave);margin-right:8px}
-/* situação de cada um na rodada: pílulas com fundo suave (o .ok geral dos botões pintava o fundo de verde e sumia o texto) */
-.svst{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;line-height:1.2;border:1px solid rgba(255,243,222,.16);background:rgba(255,243,222,.06)!important;box-shadow:none!important}
-.svst svg{width:12px;height:12px}
-.svst.ok{background:rgba(47,191,99,.18)!important;border-color:rgba(85,224,138,.5);color:#8dffbb}
-.svst.feito{background:rgba(255,201,60,.14)!important;border-color:rgba(255,201,60,.45);color:#ffe08a}
-.svst.err{background:rgba(255,77,109,.16)!important;border-color:rgba(255,77,109,.5);color:#ffa3b1}
-.svst.fora{opacity:.7}
+/* a pergunta num letreiro: as lâmpadas são o tempo (vão apagando) e acendem em verde ou vermelho no resultado */
+body.svsolo .wrap{max-width:1180px}
+body.svsolo #panel,body.svsolo #scores{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:0}
+body.svsolo #view-jogo>.card:not(#panel):not(#scores){display:none}
+.svcab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 14px;min-height:40px}
+.svcab h2{margin:0;font-size:30px}
+.svcab>div{display:flex;align-items:center;gap:8px}
+.svcab .badge{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:6px 14px}
+.svsign{position:relative;padding:26px;border-radius:34px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 62%,#120a1c),color-mix(in srgb,var(--tc) 30%,#0c0716));box-shadow:0 22px 50px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.08)}
+body.svsolo #panel .svsign .qtext{margin:0;min-height:132px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;line-height:1.22;padding:32px 44px 24px;border-radius:18px;box-shadow:inset 0 -5px 0 rgba(120,70,20,.14);text-wrap:balance}
+body.svsolo #panel .svsign .qtext.longa{font-size:27px}
+.svlamp{--b:#ffe9a6;--f:#ffc93c;position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#2c2018;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.svlamp::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--b) 45%,var(--f));box-shadow:0 0 10px 2px color-mix(in srgb,var(--f) 70%,transparent);opacity:0;transition:opacity .25s}
+.svlamp.on::after{opacity:1}
+.svsign:is(.pouco,.errado) .svlamp{--b:#ff9a9a;--f:#ff4d6d}
+.svsign.certo .svlamp{--b:#a8ffcb;--f:#2fd07f}
+.svdisc{position:absolute;left:50%;top:0;transform:translate(-50%,-46%);z-index:2;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#ffe28a,#ffc93c 55%,#f0a51c);color:#3a0612;font:400 42px/1 'Lilita One',sans-serif;box-shadow:0 0 0 6px #1a0e14,0 0 0 9px rgba(255,201,60,.55),0 10px 22px rgba(0,0,0,.45)}
+.svsign:is(.pouco,.errado) .svdisc{background:radial-gradient(circle at 50% 30%,#f0607a,#d02a4a 60%,#a81a38);color:#fff;box-shadow:0 0 0 6px #1a0e14,0 0 0 9px rgba(255,77,109,.6),0 10px 22px rgba(0,0,0,.45)}
+.svsign.certo .svdisc{background:radial-gradient(circle at 50% 30%,#a8ffcb,#2fd07f 60%,#1fa862);color:#06301b;box-shadow:0 0 0 6px #1a0e14,0 0 0 9px rgba(47,208,127,.6),0 10px 22px rgba(0,0,0,.45)}
+.svdisc .bico{width:52%;height:52%;stroke-width:3.6}
+body.svsolo .pialts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:20px}
+body.svsolo #panel .pialt{min-height:70px;border-radius:20px;padding:8px 16px;font-size:20px;border-color:rgba(255,243,222,.24);background:color-mix(in srgb,var(--k) 78%,transparent)}
+body.svsolo #panel .pialt:hover:not(:disabled){background:color-mix(in srgb,var(--k) 60%,rgba(255,243,222,.2))}
+body.svsolo #panel .pialt.sel{border-color:#ffc93c;padding:7px 15px;background:color-mix(in srgb,#ffc93c 18%,var(--k));box-shadow:0 0 22px rgba(255,201,60,.22)}
+body.svsolo #panel .pialt.certa{background:#2fd07f;color:#06301b;border-color:#a8ffcb;padding:7px 15px}
+body.svsolo #panel .pialt.errada{padding:7px 15px;background:color-mix(in srgb,#b0123a 45%,var(--k))}
+body.svsolo .pialt.certa .pil{background:#06301b;color:#a8ffcb}body.svsolo .pialt.certa .pitx small{color:#0b4a2a}body.svsolo .pialt.certa .bico{color:#06301b}
+body.svsolo .pil{width:42px;height:42px;border-radius:13px;font:400 22px 'Lilita One',sans-serif}
+.svacao{min-height:70px;margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.svsolo #panel .piconfirma{max-width:480px;margin:0;font-size:20px}
+body.svsolo .svmsg{margin:0;font-size:17px}
+body.svsolo .sverr{color:#ffb3b3} /* a mensagem fica direto no fundo do visual, sem o painel escuro */
+/* cada jogador numa bancada de programa: foto, visor (respondeu? qual letra?) e vidas */
+.svpods{display:flex;justify-content:center;align-items:flex-end;gap:22px;margin-top:20px}
+.svpod{flex:0 1 204px;min-width:0;display:flex;flex-direction:column;align-items:center;position:relative}
+.svpod::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:22px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),transparent);z-index:-1}
+.svpod .svfoto{width:86px;height:86px;box-sizing:border-box;border-radius:50%;border:4px solid var(--c);background:var(--c) center/cover no-repeat;display:grid;place-items:center;font:400 36px 'Lilita One',sans-serif;color:#1a0e14;margin-bottom:-14px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.svpult{position:relative;z-index:1;width:100%;box-sizing:border-box;padding:14px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:9px;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);background:linear-gradient(180deg,var(--c) 0 7px,color-mix(in srgb,var(--c) 34%,#120d26) 7px,color-mix(in srgb,var(--c) 10%,#07051a) 100%)}
+.svpult>b{font:600 18px/1.15 'Fredoka',sans-serif;color:#fff3de;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svpod.eu .svpult>b{color:#ffc93c}
+.svpult .titulo{margin:-4px 0 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svtela{width:66%;height:48px;border-radius:10px;display:grid;place-items:center;background:#05030f;box-shadow:inset 0 0 0 2px rgba(255,243,222,.14);font:400 28px/1 'Lilita One',sans-serif;color:rgba(255,243,222,.6)}
+.svtela .bico{width:26px;height:26px;stroke-width:3.4}
+.svtela.t-txt{font:600 14px/1 'Fredoka',sans-serif}
+.svtela.t-foi{color:#ffc93c;box-shadow:inset 0 0 0 2px rgba(255,201,60,.65),inset 0 0 18px rgba(255,201,60,.25)}
+.svtela.t-certo{color:#06301b;background:#2fd07f;box-shadow:0 0 18px rgba(47,208,127,.55)}
+.svtela.t-errado{color:#fff;background:#d02a4a;box-shadow:0 0 18px rgba(255,77,109,.4)}
+.svpts{display:flex;gap:6px}.svpts i{width:7px;height:7px;border-radius:50%;background:rgba(255,243,222,.5)}
+.svvidas svg.foi{stroke:#ff4d6d}
+.svolho{position:absolute;z-index:2;top:0;left:calc(50% + 22px);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1a0e14;color:#ffc93c}
+.svolho svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svpod.saiu>*{filter:grayscale(1);opacity:.42}.svpod.saiu::after{display:none}
+/* cheia: 6 ou mais (duas fileiras no celular e no tablet); lotada: 7 ou mais (tudo menor no computador) */
+.svpods.lotada{gap:8px}
+.svpods.lotada .svpult{padding-left:8px;padding-right:8px}
+.svpods.lotada .svpult>b{font-size:14px;max-width:88%}
+.svpods.lotada .svfoto{width:62px;height:62px;font-size:26px}
+.svpods.lotada .svolho{left:calc(50% + 14px)}
+.svpods.lotada .svvidas{gap:1px}.svpods.lotada .svvidas svg{width:13px;height:13px}
+.svpods.lotada :is(.svvoce,.titulo){display:none}
+@media(max-width:1000px){
+  .svpods{gap:10px}.svpods.cheia{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,160px));gap:20px 8px}
+  .svpult{padding-left:10px;padding-right:10px}.svpult .svvidas svg{width:14px;height:14px}.svpod .svvoce{display:none}
+}
+@media(min-width:761px) and (max-height:760px){ /* notebook baixo e celular deitado: tudo menor para caber sem rolar */
+  .svcab{margin-bottom:8px}
+  .svsign{padding:18px}.svlamp{transform:scale(.85)}
+  body.svsolo #panel .svsign .qtext{min-height:70px;font-size:26px;padding:26px 40px 14px}
+  body.svsolo #panel .svsign .qtext.longa{font-size:22px}
+  .svdisc{width:68px;height:68px;font-size:34px}
+  body.svsolo .pialts{margin-top:12px;gap:8px 12px}
+  body.svsolo #panel .pialt{min-height:52px;font-size:18px;padding-top:6px;padding-bottom:6px}
+  body.svsolo .pil{width:34px;height:34px;font-size:18px}
+  .svacao{margin-top:10px;min-height:58px}
+  body.svsolo #panel .piconfirma{height:50px;line-height:50px}
+  .svpods{margin-top:12px}
+  .svpod .svfoto,.svpods.lotada .svfoto{width:58px;height:58px;font-size:25px}
+  .svpult{padding:9px 14px 11px;gap:6px}.svpult>b{font-size:15px}.svpult .titulo{display:none}
+  .svtela{height:34px;font-size:22px}
+}
+@media(min-width:761px) and (max-height:480px){ /* celular deitado: o Confirmar tem que caber na tela */
+  .svcab{min-height:28px;margin-bottom:6px}.svcab h2{font-size:21px}.svcab .badge{font-size:13px;padding:4px 10px}
+  .svsign{padding:14px;border-radius:24px}.svlamp{transform:scale(.7)}
+  body.svsolo #panel .svsign .qtext{min-height:54px;font-size:21px;padding:20px 30px 8px;border-radius:14px}
+  body.svsolo #panel .svsign .qtext.longa{font-size:18px}
+  .svdisc{width:54px;height:54px;font-size:27px}
+  body.svsolo .pialts{margin-top:8px;gap:6px 10px}
+  body.svsolo #panel .pialt{min-height:44px;font-size:16px;border-radius:14px;padding-top:3px;padding-bottom:3px}
+  .svacao{margin-top:8px;min-height:50px}
+  body.svsolo #panel .piconfirma{height:44px;line-height:44px}
+}
+@media(max-width:760px){
+  .svcab{margin:0 2px 10px;min-height:34px}.svcab h2{font-size:21px}
+  .svcab .badge{font-size:13px;padding:6px 11px}
+  .svcab .svtema{padding:7px 9px}.svcab .svtema span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.svcab .svtema svg{width:17px;height:17px;margin:0}
+  .svsign{padding:18px;border-radius:26px}
+  .svlamp{width:8px;height:8px;margin:-4px 0 0 -4px}.svlamp.par{display:none}
+  body.svsolo #panel .svsign .qtext{font-size:21px;min-height:112px;padding:32px 14px 16px;border-radius:14px}
+  body.svsolo #panel .svsign .qtext.longa{font-size:18.5px}
+  .svdisc{width:64px;height:64px;font-size:32px}
+  body.svsolo .pialts{grid-template-columns:1fr;gap:8px;margin-top:14px}
+  body.svsolo #panel .pialt{min-height:56px;font-size:17px;border-radius:16px}
+  body.svsolo .pil{width:34px;height:34px;font-size:18px}
+  .svacao{margin-top:12px;min-height:63px}
+  body.svsolo #panel .piconfirma{font-size:18px}
+  body.svsolo .svmsg{font-size:15px}
+  .svpods,.svpods.cheia{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,100px));gap:8px 5px;margin-top:14px}
+  .svpod .svfoto{width:52px;height:52px;border-width:3px;font-size:22px;margin-bottom:-10px}
+  .svpult,.svpods.cheia .svpult{padding:9px 5px 11px;gap:6px}
+  .svpult>b{font-size:13px;max-width:90%}
+  .svtela{width:72%;height:32px;font-size:19px}.svtela .bico{width:18px;height:18px}.svtela.t-txt{font-size:11.5px}
+  .svpts{gap:4px}.svpts i{width:6px;height:6px}
+  .svpult .svvidas{gap:1px}.svpult .svvidas svg{width:12px;height:12px}
+  .svpod :is(.svvoce,.titulo){display:none}
+  .svolho,.svpods.lotada .svolho{left:calc(50% + 10px);width:20px;height:20px}.svolho svg{width:13px;height:13px}
+  .svpods.cheia .svfoto{width:38px;height:38px;font-size:17px;margin-bottom:-8px}
+  .svpods.cheia .svpult{padding:6px 3px 8px;gap:4px}.svpods.cheia .svpult>b{font-size:12px}
+  .svpods.cheia .svtela{height:22px;font-size:15px}.svpods.cheia .svvidas svg{width:10px;height:10px}
+}
+@media(max-width:760px) and (max-height:740px){
+  body.svsolo #panel .svsign .qtext{min-height:92px;font-size:19px;padding:28px 12px 12px}
+  body.svsolo #panel .svsign .qtext.longa{font-size:17px}
+  body.svsolo .pialts{gap:6px;margin-top:10px}
+  body.svsolo #panel .pialt{min-height:48px;padding-top:5px;padding-bottom:5px}
+  .svacao{margin-top:8px;min-height:55px}
+  body.svsolo #panel .piconfirma{height:50px;line-height:50px}
+  .svpods,.svpods.cheia{margin-top:8px}.svpod .svfoto{width:42px;height:42px;font-size:18px}
+}
+@media(min-width:981px){body.tv.svsolo .wrap{max-width:1300px}body.tv.svsolo #panel .svsign .qtext{font-size:36px}body.tv.svsolo #panel .svsign .qtext.longa{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.svlamp::after{transition:none}}
+html.leve .svlamp::after{transition:none}
 .svfim{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .svfimpl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,243,222,.05)}
 .svfimpl.ouro{background:color-mix(in srgb,var(--amarelo) 14%,transparent);box-shadow:inset 0 0 0 2px var(--amarelo)}
@@ -2978,7 +3097,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&G.phase!=='svfim');document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -4039,8 +4158,8 @@ function svPasso(){
   if(so.pi&&G.phase==='svq'&&t>=(so.ini||0))piDicaRecupera();
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
-    if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=r;el.className='timer'+(r===0?' done':r<=5?' low':'')}}
-    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/((so.pi?(so.T||20):svCfg().T)*10)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
+    if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=r;svLampadas(r)}}
+    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/((so.T||20)*10)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
     if(r!==SV_ULT){if(SV_ULT!==null&&r>0&&r<=5&&svVivo(eu)&&SV_MEU[so.qid]===undefined)SFX.hurry();SV_ULT=r}
   }else if(G.phase==='svr'){const el=document.getElementById('svprox');if(el)el.textContent=Math.max(0,Math.ceil((so.prox-t)/1000))}
   let quando=null;
@@ -4053,7 +4172,7 @@ function svPasso(){
   svChama('avanca').catch(e=>{if(Date.now()-AVISO_ERRO>8000&&e.status!==409){AVISO_ERRO=Date.now();toast('Sem conexão com a sala: '+e.message)}});
 }
 var SV_CORACAO='<path d="M12 20.5s-7.6-4.6-9.8-9.2C.6 7.9 2.6 4 6.3 4c2.2 0 3.7 1.3 4.6 2.7L12 8.3l1.1-1.6C14 5.3 15.5 4 17.7 4c3.7 0 5.7 3.9 4.1 7.3-2.2 4.6-9.8 9.2-9.8 9.2z"/>';
-function svVidas(p){return `<span class="svvidas" title="${p.vidas} ${p.vidas===1?'vida':'vidas'}" aria-label="${p.vidas} ${p.vidas===1?'vida':'vidas'}">${Array.from({length:Math.max(svCfg().V,+p.vidas||0)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<p.vidas?'on':''}" aria-hidden="true">${SV_CORACAO}</svg>`).join('')}</span>`}
+function svVidas(p,foi){return `<span class="svvidas" title="${p.vidas} ${p.vidas===1?'vida':'vidas'}" aria-label="${p.vidas} ${p.vidas===1?'vida':'vidas'}">${Array.from({length:Math.max(svCfg().V,+p.vidas||0)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<p.vidas?'on':foi&&i===p.vidas?'foi':''}" aria-hidden="true">${SV_CORACAO}</svg>`).join('')}</span>`}
 // opções da Sobrevivência que quem cria a sala escolhe, com as mesmas regras do servidor (api/_sobrev.js, config)
 function svCfg(){return {V:[1,3,5].includes(+G.svV)?+G.svV:3,T:[10,15,20,30].includes(+G.svT)?+G.svT:15}}
 function svNome(d){const p=(G.players||[]).find(x=>x.dev===d);return p?p.name:'Alguém'}
@@ -4073,24 +4192,40 @@ function svMsg(){
   if(caiu.length)h+=(h?' ':'')+(caiu.length===1?esc(caiu[0])+' saiu do jogo.':caiu.map(esc).join(', ')+' saíram do jogo.');
   return h+`<br><span class="muted">Próxima pergunta em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span>`;
 }
-function svTempoHtml(){
-  const so=G.so,r=Math.max(0,Math.ceil((so.ate-agora())/1000)),pct=Math.max(0,Math.min(100,(so.ate-agora())/(svCfg().T*10))); // a barra enche com o tempo da sala
-  return `<div class="timerbox tempo"><div id="svseg" class="timer${r===0?' done':r<=5?' low':''}">${r}</div><div class="tempoinfo"><span class="muted">segundos para responder</span><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${pct}%"></i></div></div></div>`;
+// a pergunta fica num letreiro: as lâmpadas são o tempo e apagam no sentido do relógio, começando no meio de cima
+const SV_LAMP=(()=>{
+  const a=22,b=4,t=[],r=[],d=[],l=[];
+  for(let i=0;i<a;i++){t.push([(i+.5)/a,0]);d.push([(a-i-.5)/a,1])}
+  for(let i=0;i<b;i++){r.push([1,(i+.5)/b]);l.push([0,(b-i-.5)/b])}
+  const pos=(v,canto)=>v===0?'13px':v===1?'calc(100% - 13px)':`calc(${canto}px + (100% - ${canto*2}px)*${v.toFixed(4)})`;
+  return [...t.slice(a/2+1),...r,...d,...l,...t.slice(0,a/2-1)].map(([x,y])=>`left:${pos(x,20)};top:${pos(y,20)}`); // sem as duas que ficam atrás do relógio
+})();
+function svAcesas(){return Math.ceil(Math.max(0,Math.min(1,(G.so.ate-agora())/(svCfg().T*1000)))*SV_LAMP.length)}
+function svLampadas(r){
+  const s=document.getElementById('svsign');if(!s)return;
+  s.classList.toggle('pouco',r<=5);
+  const n=svAcesas();if(+s.dataset.n===n)return;
+  s.dataset.n=n;[...s.getElementsByClassName('svlamp')].forEach((x,i)=>x.classList.toggle('on',i>=SV_LAMP.length-n));
+}
+function svLetreiro(txt,disco,cls,n){
+  return `<div id="svsign" class="svsign${cls}" data-n="${n}" style="--tc:${(T[G.so.t]||{c:'#555'}).c}">${SV_LAMP.map((p,i)=>`<i class="svlamp${i%2?' par':''}${i>=SV_LAMP.length-n?' on':''}" style="${p}"></i>`).join('')}${disco}<div class="qtext${txt.length>85?' longa':''}">${esc(txt)}</div></div>`;
 }
 function svHtml(){
   if(G.so.pi)return piHtml();
-  const so=G.so,eu=svEu(),vivo=!!eu&&eu.vidas>0,tm=T[so.t]||{n:'',c:'#555'};
-  const head=`<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Sobrevivência <span class="muted">· rodada ${so.n}</span></h2><div class="row">${headBtns()}</div></div>`;
-  if(G.phase==='svfim')return head+svFimHtml();
-  let h=head+`<div class="svbadges"><span class="badge" style="background:${tm.c}">${ic(so.t)} ${esc(tm.n)}</span> <span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span></div>`;
+  const so=G.so,eu=svEu(),vivo=!!eu&&eu.vidas>0,tm=T[so.t]||{n:'',c:'#555'},n=SV_LAMP.length;
+  if(G.phase==='svfim')return `<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Sobrevivência <span class="muted">· rodada ${so.n}</span></h2><div class="row">${headBtns()}</div></div>`+svFimHtml();
+  const cab=`<div class="svcab"><h2>Rodada ${so.n}</h2><div><span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
+  const msg=`<p class="msg svmsg">${svMsg()}</p>`;
   if(G.phase==='svq'&&agora()<(so.ini||0)) // contagem antes da pergunta: só o tema e o nível, a pergunta vem depois do Valendo!
-    return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">A pergunta ${so.n===1?'':'da rodada '+so.n+' '}aparece depois do Valendo.</span></div>`+`<p class="msg svmsg">${svMsg()}</p>`;
-  if(G.phase==='svq')h+=svTempoHtml();
-  const meu=SV_MEU[so.qid],minha=G.phase==='svr'?(so.esc?so.esc[MYDEV]:undefined):meu;
-  h+=`<div class="qtext">${esc(so.q)}</div>`;
-  if(G.phase==='svr')h+=altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))});
-  else{const sel=meu!==undefined?meu:PI_SEL[so.qid];h+=altsHtml(so.o,{sel,fn:'piEscolhe',trava:!vivo||meu!==undefined});if(vivo&&meu===undefined)h+=confirmaHtml(so.o,sel,'piConfirma',SV_ENV)}
-  return h+`<p class="msg svmsg">${svMsg()}</p>`;
+    return cab+svLetreiro('Prepare-se!',`<div class="svdisc">${svCfg().T}</div>`,'',n)+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
+  if(G.phase==='svr'){
+    const minha=so.esc?so.esc[MYDEV]:undefined,certo=minha===undefined||minha===so.c; // quem só assiste vê a letra certa
+    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':certo?BICO_OK:BICO_X}</div>`,certo?' certo':' errado',n)
+      +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao">${msg}</div>`;
+  }
+  const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid];
+  return cab+svLetreiro(so.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${r}</div>`,r<=5?' pouco':'',svAcesas())
+    +altsHtml(so.o,{sel,fn:'piEscolhe',trava:!vivo||meu!==undefined})+`<div class="svacao">${vivo&&meu===undefined?confirmaHtml(so.o,sel,'piConfirma',SV_ENV):msg}</div>`;
 }
 function svColocacao(){ // vencedores, depois quem ficou até o fim (por vidas e acertos), depois quem saiu (o último a sair primeiro)
   const so=G.so,P=G.players||[],W=so.fim||[],out=[],ja=new Set();
@@ -4112,13 +4247,19 @@ function svFimHtml(){
 function svFimAcoes(){return `<div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div>`}
 function svPlacarHtml(){
   if(G.so.pi)return piPlacarHtml();
-  const so=G.so,P=G.players||[],vivos=P.filter(p=>p.vidas>0).length;
-  return `<h2 style="margin:0">Jogadores <span class="muted">· ${vivos} no jogo</span></h2><div class="players svplayers" style="margin-top:8px">${P.map(p=>{
-    let st='';
-    if(!(p.vidas>0))st='<span class="svst fora">saiu</span>';
-    else if(G.phase==='svq')st=svRespondeu(p.dev)?'<span class="svst feito">respondeu</span>':'<span class="svst">pensando…</span>';
-    else if(G.phase==='svr'&&so.esc&&p.dev in so.esc)st=so.esc[p.dev]===so.c?`<span class="svst ok">${ICO.ok}acertou</span>`:'<span class="svst err">−1 vida</span>';
-    return `<div class="pl svpl${p.vidas>0?'':' fora'}">${bolinha(fotoDe(p.dev),p.color,'pawn','div')}<div class="nm">${esc(p.name)}${tituloChip(TITULOS[p.dev])}${plTag(p)}<div class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</div></div>${st}${svVidas(p)}</div>`}).join('')}</div>`;
+  const P=G.players||[],n=P.length;
+  return `<div class="svpods${n>5?' cheia':''}${n>6?' lotada':''}" style="--cols:${n>5?Math.ceil(n/2):n}">${P.map(svBancada).join('')}</div>`;
+}
+const SV_OLHO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+function svBancada(p){
+  const so=G.so,l=LOBBY[p.dev],off=!l||l.on===false,f=fotoUrl(fotoDe(p.dev)),eu=p.dev===MYDEV,ac=`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
+  const nesta=G.phase==='svr'&&so.esc&&p.dev in so.esc,certo=nesta&&so.esc[p.dev]===so.c,saiu=!(p.vidas>0)&&!nesta; // quem caiu agora só apaga na próxima pergunta
+  let c='',v='<span class="svpts"><i></i><i></i><i></i></span>',diz='pensando';
+  if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':'perdeu uma vida')}
+  else if(saiu){c=' t-txt';v='saiu';diz='saiu do jogo'}
+  else if(G.phase==='svq'&&svRespondeu(p.dev)){c=' t-foi';v=BICO_OK;diz='respondeu'}
+  else if(off){c=' t-txt';v='offline';diz='sem conexão'}
+  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${svVidas(p,nesta&&!certo)}</div></div>`;
 }
 function svFx(){ // sons e efeitos quando a rodada muda
   const so=G.so;if(!so)return;
