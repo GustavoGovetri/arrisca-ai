@@ -146,19 +146,20 @@ async function titulo(body) {
   const [meta, guardada] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
-  let t = null, foto = null, uid = null;
+  let t = null, foto = null, uid = null, coroa = false;
   if (body.token) {
     const u = await require('./_auth').verifica(String(body.token).slice(0, 4000));
     if (u.provedor !== 'anonymous' && ID.test(u.uid) && (u.verificado || u.provedor === 'google.com')) {
       uid = u.uid;
       const [p, st] = await Promise.all([ST.ler('usuarios/' + u.uid + '/perfil'), ST.ler('usuarios/' + u.uid + '/stats')]);
+      coroa = (await require('./_campeoes').coroas()).has(u.uid);
       t = p && p.titulo ? STATS.titulo(p.titulo, st, u.uid) : null;
       const jpg = (f, max) => typeof f === 'string' && f.length <= max && /^data:image\/jpeg;base64,/.test(f) ? f : null;
       foto = p ? jpg(p.foto, 60000) || jpg(p.mini, 12000) : null; // a de 160 px: a mini (56 px) ficava borrada no cartão da sala e na TV
     }
   }
   // junto vai a foto da conta (aparece ao lado do nome na sala)
-  const v = (t || foto) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}) : null;
+  const v = (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa)
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
   await ST.gravaVarios({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid });
   return { titulo: v };

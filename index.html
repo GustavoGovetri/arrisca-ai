@@ -2321,6 +2321,43 @@ button.vzbtn.sec{--eb:rgba(255,243,222,.06);--ed:1.5px solid rgba(255,243,222,.2
 .fimmeta{display:block;font-size:13px;color:#F2B8C2}
 #panel .fimpod .fimtit{margin:6px 0 4px;font:400 40px/1.05 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 3px 0 #8E1530;letter-spacing:0;overflow-wrap:anywhere}
 .fimsub{margin:0;font-size:15px;color:#F7DCE1}
+.cmnome{width:20px;height:20px;flex:none;margin:0 1px 0 5px;vertical-align:-4px}.cmnome path{fill:#FFC93C}
+.lob .lname .cmnome{margin:0;width:22px;height:22px}.tvj .cmnome{width:24px;height:24px;vertical-align:-5px}
+/* na foto: tamanhos em % da própria foto, para servir em qualquer bancada */
+.cmcoroa{position:absolute;top:-32%;right:-17%;width:62%;height:62%;transform:rotate(20deg);filter:drop-shadow(0 2px 1px rgba(0,0,0,.45));pointer-events:none}
+.cmcoroa path{fill:#FFC93C;stroke:#3A0612;stroke-width:1.6;stroke-linejoin:round}
+.svfoto{position:relative}.svfoto:has(.cmcoroa)+.svolho,.rdav:has(.cmcoroa)+.svolho{left:auto;right:calc(50% + 14px)}
+.cmav{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--t);height:var(--t);border-radius:50%;color:#1a0e14;font:400 calc(var(--t)*.46)/1 'Lilita One',sans-serif}
+.cmav.cam{box-shadow:0 0 0 3px #FFC93C}
+.cmfotos{display:flex;flex:none}.cmfotos .cmav+.cmav{margin-left:calc(var(--t)*-.22)}
+.cmtx{flex:1;min-width:0}
+.cmfaixa{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;box-sizing:border-box;margin:12px 0 0;padding:14px 14px 10px;border-radius:20px;text-align:left;color:#FFF3DE;--eb:linear-gradient(90deg,rgba(255,201,60,.2),rgba(255,201,60,.05) 60%,transparent),rgba(34,4,12,.76);--es:inset 0 0 0 1.5px rgba(255,201,60,.4);font-family:'Fredoka',sans-serif}
+.cmfaixa.vaga{background:rgba(0,0,0,.18)}.cmfaixa.sem{display:none}
+.cmfaixa .cmav.cam{--t:50px!important}
+.cmfaixa .cmtx b{display:block;font:400 20px/1.1 'Lilita One',sans-serif;color:#FFC93C;text-wrap:balance}
+.cmfaixa .cmtx small{display:block;margin-top:4px;font-size:14px;color:#F7DCE1}
+.cmoutros,.cmver span{display:none}
+.cmver{flex:none;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:16px;color:#FFC93C}.cmver svg{width:18px;height:18px;flex:none}
+@media(min-width:981px){
+  .cmfaixa{gap:18px;min-height:94px;margin-top:22px;padding:16px 22px 12px 24px}.cmfaixa+.hm-atalhos{margin-top:14px}
+  .cmfaixa .cmav.cam{--t:58px!important}.cmfaixa .cmtx b{font-size:26px}.cmfaixa .cmtx small{font-size:15px}
+  .cmoutros{display:flex;gap:26px}.cmoutros>span{display:flex;align-items:center;gap:10px}.cmoutros b{display:block;font:600 16px/1.2 'Fredoka',sans-serif}.cmoutros small{font-size:14px;color:#F2B8C2}
+  .cmver{margin-left:10px}.cmver span{display:inline}
+}
+.cmjan{text-align:center}.cmjan .esccab{position:relative;padding:26px 62px 0}.cmjan .escx{position:absolute;right:20px;top:18px}
+.escjan.cmjan .esccab h2{font:400 32px/1.1 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 3px 0 #8E1530;text-wrap:balance}
+.cmsub{margin:-6px 0 0;font-size:15.5px;color:#F7DCE1}.cmjan .podio{margin-top:26px}
+.cmesp{position:relative;display:grid;place-items:center;width:128px;height:128px}
+.cmluz{position:absolute;inset:0;width:100%;height:100%}.cmluz>circle{fill:none;stroke:#5c0f22;stroke-width:13}.cmluz g{fill:#FFF3D0;filter:drop-shadow(0 0 3px rgba(255,214,110,.9))}
+.cmjan .escok{width:100%;margin-top:22px}.cmtodos{display:block;margin:14px auto 0;min-height:44px}
+.cmagora{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.28)}
+.cmagora b{display:block;font:600 16px/1.25 'Fredoka',sans-serif}.cmagora small{font-size:14px;color:#F2B8C2}
+.chatbox h3.cmano{display:flex;justify-content:space-between;gap:12px;margin:20px 2px 6px!important;font-size:15px!important}.cmano span{font-weight:500;color:#F2B8C2}
+.cmmes{display:flex;align-items:center;gap:16px;padding:16px 4px 14px}.cmmes+.cmmes{border-top:1px solid rgba(255,243,222,.1)}
+.cmmes small{display:block;font-size:13.5px;color:#F2B8C2}.cmmes .cmtx b{display:block;font:600 18px/1.2 'Fredoka',sans-serif;overflow-wrap:anywhere}
+.cmpt{flex:none;font:400 21px 'Lilita One',sans-serif;color:#FFC93C}.cmpt small{display:inline;font:400 13px 'Fredoka',sans-serif}
+@media(max-width:640px){.escjan.cmjan .esccab h2{font-size:28px}.cmjan .pdnome{white-space:normal;line-height:1.15;text-wrap:balance}
+  .lob .lname{flex-wrap:wrap;row-gap:4px}.lob .lname .lnm{max-width:calc(100% - 64px)}.lob .lname .titulo{order:9}} /* título desce para a linha de baixo: com nome comprido, o nome sumia */
 .podio{display:flex;align-items:flex-end;justify-content:center;gap:10px;max-width:420px;margin:20px auto 0;border-bottom:3px solid rgba(255,243,222,.18)}
 .pdcol{flex:1 1 0;min-width:0;max-width:130px;display:flex;flex-direction:column;align-items:center}
 .pdcoroa{display:flex;color:#FFC93C;margin-bottom:2px}.pdcoroa svg.traco{width:30px;height:30px}
@@ -2792,7 +2829,7 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
         <li>Cada um joga no próprio celular. No Tabuleiro, são 30 segundos para digitar a resposta; se não for igual à oficial, a turma vota se vale.</li>
         <li>Quem cria a sala escolhe o jogo, os temas e as outras opções, e se a sala é aberta ou privada (com senha).</li>
         <li>Desfazer uma jogada ou tirar alguém que sumiu também é por votação.</li>
-        <li>Com conta, as partidas online valem pontos no ranking 🏆 (fácil 1, médio 2, difícil 3, impossível 5 e vitória +10), conquistas, títulos e amigos 👥.</li>
+        <li>Com conta, as partidas online valem pontos no ranking 🏆 (fácil 1, médio 2, difícil 3, impossível 5 e vitória +10), conquistas, títulos e amigos 👥. Quem fecha o mês na frente é o campeão do mês: aparece no início do site e usa a coroa o mês seguinte inteiro.</li>
         <li><b>👪 Turma:</b> perguntas que você mesmo escreve em Conta → Perguntas (ex.: "Em que cidade a vó nasceu?"). Quem criou a sala liga o tema e elas caem no jogo como as outras. Só em sala privada, e não valem ranking.</li>
         <li><b>Modo TV:</b> na TV (ou num computador ligado nela), abra o site, digite o código da sala e toque em <b>Abrir como TV</b>. Ela mostra o jogo, a pergunta, o tempo e o placar em tela grande, e na sala de espera um QR code para o pessoal entrar. A TV não conta como jogador.</li>
       </ul>
@@ -2925,6 +2962,7 @@ const ICO={
   tv:TRACO('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
   ok:TRACO('<path d="M5 12.5l4.5 4.5L19 7.5"/>','  stroke-width="3.2"'),
   ampulheta:TRACO('<path d="M7 3h10M7 21h10M8 3c0 4.5 8 5 8 9s-8 4.5-8 9M16 3c0 4.5-8 5-8 9s8 4.5 8 9"/>','  stroke-width="2.4"'),
+  microfone:TRACO('<path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
   coroa:TRACO('<path d="M3.5 8.5l4.5 4L12 5l4 7.5 4.5-4L18.5 19h-13z"/>','  stroke-width="2.4"'),
   bandeira:TRACO('<path d="M5.5 21V3.5M5.5 4h12l-2.6 4.2 2.6 4.3h-12"/>','  stroke-width="2.4"'),
   relogio:TRACO('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.8M9.5 2.5h5M12 2.5V6"/>'),
@@ -3402,7 +3440,7 @@ function renderScores(){
   if(!ed){el.innerHTML=rdMesas()+(can('host')?`<div class="rdordem">${editBtn(false)}</div>`:'');return}
   el.innerHTML=`<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">${emEquipes()?'Times':'Jogadores'} <span class="muted">· rodada ${G.round}</span></h2>${editBtn(ed)}</div>${ed?'<p class="muted" style="margin:6px 0 0">Arraste pelo ⠿ para mudar a ordem e toque na bolinha para trocar a cor. A vez continua com quem está jogando.</p>':''}<div class="players" style="margin-top:8px">`+G.players.map((p,k)=>`
     <div class="pl${k===G.cur?' cur':''}" data-idx="${k}">${ed?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'game')" onkeydown="gripTecla(event,'game')">⠿</span><button class="swatch${G.pickColor===k?' on':''}" style="background:${p.color}" title="Trocar a cor" onclick="G.pickColor=G.pickColor===${k}?null:${k};renderScores()"></button>`:bolinha(online()?fotoDe(p.dev):null,p.color,'pawn','div')}
-    <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
+    <div class="nm">${esc(p.name)}${online()?coroaNome(TITULOS[p.dev])+tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
 function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
@@ -3514,7 +3552,7 @@ function rdMesas(){ // cada um na sua bancada: foto, casa e as fichas que ainda 
   return `<div class="rdmesas${n>4?' cheia':''}" style="--cols:${cols};--colsc:${n<=4?n:n<=6?3:4}">${P.map((p,k)=>{
     const l=online()&&!Array.isArray(p.membros)?LOBBY[p.dev]:null,off=online()&&(Array.isArray(p.membros)?!devsDe(p).some(ligado):!l||l.on===false),eu=online()&&devsDe(p).includes(MYDEV),f=online()?fotoUrl(fotoDe(p.dev)):null;
     const fichas=fichasArr().filter(v=>!p.used.includes(v));
-    return `<div class="rdmesa${k===G.cur&&G.phase!=='won'?' vez':''}${eu?' eu':''}${off?' off':''}" style="--c:${p.color}"><span class="rdav${corClara(p.color)?' escuro':''}"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(inicialDe(p))}</span>${l&&l.on!==false&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="rdtampo"><b title="${esc(p.name)}">${esc(p.name)}</b>${online()?tituloChip(TITULOS[p.dev]):''}<small>${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${off?', offline':''}</small>${p.estrelas?`<span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${p.forced&&T[p.forced]?`<small class="rdrep">repete ${T[p.forced].n}</small>`:''}<div class="rdpts" role="img" aria-label="Fichas na mão: ${fichas.join(', ')}">${fichasArr().map(v=>`<i class="${p.used.includes(v)?'foi':''}${corClara(p.color)?' escuro':''}">${v}</i>`).join('')}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(', ')}</div>`:''}${expulsarBtn(p)}</div></div>`}).join('')}</div>`;
+    return `<div class="rdmesa${k===G.cur&&G.phase!=='won'?' vez':''}${eu?' eu':''}${off?' off':''}" style="--c:${p.color}"><span class="rdav${corClara(p.color)?' escuro':''}"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(inicialDe(p))}${online()?coroaFoto(TITULOS[p.dev]):''}</span>${l&&l.on!==false&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="rdtampo"><b title="${esc(p.name)}">${esc(p.name)}</b>${online()?tituloChip(TITULOS[p.dev]):''}<small>${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${off?', offline':''}</small>${p.estrelas?`<span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${p.forced&&T[p.forced]?`<small class="rdrep">repete ${T[p.forced].n}</small>`:''}<div class="rdpts" role="img" aria-label="Fichas na mão: ${fichas.join(', ')}">${fichasArr().map(v=>`<i class="${p.used.includes(v)?'foi':''}${corClara(p.color)?' escuro':''}">${v}</i>`).join('')}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(', ')}</div>`:''}${expulsarBtn(p)}</div></div>`}).join('')}</div>`;
 }
 function renderPanel(){
   const el=document.getElementById('panel');
@@ -3971,20 +4009,36 @@ async function dsfImagem(st){
   return c;
 }
 function imgPremioIco(e){const k=ORDER.find(k=>T[k]&&T[k].i===e);return k&&TEMA_D[k]?TEMA_D[k]:e==='🔥'?IMG_D.fogo:e==='🔦'?IMG_D.lanterna:IMG_D.estrela}
+function imgPodio(x,ord,B){ // B: a linha do chão. Cada um: {name,color} e, no campeão do mês, lugar (empate), pts e foto (já carregada)
+  const lug=ord.length>=3?[1,0,2]:ord.length===2?[1,0]:[0],cw=(440-12*(lug.length-1))/lug.length;
+  lug.forEach((i,col)=>{const p=ord[i],n=p.lugar||i+1,g=n===1,X=50+col*(cw+12),cx=X+cw/2,bh=g?138:i===1?92:64,av=g?78:62,fs=g?22:19,lh=g?27:23,sub=p.pts?22:0;
+    imgRR(x,X,B-bh,cw,bh,16,0);if(g){const gr=x.createLinearGradient(0,B-bh,0,B);gr.addColorStop(0,'#FFD866');gr.addColorStop(1,'#FFB81F');x.fillStyle=gr}else x.fillStyle='rgba(255,243,222,.16)';x.fill();
+    x.font=(g?44:34)+"px 'Lilita One'";x.fillStyle=g?'#3A0612':'#FFF3DE';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),cx,B-bh+8+(g?26:21));
+    if(sub){x.font="400 17px Fredoka";x.fillStyle='#F2B8C2';x.fillText(p.pts,cx,B-bh-17)}
+    const ny=B-bh-8-sub-lh/2,ay=ny-lh/2-8-av/2;let z=fs;x.font="700 "+z+"px Fredoka";while(z>15&&x.measureText(p.name||'').width>cw-4)x.font="700 "+--z+"px Fredoka";x.fillStyle='#FFF3DE';x.fillText(imgCorta(x,p.name||'',cw-4),cx,ny);
+    x.beginPath();x.arc(cx,ay,av/2+(g?5:3),0,7);x.fillStyle=g?'#FFC93C':'rgba(255,243,222,.35)';x.fill();
+    x.beginPath();x.arc(cx,ay,av/2,0,7);x.fillStyle=/^#[0-9a-f]{3,8}$/i.test(p.color||'')?p.color:'#5AB8FF';x.fill();
+    if(p.foto){x.save();x.beginPath();x.arc(cx,ay,av/2,0,7);x.clip();x.drawImage(p.foto,cx-av/2,ay-av/2,av,av);x.restore()}
+    else{x.font="700 "+(g?30:24)+"px Fredoka";x.fillStyle='#22040C';x.fillText(([...String(p.name||'?').trim()][0]||'?').toUpperCase(),cx,ay+1)}
+    if(g&&p.lugar){x.save();x.translate(cx+av*.36,ay-av*.44);x.rotate(.35);x.scale(1.9,1.9);x.translate(-12,-12);const k=new Path2D('M2.8 8l4.8 3.7L12 4.3l4.4 7.4L21.2 8l-2 11.2H4.8z');x.fillStyle='#FFC93C';x.fill(k);x.strokeStyle='#3A0612';x.lineWidth=1.6;x.lineJoin='round';x.stroke(k);x.restore()}});
+  x.fillStyle='rgba(255,243,222,.2)';x.fillRect(50,B,440,2);
+}
+async function campImagem(d){
+  const {c,x}=await imgBase('#8E1530','#4A0817',.5,'#22040C'),tit=campTit(d)+'!';
+  let f=58;x.font=f+"px 'Lilita One'";while(f>24&&x.measureText(tit).width>500){f-=2;x.font=f+"px 'Lilita One'"}
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText(tit,270,148);x.fillStyle='#FFC93C';x.fillText(tit,270,143);
+  imgTxt(x,'Campeão do mês, ranking de '+d.mes.slice(0,4),194,"400 19px Fredoka",'#F2B8C2');
+  const fotos=await Promise.all(d.l.slice(0,3).map(p=>{const u=fotoUrl(p.f);return u?new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}):null}));
+  imgPodio(x,d.l.slice(0,3).map((p,i)=>({name:p.n,color:p.c,lugar:p.pos,pts:campPts(p.p),foto:fotos[i]})),552);
+  imgRodape(x,'Jogue com a gente:');
+  return c;
+}
 async function fimImagem(venc){
   const {c,x}=await imgBase('#8E1530','#4A0817',.5,'#22040C'),d=resumoDados(venc),pr=premiosDados(venc),ord=pr.map(p=>p.p);
   let f=58;x.font=f+"px 'Lilita One'";const tit=venc.name+' venceu!';while(f>30&&x.measureText(tit).width>500){f-=2;x.font=f+"px 'Lilita One'"}
   x.textAlign='center';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText(tit,270,138);x.fillStyle='#FFC93C';x.fillText(tit,270,133);
   const n=(G.players||[]).length;imgTxt(x,['Tabuleiro',n+(G.equipes?' times':' jogadores'),d.min?d.min+' min':''].filter(Boolean).join(' · '),184,"400 19px Fredoka",'#F2B8C2');
-  const lug=ord.length>=3?[1,0,2]:ord.length===2?[1,0]:[0],cw=(440-12*(lug.length-1))/lug.length,B=484;
-  lug.forEach((i,col)=>{const p=ord[i],g=i===0,X=50+col*(cw+12),cx=X+cw/2,bh=g?138:i===1?92:64,av=g?78:62,fs=g?22:19,lh=g?27:23;
-    imgRR(x,X,B-bh,cw,bh,16,0);if(g){const gr=x.createLinearGradient(0,B-bh,0,B);gr.addColorStop(0,'#FFD866');gr.addColorStop(1,'#FFB81F');x.fillStyle=gr}else x.fillStyle='rgba(255,243,222,.16)';x.fill();
-    x.font=(g?44:34)+"px 'Lilita One'";x.fillStyle=g?'#3A0612':'#FFF3DE';x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),cx,B-bh+8+(g?26:21));
-    const ny=B-bh-8-lh/2,ay=ny-lh/2-8-av/2;x.font="700 "+fs+"px Fredoka";x.fillStyle='#FFF3DE';x.fillText(imgCorta(x,p.name||'',cw-4),cx,ny);
-    x.beginPath();x.arc(cx,ay,av/2+(g?5:3),0,7);x.fillStyle=g?'#FFC93C':'rgba(255,243,222,.35)';x.fill();
-    x.beginPath();x.arc(cx,ay,av/2,0,7);x.fillStyle=/^#[0-9a-f]{3,8}$/i.test(p.color||'')?p.color:'#5AB8FF';x.fill();
-    x.font="700 "+(g?30:24)+"px Fredoka";x.fillStyle='#22040C';x.fillText(([...String(p.name||'?').trim()][0]||'?').toUpperCase(),cx,ay+1)});
-  x.fillStyle='rgba(255,243,222,.2)';x.fillRect(50,B,440,2);
+  imgPodio(x,ord,484);
   if(d.tot){ // até 2 prêmios, em pílulas centralizadas
     const ps=pr.filter(p=>p.t!=='Participação especial').slice(0,2).map(p=>{x.font="700 17px Fredoka";const wt=x.measureText(p.t).width;x.font="400 17px Fredoka";const nm=' '+imgCorta(x,p.p.name||'',140),wn=x.measureText(nm).width;return {p,nm,wt,w:12+20+8+wt+wn+16}});
     const linhas=[];ps.forEach(q=>{const l=linhas[linhas.length-1];if(l&&l.w+10+q.w<=480){l.a.push(q);l.w+=10+q.w}else linhas.push({a:[q],w:q.w})});
@@ -4681,7 +4735,7 @@ function svBancada(p){
   else if(saiu){c=' t-txt';v='saiu';diz='saiu do jogo'}
   else if(G.phase==='svq'&&svRespondeu(p.dev)){c=' t-foi';v=BICO_OK;diz='respondeu'}
   else if(off){c=' t-txt';v='offline';diz='sem conexão'}
-  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${so.tj?`<span class="tjpt" title="pontos">${tjNum(p.pt)}</span>`:svVidas(p,nesta&&!certo)}</div></div>`;
+  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}${coroaFoto(TITULOS[p.dev])}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${so.tj?`<span class="tjpt" title="pontos">${tjNum(p.pt)}</span>`:svVidas(p,nesta&&!certo)}</div></div>`;
 }
 function svFx(){ // sons e efeitos quando a rodada muda
   const so=G.so;if(!so)return;
@@ -4947,7 +5001,7 @@ function piPlacarHtml(){ // painel "Jogadores": nível em número grande, checkp
     else if(G.phase==='svq')st=svRespondeu(p.dev)?'<span class="pimov feito">Respondeu</span>':'<span class="pimov">Pensando…</span>';
     else{const m=piMov(p);if(m)st=`<span class="pimov ${m.c}">${m.t}</span>`}
     const sub=!piJoga(p)?'Começa no nível 1':p.piso>1?`Checkpoint garantido: ${p.piso}`:`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
-    return `<div class="pijl">${piAv(p)}<span class="pijn"><b>${esc(p.name)}${tituloChip(TITULOS[p.dev])}${plTag(p)}</b><small>${sub}</small></span>${st}<span class="pilvbox"><small>nível</small><b>${p.lv}</b></span></div>`}).join('')}</div>
+    return `<div class="pijl">${piAv(p)}<span class="pijn"><b>${esc(p.name)}${coroaNome(TITULOS[p.dev])}${tituloChip(TITULOS[p.dev])}${plTag(p)}</b><small>${sub}</small></span>${st}<span class="pilvbox"><small>nível</small><b>${p.lv}</b></span></div>`}).join('')}</div>
   <p class="picomo"><b>Como funciona:</b> acertou, sobe 1 nível. Errou ou não respondeu, desce 1${(so.cps||[]).length?', mas nunca abaixo do último checkpoint que já passou':''}. Quem acertar a pergunta do nível ${so.N} vence.</p>`;
 }
 function piPalco(){ // a pirâmide grande, no PC e na TV (no celular fica escondida)
@@ -5286,7 +5340,7 @@ document.addEventListener('visibilitychange',()=>{if(TV&&document.visibilityStat
 function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem já entrou
   if(G.sv)return tvPreviaHtml();
   const ord=lobbyOrder(),hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
-  const jog=ord.map(d=>{const l=LOBBY[d]||{};return `<div class="tvj${l.on===false?' off':''}${NOVOS[d]?' novo':''}">${bolinha(fotoDe(d),l.cor||'#3a4054','pawn','span')}<b>${esc((l.nome||'').trim()||'Sem nome')}</b>${d===HOST?'<small>criou a sala</small>':l.pronto?'<small class="ok">pronto</small>':''}</div>`}).join('');
+  const jog=ord.map(d=>{const l=LOBBY[d]||{};return `<div class="tvj${l.on===false?' off':''}${NOVOS[d]?' novo':''}">${bolinha(fotoDe(d),l.cor||'#3a4054','pawn','span')}<b>${esc((l.nome||'').trim()||'Sem nome')}${coroaNome(TITULOS[d])}</b>${d===HOST?'<small>criou a sala</small>':l.pronto?'<small class="ok">pronto</small>':''}</div>`}).join('');
   return `<div class="tvlob"><div class="tventra"><div class="tvqr">${QR.svg(linkSala())}</div><div class="tvcod"><small>Aponte a câmera do celular para o QR code, ou entre em</small><b class="tvsite">${esc(location.host)}</b><small>e digite o código da sala${!G.publica&&senhaDe(ROOM)?' e a senha':''}</small></div><div class="tvcodl"><b class="tvcodigo">${esc(ROOM)}</b>${!G.publica&&senhaDe(ROOM)?`<small class="tvsenha">Senha: <b>${esc(senhaDe(ROOM))}</b></small>`:''}</div></div>
   <h2>Jogadores <span class="muted">(${ord.length})</span></h2>${jog?`<div class="tvjog${ord.length>8?' cheia':''}">${jog}</div>`:'<p class="muted">Ninguém ainda. Entre pelo celular!</p>'}
   <p class="muted tvinfo">${G.sv?`Jogo: <b>${jogoNome()}</b>`:`Modo: <b>${MODOS[modo()].n}</b>${G.equipes?' · em equipes':''}`} · ${esc(resumoTemas())}</p>
@@ -5345,7 +5399,7 @@ function waitHtml(role,acao){const p=role==='reader'?G.players[readerIdx()]:G.pl
 function waitThemeHtml(){const p=G.players[G.cur];return p.pos===FINAL?`<p class="wait">⏳ ${Array.isArray(p.membros)?'Os outros times escolhem o tema da pergunta final do '+nm(p):'Os outros jogadores escolhem o tema da pergunta final de '+nm(p)}.</p>`:waitHtml('cur','escolher o tema')}
 // ----- títulos das conquistas ao lado do nome -----
 const NIVEIS_TIT=['Bronze','Prata','Ouro','Platina','Diamante','Grão-mestre','Exclusivo do dono','Exclusivo de evento'];
-function limpaTitulos(t){const o={};Object.entries(t||{}).slice(0,40).forEach(([d,x])=>{if(!sId(d)||!x||typeof x!=='object')return;const v={};if(typeof x.x==='string'){v.x=x.x.slice(0,40);v.n=Math.max(1,Math.min(8,+x.n||1))}const f=fotoUrl(x.f);if(f)v.f=f;if(v.x||v.f)o[d]=v});return o}
+function limpaTitulos(t){const o={};Object.entries(t||{}).slice(0,40).forEach(([d,x])=>{if(!sId(d)||!x||typeof x!=='object')return;const v={};if(typeof x.x==='string'){v.x=x.x.slice(0,40);v.n=Math.max(1,Math.min(8,+x.n||1))}const f=fotoUrl(x.f);if(f)v.f=f;if(x.k)v.k=1;if(v.x||v.f||v.k)o[d]=v});return o}
 // ----- foto da conta: aparece junto do nome (sala, placar, chat, ranking, conta e tela inicial) -----
 const FOTO_OK=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
 function minhaFoto(){return CONTA.user&&CONTA.perfil?fotoUrl(CONTA.perfil.foto):null}
@@ -5396,6 +5450,10 @@ function fotoSalvaRecorte(){
   return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto,mini});RECORTE=null;CONTA.perfil=j.perfil;CONTA_UI.ok='Foto salva!';if(ROOM)tituloSala();if(!MODE)render()});
 }
 function fotoTira(){return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto:null});CONTA.perfil=j.perfil;CONTA_UI.ok='Foto tirada.';if(ROOM)tituloSala();if(!MODE)render()})}
+// campeão do mês (design/CAMPEAO-DO-MES.md): coroa ao lado do nome, e em cima da foto nas bancadas
+const COROA_D='<path d="M2.8 8l4.8 3.7L12 4.3l4.4 7.4L21.2 8l-2 11.2H4.8z"/>',COROA_DIZ='Venceu o ranking do mês passado';
+const coroaNome=x=>x&&x.k?`<svg class="cmnome" viewBox="0 0 24 24" role="img" aria-label="${COROA_DIZ}"><title>${COROA_DIZ}</title>${COROA_D}</svg>`:'';
+const coroaFoto=x=>x&&x.k?`<svg class="cmcoroa" viewBox="0 0 24 24" role="img" aria-label="${COROA_DIZ}">${COROA_D}</svg>`:'';
 function tituloChip(t){return t&&t.x?` <span class="titulo tn${t.n}" title="Título · ${NIVEIS_TIT[t.n-1]||''}">${esc(t.x)}</span>`:''}
 // mostra (ou tira) o título e a foto da conta para quem está na sala. Um pedido de cada vez, na ordem: quem entra na sala antes
 // de o login carregar manda um pedido sem conta e, logo depois, outro com a conta; se o primeiro chegasse por último, apagava a foto.
@@ -5700,6 +5758,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
     <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
   </aside>
   </div>
+  ${campFaixaHtml()}
   <div class="hm-atalhos">${at(ICO.tv,'Abrir como TV','Tela grande na sala, cada um no celular','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os três jogos em poucos passos',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos, prêmios e desempates',"infoAbre('regras')")}</div>
   <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
@@ -5713,10 +5772,57 @@ function tvInfoHtml(){
 }
 function infoRender(){
   let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
-  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():comoHtml();
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():comoHtml();
   if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
-  el.innerHTML=`<div class="escjan infojan" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV'}[INFO]||'Como jogar'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  el.innerHTML=`<div class="escjan infojan${INFO==='podio'?' cmjan':''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':''}[INFO]||'Como jogar'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
   const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
+}
+// ----- campeão do mês: faixa no início na primeira semana, janela do pódio e galeria no Ranking (design/CAMPEAO-DO-MES.md) -----
+const CAMP={mes:'',d:null,t:0,nada:false}; // d: o pódio do mês que fechou; nada: já perguntou e não veio
+const campNum=p=>(+p||0).toLocaleString('pt-BR'),campPts=p=>campNum(p)+(+p===1?' ponto':' pontos');
+const campDe=d=>d.l.filter(x=>x.pos===1),campNomes=l=>piLista(l.map(x=>x.n)),campTit=d=>d.nome+' foi de '+campNomes(campDe(d));
+function campMes(){const [a,m]=mesBrasilia().split('-').map(Number);return m===1?a-1+'-12':a+'-'+String(m-1).padStart(2,'0')} // o mês que acabou de fechar
+const campSemana=()=>+diaBrasilia().slice(8)<=7&&campMes()>='2026-12';
+function campAv(x,t,k,anel){const c=/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'#b0b8c4',f=fotoUrl(x.f);return `<span class="cmav${anel?' cam':''}" style="--t:${t}px;background:${c}${f?` url(${f}) center/cover no-repeat`:''}">${f?'':esc(([...String(x.n||'?').trim()][0]||'?').toUpperCase())}${k?coroaFoto({k:1}):''}</span>`}
+async function campCarrega(){
+  const mes=campMes();if(CAMP.mes===mes||Date.now()-CAMP.t<60000)return;
+  CAMP.t=Date.now();let j=null;
+  try{const r=await fetch('/api/ranking?acao=campeao&m='+mes);if(r.ok)j=await r.json()}catch(e){}
+  if(j&&j.mes===mes&&Array.isArray(j.l)&&j.l.length){CAMP.mes=mes;CAMP.d=j}else CAMP.nada=true;
+  const el=document.getElementById('homecamp');if(el)el.outerHTML=campFaixaHtml();
+}
+function campFaixaHtml(){
+  if(!campSemana())return '';
+  const d=CAMP.mes===campMes()?CAMP.d:null;
+  if(!d){setTimeout(campCarrega,0);return `<div id="homecamp" class="cmfaixa ${CAMP.nada?'sem':'vaga'}" aria-hidden="true"></div>`} // guarda o lugar para o Jogar agora não pular
+  const g=campDe(d),o=d.l.filter(x=>x.pos>1).slice(0,2);
+  return `<button type="button" id="homecamp" class="eb cmfaixa" onclick="infoAbre('podio')" aria-haspopup="dialog"><span class="cmfotos">${g.slice(0,2).map(x=>campAv(x,58,1,1)).join('')}</span><span class="cmtx"><b>${esc(campTit(d))}</b><small>${campPts(g[0].p)} no ranking do mês</small></span><span class="cmoutros">${o.map(x=>`<span>${campAv(x,44)}<span><b>${esc(x.n)}</b><small>${x.pos}º, ${campNum(x.p)}</small></span></span>`).join('')}</span><span class="cmver"><span>Ver o pódio</span>${ICO.seta}</span></button>`;
+}
+const CAMP_LUZES=`<svg class="cmluz" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="56"/><g>${Array.from({length:22},(_,i)=>{const a=i/11*Math.PI;return `<circle cx="${(64+56*Math.sin(a)).toFixed(1)}" cy="${(64-56*Math.cos(a)).toFixed(1)}" r="3.6"/>`}).join('')}</g></svg>`;
+function campPodioHtml(){
+  const d=CAMP.d;if(!d)return '';
+  const l=d.l.slice(0,3),g=campDe(d),v=d.l.find(x=>x.pos>1);
+  const sub=g.length>1?`Terminaram iguais, com ${campPts(g[0].p)}`:v?`${campPts(g[0].p)}, ${campNum(g[0].p-v.p)} na frente de ${esc(v.n)}`:campPts(g[0].p);
+  const col=i=>{const x=l[i],um=x.pos===1;return `<div class="pdcol p${um?1:i+1}">${um?`<span class="cmesp">${CAMP_LUZES}${campAv(x,88,1)}</span>`:campAv(x,58)}<b class="pdnome">${esc(x.n)}</b><span class="pdcasa">${campPts(x.p)}</span><div class="pdbloco"><span>${x.pos}º</span></div></div>`};
+  return `<p class="cmsub">${sub}</p><div class="podio">${(l.length>2?[1,0,2]:l.length>1?[1,0]:[0]).map(col).join('')}</div><button type="button" class="eb escok" onclick="campManda()">Mandar para o grupo</button><button type="button" class="hm-link cmtodos" onclick="infoFecha();RANK.periodo='campeoes';rankingAbre()">Ver todos os campeões</button>`;
+}
+function campGaleriaHtml(d){
+  const a=d.atual,q=a.dias<1?'Fecha hoje, à meia-noite.':a.dias===1?'Fecha amanhã, à meia-noite.':`Fecha em ${a.dias} dias.`;
+  let h=`<div class="cmagora">${a.l.length?campAv(a.l[0],42):''}<span><b>${a.nome} ainda está em jogo</b><small>${a.l.length?`${esc(campNomes(a.l))} na frente com ${campPts(a.l[0].p)}.`:'Ninguém pontuou ainda.'} ${q}</small></span></div>`;
+  if(!d.meses.length)return h+vazioHtml('trofeu','O primeiro campeão sai no dia 1º','Quem tiver mais pontos no fim do mês entra aqui e usa a coroa o mês seguinte inteiro.');
+  let ano='';
+  d.meses.forEach(m=>{
+    const g=campDe(m),o=m.l.filter(x=>x.pos>1).slice(0,2),y=m.mes.slice(0,4);
+    if(y!==ano){ano=y;const r=(d.anos||{})[y];h+=`<h3 class="cmano">${y}${r?`<span>${esc(r.n)} ganhou ${r.v} vezes</span>`:''}</h3>`}
+    h+=`<div class="cmmes"><span class="cmfotos">${g.slice(0,2).map(x=>campAv(x,52,1)).join('')}</span><span class="cmtx"><small>${m.nome}</small><b>${esc(campNomes(g))}</b>${o.length?`<small>${o.map(x=>esc(x.n)+' '+campNum(x.p)).join(', ')}</small>`:''}</span><span class="cmpt">${campNum(g[0].p)}<small> pts</small></span></div>`;
+  });
+  return h;
+}
+async function campManda(){
+  const d=CAMP.d;if(!d)return;
+  const t=`${campTit(d)} no Palpitão! 🏆\n${d.l.slice(0,3).map(x=>`${x.pos}º ${x.n}, ${campPts(x.p)}`).join('\n')}\nO próximo mês já está valendo: ${location.origin}`;
+  let b=null;try{b=await imgBlob(await campImagem(d))}catch(e){}
+  imgEnvia(b,'palpitao-campeao-'+d.mes+'.png',t);
 }
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
@@ -5732,6 +5838,7 @@ function homeHtml(){
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
     ${natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12 dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:''}
+    ${campFaixaHtml()}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
@@ -6193,30 +6300,35 @@ function rankingFecha(){modalFecha('rankbox')}
 function rankingRender(){const el=document.getElementById('rankcorpo');if(el)el.innerHTML=rankingHtml()}
 async function rankingCarrega(){
   RANK.dados=null;RANK.erro='';rankingRender();
+  const pedido=RANK.periodo+RANK.escopo; // trocou de aba enquanto carregava: a resposta velha não entra
   try{
-    if(RANK.escopo==='amigos'&&CONTA.user){ // só você e seus amigos
-      const j=await amigosApi('GET',{acao:'ranking',periodo:RANK.periodo});
+    if(RANK.periodo==='campeoes'){
+      const r=await fetch('/api/ranking?acao=campeoes'),j=await r.json();if(!r.ok)throw new Error(j.erro||('Erro '+r.status));
+      if(RANK.periodo+RANK.escopo!==pedido)return;RANK.dados=j;
+    }else if(RANK.escopo==='amigos'&&CONTA.user){ // só você e seus amigos
+      const j=await amigosApi('GET',{acao:'ranking',periodo:RANK.periodo});if(RANK.periodo+RANK.escopo!==pedido)return;
       RANK.dados={texto:'Você e seus amigos · '+(RANK.periodo==='semana'?'nesta semana':'neste mês'),lista:j.lista.filter(x=>x.p>0||x.eu),minha:j.lista.find(x=>x.eu)||null,amigos:j.amigos,soAmigos:true};
     }else{
       const tk=AUTH&&CONTA.user?await AUTH.token():null;
       const r=await fetch('/api/ranking?periodo='+RANK.periodo,{headers:tk?{authorization:'Bearer '+tk}:{}});
-      const j=await r.json();if(!r.ok)throw new Error(j.erro||('Erro '+r.status));RANK.dados=j;
+      const j=await r.json();if(!r.ok)throw new Error(j.erro||('Erro '+r.status));if(RANK.periodo+RANK.escopo!==pedido)return;RANK.dados=j;
     }
-  }catch(e){RANK.erro=e.message}
+  }catch(e){if(RANK.periodo+RANK.escopo!==pedido)return;RANK.erro=e.message}
   rankingRender();
 }
 const rkPos=p=>p<=3?`<span class="rkmed m${p}">${p}</span>`:`<span class="rkpos">${p}</span>`;
 const rkAv=x=>{const c=x.c||'#b0b8c4';return fotoUrl(x.f)?bolinha(x.f,c,'rkav'):`<span class="rkav" style="background:${c}" aria-hidden="true">${esc(([...String(x.n||'?').trim()][0]||'?').toUpperCase())}</span>`};
 function rankingHtml(){
   const d=RANK.dados;
-  let h=`<div class="abas"><button class="small${RANK.periodo==='semana'?' on':''}" aria-pressed="${RANK.periodo==='semana'}" onclick="RANK.periodo='semana';rankingCarrega()">Semana</button><button class="small${RANK.periodo==='mes'?' on':''}" aria-pressed="${RANK.periodo==='mes'}" onclick="RANK.periodo='mes';rankingCarrega()">Mês</button></div>${CONTA.user?`<div class="abas"><button class="small${RANK.escopo!=='amigos'?' on':''}" aria-pressed="${RANK.escopo!=='amigos'}" onclick="RANK.escopo='todos';rankingCarrega()">Todos</button><button class="small${RANK.escopo==='amigos'?' on':''}" aria-pressed="${RANK.escopo==='amigos'}" onclick="RANK.escopo='amigos';rankingCarrega()">Amigos</button></div>`:''}`;
+  let h=`<div class="abas"><button class="small${RANK.periodo==='semana'?' on':''}" aria-pressed="${RANK.periodo==='semana'}" onclick="RANK.periodo='semana';rankingCarrega()">Semana</button><button class="small${RANK.periodo==='mes'?' on':''}" aria-pressed="${RANK.periodo==='mes'}" onclick="RANK.periodo='mes';rankingCarrega()">Mês</button><button class="small${RANK.periodo==='campeoes'?' on':''}" aria-pressed="${RANK.periodo==='campeoes'}" onclick="RANK.periodo='campeoes';rankingCarrega()">Campeões</button></div>${CONTA.user&&RANK.periodo!=='campeoes'?`<div class="abas"><button class="small${RANK.escopo!=='amigos'?' on':''}" aria-pressed="${RANK.escopo!=='amigos'}" onclick="RANK.escopo='todos';rankingCarrega()">Todos</button><button class="small${RANK.escopo==='amigos'?' on':''}" aria-pressed="${RANK.escopo==='amigos'}" onclick="RANK.escopo='amigos';rankingCarrega()">Amigos</button></div>`:''}`;
   if(RANK.escopo==='amigos'&&!CONTA.user)RANK.escopo='todos';
+  if(RANK.periodo==='campeoes')return h+(RANK.erro?`<div class="contaerro">${esc(RANK.erro)}</div>`:d&&d.meses?campGaleriaHtml(d):carregandoHtml(5));
   if(d&&d.soAmigos&&!d.amigos)return h+vazioHtml('amigos','Nenhum amigo para comparar','Adicione amigos pelo ID de 8 números e vejam quem faz mais pontos.',['Adicionar amigos','rankingFecha();amigosAbre()']);
   if(RANK.erro)return h+`<div class="contaerro">${esc(RANK.erro)}</div>`;
   if(!d)return h+carregandoHtml(6);
   h+=`<p class="rkper">${esc(/^Semana de /.test(d.texto||'')?d.texto.replace(/^Semana de /,'De ')+' · termina domingo':d.texto)}</p>`;
   if(!d.lista.length)h+=vazioHtml('trofeu',`Ninguém pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}`,'Só contam partidas online de quem tem conta. A primeira vitória já te põe no topo.');
-  else h+=`<div class="rklista">${d.lista.map(x=>`<div class="rk${x.eu?' eu':''}">${rkPos(x.pos)}${rkAv(x)}<span class="rknome">${esc(x.n)}${tituloChip(x.t)}${x.eu?'<span class="vh"> (você)</span>':''}</span><b>${x.p.toLocaleString('pt-BR')}<small> pts</small></b></div>`).join('')}</div>`;
+  else h+=`<div class="rklista">${d.lista.map(x=>`<div class="rk${x.eu?' eu':''}">${rkPos(x.pos)}${rkAv(x)}<span class="rknome">${esc(x.n)}${coroaNome(x)}${tituloChip(x.t)}${x.eu?'<span class="vh"> (você)</span>':''}</span><b>${x.p.toLocaleString('pt-BR')}<small> pts</small></b></div>`).join('')}</div>`;
   if(d.minha&&!d.lista.some(x=>x.eu))h+=`<div class="rk eu rkfora">${rkPos(d.minha.pos)}<span class="rknome">Você</span><b>${(+d.minha.p||0).toLocaleString('pt-BR')}<small> pts</small></b></div>`;
   if(!CONTA.user)h+=`<div class="rkcta"><p>Quer aparecer aqui? Com conta, suas partidas online valem pontos.</p><button type="button" class="eb escok" onclick="contaAbre()">Entrar ou criar conta</button></div>`;
   else if(!d.minha)h+=`<p class="rkper">Você ainda não pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}.</p>`;
@@ -6281,7 +6393,7 @@ function chamarHtml(){
   const lista=d.amigos.slice().sort((x,y)=>ordem(x)-ordem(y)||String(x.nome).localeCompare(String(y.nome)));
   return amigosMsgs()+`<p class="amgdica" style="margin:0 0 10px">Quem você chamar recebe um aviso na tela para entrar ${G.publica?'':'(já com a senha) '}e, se ligou os avisos, no celular também.</p>`+lista.map(a=>{
     const id=idAm(a.id),bt=a.sala===ROOM?'<small>Já está aqui</small>':AMIGOS.chamados.has(ROOM+'|'+id)?`<small class="amgchamado">${ICO.ok}Chamado</small>`:`<button class="small primary" onclick="amigoChama('${id}')">Chamar</button>`;
-    return `<div class="amg">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b>${amigoStatus(a)}</div><div class="amgbts">${bt}</div></div>`}).join('')+`<div class="row" style="justify-content:center;margin-top:10px">${todos()}</div>`;
+    return `<div class="amg">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b>${amigoStatus(a)}</div><div class="amgbts">${bt}</div></div>`}).join('')+`<div class="row" style="justify-content:center;margin-top:10px">${todos()}</div>`;
 }
 function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;const fa=el.contains(document.activeElement)&&document.activeElement.dataset.f;el.innerHTML=amigosHtml();if(fa){const b=el.querySelector(`[data-f="${fa}"]`);if(b)b.focus()}const t=document.getElementById('amigostit');if(t)t.textContent=(AMIGOS.ver?'Perfil do amigo':AMIGOS.modo==='chamar'&&online()&&ROOM?'Chamar amigos':'Amigos')}
 function amigosMsgs(){return (AMIGOS.erro?`<div class="contaerro">${esc(AMIGOS.erro)}</div>`:'')+(AMIGOS.ok?`<div class="contaok">${esc(AMIGOS.ok)}</div>`:'')}
@@ -6307,14 +6419,14 @@ function amigosHtml(){
   if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
   h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
   if(d.convites.length)h+=`<h4 class="ctsub">Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
-  if(d.pedidos.length)h+=`<h4 class="ctsub">Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
+  if(d.pedidos.length)h+=`<h4 class="ctsub">Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${coroaNome(p)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
   const a=AMIGOS.achado;
   h+=`<h4 class="ctsub">Adicionar amigo</h4>
   <form class="amgadd" onsubmit="event.preventDefault();amigoProcura()"><input id="amgid" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-label="ID do amigo" value="${fmtId(AMIGOS.busca)}" oninput="AMIGOS.busca=this.value.replace(/\\D/g,'').slice(0,8);this.value=fmtId(AMIGOS.busca);AMIGOS.achado=null"><button class="small primary" type="submit" ${dis}>Procurar</button></form>
   <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>Copiar ID</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
-  if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
+  if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
-  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
+  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
   if(d.enviados.length)h+=`<h4 class="ctsub">Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
   return h;
 }
@@ -6363,7 +6475,7 @@ function amigoPerfilHtml(){
   let h=`<button class="small" onclick="AMIGOS.ver=null;AMIGOS.erro='';amigosRender()">← Amigos</button>`+amigosMsgs();
   if(!p)return h+(AMIGOS.erro?'':carregandoHtml());
   const foto=fotoUrl(p.foto)||fotoUrl(p.f),cor=p.cor||'#b0b8c4';
-  h+=`<div class="ctbanner" style="--c:${cor};margin-top:10px"><span class="avatar ctav${foto?' temfoto':''}" style="--c:${cor}${foto?`;background:${cor} url(${foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome)}</b>${p.t?`<small>${tituloChip(p.t)}</small>`:''}<small>ID ${fmtId(p.id)}${p.desde?' · amigos desde '+new Date(p.desde).toLocaleDateString('pt-BR'):''}</small><small>${amigoStatus(p)}</small></div></div>`;
+  h+=`<div class="ctbanner" style="--c:${cor};margin-top:10px"><span class="avatar ctav${foto?' temfoto':''}" style="--c:${cor}${foto?`;background:${cor} url(${foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome)}${coroaNome(p)}</b>${p.t?`<small>${tituloChip(p.t)}</small>`:''}<small>ID ${fmtId(p.id)}${p.desde?' · amigos desde '+new Date(p.desde).toLocaleDateString('pt-BR'):''}</small><small>${amigoStatus(p)}</small></div></div>`;
   const bt=amigoBotoes(p,dis);if(bt)h+=`<div class="row" style="justify-content:center;margin-bottom:10px">${bt}</div>`;
   h+=`<div class="abas ctabas">${[['perfil','Estatísticas'],['conq','Conquistas']].map(([k,l])=>`<button class="small${AMIGOS.ptab===k?' on':''}" onclick="AMIGOS.ptab='${k}';amigosRender()">${l}</button>`).join('')}</div>`;
   h+=AMIGOS.ptab==='conq'?conquistasHtml(p):statsHtml(p,true);
@@ -7200,7 +7312,7 @@ function lobbyHtml(){
   ${!(me.nome||'').trim()?'<p class="note2" style="background:#3a2a12;color:#ffd79a">Digite seu nome para entrar na partida.</p>':''}
   <div class="gentetit"><h2 style="margin-top:16px">${G.sv?'Jogadores':'Na sala, na ordem de jogar'} <span class="muted">(${ord.length})</span></h2>${amHost()&&!G.sv&&ord.length>1?'<button type="button" class="linkbtn" onclick="shuffleLobby()">Sortear a ordem</button>':''}</div><div class="plist">`;
   const eqL=G.equipes&&!G.sv,tl=eqL?timesLobby():{};
-  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.coroa}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
+  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${coroaNome(TITULOS[d])}${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.microfone}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
   h+='</div>'+(eqL?resumoTimesHtml(false):'');
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
