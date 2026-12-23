@@ -6726,8 +6726,8 @@ function contaHtml(){
   if(!u){
     const criar=CONTA_UI.aba==='criar';
     return `<div class="ctvant">${[[ICO.ranking,'Ranking da semana e do mês'],[TRACO('<path d="M8 3l4 6 4-6M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>'),'Conquistas'],[ICO.hist,'Histórico em qualquer aparelho']].map(([i,t])=>`<div><span>${i}</span>${t}</div>`).join('')}</div>
-    ${/ArriscaAiApp/.test(navigator.userAgent)?'<p class="containtro">No app, por enquanto, entre com e-mail e senha.</p>':`<button type="button" class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
-    <div class="ou">ou com e-mail</div>`}
+    <button type="button" class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
+    <div class="ou">ou com e-mail</div>
     <div class="abas"><button type="button" class="small${criar?'':' on'}" aria-pressed="${!criar}" onclick="contaAba('entrar')">Entrar</button><button type="button" class="small${criar?' on':''}" aria-pressed="${criar}" onclick="contaAba('criar')">Criar conta</button></div>
     <form id="ctform" class="ctform" onsubmit="event.preventDefault();contaEmail()">
       ${criar?`<label for="ctnome">Nome no jogo</label><input id="ctnome" maxlength="16" autocomplete="nickname" value="${esc(CONTA_UI.nome||myName())}" oninput="CONTA_UI.nome=this.value">`:''}

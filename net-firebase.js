@@ -113,6 +113,14 @@ async function carregaLogin(fbApp){
     window.AUTH_IMPL={
       onChange(cb){window.addEventListener('auth-recheca',()=>cb(quem(auth.currentUser)));return a.onAuthStateChanged(auth,u=>{if(window.AUTH_CHECANDO)return;cb(quem(u))})},
       async google(){
+        const C=window.Capacitor; // no app, quem mostra as contas é o próprio Android (o Google não aceita login dentro da página)
+        if(C&&C.nativePromise&&/ArriscaAiApp/.test(navigator.userAgent)){
+          let r;
+          try{r=await C.nativePromise('LoginGoogle','entra',{})}
+          catch(e){console.warn('Login com Google no app:',e&&e.code,e&&e.message);
+            throw e&&e.code==='CANCELOU'?{code:'auth/user-cancelled'}:new Error('Não deu para abrir as contas do Google neste celular. Tente de novo ou entre com e-mail e senha.')}
+          try{await a.signInWithCredential(auth,a.GoogleAuthProvider.credential(r.idToken));return}
+          catch(e){throw e&&e.code==='auth/invalid-credential'?new Error('O Google não confirmou a sua conta. Tente de novo.'):e}}
         const p=new a.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
         // no celular, ir para a página do Google e voltar funciona melhor que pop-up (só no endereço oficial, onde o login é do próprio site)
         const proprio=fbApp.options.authDomain===location.hostname;
