@@ -49,6 +49,9 @@ const textoQ = s => String(s).replace(MARCA, '');
 const formaDe = q => { const m = MARCA.exec(q[0]); return m ? m[2] : null };
 const tipoDe = q => { const m = MARCA.exec(q[0]); return m ? m[1] : null };
 
+// Quem sou eu? (api/_quem.js): as respostas e as pistas, no nó banco/quem
+const QE = require('./_quem');
+const idQuem = s => cyrb53('QE|' + s).toString(36);
 let BANCO = null, BANCO_V = null, CHECADO = 0, CARREGANDO = null;
 function arr(x) { return Array.isArray(x) ? x : x && typeof x === 'object' ? Object.keys(x).sort((a, b) => a - b).map(k => x[k]) : [] }
 function monta(raw, versao, erradas) {
@@ -86,6 +89,7 @@ async function banco() {
       const raw = JSON.parse(require('fs').readFileSync(process.env.BANCO_ARQUIVO, 'utf8'));
       const completo = raw.perguntas && !raw.M;
       BANCO = monta(completo ? raw.perguntas : raw, 'local', completo ? raw.erradas : null);
+      BANCO.quem = QE.monta(completo && raw.quem, idQuem);
       BANCO.formas = (completo && raw.formas) || {}; BANCO.mapa = (completo && raw.mapa) || {}; BANCO.bandeiras = (completo && raw.bandeiras) || {};
     }
     return BANCO;
@@ -98,8 +102,8 @@ async function banco() {
       if (!v) throw Object.assign(new Error('O banco de perguntas ainda está vazio.'), { status: 503 });
       CHECADO = Date.now();
       if (!BANCO || v !== BANCO_V) {
-        const [p, f, m, bd, e] = await Promise.all([dbGet('banco/perguntas'), dbGet('banco/formas'), dbGet('banco/mapa'), dbGet('banco/bandeiras'), dbGet('banco/erradas')]);
-        const B = monta(p, v, e); B.formas = f || {}; B.mapa = m || {}; B.bandeiras = bd || {};
+        const [p, f, m, bd, e, qs] = await Promise.all([dbGet('banco/perguntas'), dbGet('banco/formas'), dbGet('banco/mapa'), dbGet('banco/bandeiras'), dbGet('banco/erradas'), dbGet('banco/quem')]);
+        const B = monta(p, v, e); B.formas = f || {}; B.mapa = m || {}; B.bandeiras = bd || {}; B.quem = QE.monta(qs, idQuem);
         BANCO = B; BANCO_V = v;
       }
       return BANCO;
@@ -345,8 +349,9 @@ async function handle(acao, body, rede) {
   if (acao === 'meta') {
     const n = {}, lv = {};
     ORDER.forEach(t => { n[t] = B.temas[t].items.length; lv[t] = B.temas[t].lv });
-    return { v: B.v, n, lv, rotas: B.rotas };
+    return { v: B.v, n, lv, rotas: B.rotas, quem: B.quem.r.length };
   }
+  if (acao === 'nomes') return { v: B.v, l: B.quem.l }; // Quem sou eu?: a lista em que cada um escolhe o palpite (as respostas no meio de muitos outros nomes)
   if (acao === 'desafio') { // as 10 perguntas do dia, sem a resposta
     const d = await desafioDoDia(B, body.dia);
     return { dia: d.dia, n: d.n, itens: d.itens.map(x => ({ t: x.t, q: x.q, o: x.o, nv: x.nv })) };
@@ -411,7 +416,7 @@ module.exports = async (req, res) => {
     if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
     freia(req, 'p-' + (FREIO[acao] ? acao : 'outra'), FREIO[acao] || 60, 600e3);
     const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : await handle(acao, body, ip(req));
-    res.setHeader('Cache-Control', acao === 'meta' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
+    res.setHeader('Cache-Control', acao === 'meta' || acao === 'nomes' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
     res.status(200).json(out);
   } catch (e) {
     await require('./_erros').doServidor(req, e, 'perguntas');
@@ -475,6 +480,7 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
   }
   return null;
 };
+module.exports._quem = async () => (await banco()).quem; // Quem sou eu?: respostas, pistas e lista de nomes (só para o servidor da sala)
 // Sobrevivência: das perguntas que o grupo já viu (histórico dos aparelhos, partidas anteriores da sala), só as que
 // podem cair na Sobrevivência destes temas. Assim a lista guardada na sala fica pequena. Mantém a ordem (mais recentes no fim).
 let SV_IDS = null;

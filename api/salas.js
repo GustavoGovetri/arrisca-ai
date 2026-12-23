@@ -40,10 +40,11 @@ function resumo(meta, g, jog, comSenha) {
     temas: temas.length,
     classico: temas.length === CLASSICO.length && CLASSICO.every(t => temas.includes(t)),
     nivel: String(g.level || 'misto').slice(0, 6),
-    sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi, ou Todos juntos, com tj)
+    sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi, Todos juntos, com tj, ou Quem sou eu?, com qe)
     pi: !!(g.sv && g.pi),
     piN: g.sv && g.pi ? PI.config(g).N : 0, // níveis da Pirâmide (aparece na lista de salas)
     tjN: g.sv && g.tj && !g.pi ? JT.config(g).N : 0, // perguntas do Todos juntos (0: não é esse modo)
+    qeN: g.sv && g.qe && !g.pi && !g.tj ? QE.config(g).N : 0, // rodadas do Quem sou eu?
     tam: g.sv ? 0 : ({ curto: 30, normal: 40, longo: 50 })[g.size || 'normal'] || 0, // casas do tabuleiro (aparece no convite)
     // quem está na sala (aparece no convite); numa sala privada, ninguém
     quem: g.publica ? lista.slice(0, 8).map(([, p]) => ({ n: semPalavrao(String(p.nome || '').trim().slice(0, 16)) || 'Sem nome', c: COR.test(p.cor || '') ? p.cor : '#ffd23f' })) : [],
@@ -282,6 +283,7 @@ async function votar(body) {
 // ---------------------------------------------------------------- Sobrevivência relâmpago (quem conduz é o servidor)
 //   POST sv {sala, dev, chave, op:'comeca'}        quem criou a sala começa (ou joga de novo) com quem está conectado
 //   POST sv {sala, dev, chave, op:'responde', qid, o} a alternativa escolhida (a primeira é a que vale)
+//   POST sv {sala, dev, chave, op:'palpite', qid, k, p} Quem sou eu?: o nome escolhido na pista k (um por pista)
 //   POST sv {sala, dev, chave, op:'avanca'}         fecha a rodada (tempo esgotado ou todo mundo respondeu) ou sorteia a próxima
 //   POST sv {sala, dev, chave, op:'admite', alvo}   Pirâmide: quem criou aceita quem pediu para entrar no meio
 //   POST sv {sala, dev, chave, op:'dica', qid, tipo} Pirâmide: m = 50/50 (devolve fora), u = universitários (devolve votos),
@@ -325,6 +327,7 @@ async function svGrava(code, atual, est, next, antes, depois) { // nova versão 
 async function svAvanca(code, atual, est, g, lobby) {
   if (g.so && g.so.pi) return piAvanca(code, atual, est, g, lobby);
   if (g.so && g.so.tj) return jtAvanca(code, atual, est, g, lobby);
+  if (g.so && g.so.qe) return qeAvanca(code, atual, est, g, lobby);
   const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false;
   if (g.phase === 'svq' && g.so) {
     const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
@@ -423,6 +426,47 @@ async function jtAvanca(code, atual, est, g, lobby) {
   }
   return { nada: true };
 }
+// ---------------------------------------------------------------- Quem sou eu? (api/_quem.js): a mesma ação "sv", numa sala com g.qe
+// Em srv/sv/<sala>/<qid> ficam a resposta e as pistas; cada pista só entra no estado da sala na hora dela, e a resposta, no fim da rodada.
+const QE = require('./_quem');
+const quemBanco = () => require('./perguntas.js')._quem();
+const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a };
+async function qeSorteia(code, g, hist) { // primeiro o que ninguém ali viu; se acabou, só não repete dentro da partida
+  const Q = await quemBanco(), seen = (g.seen || []).map(s => s && s[1]).filter(Boolean), ult = g.so && g.so.qe ? g.so.cat : null;
+  if (hist === undefined) { const h = await ST.ler('srv/svhist/' + code).catch(() => null); hist = typeof h === 'string' && h ? h.split(' ') : [] }
+  const cats = QE.config(g).C, x = QE.sorteia(Q, cats, hist.concat(seen), ult, crypto.randomInt) || QE.sorteia(Q, cats, seen, ult, crypto.randomInt);
+  if (!x) throw erro(503, Q.r.length ? 'Não consegui sortear a próxima rodada. Tente de novo.' : 'O Quem sou eu? ainda não está disponível.');
+  return x;
+}
+async function qeHist(code, g, P) { // o que a sala e os aparelhos de quem vai jogar já viram
+  const [h, us, Q] = await Promise.all([ST.ler('srv/svhist/' + code).catch(() => null), ST.ler('salas/' + code + '/usadas').catch(() => null), quemBanco()]);
+  const ids = [];
+  if (us && typeof us === 'object') P.forEach(p => { const o = us[p.dev]; if (o && typeof o.QE === 'string') ids.push(...o.QE.split(' ').slice(-2000)) });
+  if (typeof h === 'string' && h) ids.push(...h.split(' '));
+  (g.seen || []).forEach(s => s && s[1] && ids.push(String(s[1])));
+  const tem = new Set(Q.r.map(x => x.id));
+  return [...new Set(ids)].filter(i => tem.has(i)).slice(-SV_HIST);
+}
+const qeGuarda = (code, x, jogo) => ({ ['srv/sv/' + code + '/' + x.id]: { n: x.n, ps: x.ps, al: x.al, c: x.c, t: x.t, jogo } });
+async function qeAvanca(code, atual, est, g, lobby) {
+  const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false, nj = g.players.length;
+  if (g.phase === 'svq') {
+    const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
+    if (!QE.podePassar(g, resp, on, agora)) return { cedo: true };
+    const seg = await ST.ler('srv/sv/' + code + '/' + g.so.qid);
+    if (!seg || !seg.n || !Array.isArray(seg.ps)) throw erro(500, 'Rodada sem a resposta guardada');
+    if (!QE.terminou(g, resp, on)) return svGrava(code, atual, est, QE.proxima(g, resp, seg, agora, embaralha), null, null);
+    const r = QE.fecha(g, resp, seg, agora);
+    return svGrava(code, atual, est, r.g, null, { ['srv/svreg/' + code + '/' + g.so.qid]: { jogo: g.jogo, t: seg.t, nv: 1, l: r.niv, r: r.reg, nj, w: agora, m: 'qe' } });
+  }
+  if (g.phase === 'svr') {
+    if (agora < (+g.so.prox || 0)) return { cedo: true };
+    if (QE.acabou(g)) { const r = QE.termina(g); return svGrava(code, atual, est, r.g, null, { ['srv/svfim/' + code + '/' + g.jogo]: { v: r.fim, nj, w: agora, m: 'qe' } }) }
+    const x = await qeSorteia(code, g);
+    return svGrava(code, atual, est, QE.rodada(g, x, agora, (+g.so.n || 1) + 1), qeGuarda(code, x, g.jogo), null);
+  }
+  return { nada: true };
+}
 async function sobrev(body) {
   const code = codigo(body.sala), q = quem(body), op = String(body.op || '');
   const [meta, est, guardada, jog] = await Promise.all([
@@ -436,14 +480,14 @@ async function sobrev(body) {
   if (op === 'comeca') {
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala começa a partida');
     if (g.phase !== 'setup' && g.phase !== 'svfim') throw erro(409, 'A partida já começou');
-    const pi = !!g.pi, tj = !pi && !!g.tj, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : tj ? JT.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
+    const pi = !!g.pi, tj = !pi && !!g.tj, qe = !pi && !tj && !!g.qe, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : qe ? QE.jogadores(lobby, g.ordem, semPalavrao) : tj ? JT.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
-    const hist = await svMontaHist(code, g, P);
+    const hist = await (qe ? qeHist : svMontaHist)(code, g, P);
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
       theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null },
-      pi ? Object.assign({ pi: true, tj: false }, PI.opcoes(g)) : tj ? Object.assign({ pi: false, tj: true }, JT.opcoes(g)) : Object.assign({ pi: false, tj: false }, SV.opcoes(g)));
+      { pi, tj, qe }, (pi ? PI : tj ? JT : qe ? QE : SV).opcoes(g));
     if (pi) {
       const xs = await piSorteia(code, base, 1, hist);
       if (!xs) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
@@ -452,11 +496,31 @@ async function sobrev(body) {
       if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
       return { estado: r };
     }
-    const x = await svSorteiaSemRepetir(code, base, 1, hist);
+    const x = qe ? await qeSorteia(code, base, hist) : await svSorteiaSemRepetir(code, base, 1, hist);
     if (!x) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
-    const r = await svGrava(code, atual, est, (tj ? JT : SV).rodada(base, x, Date.now(), 1), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo }, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
+    const guarda = qe ? qeGuarda(code, x, jogo) : { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo } };
+    const r = await svGrava(code, atual, est, (qe ? QE : tj ? JT : SV).rodada(base, x, Date.now(), 1), { ...guarda, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
     if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
     return { estado: r };
+  }
+  if (op === 'palpite') { // Quem sou eu?: um palpite por pista; quem acertou espera a cortina abrir
+    const qid = String(body.qid || ''), k = Number(body.k), agora = Date.now(), nome = String(body.p || '').slice(0, 80);
+    const comEstado = { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } };
+    const motivo = QE.palpiteOk(g, q.dev, qid, k, agora);
+    if (motivo) throw erro(409, motivo, comEstado);
+    const so = g.so, p = Array.isArray(so.o) ? so.o.find(x => x === nome) : ((await quemBanco()).ok[so.cat] || new Map()).get(QE.norm(nome));
+    if (!p) throw erro(400, 'Escolha um nome da lista');
+    const base = 'srv/svresp/' + code + '/' + qid + '/' + q.dev, cam = base + '/p' + k;
+    const [seg, meus, ja] = await Promise.all([ST.ler('srv/sv/' + code + '/' + qid), ST.ler(base), ST.lerEtag(cam)]);
+    if (!seg || !seg.n) throw erro(500, 'Rodada sem a resposta guardada');
+    if (QE.acertos({ eu: meus }).eu) throw erro(409, 'Você já descobriu. Espere a cortina abrir.', comEstado);
+    let v = ja.v;
+    if (!v) { v = { p, ok: QE.norm(p) === QE.norm(seg.n) ? 1 : 0, ts: agora }; if (!(await ST.gravaSe(cam, v, ja.etag))) v = (await ST.ler(cam)) || v }
+    // os outros veem só que acertou (e com quantas pistas) ou que errou, nunca o nome
+    const marca = { k: 's:' + qid, q: k, r: v.ok ? 1 : 0, ts: agora };
+    await ST.grava('PUT', 'salas/' + code + '/votos/' + q.dev + '_s', marca);
+    const r = await svAvanca(code, atual, est, g, lobby).catch(() => null);
+    return Object.assign({ ok: true, p: v.p, certo: !!v.ok, k, marca }, r && r.v ? { estado: r } : {});
   }
   if (op === 'responde') {
     const qid = String(body.qid || ''), o = Number(body.o), agora = Date.now();
@@ -503,9 +567,9 @@ async function sobrev(body) {
     await ST.grava('PUT', cam + '/' + tipo, { q: d.x.qid, v: val });
     return { ok: true, tipo, q: d.x.qid, v: val, estado: w };
   }
-  if (op === 'admite') { // Pirâmide e Todos juntos: quem criou aceita quem pediu para entrar no meio (joga a partir da próxima rodada)
+  if (op === 'admite') { // Pirâmide, Todos juntos e Quem sou eu?: quem criou aceita quem pediu para entrar no meio (joga a partir da próxima rodada)
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala aceita quem quer entrar');
-    const r = (g.so && g.so.tj ? JT : PI).admite(g, lobby, String(body.alvo || ''), semPalavrao, MAX);
+    const r = (g.so && g.so.tj ? JT : g.so && g.so.qe ? QE : PI).admite(g, lobby, String(body.alvo || ''), semPalavrao, MAX);
     if (r.erro) throw erro(409, r.erro, { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } });
     const w = await svGrava(code, atual, est, r.g, null, null);
     if (!w.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
@@ -576,7 +640,7 @@ async function handle(acao, body) {
     const agora = Date.now(), out = [], velhas = [];
     for (const [code, s] of Object.entries(todas)) {
       if (!s || !CODIGO.test(code) || agora - (s.ts || 0) > VIVA) { velhas.push(code); continue }
-      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando, piN: +s.piN || 0, tjN: +s.tjN || 0 });
+      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando, piN: +s.piN || 0, tjN: +s.tjN || 0, qeN: +s.qeN || 0 });
     }
     if (velhas.length) { // limpa as que ninguém atualizou
       if (DEV) velhas.forEach(c => delete MEM[c]);
@@ -592,7 +656,7 @@ async function handle(acao, body) {
     const s = DEV ? MEM[code] : await dbGet('publicas/' + code);
     if (!s || Date.now() - (s.ts || 0) > VIVA) return { sala: null };
     if (s.privada) return { sala: code, privada: true };
-    return { sala: code, privada: false, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, piN: +s.piN || 0, tjN: +s.tjN || 0, tam: +s.tam || 0, jogando: !!s.jogando, quem: Array.isArray(s.quem) ? s.quem.slice(0, 8) : [] };
+    return { sala: code, privada: false, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, piN: +s.piN || 0, tjN: +s.tjN || 0, qeN: +s.qeN || 0, tam: +s.tam || 0, jogando: !!s.jogando, quem: Array.isArray(s.quem) ? s.quem.slice(0, 8) : [] };
   }
   if (acao === 'anunciar') {
     const code = String(body.sala || '').toUpperCase();

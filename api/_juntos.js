@@ -96,4 +96,4 @@ function admite(g, lobby, dev, limpaNome, max) {
   return SV.admite(g, lobby, dev, limpaNome, max, novo);
 }
 
-module.exports = { QTDS, TEMPOS, PADRAO, MOSTRA, MOSTRA_FIM, config, opcoes, nivelDa, joga, jogadores, lugares, pontos, rodada, podeFechar, fecha, acabou, termina, respostaOk, admite };
+module.exports = { QTDS, TEMPOS, PADRAO, MOSTRA, MOSTRA_FIM, config, opcoes, nivelDa, joga, jogadores, lugares, ordem, pontos, rodada, podeFechar, fecha, acabou, termina, respostaOk, admite };
