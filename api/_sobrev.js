@@ -99,4 +99,20 @@ function respostaOk(g, dev, qid, o, agora) {
   return null;
 }
 
-module.exports = { VIDAS, CONTA, DUR, config, opcoes, CARGA, FOLGA, MOSTRA, MAX_RODADAS, FASES, nivelDa, jogadores, rodada, podeFechar, fecha, respostaOk };
+// alguém entra no meio da partida (Pirâmide e Todos juntos; novo: como cada modo monta o jogador): joga a partir da próxima rodada
+function admite(g, lobby, dev, limpaNome, max, novo) {
+  if (g.phase !== 'svq' && g.phase !== 'svr') return { erro: 'A partida não está em andamento' };
+  const P = Array.isArray(g.players) ? g.players : [];
+  if (P.some(p => p.dev === dev)) return { erro: 'Essa pessoa já está na partida' };
+  if (P.length >= (max || 10)) return { erro: 'No máximo ' + (max || 10) + ' jogadores' };
+  const l = lobby && lobby[dev];
+  if (!l || l.on === false || !(+l.ts > 0)) return { erro: 'Essa pessoa não está conectada' };
+  const usadas = new Set(P.map(p => String(p.color).toLowerCase()));
+  // a cor e o nome saem das mesmas regras do começo da partida
+  const base = jogadores({ [dev]: l }, [dev], limpaNome)[0];
+  const cor = !usadas.has(base.color) ? base.color : (PALETA.find(c => !usadas.has(c)) || '#ffffff');
+  const nome = String(l.nome || '').trim() ? base.name : 'Jogador ' + (P.length + 1);
+  return { g: Object.assign({}, g, { players: P.concat([novo(dev, nome, cor, g.so.n + 1)]) }) };
+}
+
+module.exports = { VIDAS, CONTA, DUR, config, opcoes, CARGA, FOLGA, MOSTRA, MAX_RODADAS, FASES, nivelDa, jogadores, rodada, podeFechar, fecha, respostaOk, admite };

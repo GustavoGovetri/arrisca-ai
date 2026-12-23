@@ -1731,6 +1731,66 @@ body.svsolo .sverr{color:#ffb3b3} /* a mensagem fica direto no fundo do visual, 
 @media(min-width:981px){body.tv.svsolo .wrap{max-width:1300px}body.tv.svsolo #panel .svsign .qtext{font-size:36px}body.tv.svsolo #panel .svsign .qtext.longa{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.svlamp::after{transition:none}}
 html.leve .svlamp::after{transition:none}
+/* Todos juntos: as bancadas mostram pontos; entre as perguntas, o placar, com uma fileira de lâmpadas para cada pessoa */
+.tjpt{font:400 22px/1 'Lilita One',sans-serif;color:#ffc93c}
+.svpods.lotada .tjpt{font-size:18px}
+.tjvale{margin:10px 0 0;text-align:center;font:600 17px 'Fredoka',sans-serif;color:#fff3de}
+.tjvale b{margin-left:4px;font:400 24px/1 'Lilita One',sans-serif;color:#ffc93c}
+.tjmais{display:block;font:400 54px/1 'Lilita One',sans-serif;color:#2fd07f;text-shadow:0 0 26px rgba(47,208,127,.45)}
+.tjmais.zero{font-size:30px;color:#ffb3b3;text-shadow:none}
+.tjh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 16px}
+#panel .tjh h2{margin:0;font-size:32px}.tjh span{font:500 17px 'Fredoka',sans-serif;color:rgba(255,243,222,.85)}
+.tjmeu{display:none;margin:4px 0 20px;text-align:center}
+.tjmeu b{display:block;margin-top:6px;font:600 20px 'Fredoka',sans-serif;color:#fff3de}.tjmeu>span:last-child{display:block;text-wrap:balance;font:500 16px 'Fredoka',sans-serif;color:rgba(255,243,222,.85)}
+.tjplacar{--lin:62px;--vao:10px;display:grid;gap:var(--vao);margin:0;padding:0;list-style:none}
+.tjplacar.muitos{--lin:46px;--vao:6px}
+.tjl{display:grid;grid-template-columns:44px 54px 170px minmax(0,1fr) 96px;align-items:center;gap:0 14px;height:var(--lin);animation:tjtroca 1.9s cubic-bezier(.5,0,.2,1) var(--t) both}
+@keyframes tjtroca{0%,48%{transform:translateY(calc(var(--de)*(var(--lin) + var(--vao))))}100%{transform:none}}
+.tjl .lug{text-align:right;font:400 30px 'Lilita One',sans-serif;color:rgba(255,243,222,.75)}
+.tjl .pdav{width:52px;height:52px;font-size:24px}
+.tjplacar.muitos .pdav{width:40px;height:40px;font-size:19px}
+.tjl .nm{min-width:0}
+.tjl .nm b{display:block;font:600 20px/1.15 'Fredoka',sans-serif;color:#fff3de;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tjl .nm small{font:500 14px 'Fredoka',sans-serif;color:rgba(255,243,222,.78)}.tjl .nm small.sobe{color:#7df0ae}
+.tjl .pt{text-align:right;font:400 30px/1 'Lilita One',sans-serif;color:#fff3de}
+.tjl.eu .nm b,.tjl.p1 :is(.lug,.pt){color:#ffc93c}
+.tjb{height:38px;box-sizing:border-box;padding:0 10px;border-radius:19px;background:radial-gradient(circle closest-side,#2c2018 58%,transparent 62%) 0 0/calc(100%/30) 100% content-box,#0a0613;box-shadow:inset 0 0 0 2px rgba(255,243,222,.12);display:flex;overflow:hidden}
+.tjplacar.muitos .tjb{height:30px}
+.tjb i{flex:none;width:calc(100%*var(--k)/30);background:0 0/calc(100%/var(--k)) 100%}
+.tjb i.on{background-image:radial-gradient(circle closest-side,#fff,color-mix(in srgb,var(--c) 55%,#fff) 26%,var(--c) 56%,color-mix(in srgb,var(--c) 38%,transparent) 62%,transparent)}
+.tjb i.novo{background-image:radial-gradient(circle closest-side,#fff 40%,#ffe9a6 56%,rgba(255,240,200,.5) 62%,transparent);animation:tjacende .5s ease-out calc(var(--t) + .25s) both}
+@keyframes tjacende{from{opacity:0}}
+.tjprox{margin:20px 0 0;text-align:center;font:500 17px 'Fredoka',sans-serif;color:rgba(255,243,222,.85)}
+body.svsolo .tjfim .fimcab{text-align:center}
+.tjfim .tjf2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px 44px;align-items:center;max-width:980px;margin:18px auto 0}
+.tjf2 .podio{width:100%;max-width:none;margin:0}.tjf2 .pdresto{max-width:none;margin:0}
+.tjpr{display:grid;gap:12px;text-align:left}.tjpr>div{display:flex;align-items:center;gap:12px}
+.tjpr b{display:block;font:600 17px 'Fredoka',sans-serif;color:#ffc93c}.tjpr small{font:500 15px 'Fredoka',sans-serif;color:#fff3de}
+.fimpod.tjfim .fimacoes{position:static;max-width:420px;margin:26px auto 0;padding:0;background:none}
+@media(min-width:761px) and (max-height:880px){
+  body.svsolo .svacao{position:relative}.tjvale{position:absolute;right:0;top:0;margin:0;line-height:56px}
+  .tjres{flex-direction:row;gap:14px}.tjres .tjmais{font-size:40px}.tjres .svmsg{margin:0}
+}
+@media(max-width:760px){
+  .tjmeu{display:block}.tjdep{display:none}
+  #panel .tjh h2{font-size:23px}.tjh span{font-size:14px}.tjh{margin-bottom:10px}
+  .tjplacar{--lin:45px;--vao:12px}.tjplacar.muitos{--lin:42px;--vao:7px}
+  .tjl{grid-template-columns:28px 38px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 10px}
+  .tjl :is(.lug,.pdav){grid-row:1/3}.tjl .lug{font-size:20px}.tjl .pdav,.tjplacar.muitos .pdav{width:36px;height:36px;font-size:17px}
+  .tjl .nm{display:flex;align-items:baseline;gap:6px}.tjl .nm b{font-size:16px}.tjl .nm small{flex:none;font-size:13px}
+  .tjl .pt{font-size:20px;grid-column:4;grid-row:1}.tjb,.tjplacar.muitos .tjb{grid-column:3/5;grid-row:2;height:18px;padding:0 5px}
+  .tjfim .tjf2{grid-template-columns:minmax(0,1fr)}.tjvale{font-size:15px}.tjvale b{font-size:20px}.tjprox{font-size:15px}
+}
+@media(min-width:981px){ /* TV: visto de longe */
+  body.tv .tjplacar{--lin:78px;--vao:12px}body.tv .tjplacar.muitos{--lin:60px;--vao:8px}
+  body.tv .tjl{grid-template-columns:56px 66px 230px minmax(0,1fr) 124px}
+  body.tv .tjl .pdav{width:64px;height:64px;font-size:30px}body.tv .tjplacar.muitos .pdav{width:52px;height:52px;font-size:24px}
+  body.tv .tjl .nm b{font-size:26px}body.tv .tjl .nm small{font-size:18px}body.tv .tjl :is(.lug,.pt){font-size:38px}
+  body.tv .tjb{height:46px;border-radius:23px}body.tv .tjplacar.muitos .tjb{height:38px}
+  body.tv #panel .tjh h2{font-size:42px}body.tv :is(.tjh span,.tjprox){font-size:22px}
+  body.tv .tjfim .fimcab,body.tv .tjfim .tjf2{zoom:1.3}
+}
+@media(prefers-reduced-motion:reduce){.tjl,.tjb i.novo{animation:none}}
 .svfim{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .svfimpl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,243,222,.05)}
 .svfimpl.ouro{background:color-mix(in srgb,var(--amarelo) 14%,transparent);box-shadow:inset 0 0 0 2px var(--amarelo)}
@@ -1953,6 +2013,10 @@ body.salaprevia .wrap>.ringwrap{display:none}
 .pvfx{margin-top:8px;display:grid;grid-template-columns:3fr 4fr 4fr 6fr;gap:4px}
 .pvfx div{min-width:0;padding:8px 10px;border-radius:10px;color:#FFF3DE}
 .pvfx b{display:block;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis}.pvfx small{display:block;font-size:12px;opacity:.9}
+body .pvfx.tres{grid-template-columns:1fr 1fr 1fr}
+.pvvale{margin-top:clamp(12px,1.8vw,24px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.pvvale div{padding:clamp(10px,1.2vw,18px) 8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,201,60,.1),rgba(0,0,0,.25));border:1px solid rgba(255,201,60,.16);text-align:center}
+.pvvale b{display:block;font:400 clamp(24px,2.6vw,38px)/1 'Lilita One',sans-serif;color:#FFC93C}.pvvale span{display:block;margin-top:6px;font-size:14px;color:#F7DCE1}
 .pvregra{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--suave)}
 .pival{flex:none;font-weight:700;font-size:15px;color:#FFC93C}
 @media(min-width:981px){ /* PC: a prévia ocupa o lado grande; a sala fica numa coluna à direita */
@@ -2408,7 +2472,7 @@ body.tv .pvcab span,body.tv .pvtxt,body.tv .pvgente,body.tv .pvleg,body.tv .pvre
 body.tv .pvdeg{font-size:clamp(13px,.95vw,20px)}
 body.tv .pvcart b{font-size:clamp(15px,1vw,20px)}
 body.tv.salaespera.salaprevia .wrap{max-width:none}
-.tipojogo button{white-space:nowrap}
+.tipojogo{display:grid;grid-template-columns:1fr 1fr}.tipojogo button{white-space:nowrap}
 /* Duelo com amigo */
 .dlintro{margin:2px 0 6px;color:var(--suave);font-size:14px}
 .dlcom{display:flex;align-items:center;gap:10px;margin:4px 0 2px;font-size:16px}
@@ -2716,6 +2780,13 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
         <li>Dicas, uma de cada por partida, antes de responder (menos na pergunta do topo): 50/50 tira duas erradas; os Universitários dão cinco palpites (nas difíceis eles erram mais); Pular troca a pergunta por outra do mesmo nível, com o tempo que sobrou.</li>
         <li>Quem cria a sala escolhe quantos níveis, os checkpoints, o tempo, o limite de rodadas e se tem dicas.</li>
       </ul>
+      <h4 class="regsub">Todos juntos</h4>
+      <ul>
+        <li>Só online. Todo mundo responde a mesma pergunta de múltipla escolha, e ninguém sai do jogo.</li>
+        <li>Acertou, ganha 100 pontos e até mais 100 pela rapidez. Errou ou não respondeu, não ganha nem perde.</li>
+        <li>As perguntas vão das fáceis às difíceis, com o placar entre elas. A última vale o dobro. Vence quem tiver mais pontos.</li>
+        <li>Quem cria a sala escolhe quantas perguntas (10, 15 ou 20), o tempo e se a rapidez vale ponto. Quem chegar no meio pode entrar, começando com 0.</li>
+      </ul>
       <h4 class="regsub">Online</h4>
       <ul>
         <li>Cada um joga no próprio celular. No Tabuleiro, são 30 segundos para digitar a resposta; se não for igual à oficial, a turma vota se vale.</li>
@@ -2776,7 +2847,7 @@ function erroManda(msg,pilha,arq,lin){
     const k=msg+'|'+onde;if(ERR_VISTOS.has(k)||ERR_VISTOS.size>=5)return;ERR_VISTOS.add(k); // no máximo 5 por visita
     const t=f=>{try{return f()}catch(e){return ''}},nav=/(Firefox|Edg|OPR|SamsungBrowser|Chrome|Version)\/(\d+)/.exec(navigator.userAgent);
     const corpo={msg,onde,v:t(()=>VERSAO),fase:t(()=>G.phase),tela:innerWidth+'x'+innerHeight,nav:nav?(nav[1]==='Version'?'Safari':nav[1])+' '+nav[2]:'',
-      modo:t(()=>!G.players||G.phase==='setup'?'início':svOn()?(G.pi?'pirâmide':'sobrevivência'):'tabuleiro')};
+      modo:t(()=>!G.players||G.phase==='setup'?'início':svOn()?(G.pi?'pirâmide':G.tj?'todos juntos':'sobrevivência'):'tabuleiro')};
     fetch('/api/bugs?acao=erro',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
   }catch(e){}
 }
@@ -3325,7 +3396,7 @@ function renderScores(){
   const el=document.getElementById('scores');
   if(!G.players){el.style.display='none';return}
   el.style.display='';
-  if(svOn()){if(G.phase==='svfim'){el.style.display='none';return}el.innerHTML=svPlacarHtml();return}
+  if(svOn()){if(G.phase==='svfim'||tjPlacarJa()){el.style.display='none';return}el.innerHTML=svPlacarHtml();return}
   const ed=!!G.editPl;
   if(G.phase==='won'){el.style.display='none';return} // o pódio já diz como cada um ficou
   if(!ed){el.innerHTML=rdMesas()+(can('host')?`<div class="rdordem">${editBtn(false)}</div>`:'');return}
@@ -3334,7 +3405,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&G.phase!=='svfim');document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 // ----- a partida do Tabuleiro (22/12/2026): no computador e na TV a pergunta fica no meio da roda e as lâmpadas de dentro são o tempo;
 // no celular e no tablet a roda fica no botão "Ver tabuleiro" e a pergunta vai num letreiro, como na Sobrevivência -----
@@ -4427,6 +4498,10 @@ function svLimpa(so){ // o que chega da sala passa por aqui (qualquer um com o c
     el:Array.isArray(so.el)?so.el.slice(0,12).map(g=>Array.isArray(g)?g.map(sId).filter(Boolean).slice(0,10):[]):[]};
   if(so.esc&&typeof so.esc==='object'){o.esc={};Object.keys(so.esc).slice(0,12).forEach(d=>{if(sId(d))o.esc[d]=sInt(so.esc[d],-1,3,-1)})}
   if(Array.isArray(so.fim))o.fim=so.fim.map(sId).filter(Boolean).slice(0,10);
+  if(so.tj){
+    const mapa=(m,max)=>m&&typeof m==='object'?Object.fromEntries(Object.keys(m).slice(0,12).filter(d=>sId(d)).map(d=>[d,sInt(m[d],0,max,0)])):null;
+    Object.assign(o,{tj:1,N:sInt(so.N,1,99,15),T:[10,15,20,30].includes(+so.T)?+so.T:20,R:so.R?1:0,d:so.d?1:0,gan:mapa(so.gan,1000),ant:mapa(so.ant,10),cls:Array.isArray(so.cls)?so.cls.map(sId).filter(Boolean).slice(0,10):null});
+  }
   return o.qid&&o.o.length===4?o:null;
 }
 var SV_MEU={},SV_ENV=false,SV_COMECANDO=false,SV_TICK=null,SV_ULT=null,SV_PEDIU='',SV_PEDIU_T=0,SV_FXK='';
@@ -4463,7 +4538,7 @@ async function svResponde(k){
   }finally{SV_ENV=false;forcePanel();render()}
 }
 function svRespondeu(d){const v=VOTES[d+'_s'];return !!(v&&G.so&&v.k==='s:'+G.so.qid)}
-function svVivo(p){return !!p&&(G.so&&G.so.pi?piJoga(p)&&!!piPerg(p.lv):p.vidas>0)} // na Pirâmide ninguém sai: joga quem tem pergunta na rodada
+function svVivo(p){return !!p&&(G.so&&G.so.tj?tjJoga(p):G.so&&G.so.pi?piJoga(p)&&!!piPerg(p.lv):p.vidas>0)} // na Pirâmide ninguém sai: joga quem tem pergunta na rodada
 function svVivosOn(){return (G.players||[]).filter(p=>svVivo(p)&&LOBBY[p.dev]&&LOBBY[p.dev].on!==false)}
 // relógio da rodada e pedido para avançar: quem criou a sala pede na hora; os outros um pouco depois, se ninguém pediu (quem criou pode ter caído)
 function svRelogio(){
@@ -4485,7 +4560,7 @@ function svContagem(t){
   let el=document.querySelector('.lg.svconta:not(.sai)');
   if(!el){
     const pi=!!so.pi,nj=(G.players||[]).length;
-    el=lgAbre(lgSub(online()?'Sala '+ROOM:'',so.n>1?'Rodada '+so.n:pi?'Todo mundo começa no nível 1':'Todo mundo responde junto',`${pi?'Pirâmide':'Sobrevivência'} · ${nj} jogadores`),1000);
+    el=lgAbre(lgSub(online()?'Sala '+ROOM:'',so.n>1?'Rodada '+so.n:pi?'Todo mundo começa no nível 1':so.tj?so.N+' perguntas, e a última vale o dobro':'Todo mundo responde junto',`${pi?'Pirâmide':so.tj?'Todos juntos':'Sobrevivência'} · ${nj} jogadores`),1000);
     el.classList.add('svconta');
   }
   lgPasso(el,txt);
@@ -4495,13 +4570,14 @@ function svContagem(t){
 function svPasso(){
   if(!svOn()){clearInterval(SV_TICK);SV_TICK=null;svContaFim();return}
   const so=G.so,t=agora(),eu=svEu();
-  const etapa=so.qid+'|'+G.phase+'|'+(G.phase==='svq'&&t<(so.ini||0)?'conta':'vale'); // a pergunta aparece quando a contagem acaba
-  if(etapa!==SV_ETAPA){const virou=SV_ETAPA.startsWith(so.qid+'|svq|conta')&&etapa.endsWith('|vale');SV_ETAPA=etapa;if(virou){forcePanel();render();return}}
+  const etapa=so.qid+'|'+G.phase+'|'+(G.phase==='svq'&&t<(so.ini||0)?'conta':tjPlacarJa()?'placar':'vale'); // a pergunta aparece quando a contagem acaba; no Todos juntos, o placar vem depois do resultado
+  if(etapa!==SV_ETAPA){const pl=etapa.endsWith('|placar')&&SV_ETAPA.startsWith(so.qid+'|svr'),virou=pl||SV_ETAPA.startsWith(so.qid+'|svq|conta')&&etapa.endsWith('|vale');SV_ETAPA=etapa;if(pl)SFX.pop&&SFX.pop();if(virou){forcePanel();render();return}}
   svContagem(t);
   if(so.pi&&G.phase==='svq'&&t>=(so.ini||0))piDicaRecupera();
   if(G.phase==='svq'){
     const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
-    if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=r;svLampadas(r)}}
+    const vale=so.tj&&document.getElementById('tjvale');if(vale)vale.textContent='+'+tjVale();
+    if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=Math.min(svSeg(),r);svLampadas(r)}}
     if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/((so.T||20)*10)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
     if(r!==SV_ULT){if(SV_ULT!==null&&r>0&&r<=5&&svVivo(eu)&&SV_MEU[so.qid]===undefined)SFX.hurry();SV_ULT=r}
   }else if(G.phase==='svr'){const el=document.getElementById('svprox');if(el)el.textContent=Math.max(0,Math.ceil((so.prox-t)/1000))}
@@ -4543,7 +4619,8 @@ const SV_LAMP=(()=>{
   const pos=(v,canto)=>v===0?'13px':v===1?'calc(100% - 13px)':`calc(${canto}px + (100% - ${canto*2}px)*${v.toFixed(4)})`;
   return [...t.slice(a/2+1),...r,...d,...l,...t.slice(0,a/2-1)].map(([x,y])=>`left:${pos(x,20)};top:${pos(y,20)}`); // sem as duas que ficam atrás do relógio
 })();
-function svAcesas(){return Math.ceil(Math.max(0,Math.min(1,(G.so.ate-agora())/(svCfg().T*1000)))*SV_LAMP.length)}
+function svSeg(){return G.so.tj?G.so.T:svCfg().T} // segundos para responder nesta partida
+function svAcesas(){return Math.ceil(Math.max(0,Math.min(1,(G.so.ate-agora())/(svSeg()*1000)))*SV_LAMP.length)}
 function svLampadas(r){
   const s=document.getElementById('svsign');if(!s)return;
   s.classList.toggle('pouco',r<=5);
@@ -4555,6 +4632,7 @@ function svLetreiro(txt,disco,cls,n){
 }
 function svHtml(){
   if(G.so.pi)return piHtml();
+  if(G.so.tj)return tjHtml();
   const so=G.so,eu=svEu(),vivo=!!eu&&eu.vidas>0,tm=T[so.t]||{n:'',c:'#555'},n=SV_LAMP.length;
   if(G.phase==='svfim')return `<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Sobrevivência <span class="muted">· rodada ${so.n}</span></h2><div class="row">${headBtns()}</div></div>`+svFimHtml();
   const cab=`<div class="svcab"><h2>Rodada ${so.n}</h2><div><span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
@@ -4596,13 +4674,14 @@ function svPlacarHtml(){
 const SV_OLHO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>';
 function svBancada(p){
   const so=G.so,l=LOBBY[p.dev],off=!l||l.on===false,f=fotoUrl(fotoDe(p.dev)),eu=p.dev===MYDEV,ac=`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
-  const nesta=G.phase==='svr'&&so.esc&&p.dev in so.esc,certo=nesta&&so.esc[p.dev]===so.c,saiu=!(p.vidas>0)&&!nesta; // quem caiu agora só apaga na próxima pergunta
+  const nesta=G.phase==='svr'&&so.esc&&p.dev in so.esc,certo=nesta&&so.esc[p.dev]===so.c,saiu=!so.tj&&!(p.vidas>0)&&!nesta; // quem caiu agora só apaga na próxima pergunta
   let c='',v='<span class="svpts"><i></i><i></i><i></i></span>',diz='pensando';
-  if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':'perdeu uma vida')}
+  if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':so.tj?'errou':'perdeu uma vida')}
+  else if(so.tj&&!tjJoga(p)){c=' t-txt';v='entra já';diz='entra na próxima pergunta'}
   else if(saiu){c=' t-txt';v='saiu';diz='saiu do jogo'}
   else if(G.phase==='svq'&&svRespondeu(p.dev)){c=' t-foi';v=BICO_OK;diz='respondeu'}
   else if(off){c=' t-txt';v='offline';diz='sem conexão'}
-  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${svVidas(p,nesta&&!certo)}</div></div>`;
+  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${so.tj?`<span class="tjpt" title="pontos">${tjNum(p.pt)}</span>`:svVidas(p,nesta&&!certo)}</div></div>`;
 }
 function svFx(){ // sons e efeitos quando a rodada muda
   const so=G.so;if(!so)return;
@@ -4611,7 +4690,7 @@ function svFx(){ // sons e efeitos quando a rodada muda
   const panel=document.getElementById('panel');
   if(G.phase==='svq'){SFX.whoosh();const q=panel&&panel.querySelector('.qtext,.piqcard');if(q)q.classList.add('reveal');return}
   const eu=svEu(),part=so.esc||{};
-  if(eu&&MYDEV in part){if(svAcertei()){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}}
+  if(eu&&MYDEV in part&&!(so.tj&&G.phase==='svfim')){if(svAcertei()){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}}
   if(G.phase==='svfim'){
     setTimeout(()=>{SFX.win();vib([60,60,60,60,200])},500);
     const cores=['#ffd23f','#ff9f43','#ffffff','#55e08a','#3da5ff',...(so.fim||[]).map(d=>((G.players||[]).find(p=>p.dev===d)||{}).color||'#ffd23f')];
@@ -4633,6 +4712,70 @@ function svConta(){
   const qid=so.pi?(piMinha()||{}).qid:so.qid; // na Pirâmide, a pergunta do nível em que este aparelho estava
   if(qid)manda({qid},G.jogo+'|'+qid);
   if(G.phase==='svfim'&&(so.fim||[]).includes(MYDEV))setTimeout(()=>manda({fim:true},G.jogo+'|fim'),1500);
+}
+// ----- Todos juntos (só online): todo mundo responde a mesma pergunta e ninguém sai. O servidor conduz como na Sobrevivência
+// (mesma ação "sv", mesmas fases), numa sala com G.tj. Regras: api/_juntos.js; telas: design/TODOS-JUNTOS.md (repo das perguntas).
+// Cada jogador tem pt (pontos). G.so.gan: quanto cada um ganhou na pergunta; G.so.ant: o lugar em que estava antes dela.
+const TJ_PLACAR=4500; // o placar fica nos últimos 4,5 s, depois do resultado da pergunta
+function tjCfg(){return {N:[10,15,20].includes(+G.tjN)?+G.tjN:15,T:[10,15,20,30].includes(+G.tjT)?+G.tjT:20,R:G.tjR===0||G.tjR===false?0:1}} // as mesmas opções do servidor
+function tjJoga(p){return !!p&&!(+p.desde>G.so.n)}
+function tjPlacarJa(){const so=G.so;return svOn()&&!!so.tj&&G.phase==='svr'&&so.n<so.N&&agora()>=so.prox-TJ_PLACAR}
+function tjVale(){const so=G.so,r=Math.max(0,Math.min(1,(so.ate-agora())/(so.T*1000)));return (100+(so.R?Math.round(20*r)*5:0))*(so.d?2:1)} // quanto vale acertar agora, com a conta do servidor
+function tjNum(n){return (+n||0).toLocaleString('pt-BR')}
+function tjOrdem(a,b){return b.pt-a.pt||(b.ac||0)-(a.ac||0)||(a.tm||0)-(b.tm||0)}
+function tjLugar(p,val){return 1+(G.players||[]).filter(x=>val(x)>val(p)).length} // quem empata em pontos divide o lugar
+function tjMeuHtml(){ // no celular, em cima do placar: quanto ganhou e quanto falta para alcançar quem está na frente
+  const so=G.so,eu=svEu();if(!eu||!so.gan||!(MYDEV in so.gan))return '';
+  const P=G.players,g=so.gan[MYDEV],l=tjLugar(eu,x=>x.pt),ig=P.filter(x=>x!==eu&&x.pt===eu.pt),cima=P.filter(x=>x.pt>eu.pt).sort((a,b)=>a.pt-b.pt)[0],baixo=P.filter(x=>x.pt<eu.pt).sort((a,b)=>b.pt-a.pt)[0];
+  const d=(a,b)=>`${tjNum(a.pt-b.pt)} pontos`;
+  return `<div class="tjmeu"><span class="tjmais${g?'':' zero'}">${g?'+'+g:'Sem pontos desta vez'}</span><b>Você está em ${l}º</b><span>${ig.length?'Empate com '+esc(piLista(ig.map(x=>x.name))):cima?`Faltam ${d(cima,eu)} para alcançar ${esc(cima.name)}`:baixo?`${d(eu,baixo)} na frente de ${esc(baixo.name)}`:''}</span></div>`;
+}
+function tjPlacarHtml(){
+  const so=G.so,K=30/*lâmpadas por fileira, igual no CSS (.tjb)*/,ant=x=>x.pt-((so.gan||{})[x.dev]||0),ord=(G.players||[]).slice().sort(tjOrdem),velha=ord.slice().sort((a,b)=>ant(b)-ant(a)||ord.indexOf(a)-ord.indexOf(b));
+  const cheio=Math.max(1,...ord.map(p=>p.pt))/(.25+.7*so.n/so.N),falta=so.N-so.n; // as fileiras crescem ao longo da partida e quase enchem no fim
+  const t=(-Math.max(0,agora()-(so.prox-TJ_PLACAR))/1000).toFixed(2); // se a tela redesenhar no meio, a animação continua de onde estava
+  return tjMeuHtml()+`<div class="tjh"><h2>Placar <span class="tjdep">depois da pergunta ${so.n}</span></h2><span>${falta===1?'Falta 1, que vale o dobro':'Faltam '+falta}</span></div>
+  <ol class="tjplacar${ord.length>7?' muitos':''}" style="--t:${t}s">${ord.map((p,i)=>{
+    const g=(so.gan||{})[p.dev],l=tjLugar(p,x=>x.pt),on=Math.round(p.pt/cheio*K),nv=g?Math.max(1,Math.min(on,Math.round(g/cheio*K))):0,seg=(k,c)=>k>0?`<i class="${c}" style="--k:${k}"></i>`:'';
+    return `<li class="tjl${l===1&&p.pt?' p1':''}${p.dev===MYDEV?' eu':''}" style="--c:${p.color};--de:${velha.indexOf(p)-i}"><span class="lug">${ord[0].pt?l+'º':'–'}</span>${fimAv(p)}<span class="nm"><b>${esc(p.name)}</b><small${g?' class="sobe"':''}>${g===undefined?'entra agora':g?'+'+g:so.esc&&so.esc[p.dev]<0?'não respondeu':'errou'}</small></span><span class="tjb" aria-hidden="true">${seg(on-nv,'on')}${seg(nv,'novo')}</span><span class="pt">${tjNum(p.pt)}</span></li>`}).join('')}</ol>
+  <p class="tjprox">Próxima pergunta em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</p>`;
+}
+function tjPremios(ord){ // até três prêmios, para quem mais se destacou em cada coisa
+  const max=(f,min)=>{const x=Math.max(...ord.map(f));return x>=min?ord.filter(p=>f(p)===x):[]},l=[]; // quem empata divide o prêmio
+  const r=ord.filter(p=>p.rap!=null).sort((a,b)=>a.rap-b.rap).slice(0,1),s=max(p=>p.msq||0,3),v=max(p=>(p.pior||0)-ord.indexOf(p)-1,2).slice(0,1),m=max(p=>p.ac||0,1);
+  if(r[0])l.push([r,'Mais rápido',`acertou em ${(r[0].rap/1000).toFixed(1).replace('.',',')} s`]);
+  if(s[0])l.push([s,'Maior sequência',s[0].msq+' certas seguidas']);
+  if(v[0])l.push([v,'Virada da noite',`subiu do ${v[0].pior}º para o ${ord.indexOf(v[0])+1}º`]);
+  if(m[0])l.push([m,'Mais certas',`${m[0].ac} de ${G.so.N}`]);
+  return l.slice(0,3);
+}
+function tjFimHtml(){
+  const so=G.so,P=G.players||[],W=(so.fim||[]).map(d=>P.find(p=>p.dev===d)).filter(Boolean),ord=P.slice().sort(tjOrdem),v=W[0],vice=ord.find(p=>p!==v),pts=p=>tjNum(p.pt)+' pontos';
+  const lider=v&&so.ant&&so.ant[v.dev]>1?P.filter(p=>so.ant[p.dev]===1):[];
+  const sub=!W.length?'Ninguém marcou ponto desta vez.':W.length>1?'Terminaram iguais em tudo.':lider.length===1?`Passou ${esc(lider[0].name)} na última pergunta, que valia o dobro.`:lider.length?'Tomou a ponta na última pergunta, que valia o dobro.':vice&&vice.pt===v.pt?`Empatou em pontos com ${esc(vice.name)} e levou no desempate.`:vice?`Terminou ${tjNum(v.pt-vice.pt)} pontos na frente de ${esc(vice.name)}.`:'';
+  const col=i=>{const x=ord[i],l=W.includes(x)?1:i+1;return `<div class="pdcol p${l===1&&W.length?1:i+1}">${W.includes(x)?`<span class="pdcoroa">${ICO.coroa}</span>`:''}${fimAv(x,W.includes(x))}<b class="pdnome">${esc(x.name)}</b><span class="pdcasa">${pts(x)}</span><div class="pdbloco"><span>${l}º</span></div></div>`};
+  const pr=tjPremios(ord),resto=ord.slice(3);
+  return `<div class="fimbox fimpod tjfim"><div class="fimcab"><small class="fimmeta">Fim de jogo · ${so.N} perguntas</small><h2 class="fimtit">${W.length>1?'Empate: '+esc(piLista(W.map(p=>p.name))):v?esc(v.name)+' venceu!':'Fim de jogo'}</h2><p class="fimsub">${sub}</p></div>
+  <div class="tjf2"><div class="podio">${(ord.length>2?[1,0,2]:[1,0]).map(col).join('')}</div><div>${resto.length?`<ol class="pdresto" start="4">${resto.map((x,i)=>`<li><span class="pdpos">${i+4}º</span>${fimAv(x)}<b>${esc(x.name)}</b><span>${pts(x)}</span></li>`).join('')}</ol>`:''}
+  ${pr.length?`<h3 class="fimh3">Prêmios da partida</h3><div class="tjpr">${pr.map(([q,t,d])=>`<div>${fimAv(q[0])}<span><b>${t}</b><small>${esc(piLista(q.map(p=>p.name)))}, ${d}</small></span></div>`).join('')}</div>`:''}</div></div>${svFimAcoes()}</div>`;
+}
+function tjHtml(){
+  const so=G.so,eu=svEu(),joga=tjJoga(eu),tm=T[so.t]||{n:'',c:'#555'},n=SV_LAMP.length,tv=TV?`<div class="row" style="justify-content:flex-end">${headBtns()}</div>`:'';
+  if(G.phase==='svfim')return tv+tjFimHtml();
+  const topo=entradaHtml();
+  if(tjPlacarJa())return topo+tv+tjPlacarHtml();
+  const cab=topo+`<div class="svcab"><h2>Pergunta ${so.n} <span class="muted">de ${so.N}</span></h2><div>${so.d?'<span class="badge" style="background:#ffc93c;color:#3a0612">Vale o dobro</span>':''}<span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
+  if(G.phase==='svq'&&agora()<(so.ini||0))
+    return cab+svLetreiro('Prepare-se!',`<div class="svdisc">${so.T}</div>`,'',n)+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
+  if(G.phase==='svr'){
+    const minha=so.esc?so.esc[MYDEV]:undefined,certo=minha===undefined||minha===so.c,g=(so.gan||{})[MYDEV],base=so.d?200:100;
+    const meu=g===undefined?`<p class="msg svmsg">${Object.values(so.esc||{}).filter(o=>o===so.c).length?'':'Ninguém acertou essa.'}</p>`:g?`<span class="tjmais">+${g}</span><p class="msg svmsg">${g>base?`${base} pela certa e ${g-base} pela rapidez`:'Acertou!'}</p>`:`<p class="msg svmsg"><b class="sverr">${minha<0?'Não respondeu a tempo.':'Errou.'}</b> Sem pontos nesta.</p>`;
+    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':certo?BICO_OK:BICO_X}</div>`,certo?' certo':' errado',n)
+      +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao tjres">${meu}</div>`;
+  }
+  const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid],vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'respondeu':'responderam'}.`;
+  const pe=joga&&meu===undefined?confirmaHtml(so.o,sel,'piConfirma',SV_ENV)+`<p class="tjvale">Acertando agora: <b id="tjvale">+${tjVale()}</b></p>`:`<p class="msg svmsg">${joga?'Resposta enviada. ':eu?'Você entra na próxima pergunta. ':TV?'':'Você está assistindo. '}${cont}</p>`;
+  return cab+svLetreiro(so.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${Math.min(so.T,r)}</div>`,r<=5?' pouco':'',svAcesas())+altsHtml(so.o,{sel,fn:'piEscolhe',trava:!joga||meu!==undefined})+`<div class="svacao">${pe}</div>`;
 }
 // ----- Pirâmide (só online): o servidor conduz como na Sobrevivência (mesma ação "sv", mesmas fases), numa sala com G.pi.
 // Regras e telas: design/PIRAMIDE.md (repo das perguntas). Cada jogador tem um nível (lv), o chão do último checkpoint que
@@ -4857,6 +5000,15 @@ function previaHtml(){
     <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Todo mundo começa no nível 1</span></div>
     <div class="pvleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div></section>`;
   }
+  if(G.tj){
+    const c=tjCfg(),a=Math.ceil(c.N/3),b=Math.ceil(c.N*2/3);
+    return `<section class="previa" aria-label="Prévia do Todos juntos"><div class="pvcab"><h2>Todos juntos</h2><span>${c.N} perguntas, ${c.T} s cada</span></div>
+    <p class="pvtxt">Todo mundo responde a mesma pergunta ao mesmo tempo, e ninguém sai do jogo. O placar aparece depois de cada uma.</p>
+    <div class="pvvale"><div><b>100</b><span>pontos pela certa</span></div><div><b>${c.R?'até +100':'sem pressa'}</b><span>${c.R?'pela rapidez':'a rapidez não vale ponto'}</span></div><div><b>em dobro</b><span>a última pergunta</span></div></div>
+    <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Vence quem fizer mais pontos</span></div>
+    <div class="pvrampa"><h3>As perguntas vão ficando mais difíceis</h3><div class="pvfx tres" role="img" aria-label="Perguntas 1 a ${a} fáceis, ${a+1} a ${b} médias, ${b+1} a ${c.N} difíceis">${[[1,`perguntas 1 a ${a}`],[2,`${a+1} a ${b}`],[3,`${b+1} a ${c.N}`]].map(([f,r])=>`<div style="background:${PI_COR[f]}"><b>${LEVELS[f]}</b><small>${r}</small></div>`).join('')}</div>
+    <p class="pvregra">Errou ou não respondeu, não perde nada. Quem chegar no meio pode entrar, começando com 0.</p></div></section>`;
+  }
   const cor=`<svg viewBox="0 0 24 24" aria-hidden="true">${SV_CORACAO}</svg>`,sc=svCfg(),vd=sc.V+(sc.V===1?' vida':' vidas');
   return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência relâmpago</h2><span>${vd}, ${sc.T} s por pergunta</span></div>
   <p class="pvtxt">Todo mundo responde a mesma pergunta. Errou ou não respondeu, perde uma vida. Quem sobrar por último ganha.</p>
@@ -4886,7 +5038,7 @@ function opLinha(k,n,d,v,pode){
 }
 function opcoesHtml(pode){
   let h='';
-  if(!pode)h=opLinha('','Jogo','',G.sv?(G.pi?'Pirâmide':'Sobrevivência'):'Tabuleiro');
+  if(!pode)h=opLinha('','Jogo','',G.sv?(G.pi?'Pirâmide':G.tj?'Todos juntos':'Sobrevivência'):'Tabuleiro');
   if(!G.sv){const s=niveisSel();
     h+=opLinha('modo','Modo',MODO_CURTO[modo()],MODOS[modo()].n,pode)
       +opLinha('eq','Como jogar',G.equipes?'Cada time anda junto':'Cada peça é uma pessoa',G.equipes?(G.nEq||2)+' times':'Cada um por si',pode)
@@ -4896,6 +5048,9 @@ function opcoesHtml(pode){
       +(online()?opLinha('tvoto','Tempo para aprovar','Para a turma aceitar a resposta digitada',tvotoS()?tvotoS()+' s':'Sem limite',pode):'');
   }else if(G.pi){const c=piCfg();
     h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L)+opLinha('','Dicas','50/50, Universitários e Pular, uma vez cada',c.D?'Ligadas':'Desligadas');
+  }else if(G.tj){const c=tjCfg(),op=(n,d,seg,v)=>pode?`<div class="piop"><span class="piopt"><b>${n}</b><small>${d}</small></span>${seg}</div>`:opLinha('',n,d,v);
+    h+=op('Perguntas','A última vale o dobro',opSeg('Perguntas',[10,15,20],c.N,'tjN',v=>v),c.N)+op('Tempo para responder','Igual para todo mundo',opSeg('Tempo para responder',[10,15,20,30],c.T,'tjT',v=>v+' s'),c.T+' s')
+      +op('Rapidez vale ponto',c.R?'Até 100 pontos a mais':'Toda certa vale 100',opSeg('Rapidez vale ponto',[1,0],c.R,'tjR',v=>v?'Sim':'Não'),c.R?'Sim':'Não');
   }else{const c=svCfg();
     h+=(pode?`<div class="piop"><span class="piopt"><b>Vidas</b><small>Errou ou não respondeu, perde uma</small></span>${opSeg('Vidas',[1,3,5],c.V,'svV',v=>v)}</div><div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${opSeg('Tempo para responder',[10,15,20,30],c.T,'svT',v=>v+' s')}</div>`
       :opLinha('','Vidas','',c.V)+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s'))+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
@@ -5138,10 +5293,10 @@ function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem 
   <p class="wait">Esperando ${hn} começar a partida…</p><div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
 }
 function tipoJogoHtml(){
-  const tipo=G.sv?(G.pi?'pi':'sv'):'tab',b=(k,n,faz)=>`<button class="${tipo===k?'on':''}" aria-pressed="${tipo===k}" onclick="${faz};render()">${n}</button>`;
-  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo" role="group" aria-label="Jogo">${b('tab','Tabuleiro','G.sv=false;G.pi=false')}${b('sv','Sobrevivência','G.sv=true;G.pi=false')}${b('pi','Pirâmide','G.sv=true;G.pi=true')}</div>`;
+  const tipo=G.sv?(G.pi?'pi':G.tj?'tj':'sv'):'tab',b=(k,n,faz)=>`<button class="${tipo===k?'on':''}" aria-pressed="${tipo===k}" onclick="${faz};render()">${n}</button>`;
+  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo" role="group" aria-label="Jogo">${b('tab','Tabuleiro','G.sv=G.pi=G.tj=false')}${b('sv','Sobrevivência','G.sv=true;G.pi=G.tj=false')}${b('pi','Pirâmide','G.sv=G.pi=true;G.tj=false')}${b('tj','Todos juntos','G.sv=G.tj=true;G.pi=false')}</div>`;
 }
-function jogoNome(){return G.pi?`Pirâmide de ${piCfg().N} níveis`:'Sobrevivência relâmpago'}
+function jogoNome(){return G.pi?`Pirâmide de ${piCfg().N} níveis`:G.tj?`Todos juntos, ${tjCfg().N} perguntas`:'Sobrevivência relâmpago'}
 function ligado(d){return !!d&&!!LOBBY[d]&&LOBBY[d].on!==false}
 // no modo equipes, quem mexe pelo time da vez é quem responde; se o aparelho dele caiu, qualquer um do time
 function souResp(){if(!online())return true;const p=G.players&&G.players[G.cur];if(!p||myIdx()!==G.cur)return false;if(!Array.isArray(p.membros))return true;const r=respDe(p);return r===MYDEV||!ligado(r)}
@@ -5337,7 +5492,7 @@ function menuPSair(){MENU_P=3;menuPRender()}
 function naSala(){return !!MODE&&!ENTRANDO&&!TV&&(online()||!!G.phase&&G.phase!=='setup'&&Array.isArray(G.players))}
 function barraHtml(){ // barra da sala e da partida (design/JANELAS-BARRA-CRIAR.md, parte 2)
   const on=online(),lobby=on&&(!G.phase||G.phase==='setup'),n=lobby?lobbyOrder().length:(G.players||[]).length,nc=on?chatNaoLidas():0;
-  const sub=lobby?`Sala de espera · ${n} pessoa${n===1?'':'s'}`:G.phase==='won'?'Fim de jogo':svOn()?(G.pi?'Pirâmide':'Sobrevivência'):'Rodada '+G.round;
+  const sub=lobby?`Sala de espera · ${n} pessoa${n===1?'':'s'}`:G.phase==='won'?'Fim de jogo':svOn()?(G.pi?'Pirâmide':G.tj?'Todos juntos':'Sobrevivência'):'Rodada '+G.round;
   const bt=(cls,ico,t,rot,faz,extra='')=>`<button type="button" class="eb sbbt ${cls}" aria-label="${rot}" onclick="${faz}">${ico}<span class="sbtx">${t}</span>${extra}</button>`;
   return (on?bt('sbsair',PT_ICO.sair,'Sair','Sair da sala','menuPSair()'):bt('sbsair',PT_ICO.casa,'Início','Início (a partida fica salva)','goHome()'))
     +`<div class="sbtit"><b${on?'':' class="sblocal"'}>${on?esc(ROOM):'Neste aparelho'}</b><span>${sub}</span></div>`
@@ -5483,7 +5638,7 @@ const ICONES={
   desafio:'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5" fill="none" stroke-width="2.6"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9 15.2l2 2 4-4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
 };
 const COMO=[
-  {i:'🎡',t:'Monte a roda',d:'Escolham o jogo (Tabuleiro, Sobrevivência ou Pirâmide), os temas e as opções. Online, todo mundo toca em “Estou pronto” e a partida começa no 3, 2, 1.'},
+  {i:'🎡',t:'Monte a roda',d:'Escolham o jogo (Tabuleiro, Sobrevivência, Pirâmide ou Todos juntos), os temas e as opções. Online, todo mundo toca em “Estou pronto” e a partida começa no 3, 2, 1.'},
   {i:'fichas',t:'Aposte uma ficha',d:'No Tabuleiro, escolha uma ficha na sua vez, antes de ver a pergunta. O número dela é quanto você anda se acertar.'},
   {i:'❓',t:'Responda',d:'A pergunta é do tema da sua casa. Online, você tem 30 segundos para digitar a resposta e o pessoal vota se vale.'},
   {i:'🗺️',t:'Adivinhe pela silhueta',d:'Em Mundo podem cair silhuetas de países: na resposta, o país aparece no mapa. Em Games e Geek, de personagens e objetos famosos.'},
@@ -5492,6 +5647,7 @@ const COMO=[
   {i:'🏆',t:'Chegue ao fim',d:'Na última casa, os outros votam no tema da pergunta final. Acertou, ganhou!'},
   {i:'❤️',t:'Sobreviva',d:'Na Sobrevivência relâmpago, todo mundo responde a mesma pergunta em 15 segundos. Errou, perde uma das 3 vidas. Quem sobrar por último ganha.'},
   {i:'🔺',t:'Suba a pirâmide',d:'Na Pirâmide, acertou sobe um nível, errou desce um, sem cair abaixo do último checkpoint. Dá para usar 50/50, Universitários e Pular uma vez cada. Quem acertar a pergunta do topo ganha.'},
+  {i:'👏',t:'Joguem todos juntos',d:'No Todos juntos, ninguém sai do jogo. Cada certa vale 100 pontos e até mais 100 pela rapidez, o placar aparece entre as perguntas e a última vale o dobro.'},
   {i:'🏅',t:'Ganhe títulos',d:'Com conta, as partidas online valem pontos no ranking e conquistas. Coloque sua foto, mostre um título ao lado do nome e desafie os amigos para um duelo.'}
 ];
 let COMO_I=0,COMO_T=null,COMO_TOQUE=null;
@@ -5675,7 +5831,7 @@ async function enterRoom(code,created,publica,senha){
 }
 // sair da sala pede um segundo toque (igual ao Novo jogo), para ninguém sair sem querer
 // fechar ou recarregar a aba no meio de uma partida online: o navegador pergunta antes
-addEventListener('beforeunload',e=>{if(online()&&ROOM&&!TV&&G.phase&&G.phase!=='setup'&&G.phase!=='won'){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{if(online()&&ROOM&&!TV&&G.phase&&G.phase!=='setup'&&G.phase!=='won'&&G.phase!=='svfim'){e.preventDefault();e.returnValue=''}});
 function leaveRoom(){
   if(UNWATCH){UNWATCH();UNWATCH=null}
   const saiu=ROOM,anunciada=ANUNCIO.foi;
@@ -5692,12 +5848,12 @@ const ANUNCIO={k:'',t:0,foi:false,timer:null};
 var ESTAVA_SALA=null; // sala em que este aparelho já apareceu na lista de jogadores (se sumir dela, volta para o início)
 function devSala(){ // só no simulador local (?net=local), em que o servidor não enxerga a sala
   if(URLP.get('net')!=='local')return undefined;
-  return {meta:{host:HOST},g:{publica:!!G.publica,phase:G.phase,selThemes:G.selThemes,modo:G.modo,level:G.level,sv:!!G.sv,pi:!!(G.sv&&G.pi)},jog:LOBBY};
+  return {meta:{host:HOST},g:{publica:!!G.publica,phase:G.phase,selThemes:G.selThemes,modo:G.modo,level:G.level,sv:!!G.sv,pi:!!(G.sv&&G.pi),tj:!!(G.sv&&G.tj),tjN:G.tjN},jog:LOBBY};
 }
 function anuncia(){
   if(!online()||!amHost()||!ROOM)return; // toda sala aparece em Salas (a privada com cadeado; entrar pede a senha)
   const on=Object.keys(LOBBY).filter(d=>LOBBY[d]&&LOBBY[d].on!==false).length;
-  const k=JSON.stringify([ROOM,!!G.publica,G.phase,on,G.modo,!!G.sv,!!G.pi,(G.selThemes||[]).join(),G.level,(LOBBY[MYDEV]||{}).nome,(LOBBY[MYDEV]||{}).cor]);
+  const k=JSON.stringify([ROOM,!!G.publica,G.phase,on,G.modo,!!G.sv,!!G.pi,!!G.tj&&tjCfg().N,(G.selThemes||[]).join(),G.level,(LOBBY[MYDEV]||{}).nome,(LOBBY[MYDEV]||{}).cor]);
   if(k===ANUNCIO.k&&Date.now()-ANUNCIO.t<60000)return;
   ANUNCIO.k=k;ANUNCIO.t=Date.now();ANUNCIO.foi=true;
   const sala=ROOM;clearTimeout(ANUNCIO.timer);
@@ -5727,17 +5883,17 @@ function infoSala(s){
 }
 function infoSalaJogo(s){
   const m=MODOS[s.modo]||MODOS.classico;
-  if(s.sv)return `${s.pi?'Pirâmide':'Sobrevivência relâmpago'} · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
+  if(s.sv)return `${s.pi?'Pirâmide':s.tjN?'Todos juntos':'Sobrevivência relâmpago'} · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
   const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas';
   const nv=nivelNorm(s.nivel),nivel=nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + ');
   return `${m.e} ${m.n} · ${temas} · ${nivel}`;
 }
 // Salas abertas no padrão das janelas (design/SALAS-ABERTAS.md): cartão com rostinho, jogo, detalhe, lotação e Entrar
-const SALA_ICO={tab:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/>',sv:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',pi:'<path d="M12 3l9 17H3zM7.8 12h8.4M5.6 16.2h12.8"/>',gente:'<path d="M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0M5 20a7 7 0 0 1 14 0"/>',cadeado:'<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'};
+const SALA_ICO={tab:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/>',sv:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',pi:'<path d="M12 3l9 17H3zM7.8 12h8.4M5.6 16.2h12.8"/>',tj:'<path d="M4 20V11h4v9M10 20V5h4v15M16 20v-6h4v6M3 20h18"/>',gente:'<path d="M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0M5 20a7 7 0 0 1 14 0"/>',cadeado:'<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'};
 const salaSvg=k=>`<svg class="salaic" viewBox="0 0 24 24" aria-hidden="true">${SALA_ICO[k]}</svg>`;
 function salaCard(s){
   const cor=/^#[0-9a-f]{6}$/i.test(s.cor||'')?s.cor:'#ffd23f',ini=([...String(s.dono||'?').trim()][0]||'?').toUpperCase();
-  const jogo=s.pi?['pi','Pirâmide',s.piN?s.piN+' níveis':'']:s.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',(MODOS[s.modo]||MODOS.classico).n];
+  const jogo=s.pi?['pi','Pirâmide',s.piN?s.piN+' níveis':'']:s.tjN?['tj','Todos juntos',s.tjN+' perguntas']:s.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',(MODOS[s.modo]||MODOS.classico).n];
   const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+(s.temas===1?' tema':' temas');
   const nv=nivelNorm(s.nivel),det=s.sv?temas:temas+' · '+(nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + '));
   const etq=(s.jogando?'<span class="salaetq">Em partida</span>':'')+(s.privada?`<span class="salaetq senha">${salaSvg('cadeado')}Com senha</span>`:'');
@@ -6014,7 +6170,7 @@ function historicoHtml(d){
   if(!d)return carregandoHtml();
   const l=d.historico||[];
   if(!l.length)return vazioHtml('hist','Nenhuma partida online ainda','As partidas que você jogar com a conta aparecem aqui.');
-  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+ICI(MODOS[x.modo].ico)+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
+  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+ICI(MODOS[x.modo].ico)+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':x.modo==='juntos'?' · Todos juntos':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
 }
 function contaRender(){
   const el=document.getElementById('contacorpo');if(!el)return;
@@ -6803,7 +6959,7 @@ function conviteHtml(){
   if(cv.fechou)return `${topo}<div class="cvfechou"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><h1>Essa sala já fechou</h1><p>A sala ${c} não existe mais. Peça um link novo para quem te chamou ou entre numa sala aberta.</p></div>
   <div class="cvpe"><button type="button" class="eb cvok" onclick="conviteSai('rapido')">Jogar numa sala aberta</button><div class="cvsecs"><button type="button" class="eb cvsec" onclick="conviteSai('criar')">Criar sala</button><button type="button" class="eb cvsec" onclick="conviteSai('codigo')">Digitar código</button></div></div>`;
   const dono=i&&!i.privada&&i.dono?esc(i.dono):'';
-  let card=`<div class="cvcard"><div class="cvlin"><span class="cvjogo">${i&&!i.privada?(()=>{const j=i.pi?['pi','Pirâmide',i.piN?i.piN+' níveis':'']:i.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',[(MODOS[i.modo]||MODOS.classico).n,i.tam?i.tam+' casas':''].filter(Boolean).join(' · ')];return salaSvg(j[0])+j[1]+(j[2]?` <small>· ${esc(j[2])}</small>`:'')})():i&&i.privada?salaSvg('cadeado')+'Sala com senha':'Código da sala'}</span><b class="cvcod">${c}</b></div>`;
+  let card=`<div class="cvcard"><div class="cvlin"><span class="cvjogo">${i&&!i.privada?(()=>{const j=i.pi?['pi','Pirâmide',i.piN?i.piN+' níveis':'']:i.tjN?['tj','Todos juntos',i.tjN+' perguntas']:i.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',[(MODOS[i.modo]||MODOS.classico).n,i.tam?i.tam+' casas':''].filter(Boolean).join(' · ')];return salaSvg(j[0])+j[1]+(j[2]?` <small>· ${esc(j[2])}</small>`:'')})():i&&i.privada?salaSvg('cadeado')+'Sala com senha':'Código da sala'}</span><b class="cvcod">${c}</b></div>`;
   if(dono&&i.n){const q=(i.quem||[]).slice(0,5);card+=`<div class="cvgente"><span class="cvavs">${q.map(x=>`<i style="background:${/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'#ffd23f'}" title="${esc(x.n)}">${esc(([...String(x.n||'?').trim()][0]||'?').toUpperCase())}</i>`).join('')}</span><span><b>${i.n} ${i.n===1?'pessoa':'pessoas'} ${i.jogando?'jogando':'esperando'}</b>${q.length?`<small>${cvNomes(q,i.n)}</small>`:''}</span></div>`}
   card+='</div>';
   const cores=CV_CORES.map(k=>`<button type="button" class="eb cvcor${cv.cor===k?' on':''}" style="background:${k}" aria-label="Cor" aria-pressed="${cv.cor===k}" onclick="conviteCor('${k}')"></button>`).join('');
@@ -6837,7 +6993,7 @@ function conviteSai(k){
 function tryAutoJoin(){if(CONVITE){if(NETREADY)conviteCarrega();return}if(QREADY&&NETREADY&&PENDING_TV&&!TV&&!ROOM){tvEntra(PENDING_TV);return}if(QREADY&&NETREADY&&PENDING_ROOM){const c=PENDING_ROOM;PENDING_ROOM=null;if(NET)enterRoom(c,false,false,CV_SENHA||PENDING_SENHA);else toast('O modo online não está disponível agora.')}}
 
 // ----- sincronização da partida -----
-const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','piDi','svV','svT','so','nF']; // svV/svT: vidas e tempo da Sobrevivência
+const SYNC_KEYS=[...SNAP_KEYS,'jogo','exTheme','vt','fichas','board','themes','selThemes','size','level','previewBoard','ordem','modo','publica','desfazer','expulsar','equipes','nEq','times','tvoto','sv','pi','piN','piCp','piT','piLim','piDi','svV','svT','tj','tjN','tjT','tjR','so','nF']; // svV/svT: vidas e tempo da Sobrevivência; tj*: Todos juntos
 function syncJson(){const o={};SYNC_KEYS.forEach(k=>{if(G[k]!==undefined)o[k]=G[k]});return JSON.stringify(o)}
 let PUSHING=false,PUSH_AGAIN=false,SENT=null;
 async function netPush(){
@@ -6903,6 +7059,7 @@ function sJogador(p,i){
     aj:{pular:aj.pular?1:0,dica:aj.dica?1:0},dev:sId(p.dev)||undefined,estrelas:sInt(p.estrelas,0,999,0),
     st:p.st&&typeof p.st==='object'?{a:sInt(p.st.a,0,9999,0),e:sInt(p.st.e,0,9999,0),s:sInt(p.st.s,0,9999,0),ms:sInt(p.st.ms,0,9999,0),d:sInt(p.st.d,0,9999,0),mx:sInt(p.st.mx,0,4,0),...(p.st.t&&typeof p.st.t==='object'?{t:Object.fromEntries(Object.entries(p.st.t).filter(([k])=>T[k]).map(([k,v])=>[k,sInt(v,0,999,0)]))}:{})}:undefined,
     ...(p.vidas!=null?{vidas:sInt(p.vidas,0,5,0),ac:sInt(p.ac,0,999,0)}:{}), // Sobrevivência relâmpago (até 5 vidas)
+    ...(p.pt!=null?{pt:sInt(p.pt,0,1e5,0),ac:sInt(p.ac,0,999,0),tm:sInt(p.tm,0,1e8,0),msq:sInt(p.msq,0,99,0),pior:sInt(p.pior,0,10,0),...(p.rap!=null?{rap:sInt(p.rap,0,60000,0)}:{}),...(p.desde!=null?{desde:sInt(p.desde,1,999,1)}:{})}:{}), // Todos juntos (msq: maior sequência; rap: acerto mais rápido; pior: pior lugar)
     ...(p.lv!=null?{lv:sInt(p.lv,1,25,1),piso:sInt(p.piso,1,25,1),ac:sInt(p.ac,0,999,0),tm:sInt(p.tm,0,1e8,0),...(p.desde!=null?{desde:sInt(p.desde,1,999,1)}:{}),...(p.di&&typeof p.di==='object'?{di:{m:sInt(p.di.m,0,999,0),u:sInt(p.di.u,0,999,0),p:sInt(p.di.p,0,999,0)}}:{})}:{}), // Pirâmide (di: rodada em que usou cada dica)
     ...(Array.isArray(p.membros)&&p.membros.length?(()=>{const membros=p.membros.slice(0,10).map((m,j)=>{m=m&&typeof m==='object'?m:{};const o={name:semPalavrao(sStr(m.name,16).trim())||'Jogador '+(j+1),color:sCor(m.color,PCOLORS[j%PCOLORS.length])};const d=sId(m.dev);if(d)o.dev=d;return o});return {membros,vez:sInt(p.vez,0,membros.length-1,0)}})():{})};
 }
@@ -6940,7 +7097,7 @@ function limpaEstado(o){
   g.board=Array.isArray(o.board)?o.board.slice(0,80).map(sCasa):null;
   g.previewBoard=Array.isArray(o.previewBoard)?o.previewBoard.slice(0,80).map(sCasa):null;
   g.ordem=Array.isArray(o.ordem)?o.ordem.map(sId).filter(Boolean).slice(0,30):[];
-  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.piDi=o.piDi===0||o.piDi===false?0:1;g.svV=[1,3,5].includes(+o.svV)?+o.svV:3;g.svT=[10,15,20,30].includes(+o.svT)?+o.svT:15;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
+  g.sv=!!o.sv;g.pi=!!o.pi;g.piN=sInt(o.piN,6,25,15);g.piCp=o.piCp!=null&&o.piCp!==''&&[3,5,0].includes(+o.piCp)?+o.piCp:3;g.piT=[15,20,30].includes(+o.piT)?+o.piT:20;g.piLim=[20,40,60].includes(+o.piLim)?+o.piLim:40;g.piDi=o.piDi===0||o.piDi===false?0:1;g.svV=[1,3,5].includes(+o.svV)?+o.svV:3;g.svT=[10,15,20,30].includes(+o.svT)?+o.svT:15;g.tj=!!o.tj&&!g.pi;g.tjN=[10,15,20].includes(+o.tjN)?+o.tjN:15;g.tjT=[10,15,20,30].includes(+o.tjT)?+o.tjT:20;g.tjR=o.tjR===0||o.tjR===false?0:1;g.so=svLimpa(o.so);g.nF=sInt(o.nF,0,500,0);
   g.equipes=!!o.equipes;g.nEq=sInt(o.nEq,2,4,2);g.times={};if(o.times&&typeof o.times==='object')Object.keys(o.times).slice(0,40).forEach(d=>{if(sId(d))g.times[d]=sInt(o.times[d],0,3,0)});
   const ex=o.expulsar;g.expulsar=ex&&typeof ex==='object'&&sId(ex.id)&&sId(ex.dev)&&sId(ex.alvo)?{id:ex.id,dev:ex.dev,alvo:ex.alvo,nome:semPalavrao(sStr(ex.nome,16)),nomeAlvo:semPalavrao(sStr(ex.nomeAlvo,16)),ate:Number(ex.ate)||0}:null;
   const vt=o.vt;g.vt=vt&&typeof vt==='object'&&sId(vt.id)&&Number.isFinite(+vt.ate)?{id:vt.id,ate:+vt.ate,sem:sTemas(vt.sem)}:null;
@@ -7049,7 +7206,7 @@ function lobbyHtml(){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
     h+=`${ord.length>1&&!G.equipes&&!G.sv?'<p class="muted" style="margin:-2px 0 4px">Quem está em 1º começa.</p>':''}</div><div class="sg-jogo">${tipoJogoHtml()}${opcoesHtml(true)}</div><div class="prepfoot sg-go">${G.selThemes.length<3?POUCOS_TEMAS_SALA:''}${semNome?'<p class="muted">Quem ficar sem nome entra como "Jogador" com o número da vez.</p>':''}
     ${ord.length>=2&&faltaPronto().length?`<p class="muted">⏳ Esperando confirmar: <b>${faltaPronto().map(d=>esc(nomeLobby(d))).join(', ')}</b></p>`:''}
-    <button class="primary" ${Q&&G.selThemes.length>=3&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':G.sv&&G.pi?'Começar a Pirâmide':'Começar'}</button>${G.sv&&G.pi&&ord.length>=2&&ord.length<=MAXJ?'<p class="muted">Começa com quem estiver conectado.</p>':''}${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div></div>`;
+    <button class="primary" ${Q&&G.selThemes.length>=3&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':G.sv&&G.pi?'Começar a Pirâmide':'Começar'}</button>${G.sv&&(G.pi||G.tj)&&ord.length>=2&&ord.length<=MAXJ?'<p class="muted">Começa com quem estiver conectado.</p>':''}${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div></div>`;
   }else{
     const hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
     h+=`</div><div class="sg-jogo"><h2 style="margin-top:16px">Jogo</h2>${opcoesHtml(false)}</div><div class="sg-go">${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">✅ Você está pronto! <small>toque para desfazer</small></button><p class="wait">⏳ Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">✋ Estou pronto!</button><p class="muted" style="text-align:center">A partida só começa quando todo mundo confirmar.</p>`}</div></div>`;
@@ -7275,13 +7432,13 @@ function querEntrar(){
   NET.setMe(ROOM,MYDEV,{quer:Date.now(),rec:0,nome:myName(),cor:myColor()}).then(()=>{toast('✋ Pedido enviado. Agora é só esperar quem criou a sala aceitar.');render()}).catch(()=>toast('Sem conexão: tente de novo.'));
 }
 function desistirEntrar(){if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{quer:0}).catch(()=>{});if(LOBBY[MYDEV])LOBBY[MYDEV].quer=0;render()}
-function pedidosEntrada(){if(!emPartida()||(svFase()&&!(G.so&&G.so.pi)))return [];const no=new Set(G.players.flatMap(devsDe));return Object.entries(LOBBY).filter(([d,l])=>!no.has(d)&&l.quer&&l.on!==false).map(([d])=>d)}
+function pedidosEntrada(){if(!emPartida()||(svFase()&&!(G.so&&(G.so.pi||G.so.tj))))return [];const no=new Set(G.players.flatMap(devsDe));return Object.entries(LOBBY).filter(([d,l])=>!no.has(d)&&l.quer&&l.on!==false).map(([d])=>d)}
 function aceitaEntrada(d){
   if(!amHost()||!emPartida())return;const l=LOBBY[d];if(!l||pecaDe(d)>=0)return;
   if(aparelhosJogo().length>=MAXJ){toast('A partida já está com '+MAXJ+' jogadores.');return}
-  if(svFase()&&G.so&&G.so.pi){
+  if(svFase()&&G.so&&(G.so.pi||G.so.tj)){
     const nome=(l.nome||'').trim()||'Alguém';
-    svChama('admite',{alvo:d}).then(()=>{marcaPedido(d,{quer:0});toast('🎉 '+nome+' entra na próxima rodada, no nível 1.');SFX.join&&SFX.join()}).catch(e=>toast('⚠️ '+e.message));
+    svChama('admite',{alvo:d}).then(()=>{marcaPedido(d,{quer:0});toast('🎉 '+nome+(G.so.tj?' entra na próxima pergunta, com 0 ponto.':' entra na próxima rodada, no nível 1.'));SFX.join&&SFX.join()}).catch(e=>toast('⚠️ '+e.message));
     return;
   }
   if(emEquipes()){ // entra no fim da fila do time com menos gente
@@ -7303,9 +7460,10 @@ function entradaHtml(){
   if(!online()||!G.players||TV)return '';
   let h='';
   if(amHost())pedidosEntrada().forEach(d=>{h+=`<div class="dzbox enbox"><div class="dztit">✋ <b>${esc(nomeLobby(d))}</b> quer entrar na partida</div><div class="row votos"><button class="ok" onclick="aceitaEntrada('${d}')">✔ Aceitar</button><button class="bad" onclick="recusaEntrada('${d}')">✘ Recusar</button></div></div>`});
-  if(myIdx()<0&&emPartida()){
+  if(myIdx()<0&&emPartida()&&svFase()&&G.so&&G.so.tj&&G.so.n>=G.so.N)h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div><p class="muted">Esta é a última pergunta. Você joga na próxima partida.</p></div>`;
+  else if(myIdx()<0&&emPartida()){
     const l=LOBBY[MYDEV]||{};
-    h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div>${l.quer?`<p class="muted">Pedido enviado. Esperando quem criou a sala aceitar…</p><button class="small" onclick="desistirEntrar()">Desistir</button>`:`<p class="muted">Quer jogar também? ${svFase()?'Você entra na próxima rodada, no nível 1.':'Você começa na casa INÍCIO e joga depois do último da roda.'}</p><button class="primary" onclick="querEntrar()">✋ Pedir para entrar</button>`}</div>`;
+    h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div>${l.quer?`<p class="muted">Pedido enviado. Esperando quem criou a sala aceitar…</p><button class="small" onclick="desistirEntrar()">Desistir</button>`:`<p class="muted">Quer jogar também? ${svFase()?(G.so&&G.so.tj?'Você entra na próxima pergunta, começando com 0.':'Você entra na próxima rodada, no nível 1.'):'Você começa na casa INÍCIO e joga depois do último da roda.'}</p><button class="primary" onclick="querEntrar()">✋ Pedir para entrar</button>`}</div>`;
   }
   return h;
 }

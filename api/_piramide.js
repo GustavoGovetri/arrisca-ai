@@ -164,18 +164,8 @@ function univ(n, c, nv, fora, rnd = Math.random) {
 
 // quem criou a sala aceita alguém que pediu para entrar no meio: entra no nível 1 e joga a partir da próxima rodada
 function admite(g, lobby, dev, limpaNome, max) {
-  if (!g || !g.so || !g.so.pi || (g.phase !== 'svq' && g.phase !== 'svr')) return { erro: 'A partida não está em andamento' };
-  const P = Array.isArray(g.players) ? g.players : [];
-  if (P.some(p => p.dev === dev)) return { erro: 'Essa pessoa já está na partida' };
-  if (P.length >= (max || 10)) return { erro: 'No máximo ' + (max || 10) + ' jogadores' };
-  const l = lobby && lobby[dev];
-  if (!l || l.on === false || !(+l.ts > 0)) return { erro: 'Essa pessoa não está conectada' };
-  const usadas = new Set(P.map(p => String(p.color).toLowerCase()));
-  // a cor e o nome saem das mesmas regras do começo da partida
-  const base = SV.jogadores({ [dev]: l }, [dev], limpaNome)[0];
-  const cor = !usadas.has(base.color) ? base.color : (['#ff4d6d', '#3da5ff', '#2fd07f', '#ffc93c', '#b06bff', '#ff8a3d', '#2ee6d6', '#ff6bd6', '#9be15d', '#f2f2f2'].find(c => !usadas.has(c)) || '#ffffff');
-  const nome = String(l.nome || '').trim() ? base.name : 'Jogador ' + (P.length + 1);
-  return { g: Object.assign({}, g, { players: P.concat([novo(dev, nome, cor, g.so.n + 1)]) }) };
+  if (!g || !g.so || !g.so.pi) return { erro: 'A partida não está em andamento' };
+  return SV.admite(g, lobby, dev, limpaNome, max, novo);
 }
 
 module.exports = { NIVEIS, CPS, TEMPOS, LIMITES, PADRAO, config, opcoes, checkpoints, faixa, piso, joga, jogadores, niveis, rodadaId, pergDe, pergDo, rodada, podeFechar, fecha, respostaOk, admite, DICAS, dicaOk, usaDica, meio, univ, UNIV, UNIV_ACERTA };

@@ -40,9 +40,10 @@ function resumo(meta, g, jog, comSenha) {
     temas: temas.length,
     classico: temas.length === CLASSICO.length && CLASSICO.every(t => temas.includes(t)),
     nivel: String(g.level || 'misto').slice(0, 6),
-    sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi)
+    sv: !!g.sv, // Sobrevivência relâmpago (ou Pirâmide, com pi, ou Todos juntos, com tj)
     pi: !!(g.sv && g.pi),
     piN: g.sv && g.pi ? PI.config(g).N : 0, // níveis da Pirâmide (aparece na lista de salas)
+    tjN: g.sv && g.tj && !g.pi ? JT.config(g).N : 0, // perguntas do Todos juntos (0: não é esse modo)
     tam: g.sv ? 0 : ({ curto: 30, normal: 40, longo: 50 })[g.size || 'normal'] || 0, // casas do tabuleiro (aparece no convite)
     // quem está na sala (aparece no convite); numa sala privada, ninguém
     quem: g.publica ? lista.slice(0, 8).map(([, p]) => ({ n: semPalavrao(String(p.nome || '').trim().slice(0, 16)) || 'Sem nome', c: COR.test(p.cor || '') ? p.cor : '#ffd23f' })) : [],
@@ -322,6 +323,7 @@ async function svGrava(code, atual, est, next, antes, depois) { // nova versão 
 }
 async function svAvanca(code, atual, est, g, lobby) {
   if (g.so && g.so.pi) return piAvanca(code, atual, est, g, lobby);
+  if (g.so && g.so.tj) return jtAvanca(code, atual, est, g, lobby);
   const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false;
   if (g.phase === 'svq' && g.so) {
     const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
@@ -398,6 +400,28 @@ async function piAvanca(code, atual, est, g, lobby) {
   }
   return { nada: true };
 }
+// ---------------------------------------------------------------- Todos juntos (api/_juntos.js): a mesma ação "sv", numa sala com g.tj
+// Os caminhos são os da Sobrevivência: a certa em srv/sv/<sala>/<qid> e as respostas, com a hora, em srv/svresp/<sala>/<qid>/<aparelho>.
+const JT = require('./_juntos');
+async function jtAvanca(code, atual, est, g, lobby) {
+  const agora = Date.now(), on = d => !!lobby[d] && lobby[d].on !== false, nj = g.players.length;
+  if (g.phase === 'svq') {
+    const resp = (await ST.ler('srv/svresp/' + code + '/' + g.so.qid)) || {};
+    if (!JT.podeFechar(g, resp, on, agora)) return { cedo: true };
+    const seg = await ST.ler('srv/sv/' + code + '/' + g.so.qid);
+    if (!seg || !Number.isInteger(seg.c)) throw erro(500, 'Rodada sem a resposta guardada');
+    const r = JT.fecha(g, resp, seg.c, agora);
+    return svGrava(code, atual, est, r.g, null, { ['srv/svreg/' + code + '/' + g.so.qid]: { jogo: g.jogo, t: seg.t, nv: seg.nv, r: r.reg, nj, w: agora, m: 'tj' } });
+  }
+  if (g.phase === 'svr') {
+    if (agora < (+g.so.prox || 0)) return { cedo: true };
+    if (JT.acabou(g)) { const r = JT.termina(g); return svGrava(code, atual, est, r.g, null, { ['srv/svfim/' + code + '/' + g.jogo]: { v: r.fim, nj, w: agora, m: 'tj' } }) }
+    const n = (+g.so.n || 1) + 1, x = await svSorteiaSemRepetir(code, g, JT.nivelDa(n, g.so.N));
+    if (!x) throw erro(503, 'Não consegui sortear a próxima pergunta. Tente de novo.');
+    return svGrava(code, atual, est, JT.rodada(g, x, agora, n), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo: g.jogo } }, null);
+  }
+  return { nada: true };
+}
 async function sobrev(body) {
   const code = codigo(body.sala), q = quem(body), op = String(body.op || '');
   const [meta, est, guardada, jog] = await Promise.all([
@@ -411,14 +435,14 @@ async function sobrev(body) {
   if (op === 'comeca') {
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala começa a partida');
     if (g.phase !== 'setup' && g.phase !== 'svfim') throw erro(409, 'A partida já começou');
-    const pi = !!g.pi, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
+    const pi = !!g.pi, tj = !pi && !!g.tj, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : tj ? JT.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
     const hist = await svMontaHist(code, g, P);
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
       theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null },
-      pi ? Object.assign({ pi: true }, PI.opcoes(g)) : Object.assign({ pi: false }, SV.opcoes(g)));
+      pi ? Object.assign({ pi: true, tj: false }, PI.opcoes(g)) : tj ? Object.assign({ pi: false, tj: true }, JT.opcoes(g)) : Object.assign({ pi: false, tj: false }, SV.opcoes(g)));
     if (pi) {
       const xs = await piSorteia(code, base, 1, hist);
       if (!xs) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
@@ -429,14 +453,14 @@ async function sobrev(body) {
     }
     const x = await svSorteiaSemRepetir(code, base, 1, hist);
     if (!x) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
-    const r = await svGrava(code, atual, est, SV.rodada(base, x, Date.now(), 1), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo }, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
+    const r = await svGrava(code, atual, est, (tj ? JT : SV).rodada(base, x, Date.now(), 1), { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo }, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
     if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
     return { estado: r };
   }
   if (op === 'responde') {
     const qid = String(body.qid || ''), o = Number(body.o), agora = Date.now();
     const pi = !!(g && g.so && g.so.pi);
-    const motivo = pi ? PI.respostaOk(g, q.dev, qid, o, agora) : SV.respostaOk(g, q.dev, qid, o, agora);
+    const motivo = (pi ? PI : g && g.so && g.so.tj ? JT : SV).respostaOk(g, q.dev, qid, o, agora);
     if (motivo) throw erro(409, motivo, { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } });
     const cam = 'srv/svresp/' + code + '/' + qid + '/' + q.dev, ja = await ST.lerEtag(cam);
     if (ja.v) return { ok: true, o: ja.v.o, ja: true }; // a primeira resposta é a que vale
@@ -478,9 +502,9 @@ async function sobrev(body) {
     await ST.grava('PUT', cam + '/' + tipo, { q: d.x.qid, v: val });
     return { ok: true, tipo, q: d.x.qid, v: val, estado: w };
   }
-  if (op === 'admite') { // Pirâmide: quem criou aceita quem pediu para entrar no meio (entra no nível 1 na próxima rodada)
+  if (op === 'admite') { // Pirâmide e Todos juntos: quem criou aceita quem pediu para entrar no meio (joga a partir da próxima rodada)
     if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala aceita quem quer entrar');
-    const r = PI.admite(g, lobby, String(body.alvo || ''), semPalavrao, MAX);
+    const r = (g.so && g.so.tj ? JT : PI).admite(g, lobby, String(body.alvo || ''), semPalavrao, MAX);
     if (r.erro) throw erro(409, r.erro, { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } });
     const w = await svGrava(code, atual, est, r.g, null, null);
     if (!w.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
@@ -551,7 +575,7 @@ async function handle(acao, body) {
     const agora = Date.now(), out = [], velhas = [];
     for (const [code, s] of Object.entries(todas)) {
       if (!s || !CODIGO.test(code) || agora - (s.ts || 0) > VIVA) { velhas.push(code); continue }
-      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando, piN: +s.piN || 0 });
+      out.push({ sala: code, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, privada: !!s.privada, senha: !!s.senha, jogando: !!s.jogando, piN: +s.piN || 0, tjN: +s.tjN || 0 });
     }
     if (velhas.length) { // limpa as que ninguém atualizou
       if (DEV) velhas.forEach(c => delete MEM[c]);
@@ -567,7 +591,7 @@ async function handle(acao, body) {
     const s = DEV ? MEM[code] : await dbGet('publicas/' + code);
     if (!s || Date.now() - (s.ts || 0) > VIVA) return { sala: null };
     if (s.privada) return { sala: code, privada: true };
-    return { sala: code, privada: false, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, piN: +s.piN || 0, tam: +s.tam || 0, jogando: !!s.jogando, quem: Array.isArray(s.quem) ? s.quem.slice(0, 8) : [] };
+    return { sala: code, privada: false, dono: s.dono, cor: s.cor, n: s.n, max: s.max || MAX, modo: s.modo, temas: s.temas, classico: !!s.classico, nivel: s.nivel, sv: !!s.sv, pi: !!s.pi, piN: +s.piN || 0, tjN: +s.tjN || 0, tam: +s.tam || 0, jogando: !!s.jogando, quem: Array.isArray(s.quem) ? s.quem.slice(0, 8) : [] };
   }
   if (acao === 'anunciar') {
     const code = String(body.sala || '').toUpperCase();
