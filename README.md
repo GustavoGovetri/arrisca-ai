@@ -1,8 +1,8 @@
-# Palpitão
+# Arrisca Aí
 
 Jogo de perguntas e respostas para jogar com a família ou os amigos, no navegador.
 
-**Jogar:** https://palpitao-jogo.vercel.app/
+**Jogar:** https://arrisca-ai.vercel.app/
 
 ## Como jogar
 

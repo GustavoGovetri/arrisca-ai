@@ -1,4 +1,4 @@
-// Recebe os avisos de problema ("Reportar bug") do Palpitão (função da Vercel).
+// Recebe os avisos de problema ("Reportar bug") do Arrisca Aí (função da Vercel).
 //   POST /api/bugs   {tipo, texto, nome, info}
 //   POST /api/bugs?acao=reporte   {t, id, q, a, motivo, nota, quando, nivelAtual, nivelCerto, aparelho, sala, quem}
 //   POST /api/bugs?acao=erro      {msg, onde, modo, fase, nav, tela, v}   erro que aconteceu sozinho na tela (vai agrupado para /erros)

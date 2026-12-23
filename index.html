@@ -10,13 +10,14 @@
 <script>try{var e=localStorage.getItem('arrisca-estilo'),d=new Date(),m=d.getMonth(),t=m===11?String(d.getFullYear()):(m===0&&d.getDate()<=6?String(d.getFullYear()-1):'');if(t&&localStorage.getItem('arrisca-estilo-natal')!==t)e='natal';if(e&&/^[a-z]{3,10}$/.test(e))document.documentElement.dataset.estilo=e}catch(x){}
 window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.message&&!window.ARRISCA_ERRO)window.ARRISCA_ERRO=String(ev.message).slice(0,140)});</script>
 <script>
-// Endereço novo: palpitao-jogo.vercel.app. Quem abre o antigo (arrisca-ai.vercel.app) vai para o novo levando o que o aparelho
-// tinha salvo (nome, cor, sequência do Desafio, perguntas já vistas, senhas das salas…), porque o que o navegador guarda é
-// preso a cada endereço. Os dados vão depois do "#" (não passam por servidor nenhum), compactados quando o navegador sabe.
-// No novo, só entram as chaves que ainda não existiam lá. O aviso no celular do endereço antigo é desligado
-// (para não chegar em dobro); no novo, a pessoa liga de novo em Amigos.
+// O endereço é arrisca-ai.vercel.app. De 07 a 23/12/2026 foi palpitao-jogo.vercel.app: quem abre aquele vem para cá trazendo o que
+// o aparelho tinha salvo (nome, cor, sequência do Desafio, perguntas já vistas, senhas das salas…), porque o que o navegador guarda
+// é preso a cada endereço. Os dados vão depois do "#" (não passam por servidor nenhum), compactados quando o navegador sabe.
+// Aqui, o que ficou guardado é de antes de 07/12. Por isso, na primeira vez, o que vem de lá vale mais; e quem abre direto aqui
+// passa lá uma vez para buscar (até 31/03/2027). Depois disso só entram as chaves que ainda não existiam.
+// O aviso no celular do outro endereço é desligado (para não chegar em dobro); aqui, a pessoa liga de novo em Amigos.
 (function(){
-  var NOVO='palpitao-jogo.vercel.app',ANTIGO='arrisca-ai.vercel.app',P='arrisca-';
+  var NOVO='arrisca-ai.vercel.app',ANTIGO='palpitao-jogo.vercel.app',P='arrisca-',F=P+'casa',FEITO='arrisca-casa';
   function b64(u8){var s='';for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   function deB64(t){var s=atob(t.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
   function passa(u8,S){return new Response(new Blob([u8]).stream().pipeThrough(new S('gzip'))).arrayBuffer().then(function(b){return new Uint8Array(b)})}
@@ -26,7 +27,7 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
       para();
       var d={},n=0,i,k;
       for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf(P)===0){d[k]=localStorage.getItem(k);n++}}
-      var vai=function(h){location.replace('https://'+NOVO+location.pathname+location.search+(h?'#migra='+h:''))};
+      var vai=function(h){location.replace('https://'+NOVO+location.pathname+location.search+'#migra='+(h||'n'))};
       var avisos=new Promise(function(ok){
         setTimeout(ok,1500);
         if(!('serviceWorker' in navigator))return ok();
@@ -43,14 +44,23 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
       avisos.then(function(){return n?manda():vai('')}).catch(function(){vai('')});
       return;
     }
+    var veio=/[#&]migra=/.test(location.hash),v='1';
+    try{v=localStorage.getItem(F)||''}catch(e){}
+    if(!veio&&location.hostname===NOVO&&window.top===window&&v!=='1'&&window.name!==FEITO&&Date.now()<Date.UTC(2027,3,1)){
+      // três idas sem volta (sem internet no meio, por exemplo): desiste e segue com o que tem
+      if(v.length<3){localStorage.setItem(F,v+'0');para();location.replace('https://'+ANTIGO+location.pathname+location.search);return}
+      localStorage.setItem(F,'1');
+    }
+    if(/[#&]migra=n/.test(location.hash)){try{localStorage.setItem(F,'1')}catch(e){}window.name=FEITO;history.replaceState(null,'',location.pathname+location.search);return}
     var m=/[#&]migra=([zj])([A-Za-z0-9_-]+)/.exec(location.hash);
     if(m){
       para();
-      var antes={},j,kk;for(j=0;j<localStorage.length;j++){kk=localStorage.key(j);if(kk)antes[kk]=1}
-      var limpa=function(){location.replace(location.pathname+location.search)};
+      var antes={},j,kk;if(v==='1')for(j=0;j<localStorage.length;j++){kk=localStorage.key(j);if(kk)antes[kk]=1}
+      var limpa=function(){try{localStorage.setItem(F,'1')}catch(e){}window.name=FEITO;location.replace(location.pathname+location.search)};
       var poe=function(txt){
         var o=JSON.parse(txt);
-        for(var c in o)if(Object.prototype.hasOwnProperty.call(o,c)&&c.indexOf(P)===0&&!antes[c]&&typeof o[c]==='string'){try{localStorage.setItem(c,o[c])}catch(e){}}
+        if(v!=='1')localStorage.removeItem(P+'partida-v1'); // partida pela metade de antes de 07/12
+        for(var c in o)if(Object.prototype.hasOwnProperty.call(o,c)&&c.indexOf(P)===0&&c!==F&&!antes[c]&&typeof o[c]==='string'){try{localStorage.setItem(c,o[c])}catch(e){}}
         if(o._avisos)try{localStorage.setItem(P+'religar-avisos','1')}catch(e){}
       };
       var u=deB64(m[2]);
@@ -60,21 +70,21 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
   }catch(e){if(location.hostname===ANTIGO)location.replace('https://'+NOVO+location.pathname+location.search);else if(/migra=/.test(location.hash))location.replace(location.pathname+location.search)}
 })();
 </script>
-<title>Palpitão – jogo de perguntas</title>
+<title>Arrisca Aí – jogo de perguntas</title>
 <meta name="description" content="Jogo de perguntas para jogar em família: num aparelho só ou online, cada um no seu celular.">
 <link rel="icon" href="/icones/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icones/icone-192.png" sizes="192x192" type="image/png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Palpitão">
+<meta property="og:site_name" content="Arrisca Aí">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Palpitão – bora jogar?">
+<meta property="og:title" content="Arrisca Aí – bora jogar?">
 <meta property="og:description" content="Jogo de perguntas com a turma: cada um joga no seu celular. Toque para entrar.">
-<meta property="og:image" content="https://palpitao-jogo.vercel.app/icones/previa.jpg">
+<meta property="og:image" content="https://arrisca-ai.vercel.app/icones/previa-arrisca.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Palpitão, jogo de perguntas">
+<meta property="og:image:alt" content="Arrisca Aí, jogo de perguntas">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/icones/apple-180.png">
-<meta name="apple-mobile-web-app-title" content="Palpitão">
+<meta name="apple-mobile-web-app-title" content="Arrisca Aí">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 30% 0%,#1f2433,#111318 60%);color:#ececf1;min-height:100vh}
@@ -678,7 +688,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amarelo);outline
 @keyframes luzb{0%{opacity:1}33.34%,100%{opacity:0}}
 .center .letreiro .logo{font-size:8.4cqw!important;white-space:nowrap}
 .homelogo .letreiro{padding:10px 20px 12px;border-radius:22px;border-width:6px;box-shadow:0 0 0 4px var(--k),0 6px 0 4px var(--k),0 0 26px rgba(255,190,60,.55),inset 0 0 18px rgba(0,0,0,.55)}
-.homelogo .letreiro .logo{font-size:clamp(34px,11vw,52px)!important;white-space:nowrap}
+.homelogo .letreiro .logo{font-size:clamp(28px,9.2vw,52px)!important;white-space:nowrap}
 .sp.start{background:radial-gradient(circle at 35% 30%,var(--btn-h),var(--ladrilho))}
 
 /* o que pisca fica em camada própria, para não redesenhar o tabuleiro inteiro */
@@ -3022,7 +3032,7 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
 <div id="salasbox" class="escfundo" style="display:none" onclick="if(event.target===this)fechaSalas()"><div class="escjan salasjan" role="dialog" aria-modal="true" aria-labelledby="salastit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="salastit" class="salastit">Salas abertas</h2><p class="salasvivo"><i aria-hidden="true"></i>Atualiza sozinha a cada 5 segundos</p></div><button type="button" class="eb escx" aria-label="Fechar" onclick="fechaSalas()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="salascorpo" class="escmeio"></div><div class="escpe"><button type="button" class="eb escok salascria" onclick="fechaSalas();createRoom(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Criar sala aberta</button></div></div></div>
 <div id="avisoaba" class="avisofundo" style="display:none" onclick="if(event.target===this)abaFecha()"><div class="avisocard" role="dialog" aria-modal="true" aria-labelledby="avisotit">
   <div class="avisoico">👀</div><h3 id="avisotit">Ei, você saiu da aba!</h3><p id="avisotxt"></p>
-  <p class="muted avisodica">Dica: deixe o Palpitão aberto na tela durante a partida.</p>
+  <p class="muted avisodica">Dica: deixe o Arrisca Aí aberto na tela durante a partida.</p>
   <label class="avisonao"><input type="checkbox" id="avisonao"><span>Não mostrar de novo<small class="muted">Volta a aparecer quando você abrir o site de novo.</small></span></label>
   <button class="primary" onclick="abaFecha()">Entendi</button></div></div>
 <div id="modalfundo" onclick="modaisFecha()"></div>
@@ -3154,7 +3164,7 @@ function icoBarra(){
 }
 icoBarra();
 setTimeout(janelasIco,0);
-const LOGO_HTML='<div class="letreiro"><div class="logo" aria-label="Palpitão">'+[...'PALPITÃO'].map((ch,i)=>ch===' '?'<span class="lt esp"></span>':`<span class="lt" style="--i:${i}">${ch}</span>`).join('')+'</div></div>';
+const LOGO_HTML='<div class="letreiro"><div class="logo" aria-label="Arrisca Aí">'+[...'ARRISCA AÍ'].map((ch,i)=>ch===' '?'<span class="lt esp"></span>':`<span class="lt" style="--i:${i}">${ch}</span>`).join('')+'</div></div>';
 setTimeout(()=>{fetch('/api/perguntas?acao=aquece',{cache:'no-store'}).catch(()=>{})},1200);
 (function montaFundo(){ // palco: cortinas, bambinela, holofotes passando e brilhos
   const f=document.getElementById('fundo');if(!f)return;
@@ -4150,9 +4160,9 @@ async function imgBase(c0,c1,s1,c2){ // fundo, marca no topo; desenha em 540 × 
   const simb=await imgSimbolo(),c=document.createElement('canvas');c.width=1080;c.height=1350;
   const x=c.getContext('2d');x.scale(2,2);x.fillStyle=c2;x.fillRect(0,0,540,675);
   x.save();x.translate(270,0);x.scale(594/472.5,1);const g=x.createRadialGradient(0,0,0,0,0,472.5);g.addColorStop(0,c0);g.addColorStop(s1,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(-300,0,600,700);x.restore();
-  x.font="40px 'Lilita One'";const tw=x.measureText('Palpitão').width,sw=simb?46:0,gap=simb?12:0,X=270-(sw+gap+tw)/2;
+  x.font="40px 'Lilita One'";const tw=x.measureText('Arrisca Aí').width,sw=simb?46:0,gap=simb?12:0,X=270-(sw+gap+tw)/2;
   if(simb)x.drawImage(simb,X,35,46,46.8);
-  x.textAlign='left';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText('Palpitão',X+sw+gap,62);x.fillStyle='#FFC93C';x.fillText('Palpitão',X+sw+gap,58);
+  x.textAlign='left';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText('Arrisca Aí',X+sw+gap,62);x.fillStyle='#FFC93C';x.fillText('Arrisca Aí',X+sw+gap,58);
   return {c,x};
 }
 function imgRodape(x,a){
@@ -4224,7 +4234,7 @@ async function imgEnvia(blob,nome,texto){ // manda a imagem com o texto; onde n�
   if(navigator.share){try{await navigator.share({text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
   copyText(texto,'Resultado copiado. É só colar na conversa!');
 }
-async function dsfBaixa(){const st=DSF.st;if(!st)return;try{const d=await dsfImgPronta(st);if(!d.url)throw 0;const a=document.createElement('a');a.href=d.url;a.download='palpitao-desafio-'+st.n+'.png';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Não consegui fazer a imagem agora.')}}
+async function dsfBaixa(){const st=DSF.st;if(!st)return;try{const d=await dsfImgPronta(st);if(!d.url)throw 0;const a=document.createElement('a');a.href=d.url;a.download='arrisca-ai-desafio-'+st.n+'.png';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Não consegui fazer a imagem agora.')}}
 let DSF_IMG={k:'',url:'',blob:null};
 async function dsfImgPronta(st){
   const k=[st.dia,st.n,st.resp.map(r=>r&&r.o===r.c?1:0).join(''),st.arq?0:dsfSeq().seq,myName(),location.host].join('|');
@@ -4233,13 +4243,13 @@ async function dsfImgPronta(st){
   DSF_IMG={k,blob,url:blob?URL.createObjectURL(blob):''};return DSF_IMG;
 }
 function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('dsfprevimg'))return;dsfImgPronta(st).then(d=>{const i=document.getElementById('dsfprevimg');if(i&&d.url&&DSF.st===st)i.src=d.url}).catch(()=>{})}
-async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'palpitao-partida.png',t)}
+async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'arrisca-ai-partida.png',t)}
 function dsfTexto(){
   const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
-  if(st.arq)return `Desafio do dia #${st.n} do Palpitão (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
-  return `Desafio do dia #${st.n} do Palpitão 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
+  if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
+  return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
 }
-async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'palpitao-desafio-'+st.n+'.png',t)}
+async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t)}
 function desafioRender(){const el=document.getElementById('desafiocorpo');if(el){el.innerHTML=desafioHtml();dsfPrevia()}}
 function dsfDias(){ // do mais recente (ontem) ao dia 1
   const out=[];let d=diaAntes(diaBrasilia());
@@ -4489,7 +4499,7 @@ function premiosDados(venc){
   return ord.map(x=>{const a=st(x).a;return {p:x,...(dado.get(x)||{e:'🎟️',t:'Participação especial',m:a?`${a} ${a===1?'acerto':'acertos'}`:'veio pela diversão'})}});
 }
 function resumoTexto(){
-  const venc=G.players&&G.players[G.cur],d=resumoDados(venc),l=['Partida de Palpitão 🎲'];
+  const venc=G.players&&G.players[G.cur],d=resumoDados(venc),l=['Partida de Arrisca Aí 🎲'];
   if(venc)l.push(`🏆 ${venc.name} venceu!`);
   if(d.tot)premiosDados(venc).forEach(({p,e,t,m})=>l.push(`${e} ${p.name}: ${t} (${m})`));
   l.push(`${d.min?`⏱ ${d.min} min · `:''}${d.rodadas} rodada${d.rodadas>1?'s':''}`);
@@ -4623,7 +4633,7 @@ function resolve(ok,snapped,pre){
 }
 function nextTurn(){snapshot('Próximo jogador');giraVez(G.players[G.cur]);G.cur=(G.cur+1)%G.players.length;if(G.cur===0)G.round++;startTurn()}
 
-// ================= Palpitão: modo online (salas) e reportes =================
+// ================= Arrisca Aí: modo online (salas) e reportes =================
 const G_DEFAULT=JSON.stringify(G);
 let TITULOS={},MODE=null,ROOM=null,HOST=null,LOBBY={},RV=0,LASTSYNC='',APPLYING=false,HOSTALL=false,NET=null,NETREADY=false,QREADY=false,PENDING_ROOM=null,UNWATCH=null,CREATING=false,CONNECTED=true;
 const URLP=new URLSearchParams(location.search);
@@ -6278,9 +6288,9 @@ async function tnImagem(){
   return c;
 }
 async function tnManda(){
-  const d=tnFimDados(),t=`${d.novo?'🏆 Novo recorde! ':''}Fiz ${tnCertas(TN.ac)} em ${tnEm(TN.tema)} no Treino do Palpitão antes de errar 3.\nConsegue passar? ${location.origin}/?treino`;
+  const d=tnFimDados(),t=`${d.novo?'🏆 Novo recorde! ':''}Fiz ${tnCertas(TN.ac)} em ${tnEm(TN.tema)} no Treino do Arrisca Aí antes de errar 3.\nConsegue passar? ${location.origin}/?treino`;
   let b=null;try{b=await imgBlob(await tnImagem())}catch(e){}
-  imgEnvia(b,'palpitao-treino.png',t);
+  imgEnvia(b,'arrisca-ai-treino.png',t);
 }
 // ----- campeão do mês: faixa no início na primeira semana, janela do pódio e galeria no Ranking (design/CAMPEAO-DO-MES.md) -----
 const CAMP={mes:'',d:null,t:0,nada:false}; // d: o pódio do mês que fechou; nada: já perguntou e não veio
@@ -6325,9 +6335,9 @@ function campGaleriaHtml(d){
 }
 async function campManda(){
   const d=CAMP.d;if(!d)return;
-  const t=`${campTit(d)} no Palpitão! 🏆\n${d.l.slice(0,3).map(x=>`${x.pos}º ${x.n}, ${campPts(x.p)}`).join('\n')}\nO próximo mês já está valendo: ${location.origin}`;
+  const t=`${campTit(d)} no Arrisca Aí! 🏆\n${d.l.slice(0,3).map(x=>`${x.pos}º ${x.n}, ${campPts(x.p)}`).join('\n')}\nO próximo mês já está valendo: ${location.origin}`;
   let b=null;try{b=await imgBlob(await campImagem(d))}catch(e){}
-  imgEnvia(b,'palpitao-campeao-'+d.mes+'.png',t);
+  imgEnvia(b,'arrisca-ai-campeao-'+d.mes+'.png',t);
 }
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
@@ -6857,8 +6867,8 @@ async function amigosApi(metodo,dados){
 function copia(t,msg){if(!t)return;try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
 function meuIdAmigo(){return (AMIGOS.dados&&AMIGOS.dados.id)||(CONTA.perfil&&CONTA.perfil.id)||''}
 function amigosLink(){const id=meuIdAmigo();return id?location.origin+'/?amigo='+id:''}
-function textoAmigo(){return `Me adiciona no Palpitão! 👥\nÉ só abrir este link: ${amigosLink()}\nOu procure meu ID em 👥 Amigos: ${fmtId(meuIdAmigo())}`}
-function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({title:'Palpitão',text:t}).catch(()=>{});else copia(t,'🔗 Convite copiado com o link. É só colar na conversa!')}
+function textoAmigo(){return `Me adiciona no Arrisca Aí! 👥\nÉ só abrir este link: ${amigosLink()}\nOu procure meu ID em 👥 Amigos: ${fmtId(meuIdAmigo())}`}
+function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(()=>{});else copia(t,'🔗 Convite copiado com o link. É só colar na conversa!')}
 function amigosAberto(){const b=document.getElementById('amigosbox');return !!b&&b.style.display!=='none'}
 async function amigosCarrega(silencioso){
   if(!CONTA.user||!contaEmailOk())return;
@@ -7151,7 +7161,7 @@ var APP={prompt:null,ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigato
   instalado:()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,iosAjuda:false};
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e))});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(MODE==null)render()});
-addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Palpitão está na sua tela inicial.');if(MODE==null)render()});
+addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Arrisca Aí está na sua tela inicial.');if(MODE==null)render()});
 // notificações: cada aparelho liga as suas (fica na conta, só o servidor vê)
 var NOTIF={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,ligado:false,ocupado:false,chave:undefined};
 async function notifEstado(){
@@ -7470,9 +7480,9 @@ function abaFecha(){
 }
 function abaTitulo(){
   if(!estaFora()){if(ABA_PISCA){clearInterval(ABA_PISCA);ABA_PISCA=null}document.title=TITULO;return}
-  const msg=minhaVez()?'⏰ Sua vez! · Palpitão':meuVoto()?'🗳️ Vote! · Palpitão':'';
+  const msg=minhaVez()?'⏰ Sua vez! · Arrisca Aí':meuVoto()?'🗳️ Vote! · Arrisca Aí':'';
   if(!msg){if(ABA_PISCA){clearInterval(ABA_PISCA);ABA_PISCA=null}document.title=TITULO;return}
-  if(!ABA_PISCA){let n=0;ABA_PISCA=setInterval(()=>{if(!estaFora()){abaTitulo();return}const m=minhaVez()?'⏰ Sua vez! · Palpitão':meuVoto()?'🗳️ Vote! · Palpitão':'';if(!m){abaTitulo();return}document.title=(n++%2)?TITULO:m},1000);document.title=msg}
+  if(!ABA_PISCA){let n=0;ABA_PISCA=setInterval(()=>{if(!estaFora()){abaTitulo();return}const m=minhaVez()?'⏰ Sua vez! · Arrisca Aí':meuVoto()?'🗳️ Vote! · Arrisca Aí':'';if(!m){abaTitulo();return}document.title=(n++%2)?TITULO:m},1000);document.title=msg}
 }
 function avisaAba(fora){if(NET&&ROOM&&online()&&(emPartida()||!fora))NET.setMe(ROOM,MYDEV,{fora}).catch(()=>{})}
 // fora do jogo = aba escondida OU a janela sem foco (clicou em outra janela, outro programa ou outro monitor)
@@ -7523,8 +7533,8 @@ function momentoSeguro(){ // não recarrega no meio da resposta, da votação ou
 function atualizaQuandoDer(){
   const inicio=Date.now();let avisou=false;
   const tenta=()=>{
-    if(momentoSeguro()||Date.now()-inicio>10*60e3){toast('✨ Atualizando para a versão nova do Palpitão…');setTimeout(()=>location.reload(),1800);return}
-    if(!avisou){avisou=true;toast('✨ Saiu uma versão nova do Palpitão. Ela entra sozinha assim que der uma pausa no jogo.')}
+    if(momentoSeguro()||Date.now()-inicio>10*60e3){toast('✨ Atualizando para a versão nova do Arrisca Aí…');setTimeout(()=>location.reload(),1800);return}
+    if(!avisou){avisou=true;toast('✨ Saiu uma versão nova do Arrisca Aí. Ela entra sozinha assim que der uma pausa no jogo.')}
     setTimeout(tenta,2000);
   };
   tenta();
@@ -7574,7 +7584,7 @@ async function conviteCarrega(){
 function cvNomes(l,n){const a=l.map(x=>esc(x.n));if(n>a.length)a.push('mais '+(n-a.length));return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a.join('')}
 function conviteHtml(){
   const cv=CONVITE,c=esc(cv.code),i=cv.info;
-  const topo=`<div class="cvmarca"><img src="/icones/simbolo.svg" alt="" width="34" height="35"><span>Palpitão</span></div>`;
+  const topo=`<div class="cvmarca"><img src="/icones/simbolo.svg" alt="" width="34" height="35"><span>Arrisca Aí</span></div>`;
   if(cv.fechou)return `${topo}<div class="cvfechou"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><h1>Essa sala já fechou</h1><p>A sala ${c} não existe mais. Peça um link novo para quem te chamou ou entre numa sala aberta.</p></div>
   <div class="cvpe"><button type="button" class="eb cvok" onclick="conviteSai('rapido')">Jogar numa sala aberta</button><div class="cvsecs"><button type="button" class="eb cvsec" onclick="conviteSai('criar')">Criar sala</button><button type="button" class="eb cvsec" onclick="conviteSai('codigo')">Digitar código</button></div></div>`;
   const dono=i&&!i.privada&&i.dono?esc(i.dono):'';
@@ -7838,8 +7848,8 @@ function kick(d){if(!amHost()||!NET)return;NET.removePlayer(ROOM,d).catch(()=>{}
 function shuffleLobby(){const a=lobbyOrder();for(let i=a.length-1;i>0;i--){const j=rndInt(i+1);[a[i],a[j]]=[a[j],a[i]]}G.ordem=a;render();toast('🔀 Ordem sorteada')}
 // convite pronto para mandar: o texto já vai junto do link (o link vai dentro do texto, para não sair repetido no WhatsApp)
 function linkSala(){const s=!G.publica&&senhaDe(ROOM);return location.origin+location.pathname+'?sala='+ROOM+(s?'&s='+s:'')}
-function textoSala(){const s=!G.publica&&senhaDe(ROOM);return `Bora jogar Palpitão? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site${s?` e a senha ${s}`:''}.`}
-function shareRoom(){const t=textoSala();if(navigator.share)navigator.share({title:'Palpitão',text:t}).catch(()=>{});else copyText(t)}
+function textoSala(){const s=!G.publica&&senhaDe(ROOM);return `Bora jogar Arrisca Aí? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site${s?` e a senha ${s}`:''}.`}
+function shareRoom(){const t=textoSala();if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(()=>{});else copyText(t)}
 function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg||'📋 Convite copiado com o link. É só colar na conversa!'),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
 function lobbyPlayers(){ // no modo equipes, as peças são os times (cada um com os seus membros)
   const pessoas=lobbyPessoas();if(!G.equipes)return pessoas;
@@ -8911,8 +8921,8 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
   w.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;padding:24px;background:#22040c;color:#fff3de;font-family:Fredoka,Arial,sans-serif;text-align:center;overflow:auto';
   w.innerHTML='<div style="max-width:720px">'+
     '<div style="width:64px;height:64px;line-height:64px;margin:0 auto 18px;border-radius:50%;background:#ffc93c;color:#22040c;font-size:40px;font-weight:bold">!</div>'+
-    '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">Este navegador é antigo demais para o Palpitão</h1>'+
-    '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(location.host||'palpitao-jogo.vercel.app')+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
+    '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">Este navegador é antigo demais para o Arrisca Aí</h1>'+
+    '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(location.host||'arrisca-ai.vercel.app')+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
     '<p style="margin:0 0 22px;font-size:18px;line-height:1.5;color:#f2b8c2">Na TV, também dá para espelhar a tela do celular ou do computador.</p>'+
     '<p style="margin:0;font-size:12px;line-height:1.4;color:#f2b8c2;opacity:.7;word-wrap:break-word">'+esc(navigator.userAgent||'')+(window.ARRISCA_ERRO?'<br>'+esc(window.ARRISCA_ERRO):'')+'</p></div>';
   document.body.appendChild(w);
