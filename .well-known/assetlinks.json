@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.arriscaai.app",
+      "sha256_cert_fingerprints": ["0C:C2:D9:B9:69:00:37:0E:6E:4D:6A:0D:92:E8:28:4E:EC:1C:0E:F7:94:DD:E8:43:8D:DE:62:A6:3D:68:42:DF"]
+    }
+  }
+]

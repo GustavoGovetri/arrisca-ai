@@ -46,7 +46,7 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
     }
     var veio=/[#&]migra=/.test(location.hash),v='1';
     try{v=localStorage.getItem(F)||''}catch(e){}
-    if(!veio&&location.hostname===NOVO&&window.top===window&&v!=='1'&&window.name!==FEITO&&Date.now()<Date.UTC(2027,3,1)){
+    if(!veio&&location.hostname===NOVO&&!/ArriscaAiApp/.test(navigator.userAgent)&&window.top===window&&v!=='1'&&window.name!==FEITO&&Date.now()<Date.UTC(2027,3,1)){
       // três idas sem volta (sem internet no meio, por exemplo): desiste e segue com o que tem
       if(v.length<3){localStorage.setItem(F,v+'0');para();location.replace('https://'+ANTIGO+location.pathname+location.search);return}
       localStorage.setItem(F,'1');
@@ -6726,8 +6726,8 @@ function contaHtml(){
   if(!u){
     const criar=CONTA_UI.aba==='criar';
     return `<div class="ctvant">${[[ICO.ranking,'Ranking da semana e do mês'],[TRACO('<path d="M8 3l4 6 4-6M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>'),'Conquistas'],[ICO.hist,'Histórico em qualquer aparelho']].map(([i,t])=>`<div><span>${i}</span>${t}</div>`).join('')}</div>
-    <button type="button" class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
-    <div class="ou">ou com e-mail</div>
+    ${/ArriscaAiApp/.test(navigator.userAgent)?'<p class="containtro">No app, por enquanto, entre com e-mail e senha.</p>':`<button type="button" class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
+    <div class="ou">ou com e-mail</div>`}
     <div class="abas"><button type="button" class="small${criar?'':' on'}" aria-pressed="${!criar}" onclick="contaAba('entrar')">Entrar</button><button type="button" class="small${criar?' on':''}" aria-pressed="${criar}" onclick="contaAba('criar')">Criar conta</button></div>
     <form id="ctform" class="ctform" onsubmit="event.preventDefault();contaEmail()">
       ${criar?`<label for="ctnome">Nome no jogo</label><input id="ctnome" maxlength="16" autocomplete="nickname" value="${esc(CONTA_UI.nome||myName())}" oninput="CONTA_UI.nome=this.value">`:''}
@@ -8930,5 +8930,6 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
 </script>
 <script src="config.js"></script>
 <script type="module" src="net-firebase.js"></script>
+<script>if(/ArriscaAiApp/.test(navigator.userAgent)){const s=document.createElement('script');s.src='/app-nativo.js';document.body.appendChild(s)}</script>
 </body>
 </html>
