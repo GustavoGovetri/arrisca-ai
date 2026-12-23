@@ -1,8 +1,9 @@
-// Notificações no celular/computador (Web Push), mesmo com o jogo fechado.
+// Notificações no celular/computador, mesmo com o jogo fechado: Web Push no navegador e Firebase (FCM) no app Android.
 // Usa as chaves VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY (na Vercel). Sem elas, nada é enviado e o jogo segue normal.
 // Os aparelhos de cada conta ficam em usuarios/<uid>/push/<id>, que só o servidor lê e grava.
 const crypto = require('crypto');
 const { ler, gravaVarios } = require('./_store');
+const { cred, token } = require('./_fb');
 
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const deB64u = s => Buffer.from(String(s || '').replace(/-/g, '+').replace(/_/g, '/'), 'base64');
@@ -10,6 +11,9 @@ const MAX_APARELHOS = 6;
 // só manda para os serviços de notificação conhecidos (Chrome/Android, Firefox, Edge, Safari/iPhone)
 const HOSTS = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/,
   /(^|\.)notify\.windows\.com$/, /(^|\.)push\.apple\.com$/];
+
+// aparelho com o app: 'app:' + o endereço que o Firebase deu para ele
+const APP = /^app:[\w:-]{60,500}$/;
 
 function chaves() {
   const pub = process.env.VAPID_PUBLIC_KEY, pri = process.env.VAPID_PRIVATE_KEY;
@@ -24,6 +28,7 @@ const chavePublica = () => { const k = chaves(); return k ? k.pub : null; };
 // confere o que o navegador mandou ao ligar as notificações
 function inscricaoOk(s) {
   if (!s || typeof s !== 'object' || typeof s.endpoint !== 'string' || s.endpoint.length > 1000) return null;
+  if (APP.test(s.endpoint)) return { endpoint: s.endpoint };
   let u; try { u = new URL(s.endpoint) } catch (e) { return null }
   if (u.protocol !== 'https:' || !HOSTS.some(h => h.test(u.hostname))) return null;
   const k = s.keys || {}, p256dh = deB64u(k.p256dh), auth = deB64u(k.auth);
@@ -41,6 +46,12 @@ async function guarda(uid, s) {
   mudas['usuarios/' + uid + '/push/' + id] = Object.assign(ok, { quando: Date.now() });
   await gravaVarios(mudas);
   return id;
+}
+// no app, ligar já manda um aviso de verdade: a pessoa vê que funciona (ou fica sabendo na hora que não)
+async function primeiro(s) {
+  if (!s || !APP.test(s.endpoint)) return;
+  const st = await mandaApp(s, { titulo: 'Avisos ligados', corpo: 'É assim que os convites dos seus amigos vão chegar.', url: '/?amigos=1', tag: 'ligou' }, 60).catch(e => { console.warn('aviso do app:', e.message); return 0 });
+  if (!st || st >= 300) throw Object.assign(new Error('Os avisos do app não funcionaram agora. Tente de novo mais tarde.'), { status: 502 });
 }
 async function tira(uid, endpoint) {
   if (typeof endpoint !== 'string' || endpoint.length > 1000) return;
@@ -72,7 +83,17 @@ function cifra(texto, s) {
   return Buffer.concat([salt, rs, Buffer.from([as.length]), as, ct]);
 }
 
+async function mandaApp(s, msg, ttl) {
+  const r = await fetch('https://fcm.googleapis.com/v1/projects/' + cred().project_id + '/messages:send', {
+    method: 'POST', signal: AbortSignal.timeout(5000),
+    headers: { authorization: 'Bearer ' + await token('https://www.googleapis.com/auth/firebase.messaging'), 'content-type': 'application/json' },
+    body: JSON.stringify({ message: { token: s.endpoint.slice(4), data: msg, android: { priority: 'HIGH', ttl: ttl + 's' } } })
+  });
+  if (!r.ok && r.status !== 404) console.warn('aviso do app:', r.status, (await r.text()).slice(0, 300));
+  return r.status;
+}
 async function mandaUm(s, msg, k, ttl) {
+  if (APP.test(s.endpoint)) return mandaApp(s, msg, ttl);
   const r = await fetch(s.endpoint, {
     method: 'POST', signal: AbortSignal.timeout(5000),
     headers: { authorization: vapid(s.endpoint, k), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(ttl), urgency: 'high' },
@@ -99,4 +120,4 @@ async function avisa(uid, msg, ttl = 900) {
   } catch (e) { return 0 }
 }
 
-module.exports = { ligado, chavePublica, guarda, tira, avisa, inscricaoOk, cifra, vapid, _b64u: b64u };
+module.exports = { ligado, chavePublica, guarda, primeiro, tira, avisa, inscricaoOk, cifra, vapid, _b64u: b64u };

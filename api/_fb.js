@@ -4,7 +4,9 @@ const crypto = require('crypto');
 const DB = process.env.FIREBASE_DB_URL || 'https://arrisca-ai-default-rtdb.firebaseio.com';
 
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
-let CRED = null, TOKEN = null, TOKEN_EXP = 0;
+let CRED = null;
+const TOKENS = {}; // um por tipo de acesso: problema nos avisos do app não derruba o banco
+const BANCO = 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email';
 function cred() {
   if (!CRED) {
     const s = process.env.FIREBASE_SERVICE_ACCOUNT;
@@ -13,13 +15,13 @@ function cred() {
   }
   return CRED;
 }
-async function token() {
-  if (TOKEN && Date.now() < TOKEN_EXP - 120000) return TOKEN;
+async function token(acesso = BANCO) {
+  const t = TOKENS[acesso]; if (t && Date.now() < t.exp - 120000) return t.v;
   const c = cred(), now = Math.floor(Date.now() / 1000);
   const head = b64u(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const body = b64u(JSON.stringify({
     iss: c.client_email, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600,
-    scope: 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email'
+    scope: acesso
   }));
   const sig = crypto.createSign('RSA-SHA256').update(head + '.' + body).sign(c.private_key);
   const r = await fetch('https://oauth2.googleapis.com/token', {
@@ -28,8 +30,8 @@ async function token() {
   });
   const j = await r.json();
   if (!j.access_token) throw new Error('Não consegui autenticar no Firebase.');
-  TOKEN = j.access_token; TOKEN_EXP = Date.now() + (j.expires_in || 3600) * 1000;
-  return TOKEN;
+  TOKENS[acesso] = { v: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
+  return j.access_token;
 }
 async function dbGet(path, admin = true) {
   const url = DB + '/' + path + '.json' + (admin ? '?access_token=' + encodeURIComponent(await token()) : '');

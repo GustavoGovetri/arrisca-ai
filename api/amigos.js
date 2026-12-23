@@ -253,7 +253,7 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'convidar') r = await convidar(u, body);
     else if (!get && acao === 'dispensar') r = await dispensar(u, body);
     else if (get && acao === 'push') r = { chave: PUSH.chavePublica() };
-    else if (!get && acao === 'push-liga') r = { ok: true, id: await PUSH.guarda(u.uid, body.inscricao) };
+    else if (!get && acao === 'push-liga') { if (body.novo) { freia(req, 'aviso', 20, 3600e3); await PUSH.primeiro(body.inscricao) } r = { ok: true, id: await PUSH.guarda(u.uid, body.inscricao) }; }
     else if (!get && acao === 'push-desliga') { await PUSH.tira(u.uid, body.endpoint); r = { ok: true }; }
     else if (get && acao === 'duelos') r = await DUELO.lista(u, AUX);
     else if (get && acao === 'duelo') r = await DUELO.ver(u, q, AUX);

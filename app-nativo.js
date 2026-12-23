@@ -53,10 +53,31 @@
     if(!/^(arrisca-ai|palpitao-jogo)\.vercel\.app$/.test(u.hostname))return;
     if(u.pathname+u.search===location.pathname+location.search)return; // o app abriu já nesta página
     const sala=sSala(u.searchParams.get('sala')||'');if(sala&&sala===ROOM)return;
+    if(!sala&&CONTA.user&&(u.searchParams.has('amigos')||u.searchParams.has('duelo')))return avisoAbre(u.pathname+u.search); // aviso de amigo ou duelo: sem recarregar
     const vai=()=>{location.href=location.origin+u.pathname+u.search};
     if(online()&&ROOM){if(!confirm('Sair desta sala e abrir o convite?'))return;leaveRoom();vai();return}
     vai();
   });
+
+  // ----- avisos: no app quem recebe é o Android (Avisos.java) -----
+  const AP='arrisca-aviso-app',guardado=()=>localStorage.getItem(AP); // o endereço deste aparelho que está na conta
+  const pede=async()=>{const r=await nativo('Avisos','liga');localStorage.setItem(AP,'app:'+r.aparelho);return {endpoint:'app:'+r.aparelho}};
+  if(C.isPluginAvailable('Avisos')){
+    NOTIF_AP={
+      negado:()=>false,
+      pega:async()=>guardado()?{endpoint:guardado()}:null,
+      async ativo(s){
+        if(!(await nativo('Avisos','estado')).pode)return false;
+        // o Android às vezes troca o endereço do aparelho: guarda o novo na conta
+        const n=await pede().catch(()=>s);
+        if(n.endpoint!==s.endpoint&&CONTA.user){await amigosApi('POST',{acao:'push-liga',inscricao:n});amigosApi('POST',{acao:'push-desliga',endpoint:s.endpoint}).catch(()=>{})}
+        return true},
+      cria:()=>pede().catch(e=>{console.warn('Avisos:',e&&e.code,e&&e.message);
+        throw new Error(e&&e.code==='NEGADO'?'Os avisos estão bloqueados. Libere em Configurações > Apps > Arrisca Aí > Notificações.':'Não deu para ligar os avisos agora. Tente de novo.')}),
+      apaga(){localStorage.removeItem(AP);return nativo('Avisos','desliga')}
+    };
+    NOTIF.ok=true;notifEstado().then(()=>{if(amigosAberto())amigosRender()});
+  }
 
   // ----- abertura: some assim que o jogo aparece -----
   requestAnimationFrame(()=>setTimeout(()=>nativo('SplashScreen','hide',{fadeOutDuration:200}).catch(()=>{}),60));

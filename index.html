@@ -7164,9 +7164,20 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(MO
 addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Arrisca Aí está na sua tela inicial.');if(MODE==null)render()});
 // notificações: cada aparelho liga as suas (fica na conta, só o servidor vê)
 var NOTIF={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,ligado:false,ocupado:false,chave:undefined};
+// quem recebe: o navegador (Web Push) ou, no app, o Android (o app-nativo.js troca este objeto)
+var NOTIF_AP={
+  negado:()=>Notification.permission==='denied',
+  pega:async()=>(await navigator.serviceWorker.ready).pushManager.getSubscription(),
+  ativo:s=>Notification.permission==='granted',
+  async cria(){
+    const chave=await notifChave();if(!chave)throw new Error('Os avisos ainda não estão disponíveis.');
+    if(await Notification.requestPermission()!=='granted')throw new Error('Sem permissão, o aparelho não mostra os avisos.');
+    return (await NOTIF_AP.pega())||(await navigator.serviceWorker.ready).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(chave)})},
+  apaga:s=>s.unsubscribe()
+};
 async function notifEstado(){
   if(!NOTIF.ok)return;
-  try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();NOTIF.ligado=!!s&&Notification.permission==='granted'}catch(e){NOTIF.ligado=false}
+  try{const s=await NOTIF_AP.pega();NOTIF.ligado=!!s&&await NOTIF_AP.ativo(s)}catch(e){NOTIF.ligado=false}
   if(NOTIF.ligado)try{localStorage.removeItem('arrisca-religar-avisos')}catch(e){}
 }
 function notifHtml(){
@@ -7175,7 +7186,7 @@ function notifHtml(){
     return '';
   }
   if(NOTIF.chave===null)return '';
-  const neg=Notification.permission==='denied';
+  const neg=NOTIF_AP.negado();
   let religa=false;try{religa=!NOTIF.ligado&&localStorage.getItem('arrisca-religar-avisos')==='1'}catch(e){}
   const txt=neg?'As notificações estão bloqueadas nas configurações do navegador para este site.':religa?'O jogo mudou de endereço. Ligue os avisos de novo para continuar recebendo.':'Convite para sala e pedido de amizade, mesmo com o jogo fechado.';
   return neg?`<div class="notifrow"><b>Avisos neste aparelho</b><small>${txt}</small></div>`:chaveHtml(NOTIF.ligado,'Avisos neste aparelho',txt,'notifTroca()','notif');
@@ -7185,15 +7196,13 @@ const b64uBytes=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.l
 async function notifTroca(){
   if(NOTIF.ocupado)return;NOTIF.ocupado=true;amigosRender();
   try{
-    const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
     if(NOTIF.ligado){
-      if(s){await amigosApi('POST',{acao:'push-desliga',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}
+      const s=await NOTIF_AP.pega();
+      if(s){await amigosApi('POST',{acao:'push-desliga',endpoint:s.endpoint}).catch(()=>{});await NOTIF_AP.apaga(s).catch(()=>{})}
       NOTIF.ligado=false;toast('🔕 Avisos desligados neste aparelho.');
     }else{
-      const chave=await notifChave();if(!chave)throw new Error('Os avisos ainda não estão disponíveis.');
-      if(await Notification.requestPermission()!=='granted')throw new Error('Sem permissão, o aparelho não mostra os avisos.');
-      if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(chave)});
-      await amigosApi('POST',{acao:'push-liga',inscricao:s.toJSON()});
+      const s=await NOTIF_AP.cria();
+      try{await amigosApi('POST',{acao:'push-liga',novo:1,inscricao:s})}catch(e){await NOTIF_AP.apaga(s).catch(()=>{});throw e}
       NOTIF.ligado=true;try{localStorage.removeItem('arrisca-religar-avisos')}catch(e){}toast('🔔 Pronto! Quando um amigo te chamar, este aparelho avisa.');
     }
   }catch(e){toast(e.message||'Não deu para mudar os avisos agora.')}
@@ -7202,8 +7211,8 @@ async function notifTroca(){
 // ao sair da conta, este aparelho para de receber os avisos dela
 async function notifSaiDaConta(){
   if(!NOTIF||!NOTIF.ok)return;
-  try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(!s)return;
-    await amigosApi('POST',{acao:'push-desliga',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}catch(e){}
+  try{const s=await NOTIF_AP.pega();if(!s)return;
+    await amigosApi('POST',{acao:'push-desliga',endpoint:s.endpoint}).catch(()=>{});await NOTIF_AP.apaga(s)}catch(e){}
   NOTIF.ligado=false;
 }
 function notifLinkAbre(){
@@ -7214,14 +7223,16 @@ function notifLinkAbre(){
 }
 // tocou na notificação com o jogo já aberto
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
-  const d=e.data||{};if(d.tipo!=='abrir'||typeof d.url!=='string')return;
-  let u;try{u=new URL(d.url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
+  const d=e.data||{};if(d.tipo==='abrir'&&typeof d.url==='string')avisoAbre(d.url);
+});
+function avisoAbre(url){
+  let u;try{u=new URL(url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
   const sala=sSala(u.searchParams.get('sala')||'');
   const du=u.searchParams.get('duelo');if(DUELO_RE.test(du||'')){if(CONTA.user)dueloEntra(du);return}
   if(sala&&sala===ROOM)return;
   if(!ROOM&&MODE==null){if(sala)enterRoom(sala,false,false,SENHA_OK.test(u.searchParams.get('s')||'')?u.searchParams.get('s'):null);else if(CONTA.user)amigosAbre();return}
   if(CONTA.user)amigosAbre(); // no meio de outra partida: mostra o convite em vez de tirar a pessoa do jogo
-});
+}
 // ----- histórico de perguntas na conta: o mesmo em qualquer aparelho em que a pessoa entrar -----
 var CONTA_HIST={ok:false,conhecidas:{},t:null}; // var: o persist() pode rodar antes desta linha
 async function contaHistInicia(){ // ao entrar: junta o histórico da conta com o deste aparelho (nunca apaga nada)
