@@ -1430,13 +1430,14 @@ html.parado .dsfponto{animation:none}
   .hmpc .hm-lado{display:flex;flex-direction:column;gap:18px;min-height:0}
   .hmpc .hm-salas{flex:1;display:flex;flex-direction:column;min-height:0}
   .hmpc #homesalas{flex:1;overflow:auto;min-height:0}
-  .hm-atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-  button.hm-at{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;--eb:rgba(0,0,0,.25);--es:inset 0 0 0 1px rgba(255,243,222,.07);text-align:left;min-width:0}
+  .hm-atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+  button.hm-at{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:20px;--eb:rgba(0,0,0,.25);--es:inset 0 0 0 1px rgba(255,243,222,.07);text-align:left;min-width:0}
   .hm-atico{width:46px;height:46px;border-radius:14px;flex:none;background:rgba(255,201,60,.14);color:#FFC93C;display:flex;align-items:center;justify-content:center}
   .hm-atico svg.traco{width:24px;height:24px}
   .hm-attx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.hm-attx b{font:700 17px 'Fredoka',sans-serif}.hm-attx small{font-size:14px;color:#F2B8C2}
   button.hm-at>svg.traco:last-child{width:18px;height:18px;flex:none;color:#F2B8C2}
   button.hm-at:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+  @media(max-width:1140px){button.hm-at{padding:14px 10px}button.hm-at>svg.traco:last-child{display:none}}
   .hm-rodape{display:flex;justify-content:center;align-items:center;gap:22px;margin:22px 0 0;font-size:13.5px;color:#F2B8C2}
   .hm-rodape .hm-link{color:#F2B8C2!important;font-size:13.5px!important}
 }
@@ -2331,6 +2332,68 @@ button.vzbtn.sec{--eb:rgba(255,243,222,.06);--ed:1.5px solid rgba(255,243,222,.2
 .cmav.cam{box-shadow:0 0 0 3px #FFC93C}
 .cmfotos{display:flex;flex:none}.cmfotos .cmav+.cmav{margin-left:calc(var(--t)*-.22)}
 .cmtx{flex:1;min-width:0}
+/* ----- Treino sozinho (design/TREINO-SOZINHO.md): escolha do tema, a linha até o recorde e o fim. A pergunta usa o letreiro da Sobrevivência ----- */
+.escjan.tnjan{width:min(860px,100%)}
+.escjan.tnjan .esccab h2{font:400 30px/1.1 'Lilita One',sans-serif}.tnjan .esccab p{font-size:15.5px;color:#F7DCE1}
+.tnl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnl.impar .todos{grid-column:1/-1}
+button.tnt{display:flex;align-items:center;gap:13px;min-height:68px;padding:9px 14px 9px 10px;border-radius:18px;--eb:rgba(255,243,222,.07);--es:none;--ec:#FFF3DE;text-align:left;min-width:0}
+button.tnt:hover:not(:disabled){--eb:rgba(255,243,222,.13)}
+button.tnt.todos{--eb:rgba(255,201,60,.13);--es:inset 0 0 0 1.5px rgba(255,201,60,.4)}button.tnt.todos:hover:not(:disabled){--eb:rgba(255,201,60,.2)}
+button.tnt:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.tntd{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}.tntd svg{width:26px;height:26px}
+.tntx{flex:1;min-width:0}.tntx b{display:block;font:600 17px/1.2 'Fredoka',sans-serif}.tntx small{display:block;margin-top:2px;font:500 14px 'Fredoka',sans-serif;color:#F2B8C2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnte{flex:none;text-align:right;font:400 23px/1 'Lilita One',sans-serif}.tnte small{display:block;font:500 12.5px 'Fredoka',sans-serif;margin-top:3px;color:#F2B8C2}
+.tnt.dono .tnte,.tnt.dono .tntx small{color:#FFC93C}
+.tnaviso{margin:14px 0 0;text-align:center;font:500 14.5px/1.4 'Fredoka',sans-serif;color:#F7DCE1}.tnaviso .hm-link{font-size:14.5px}
+.tnentra{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px;box-sizing:border-box;border-radius:20px;text-align:left}
+button.tnentra{--eb:rgba(0,0,0,.28);--es:inset 0 0 0 1px rgba(255,243,222,.07);--ec:#FFF3DE}button.tnentra:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.tnentra i{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,201,60,.14);color:#FFC93C;display:grid;place-items:center}.tnentra i svg.traco{width:26px;height:26px}
+.tnentra span{flex:1}.tnentra b{display:block;font:700 17px 'Fredoka',sans-serif}.tnentra small{font:500 14px 'Fredoka',sans-serif;color:#F2B8C2}.tnentra>svg.traco{width:20px;height:20px;color:#F2B8C2}
+body.treino #scores,body.treino #sbarra{display:none!important}
+.tnav{display:grid;place-items:center;flex:none;width:var(--t);height:var(--t);box-sizing:border-box;border-radius:50%;background:var(--c) center/cover no-repeat;color:#fff;font:400 calc(var(--t)*.46)/1 'Lilita One',sans-serif}.tnav.escuro{color:#1a0e14}
+.tncab{display:flex;align-items:center;gap:12px;margin:30px 0 8px;min-height:44px}
+#panel .tncab h2{flex:1;min-width:0;margin:0;font-size:30px}
+button.tnsai{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px;--eb:rgba(24,2,10,.55);--es:inset 0 0 0 1.5px rgba(255,243,222,.2);--ec:#FFF3DE}
+.tnsai svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+button.tnsai:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.tncab .badge{font-size:15px;padding:6px 14px}.tncel,.tndeit{display:none}.tndeit{font:600 16px 'Fredoka',sans-serif;color:#FFC93C}.tndeit small{font-size:14px;font-weight:500;color:#F7DCE1}
+.tnvid{display:flex;gap:5px}.tnvid svg{width:32px;height:32px;fill:rgba(0,0,0,.35);stroke:rgba(255,243,222,.4);stroke-width:1.6}.tnvid svg.on{fill:#ff4d6d;stroke:#ffd0d8}
+.tnvid svg.foi{fill:rgba(255,77,109,.25);stroke:#ff9db0;stroke-dasharray:3 2}
+.tnpos{padding:52px 34px 80px}
+.tnlin{position:relative;height:8px;border-radius:4px;background:rgba(255,243,222,.2)}
+.tnlin>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#FFB81F,#FFD866);transition:width .5s ease-out}
+.tnm{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;--t:46px}.tnm .tnav{border:4px solid #FFF3DE}
+.tnm.eu{z-index:2;--t:54px;transition:left .5s ease-out}.tnm.eu .tnav{border-color:#FFC93C;box-shadow:0 0 0 5px rgba(255,201,60,.25)}
+.tnm b{position:absolute;bottom:calc(100% + 5px);white-space:nowrap;font:400 24px/1 'Lilita One',sans-serif;color:#FFF3DE}.tnm.eu b{color:#FFC93C;font-size:30px;text-shadow:0 2px 0 rgba(58,6,18,.6)}.tnm b small{font:600 16px 'Fredoka',sans-serif}
+.tnm span.r,.tnm b,.tnres p,.tnsem,.tndeit{text-shadow:0 1px 3px rgba(26,4,12,.6)}[data-estilo=praia] :is(.tnm span.r,.tnm b,.tnres p,.tnsem,.tndeit){text-shadow:0 0 3px #0b2a3f,0 0 3px #0b2a3f,0 1px 3px #0b2a3f}.tnm.ini b{left:0}.tnm.alem b{right:-7px}
+.tnm span.r{position:absolute;top:calc(50% + 34px);white-space:nowrap;font:500 15px/1.1 'Fredoka',sans-serif;color:#F7DCE1}
+.tnm.rec span.r{right:0;max-width:260px;overflow:hidden;text-overflow:ellipsis}.tnm.novo span.r{right:-27px;color:#FFC93C;font-weight:700}.tnm em{font-style:normal}
+.tnm>i{width:4px;height:24px;border-radius:2px;background:#FFF3DE}
+.tnm .bandeira{width:18px;height:18px;border-radius:50%;background:#FFF3DE}
+.tnsem{margin:6px 0 62px;text-align:center;font:600 18px 'Fredoka',sans-serif;color:#FFF3DE}.tnsem b{font:400 34px/1 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 2px 0 rgba(58,6,18,.6)}
+body.treino .svacao{gap:8px}
+.tnfim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px 20px}
+.tnres{grid-column:1/-1;text-align:center;margin-top:-52px}
+.tnnum{font:400 118px/.95 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 5px 0 #8E1530}
+#panel .tnres h2{margin:4px 0 0;font-size:36px;text-wrap:balance}.tnres p{margin:6px 0 0;font:500 18px/1.35 'Fredoka',sans-serif;color:#F7DCE1;text-wrap:balance}
+.tncx{background:rgba(24,2,10,.5);border-radius:22px;padding:16px 18px;box-sizing:border-box}
+#panel .tncx h3{margin:0 0 8px;font:700 17px 'Fredoka',sans-serif;color:#FFF3DE}
+.tnrk{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;--t:40px}.tnrk.eu{background:rgba(255,201,60,.14);box-shadow:inset 0 0 0 2px #FFC93C}.tnrk.longe{margin-top:10px}
+.tnrk>i{min-width:22px;font:400 19px 'Lilita One',sans-serif;color:#F2B8C2}.tnrk b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 17px 'Fredoka',sans-serif;color:#FFF3DE}.tnrk em{font:400 23px 'Lilita One',sans-serif;color:#FFF3DE}.tnrk.eu em{color:#FFC93C}
+.tner{padding:11px 0;border-top:1px solid rgba(255,243,222,.14)}.tner:first-of-type{border-top:0;padding-top:4px}
+.tner p{margin:0;font:600 16.5px/1.35 'Fredoka',sans-serif;color:#FFF3DE}.tner small{display:block;margin-top:4px;font:500 15px/1.35 'Fredoka',sans-serif;color:#F2B8C2}.tner small b{color:#7df0ae;font-weight:600}
+.tnbts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:4px}
+#panel .tnbts .piconfirma{width:auto!important;min-width:300px}
+button.tnb2{height:56px;padding:0 26px;border-radius:17px;--eb:rgba(0,0,0,.3);--es:inset 0 0 0 1.5px rgba(255,243,222,.22);--ec:#FFF3DE;font:700 18px 'Fredoka',sans-serif}button.tnb2:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+@media(min-width:761px) and (max-height:880px){.tncab{margin-top:14px}.tnpos{padding:46px 34px 80px}.tnsem{margin-bottom:54px}.tnnum{font-size:92px}#panel .tnres h2{font-size:32px}}
+@media(max-width:760px){.tnfim{grid-template-columns:minmax(0,1fr);gap:16px}.tnnum{font-size:92px}#panel .tnres h2{font-size:28px;padding:0 6px}.tnres p{font-size:16.5px}
+  #panel .tnbts .piconfirma{width:100%!important}button.tnb2{flex:1;padding:0 8px;font-size:16px}}
+@media(max-width:640px){.escjan.tnjan .esccab h2{font-size:28px}.tnl{grid-template-columns:minmax(0,1fr);gap:6px}button.tnt{min-height:62px}.tntd{width:44px;height:44px}
+  .tncab{gap:9px;margin-top:8px}.tncel{display:inline}.tnpc,.tncab .badge.svtema{display:none}#panel .tncab h2{font-size:22px;line-height:1.05}.tncab .badge{font-size:12.5px;padding:5px 10px}.tnvid{gap:3px}.tnvid svg{width:25px;height:25px}
+  .tnpos{padding:44px 26px 67px}.tnsem{margin:2px 0 50px}.tnm{--t:38px}.tnm.eu{--t:44px}.tnm .tnav{border-width:3px}.tnm b{font-size:20px}.tnm.eu b{font-size:26px}.tnm b small{font-size:14px}
+  .tnm span.r{top:calc(50% + 28px);font-size:13px}.tnm.rec span.r{right:-10px;max-width:150px}.tnm.novo span.r{right:-22px}.tnm.alem b{right:-4px}.tnm em{display:none}}
+@media(min-width:641px) and (max-height:480px){.tncab{margin:0 0 30px;min-height:40px}#panel .tncab h2{font-size:24px}.tncel,.tndeit{display:inline}.tnpc,.tncab .badge.svtema,.tnpos,.tnsem{display:none}} /* deitado: a linha vira texto, para o Confirmar caber */
+@media(prefers-reduced-motion:reduce){.tnlin>i,.tnm.eu{transition:none}}
 .cmfaixa{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;box-sizing:border-box;margin:12px 0 0;padding:14px 14px 10px;border-radius:20px;text-align:left;color:#FFF3DE;--eb:linear-gradient(90deg,rgba(255,201,60,.2),rgba(255,201,60,.05) 60%,transparent),rgba(34,4,12,.76);--es:inset 0 0 0 1.5px rgba(255,201,60,.4);font-family:'Fredoka',sans-serif}
 .cmfaixa.vaga{background:rgba(0,0,0,.18)}.cmfaixa.sem{display:none}
 .cmfaixa .cmav.cam{--t:50px!important}
@@ -2840,6 +2903,7 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
       <h4 class="regsub">Extras</h4>
       <ul>
         <li><b>📅 Desafio do dia:</b> 10 perguntas de múltipla escolha, as mesmas para todo mundo. Mantenha a sequência e mande o resultado no grupo. Em <b>Dias anteriores</b> dá para jogar os que já passaram (não contam para a sequência). Com conta, vale em qualquer aparelho.</li>
+        <li><b>🎯 Treino sozinho:</b> escolha um tema e responda até errar 3. São 20 segundos por pergunta, e elas vão ficando difíceis. Com conta, você disputa o recorde de cada tema. Não vale ranking.</li>
         <li><b>⚔️ Duelo:</b> em Amigos, desafie um amigo para 10 perguntas de múltipla escolha, 15 segundos cada, nos temas que você escolher. Você joga primeiro e ele tem 3 dias para responder as mesmas. Empatou nos acertos, ganha quem foi mais rápido. Não vale ranking.</li>
         <li><b>🎄 Natal:</b> em dezembro tem tema de Natal, e quem jogar 5 partidas online com conta ganha o título <span class="titulo tn8">🎄 Natal 2026</span>.</li>
         <li>As perguntas que já saíram não voltam a cair (veja no Histórico, nos botões do alto).</li>
@@ -3443,7 +3507,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?coroaNome(TITULOS[p.dev])+tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 // ----- a partida do Tabuleiro (22/12/2026): no computador e na TV a pergunta fica no meio da roda e as lâmpadas de dentro são o tempo;
 // no celular e no tablet a roda fica no botão "Ver tabuleiro" e a pergunta vai num letreiro, como na Sobrevivência -----
@@ -3555,6 +3619,7 @@ function rdMesas(){ // cada um na sua bancada: foto, casa e as fichas que ainda 
     return `<div class="rdmesa${k===G.cur&&G.phase!=='won'?' vez':''}${eu?' eu':''}${off?' off':''}" style="--c:${p.color}"><span class="rdav${corClara(p.color)?' escuro':''}"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(inicialDe(p))}${online()?coroaFoto(TITULOS[p.dev]):''}</span>${l&&l.on!==false&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="rdtampo"><b title="${esc(p.name)}">${esc(p.name)}</b>${online()?tituloChip(TITULOS[p.dev]):''}<small>${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${off?', offline':''}</small>${p.estrelas?`<span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${p.forced&&T[p.forced]?`<small class="rdrep">repete ${T[p.forced].n}</small>`:''}<div class="rdpts" role="img" aria-label="Fichas na mão: ${fichas.join(', ')}">${fichasArr().map(v=>`<i class="${p.used.includes(v)?'foi':''}${corClara(p.color)?' escuro':''}">${v}</i>`).join('')}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(', ')}</div>`:''}${expulsarBtn(p)}</div></div>`}).join('')}</div>`;
 }
 function renderPanel(){
+  if(TN&&TN.on){tnCorpo();return}
   const el=document.getElementById('panel');
   if(ENTRANDO){el.innerHTML=entrandoHtml();return}
   if(!MODE){el.innerHTML=homeHtml();return}
@@ -4465,6 +4530,7 @@ function senhaDe(code){try{const m=JSON.parse(localStorage.getItem('arrisca-senh
 function senhaGuarda(code,v){try{const m=JSON.parse(localStorage.getItem('arrisca-senhas')||'{}')||{};if(v)m[code]=v;else delete m[code];const k=Object.keys(m);k.slice(0,Math.max(0,k.length-30)).forEach(x=>delete m[x]);localStorage.setItem('arrisca-senhas',JSON.stringify(m))}catch(e){}}
 var SENHA_UI={txt:null,edita:false,ocupado:false},CRIAR={aberto:false,tipo:'privada',senha:''};
 if(URLP.get('desafio')!==null&&!PENDING_ROOM)setTimeout(()=>desafioAbre(),700); // link do resultado compartilhado
+if(URLP.get('treino')!==null&&!PENDING_ROOM)setTimeout(()=>{if(!MODE&&!ENTRANDO)tnAbre()},700); // link do treino mandado no grupo
 // voltando para uma sala (link ou página recarregada): mostra "Entrando na sala…" até chegar o estado da partida,
 // em vez de piscar a tela inicial e a sala de espera
 let ENTRANDO=PENDING_ROOM?{code:PENDING_ROOM}:null,ENTRANDO_T=null;
@@ -4675,14 +4741,14 @@ const SV_LAMP=(()=>{
 })();
 function svSeg(){return G.so.tj?G.so.T:svCfg().T} // segundos para responder nesta partida
 function svAcesas(){return Math.ceil(Math.max(0,Math.min(1,(G.so.ate-agora())/(svSeg()*1000)))*SV_LAMP.length)}
-function svLampadas(r){
+function svLampadas(r,n=svAcesas()){
   const s=document.getElementById('svsign');if(!s)return;
   s.classList.toggle('pouco',r<=5);
-  const n=svAcesas();if(+s.dataset.n===n)return;
+  if(+s.dataset.n===n)return;
   s.dataset.n=n;[...s.getElementsByClassName('svlamp')].forEach((x,i)=>x.classList.toggle('on',i>=SV_LAMP.length-n));
 }
-function svLetreiro(txt,disco,cls,n){
-  return `<div id="svsign" class="svsign${cls}" data-n="${n}" style="--tc:${(T[G.so.t]||{c:'#555'}).c}">${SV_LAMP.map((p,i)=>`<i class="svlamp${i%2?' par':''}${i>=SV_LAMP.length-n?' on':''}" style="${p}"></i>`).join('')}${disco}<div class="qtext${txt.length>85?' longa':''}">${esc(txt)}</div></div>`;
+function svLetreiro(txt,disco,cls,n,t){
+  return `<div id="svsign" class="svsign${cls}" data-n="${n}" style="--tc:${(T[t||G.so.t]||{c:'#555'}).c}">${SV_LAMP.map((p,i)=>`<i class="svlamp${i%2?' par':''}${i>=SV_LAMP.length-n?' on':''}" style="${p}"></i>`).join('')}${disco}<div class="qtext${txt.length>85?' longa':''}">${esc(txt)}</div></div>`;
 }
 function svHtml(){
   if(G.so.pi)return piHtml();
@@ -5759,7 +5825,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   </aside>
   </div>
   ${campFaixaHtml()}
-  <div class="hm-atalhos">${at(ICO.tv,'Abrir como TV','Tela grande na sala, cada um no celular','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os três jogos em poucos passos',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos, prêmios e desempates',"infoAbre('regras')")}</div>
+  <div class="hm-atalhos">${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
   <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
 // janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
@@ -5772,10 +5838,171 @@ function tvInfoHtml(){
 }
 function infoRender(){
   let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
-  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():comoHtml();
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():comoHtml();
   if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
-  el.innerHTML=`<div class="escjan infojan${INFO==='podio'?' cmjan':''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':''}[INFO]||'Como jogar'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
   const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
+}
+// ----- Treino sozinho (design/TREINO-SOZINHO.md): escolhe um tema e joga até errar 3, atrás do recorde -----
+// O servidor (api/_treino.js) sorteia, conta os 20 s e guarda o recorde; aqui fica só a tela. Enquanto TN.on, a tela é do treino (render e renderPanel passam por ele).
+var TN={on:false,k:0,fase:'',lista:null,listaErro:'',tema:'',id:'',q:null,r:null,sel:null,ac:0,er:0,mel:0,rec:null,conta:false,erradas:[],quadro:null,ate:0,tick:null,ult:null,erro:'',texto:''};
+const TN_TODOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>';
+const TN_ALVO='<path d="M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5M12 12l8-8M16.5 4.5v3h3"/>';
+const tnNome=t=>t==='TODOS'?'Todos os temas':(T[t]||{n:''}).n,tnEm=t=>t==='TODOS'?'todos os temas':tnNome(t),tnCertas=n=>n+(n===1?' certa':' certas');
+function tnGuarda(){try{return JSON.parse(localStorage.getItem('arrisca-treino')||'{}')||{}}catch(e){return {}}} // vistas: as últimas perguntas, para não repetir; mel: o melhor de quem joga sem conta
+function tnSalva(f){const g=tnGuarda();f(g);try{localStorage.setItem('arrisca-treino',JSON.stringify(g))}catch(e){}}
+const tnMelAqui=t=>Math.max(0,Math.floor(+(tnGuarda().mel||{})[t])||0);
+async function tnApi(acao,corpo,comConta){
+  const h=corpo?{'content-type':'application/json'}:{};
+  if(comConta&&AUTH&&CONTA.user){try{const tk=await AUTH.token();if(tk)h.authorization='Bearer '+tk}catch(e){}}
+  const vai=()=>fetch('/api/perguntas?acao='+acao,{method:corpo?'POST':'GET',headers:h,body:corpo?JSON.stringify(corpo):undefined,cache:'no-store'});
+  let r;try{r=await vai()}catch(e){await new Promise(x=>setTimeout(x,900));r=await vai()} // a rede piscou: tenta mais uma vez (o servidor devolve a mesma resposta)
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{status:r.status});
+  return j;
+}
+function tnAbre(){ // a janela para escolher o tema, com o recorde de cada um
+  infoAbre('treino');TN.listaErro='';
+  tnApi('treinos',null,true).then(d=>{TN.lista=d},e=>{TN.listaErro=e.message}).then(()=>{if(INFO==='treino')tnListaPinta()});
+}
+function tnListaPinta(){const el=document.querySelector('#infobox .escmeio');if(el){const y=el.scrollTop;el.innerHTML=tnTemasHtml();el.scrollTop=y}}
+function tnTemasHtml(){
+  const d=TN.lista,rec=d&&d.rec||{},meu=d&&d.conta?d.meu:null;
+  const linha=k=>{
+    const r=rec[k],m=meu?+meu[k]||0:tnMelAqui(k);
+    return `<button type="button" class="eb tnt${k==='TODOS'?' todos':''}${r&&r.eu?' dono':''}" onclick="tnComeca('${k}')"><span class="tntd" style="--c:${k==='TODOS'?'#B88A00':T[k].c}">${k==='TODOS'?TN_TODOS:ic(k)}</span><span class="tntx"><b>${tnNome(k)}</b><small>${r?r.eu?'O recorde é seu':`Recorde: ${esc(r.n)}, ${r.p}`:d?'Ninguém treinou ainda':TN.listaErro?'Sem o recorde agora':'…'}</small></span>${m?`<span class="tnte">${m}<small>seu melhor</small></span>`:''}</button>`};
+  const l=['TODOS',...temasEscolha().filter(k=>k!=='F')];
+  return `<div class="tnl${l.length%2?' impar':''}">${l.map(linha).join('')}</div>${CONTA.user?'':'<p class="tnaviso">Sem conta dá para treinar, mas o recorde é só de quem tem. <button type="button" class="hm-link" onclick="infoFecha();contaAbre()">Entrar</button></p>'}`;
+}
+function tnPara(){clearInterval(TN.tick);TN.tick=null}
+function tnFecha(){tnPara();TN.on=false;TN.k++;document.body.classList.remove('treino')}
+function tnSai(){tnFecha();render();scrollTo(0,0)}
+function tnTroca(){tnSai();tnAbre()}
+async function tnComeca(t){
+  if(MODE||ENTRANDO)return;
+  if(INFO)infoFecha();
+  tnPara();const k=++TN.k;
+  Object.assign(TN,{on:true,fase:'carrega',tema:t,id:'',q:null,r:null,sel:null,ac:0,er:0,rec:null,mel:0,erradas:[],quadro:null,erro:''});
+  render();scrollTo(0,0);
+  try{
+    const d=await tnApi('treino',{op:'comeca',t,vistas:tnGuarda().vistas||[]},true);if(k!==TN.k)return;
+    TN.id=d.id;TN.rec=d.rec;TN.conta=d.conta;TN.mel=d.conta?d.mel:tnMelAqui(t);
+    tnMostra(d.q);
+  }catch(e){if(k!==TN.k)return;tnSai();toast('Não consegui começar o treino: '+e.message)}
+}
+function tnMostra(q){
+  tnPara();TN.q=q;TN.r=null;TN.sel=null;TN.erro='';TN.fase='pergunta';TN.ult=null;TN.ate=Date.now()+q.resta;
+  tnSalva(g=>{g.vistas=[...(g.vistas||[]),q.id].slice(-200)});
+  render();TN.tick=setInterval(tnPasso,200);
+}
+const tnResta=()=>Math.max(0,TN.ate-Date.now()),tnAcesas=()=>Math.ceil(Math.min(1,tnResta()/20000)*SV_LAMP.length);
+function tnPasso(){
+  if(!TN.on||TN.fase!=='pergunta'){tnPara();return}
+  const s=Math.min(20,Math.ceil(tnResta()/1000)),el=document.getElementById('svseg');
+  if(el)el.textContent=s;svLampadas(s,tnAcesas());
+  if(s!==TN.ult){if(TN.ult!==null&&s>0&&s<=5)SFX.hurry&&SFX.hurry();TN.ult=s}
+  if(!tnResta())tnResponde(-1);
+}
+function tnEscolhe(k){if(TN.fase!=='pergunta')return;TN.sel=k;SFX.tap&&SFX.tap();render()}
+function tnConfirma(){if(TN.sel!=null)tnResponde(TN.sel)}
+async function tnResponde(o){
+  if(TN.fase!=='pergunta'&&TN.fase!=='falhou')return;
+  tnPara();const k=TN.k,q=TN.q;TN.fase='envia';TN.enviou=o;TN.erro='';render();
+  try{
+    const r=await tnApi('treino',{op:'responde',id:TN.id,i:q.i,o});if(k!==TN.k)return;
+    TN.r=Object.assign({o},r);TN.fase='resposta';TN.ac=r.ac;TN.er=r.er;TN.quadro=r.quadro||null;
+    if(!r.ok)TN.erradas.push({q:q.q,o:o<0||r.tempo?null:q.o[o],c:q.o[r.c]});
+    if(!TN.conta&&r.ac>tnMelAqui(TN.tema))tnSalva(g=>{g.mel=Object.assign({},g.mel,{[TN.tema]:r.ac})});
+    if(r.ok){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
+    render();
+    if(r.ok&&r.prox)setTimeout(()=>{if(k===TN.k)tnMostra(Object.assign(r.prox,{resta:Math.min(20000,r.prox.resta)}))},Math.max(700,r.prox.espera));
+  }catch(e){if(k!==TN.k)return;TN.fase='falhou';TN.erro=e.message;render()}
+}
+async function tnProxima(){
+  if(TN.fase!=='resposta')return;
+  if(TN.r&&TN.r.fim){tnAcaba();return}
+  const k=TN.k;TN.fase='busca';render();
+  try{const d=await tnApi('treino',{op:'proxima',id:TN.id});if(k===TN.k)tnMostra(d.q)}
+  catch(e){if(k!==TN.k)return;TN.fase='resposta';render();toast('Não consegui trazer a próxima: '+e.message)}
+}
+// no fim: bateu o recorde, bateu o próprio melhor, ou quanto faltou
+function tnFimDados(){
+  const l=TN.quadro||[],eu=l.find(x=>x.eu),n=TN.ac,em=tnEm(TN.tema),outro=l.find(x=>!x.eu),dono=l[0];
+  if(eu&&eu.pos===1&&n>TN.mel&&eu.p===n){
+    const antes=TN.rec&&TN.rec.eu?`O recorde já era seu, com ${TN.mel}.`:outro?`Era de ${esc(outro.n)}, com ${outro.p}.${TN.mel?` O seu melhor era ${TN.mel}.`:''}`:'Agora é ver quem passa.';
+    return {novo:true,tit:outro||TN.mel?`Novo recorde em ${em}!`:`Primeiro recorde em ${em}!`,sub:antes};
+  }
+  const rec=dono?!TN.conta&&n>dono.p?`Passou o recorde de ${esc(dono.n)}, que é ${dono.p}. Com conta, ele seria seu.`:dono.eu?`O recorde continua seu, com ${dono.p}.`:n>=dono.p?`O recorde é de ${esc(dono.n)}, com ${dono.p}.`:`O recorde é de ${esc(dono.n)}, com ${dono.p}. ${dono.p-n+1===1?'Falta':'Faltam'} ${tnCertas(dono.p-n+1)} para passar.`:'';
+  if(n>TN.mel&&n>0)return {melhor:true,tit:TN.mel?`Seu melhor em ${em}!`:`${n===1?'certa':'certas'} em ${em}`,sub:(TN.mel?`Antes era ${TN.mel}. `:'')+rec};
+  return {tit:`${n===1?'certa':'certas'} em ${em}`,sub:(TN.mel&&!(dono&&dono.eu)?`O seu melhor é ${TN.mel}. `:'')+rec};
+}
+function tnAcaba(){
+  TN.fase='fim';render();scrollTo(0,0);
+  const d=tnFimDados();if(d.novo||d.melhor&&TN.mel){SFX.win&&SFX.win();if(d.novo){const el=document.querySelector('.tnnum');if(el){const [x,y]=centro(el);CONF.burst(110,x,y)}}}
+}
+// ---- telas
+function tnAv(n,c,f){c=/^#[0-9a-f]{6}$/i.test(c||'')?c:'#5AB8FF';const u=fotoUrl(f);return `<span class="tnav${corClara(c)?' escuro':''}" style="--c:${c}${u?`;background-image:url(${u})`:''}">${u?'':esc(([...String(n||'?').trim()][0]||'?').toUpperCase())}</span>`}
+const tnEu=()=>tnAv(myName()||'Você',myColor()||'#ffd23f',CONTA.user&&CONTA.perfil&&CONTA.perfil.foto);
+function tnVidas(){return `<span class="tnvid" role="img" aria-label="${3-TN.er} de 3 vidas">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${i<3-TN.er?'on':TN.fase==='resposta'&&TN.r&&!TN.r.ok&&i===3-TN.er?'foi':''}">${SV_CORACAO}</svg>`).join('')}</span>`}
+function tnLinha(){ // o caminho até o recorde do tema (sem recorde, até o melhor da pessoa)
+  const n=TN.ac,rec=TN.rec,alvo=rec?rec.p:TN.mel,num=`${n} <small>${n===1?'certa':'certas'}</small>`;
+  if(!alvo)return `<p class="tnsem"><b>${n}</b> ${n===1?'certa':'certas'}</p>`;
+  const passou=n>alvo,x=v=>Math.min(100,v/alvo*100),m=TN.mel;
+  const fim=passou?`<span class="tnm rec novo" style="left:100%"><span class="r">${!rec?'seu novo melhor!':TN.conta?'novo recorde!':'passou o recorde!'}</span></span>`
+    :`<span class="tnm rec" style="left:100%">${rec&&!rec.eu?tnAv(rec.n,rec.c,rec.f):'<span class="bandeira"></span>'}<b>${alvo}</b><span class="r">${!rec?'seu melhor':rec.eu?'seu recorde':`<em>recorde de </em>${esc(rec.n)}`}</span></span>`;
+  return `<div class="tnpos" role="img" aria-label="${tnCertas(n)}${rec?`. O recorde é ${rec.p}, de ${rec.eu?'você':esc(rec.n)}`:''}"><div class="tnlin"><i style="width:${x(n)}%"></i>${rec&&!rec.eu&&m&&n<m&&m<alvo?`<span class="tnm meu" style="left:${x(m)}%"><i></i><span class="r">seu melhor<em>, ${m}</em></span></span>`:''}${fim}<span class="tnm eu${passou?' alem':x(n)<8?' ini':''}" style="left:${x(n)}%">${tnEu()}<b>${num}</b></span></div></div>`;
+}
+function tnAjusta(){ // onde os rótulos se encostam, some o menos importante
+  const l=document.querySelector('.tnlin');if(!l)return;
+  const g=s=>l.querySelector(s),bate=(a,b)=>{if(!a||!b)return false;const p=a.getBoundingClientRect(),q=b.getBoundingClientRect();return p.right>q.left-6&&q.right>p.left-6};
+  const eu=g('.eu b'),rn=g('.rec b'),pal=g('.eu b small'),ml=g('.meu .r');
+  if(bate(eu,rn)&&pal)pal.style.display='none';
+  if(bate(eu,rn))rn.style.visibility='hidden';
+  if(bate(ml,g('.rec .r')))ml.style.visibility='hidden';
+}
+function tnHtml(){
+  const sai=`<button type="button" class="eb tnsai" aria-label="Sair do treino" title="Sair do treino" onclick="tnSai()">${ESC_X}</button>`;
+  if(TN.fase==='carrega')return `<div class="tncab">${sai}<h2>${tnNome(TN.tema)}</h2></div><p class="msg svmsg" style="text-align:center;margin-top:60px"><span class="dots">Preparando o treino</span></p>`;
+  if(TN.fase==='fim')return tnFimHtml(sai);
+  const q=TN.q,r=TN.fase==='resposta'||TN.fase==='busca'?TN.r:null,tq=T[q.t]||{n:'',c:'#555'};
+  const cab=`<div class="tncab">${sai}<h2>${TN.tema==='TODOS'?`<span class="tnpc">${tnNome('TODOS')}</span><span class="tncel">${esc(tq.n)}</span>`:tnNome(TN.tema)}</h2>${TN.tema==='TODOS'?`<span class="badge svtema" style="background:${tq.c}">${ic(q.t)}<span>${esc(tq.n)}</span></span>`:''}<span class="tndeit">${tnCertas(TN.ac)}${TN.rec?` <small>recorde: ${TN.rec.p}</small>`:''}</span><span class="badge" style="background:${LVCOLOR[q.nv]}">${LEVELS[q.nv]}</span>${tnVidas()}</div>${tnLinha()}`;
+  if(r){
+    const pe=r.ok?`<p class="msg svmsg">Acertou!</p>`:`<button type="button" class="piconfirma" ${TN.fase==='busca'?'disabled':''} onclick="tnProxima()">${r.fim?'Ver como foi':'Próxima pergunta'}</button>`;
+    return cab+svLetreiro(q.q,`<div class="svdisc">${r.ok?BICO_OK:BICO_X}</div>`,r.ok?' certo':' errado',SV_LAMP.length,q.t)+altsHtml(q.o,{certa:r.c,minha:r.tempo?-1:r.o,fn:'tnEscolhe'})
+      +`<div class="svacao">${r.tempo?'<p class="msg svmsg"><b class="sverr">O tempo acabou.</b></p>':''}${pe}</div>`;
+  }
+  const s=Math.min(20,Math.ceil(tnResta()/1000)),env=TN.fase!=='pergunta',sel=env?(TN.enviou<0?null:TN.enviou):TN.sel;
+  const pe=TN.fase==='falhou'?`<p class="msg svmsg">Não consegui conferir: ${esc(TN.erro)}</p><button type="button" class="piconfirma" onclick="tnResponde(TN.enviou)">Tentar de novo</button>`:env&&sel==null?'<p class="msg svmsg"><span class="dots">Conferindo</span></p>':confirmaHtml(q.o,sel,'tnConfirma',env);
+  return cab+svLetreiro(q.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${s}</div>`,s<=5?' pouco':'',tnAcesas(),q.t)+altsHtml(q.o,{sel,fn:'tnEscolhe',trava:env})+`<div class="svacao">${pe}</div>`;
+}
+function tnFimHtml(sai){
+  const d=tnFimDados(),l=TN.quadro||[],em=tnEm(TN.tema);
+  const semConta=TN.conta?'':`<p class="tnaviso">${CONTA.user?'Confirme seu e-mail (em Conta) para entrar nos recordes.':'Sem conta, o seu melhor fica só neste aparelho. <button type="button" class="hm-link" onclick="tnSai();contaAbre()">Entrar</button>'}</p>`;
+  return `<div class="tncab">${sai}</div><div class="tnfim"><div class="tnres"><div class="tnnum">${TN.ac}</div><h2>${d.tit}</h2>${d.sub?`<p>${d.sub}</p>`:''}</div>
+  <div class="tncx"><h3>Quem foi mais longe em ${em}</h3>${l.length?l.map(x=>`<div class="tnrk${x.eu?' eu':''}${x.pos>5?' longe':''}"><i>${x.pos}</i>${tnAv(x.n,x.c,x.f)}<b>${esc(x.n)}</b><em>${x.p}</em></div>`).join(''):'<p class="tnaviso">Ninguém entrou na lista ainda.</p>'}${semConta}</div>
+  <div class="tncx"><h3>${TN.erradas.length===3?'As 3 que você errou':'As que você errou'}</h3>${TN.erradas.map(x=>`<div class="tner"><p>${esc(x.q)}</p><small>${x.o==null?'O tempo acabou.':'Você: '+esc(x.o)+'.'} Certa: <b>${esc(x.c)}</b></small></div>`).join('')}</div>
+  <div class="tnbts"><button type="button" class="piconfirma" onclick="tnComeca(TN.tema)">Jogar de novo</button><button type="button" class="eb tnb2" onclick="tnTroca()">Outro tema</button><button type="button" class="eb tnb2" onclick="tnManda()">Mandar para o grupo</button></div></div>`;
+}
+function tnCorpo(){const el=document.getElementById('panel'),h=tnHtml(),mudou=el.__h!==h;el.style.display='';el.innerHTML=h;if(mudou)tnAjusta()} // o painel já pula quando nada mudou
+function tnRender(){ // a tela inteira é do treino: tira as marcas das outras telas (render() repõe quando ele fecha)
+  const c=document.body.classList;['inicio','salaespera','tv','partidatab','tabjogo','rodameio','fimtab','prep','salaprevia'].forEach(x=>c.remove(x));['nasala','sobrev','svsolo','treino'].forEach(x=>c.add(x));
+  comoPara();try{ajustaEscala()}catch(e){}
+  tnCorpo();
+}
+async function tnImagem(){
+  const {c,x}=await imgBase('#8E1530','#4A0817',.5,'#22040C'),d=tnFimDados(),tit=(d.novo?d.tit:`Treino: ${tnEm(TN.tema)}`);
+  let f=50;x.font=f+"px 'Lilita One'";while(f>22&&x.measureText(tit).width>490){f-=2;x.font=f+"px 'Lilita One'"}
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#B9780A';x.fillText(tit,270,150);x.fillStyle='#FFC93C';x.fillText(tit,270,146);
+  x.font="230px 'Lilita One'";x.fillStyle='#8E1530';x.fillText(String(TN.ac),270,340);x.fillStyle='#FFF3DE';x.fillText(String(TN.ac),270,332);
+  imgTxt(x,`${TN.ac===1?'pergunta certa':'perguntas certas'} antes de errar 3`,468,"600 26px Fredoka",'#FFF3DE');
+  imgTxt(x,(myName()||'Alguém')+(d.novo?', com o novo recorde':''),510,"400 22px Fredoka",'#F2B8C2',480);
+  imgRodape(x,'Consegue passar?');
+  return c;
+}
+async function tnManda(){
+  const d=tnFimDados(),t=`${d.novo?'🏆 Novo recorde! ':''}Fiz ${tnCertas(TN.ac)} em ${tnEm(TN.tema)} no Treino do Palpitão antes de errar 3.\nConsegue passar? ${location.origin}/?treino`;
+  let b=null;try{b=await imgBlob(await tnImagem())}catch(e){}
+  imgEnvia(b,'palpitao-treino.png',t);
 }
 // ----- campeão do mês: faixa no início na primeira semana, janela do pódio e galeria no Ranking (design/CAMPEAO-DO-MES.md) -----
 const CAMP={mes:'',d:null,t:0,nada:false}; // d: o pódio do mês que fechou; nada: já perguntou e não veio
@@ -5844,6 +6071,7 @@ function homeHtml(){
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
     </div>${pc?'':dsf}
+    <button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}

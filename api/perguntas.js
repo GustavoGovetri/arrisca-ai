@@ -27,7 +27,7 @@ const TEMA_N = { M: 'Mundo', H: 'História', AL: 'Artes e Literatura', MU: 'Mús
 const { cred, dbGet } = require('./_fb');
 const { freia, ip } = require('./_limite');
 // quantos pedidos cada endereço pode fazer a cada 10 minutos (folgado para uma família na mesma rede)
-const FREIO = { sortear: 300, resposta: 300, dica: 80, forma: 300, meta: 200, aquece: 200, nota: 120, desafio: 100, desafioResp: 200 };
+const FREIO = { sortear: 300, resposta: 300, dica: 80, forma: 300, meta: 200, aquece: 200, nota: 120, desafio: 100, desafioResp: 200, treino: 900, treinos: 120 };
 const ST = require('./_store');
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 
@@ -410,7 +410,7 @@ module.exports = async (req, res) => {
     let body = req.body || {};
     if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
     freia(req, 'p-' + (FREIO[acao] ? acao : 'outra'), FREIO[acao] || 60, 600e3);
-    const out = await handle(acao, body, ip(req));
+    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : await handle(acao, body, ip(req));
     res.setHeader('Cache-Control', acao === 'meta' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
     res.status(200).json(out);
   } catch (e) {

@@ -18,6 +18,7 @@ module.exports = async (req, res) => {
     // e apaga as salas paradas há mais de 7 dias (não mexe em contas nem no ranking)
     try { out.limpeza = await require('./_limpeza').limpaSalas() } catch (e) { out.limpeza = { erro: e.message } }
     try { out.duelos = await require('./_duelo').limpa() } catch (e) { out.duelos = { erro: e.message } } // duelos com mais de 10 dias
+    try { out.treinos = await require('./_treino').limpa() } catch (e) { out.treinos = { erro: e.message } } // treinos começados há mais de um dia
     res.status(200).json(out);
   } catch (e) {
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });
