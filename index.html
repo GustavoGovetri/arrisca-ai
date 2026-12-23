@@ -7924,9 +7924,9 @@ function netReady(){
   if(NETREADY)return;NETREADY=true;
   NET=URLP.get('net')==='local'?localNet():(window.NET_IMPL||null);
   // o Firebase diz "desconectado" logo ao abrir, antes de ligar: só avisa se continuar sem conexão por uns segundos
-  let semRede=null,jaConectou=false;
+  let semRede=null,jaConectou=false; // fora de sala o aparelho fica desligado de propósito: ligar de novo pode levar uns segundos
   // reconectou: marca "on" uma vez (fora da chamada, para nunca entrar em laço com o aviso de conexão)
-  if(NET&&NET.onConnected)NET.onConnected(ok=>{const mudou=ok!==CONNECTED;CONNECTED=ok;if(ok)jaConectou=true;if(ok&&mudou&&ROOM)setTimeout(()=>{if(ROOM&&LOBBY[MYDEV])NET.setMe(ROOM,MYDEV,{on:true}).catch(()=>{})},0);clearTimeout(semRede);if(!ok)semRede=setTimeout(()=>{if(!CONNECTED)toast('Sem conexão com a internet…')},jaConectou?3000:8000);if(mudou)render()});
+  if(NET&&NET.onConnected)NET.onConnected((ok,real)=>{const mudou=ok!==CONNECTED;CONNECTED=ok;if(ok)jaConectou=real!==false;if(ok&&mudou&&ROOM)setTimeout(()=>{if(ROOM&&LOBBY[MYDEV])NET.setMe(ROOM,MYDEV,{on:true}).catch(()=>{})},0);clearTimeout(semRede);if(!ok)semRede=setTimeout(()=>{if(!CONNECTED)toast('Sem conexão com a internet…')},jaConectou?3000:8000);if(mudou)render()});
   reenviaFila();
   render();
   tryAutoJoin();

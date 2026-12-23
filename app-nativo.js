@@ -51,6 +51,7 @@
   C.addListener('App','appUrlOpen',e=>{
     let u;try{u=new URL(e&&e.url)}catch(x){return}
     if(!/^(arrisca-ai|palpitao-jogo)\.vercel\.app$/.test(u.hostname))return;
+    if(u.pathname+u.search===location.pathname+location.search)return; // o app abriu já nesta página
     const sala=sSala(u.searchParams.get('sala')||'');if(sala&&sala===ROOM)return;
     const vai=()=>{location.href=location.origin+u.pathname+u.search};
     if(online()&&ROOM){if(!confirm('Sair desta sala e abrir o convite?'))return;leaveRoom();vai();return}

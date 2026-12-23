@@ -22,7 +22,7 @@ if(cfg&&cfg.databaseURL&&!sim){
     // fora de sala, "sem conexão" não é problema. Só avisa quando o estado muda: avisar a cada gravação fazia o aviso de
     // "conectado" gravar "on" de novo, que avisava de novo... (milhares de gravações a cada toque e a página travada)
     let AVISADO=null;
-    const conta=()=>{const ok=REAL||!USO;if(ok===AVISADO)return;AVISADO=ok;AVISA.forEach(cb=>cb(ok))};
+    const conta=()=>{const ok=REAL||!USO;if(ok===AVISADO)return;AVISADO=ok;AVISA.forEach(cb=>cb(ok,REAL))};
     const liga=()=>{USO++;clearTimeout(DESLIGA);if(!LIGADO){LIGADO=true;d.goOnline(db)}conta()};
     const solta=()=>{USO=Math.max(0,USO-1);if(USO)return;clearTimeout(DESLIGA);
       DESLIGA=setTimeout(()=>{if(!USO&&LIGADO){LIGADO=false;d.goOffline(db);conta()}},15000)}; // espera um pouco: dá tempo de gravar a saída e evita liga-desliga
@@ -96,7 +96,7 @@ if(cfg&&cfg.databaseURL&&!sim){
         try{await d.update(R('salas/'+code),{['chat/'+k]:m,['chatult/'+UID]:d.serverTimestamp()})}
         catch(e){await d.push(R('salas/'+code+'/chat'),m)} // regras antigas, ainda sem chatult
       })},
-      onConnected(cb){AVISA.push(cb);cb(AVISADO===null?(AVISADO=REAL||!USO):AVISADO)},
+      onConnected(cb){AVISA.push(cb);cb(AVISADO===null?(AVISADO=REAL||!USO):AVISADO,REAL)},
       // token da identidade anônima: o servidor guarda de quem é este aparelho na sala (as regras conferem)
       async anonToken(){await ANON;try{return AU&&AU.currentUser?await AU.currentUser.getIdToken():null}catch(e){return null}}
     };
