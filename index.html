@@ -2181,6 +2181,50 @@ button.eb,button.eb:hover:not(:disabled),button.eb:active:not(:disabled){backgro
 button.eb:hover:not(:disabled){filter:brightness(1.12)}
 button.eb:disabled{opacity:.45;cursor:default}
 .escjan button:focus-visible,.escjan input:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+/* Silenciar, bloquear e reportar (design/telas/ReportarBloquear.png) */
+#chatbox .cm{position:relative}
+#chatbox .cm:not(.me):not(.emo){padding-right:46px;min-width:150px}
+#chatbox .cm .cmais{position:absolute;right:0;top:0}
+button.cmais{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:13px;--ec:#F2B8C2}
+.cmais svg{width:20px;height:20px}
+.lob .cmais{margin:-6px -6px -6px -2px}
+@media(max-width:420px){.lob .lobamg{width:38px;height:34px;padding:0;justify-content:center}.lob .lobamg span{display:none}}
+.cmaviso{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px;border-radius:14px;background:rgba(255,201,60,.1);font-size:14px;line-height:1.35;color:#FFE3AE}
+.cmaviso button.eb{flex:none;min-height:44px;padding:0 10px;--ec:#FFC93C;font-weight:600;font-size:14.5px}
+.chatsem{margin:0;padding:14px 16px 16px;font-size:14px;line-height:1.4;color:#FFE3AE;border-top:1px solid rgba(255,243,222,.08)}
+.chatbox.semvoz .chatreac,.chatbox.semvoz .chatform{display:none}
+.mudorow .cn{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.mudorow small{color:#F2B8C2;font-size:13px}
+.rbquem{display:flex;align-items:center;gap:12px;padding:18px 18px 0 22px}
+.rbquem>i{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 20px 'Fredoka',sans-serif;color:#22040C}
+.rbquem>div{flex:1;min-width:0}.escjan .rbquem h2{margin:0!important;font:700 21px 'Fredoka',sans-serif;color:#FFF3DE;text-shadow:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbquem p{margin:2px 0 0;font-size:14px;line-height:1.35;color:#F2B8C2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rblista{display:flex;flex-direction:column;gap:9px;padding:14px 22px 24px;overflow:auto}
+button.rbac{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:11px 16px;border-radius:17px;--eb:rgba(255,243,222,.06);text-align:left}
+.rbac svg{width:24px;height:24px;flex:none;color:#FFC93C}.rbac span{display:flex;flex-direction:column;gap:2px}
+.rbac b{font-size:17px;font-weight:600}.rbac small{font-size:14px;line-height:1.35;color:#F2B8C2;font-weight:400}
+.rbmot{display:flex;flex-direction:column;gap:7px}
+button.rbm{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 15px;border-radius:14px;--eb:rgba(255,243,222,.06);font-size:16px;font-weight:500;text-align:left}
+.rbm i{width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,243,222,.4)}
+button.rbm.on{--es:inset 0 0 0 2px #FFC93C;--eb:rgba(255,201,60,.13);font-weight:600}.rbm.on i{box-shadow:inset 0 0 0 6px #FFC93C}
+.rbtxt{width:100%;box-sizing:border-box;height:58px;margin-top:10px;padding:11px 14px;border-radius:14px;border:1.5px solid rgba(255,243,222,.18);background:rgba(0,0,0,.25);color:#FFF3DE;font:400 16px 'Fredoka',sans-serif;resize:none}
+.rbtxt::placeholder{color:#C99AA4}.rbtxt:focus-visible,.escjan a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.rbnota{margin:8px 0 0;font-size:14px;line-height:1.4;color:#F2B8C2}.rbnota a{color:#FFC93C}
+.rbpe{display:flex;flex-direction:column;gap:4px;padding:12px 22px 18px}
+button.rbok{width:100%;height:56px;border-radius:18px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 4px 0 #B9780A;font-weight:700;font-size:18px}
+button.rbnao{width:100%;height:46px;font-weight:600;font-size:16px;--ec:#F2B8C2}
+.rbregras{list-style:none;margin:0;padding:4px 0 0;display:flex;flex-direction:column;gap:14px}
+.rbregras li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.4}
+.rbregras svg{width:32px;height:32px;box-sizing:border-box;color:#2FD07F;padding:6px;border-radius:50%;background:rgba(47,208,127,.14)}
+.rbregras + .rbnota{margin-top:18px}
+/* Painel: aba Pessoas */
+#painelcorpo .abas button{padding:0 9px;min-width:0;flex:1 1 auto;font-size:14px!important;white-space:normal;line-height:1.25;min-height:50px}
+@media(max-width:420px){#painelcorpo .abas button{padding:0 2px;font-size:13px!important}}
+.pmsgs{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pmsgs li{padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.28);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.pmsgs li.esta{box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.55)}
+.pmsgs small{display:block;color:#F2B8C2;font-size:13px}
+.ppunido{margin:8px 0 0;font-size:14px;color:#FFE3AE}
+.ppessoa .row{flex-wrap:wrap;gap:8px;margin-top:12px}.ppessoa .row button{min-height:44px}
 /* Chegada pelo convite (design/telas/ConviteCel.dc.html): tela própria antes de entrar na sala */
 body:has(#cvtela) #toast{z-index:93}
 #cvtela{position:fixed;inset:0;z-index:92;overflow:auto;overscroll-behavior:contain;background:radial-gradient(120% 55% at 50% -10%,#8E1530 0%,#4A0817 45%,#22040C 100%);color:#FFF3DE;font-family:'Fredoka',sans-serif}
@@ -2527,7 +2571,7 @@ button.tnb2{height:56px;padding:0 26px;border-radius:17px;--eb:rgba(0,0,0,.3);--
 .cmmes small{display:block;font-size:13.5px;color:#F2B8C2}.cmmes .cmtx b{display:block;font:600 18px/1.2 'Fredoka',sans-serif;overflow-wrap:anywhere}
 .cmpt{flex:none;font:400 21px 'Lilita One',sans-serif;color:#FFC93C}.cmpt small{display:inline;font:400 13px 'Fredoka',sans-serif}
 @media(max-width:640px){.escjan.cmjan .esccab h2{font-size:28px}.cmjan .pdnome{white-space:normal;line-height:1.15;text-wrap:balance}
-  .lob .lname{flex-wrap:wrap;row-gap:4px}.lob .lname .lnm{max-width:calc(100% - 64px)}.lob .lname .titulo{order:9}} /* título desce para a linha de baixo: com nome comprido, o nome sumia */
+  .lob .lname{flex-wrap:wrap;row-gap:4px}.lob .lname .lnm{max-width:calc(100% - 64px)}.lob .lname:not(:has(.you)) .lnm{max-width:calc(100% - 30px)}.lob .lname .titulo{order:9}} /* título desce para a linha de baixo: com nome comprido, o nome sumia */
 .podio{display:flex;align-items:flex-end;justify-content:center;gap:10px;max-width:420px;margin:20px auto 0;border-bottom:3px solid rgba(255,243,222,.18)}
 .pdcol{flex:1 1 0;min-width:0;max-width:130px;display:flex;flex-direction:column;align-items:center}
 .pdcoroa{display:flex;color:#FFC93C;margin-bottom:2px}.pdcoroa svg.traco{width:30px;height:30px}
@@ -3048,7 +3092,7 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
 <div id="sombox" class="chatbox modal sombox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="somtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="somtit">Sons e avisos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('sombox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="somcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
 <div id="histbox" class="chatbox modal histbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="histtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="histtit">Histórico</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="setTab('jogo')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hist" class="escmeio"></div></div>
-<div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Silenciar alguém" onclick="chatMudosTroca()">🔇</button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
+<div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Pessoas da sala" aria-label="Pessoas da sala" onclick="chatMudosTroca()"></button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><p id="chatsem" class="chatsem" style="display:none"></p><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
 <script>
 window.ARRISCA_JS=1; // o jogo começou a rodar (o aviso de navegador antigo, logo depois deste bloco, confere isto)
 // ----- erros que acontecem sozinhos: vão agrupados para o Painel do dono (aba Erros), sem nome, conta nem aparelho -----
@@ -5582,14 +5626,14 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan,.folha'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';modalFecha(j.id)}else if(dy>70)(j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';modalFecha(j.id)}else if(dy>70)(j.closest('#rbjan')?rbFecha():j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
-  const el=ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan')||CRIAR.aberto&&document.querySelector('#criarbox .escjan');if(!el)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():INFO?infoFecha():criarFecha();return}
+  const el=RB&&document.getElementById('rbjan')||ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan')||CRIAR.aberto&&document.querySelector('#criarbox .escjan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();RB?rbFecha():ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():INFO?infoFecha():criarFecha();return}
   if(e.key!=='Tab')return;
-  const f=[...el.querySelectorAll('button:not(:disabled),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+  const f=[...el.querySelectorAll('button:not(:disabled),input,textarea,a[href]')].filter(x=>x.offsetParent!==null);if(!f.length)return;
   const a=f[0],z=f[f.length-1],at=document.activeElement;
   if(!el.contains(at)){e.preventDefault();a.focus()}else if(e.shiftKey&&at===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&at===z){e.preventDefault();a.focus()}
 },true);
@@ -5819,6 +5863,7 @@ async function tituloSalaJa(){
     const token=CONTA.user&&AUTH?await AUTH.token():null;
     const r=await servidorSala('titulo',{sala:ROOM,token});
     if(NET.espelhaTitulo)NET.espelhaTitulo(ROOM,MYDEV,r.titulo||null);
+    SEM_CHAT=+r.semChat||0;chatPinta();
   }catch(e){console.warn('título:',e.message)}
 }
 function plTag(p){if(!online())return '';let s='';if(Array.isArray(p.membros)){if(devsDe(p).includes(MYDEV))s+=' <span class="you">seu time</span>';if(!devsDe(p).some(ligado))s+=' <span class="off" title="Sem conexão">offline</span>';return s}if(p.dev===MYDEV)s+=' <span class="you">você</span>';const l=LOBBY[p.dev];if(!l||l.on===false)s+=' <span class="off" title="Sem conexão">offline</span>';else if(l.fora)s+=' <span class="fora" title="Está em outra aba">👀 fora da aba</span>';return s}
@@ -6115,7 +6160,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   </div>
   ${campFaixaHtml()}
   <div class="hm-atalhos">${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
-  <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
+  <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/termos/">Termos</a><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
 // janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
 let INFO=null;
@@ -6582,7 +6627,7 @@ async function bugEnvia(){
   }catch(e){BUG.enviando=false;bugRender();toast('Não consegui enviar: '+e.message)}
 }
 // ================= Contas: login (Google ou e-mail), perfil e painel do dono =================
-let AUTH=null,CONTA_T=null,PAINEL={aba:'bugs',dados:null,erro:'',resolvidos:false};
+let AUTH=null,CONTA_T=null,PAINEL={aba:'bugs',viu:false,certeza:'',ocupado:false,dados:null,erro:'',resolvidos:false};
 const CONTA={user:null,perfil:null,admin:false,pronto:false};
 const CONTA_UI={aba:'entrar',email:'',nome:'',pnome:null,pcor:null,ptit:null,ocupado:false,esperando:false,erro:'',ok:'',apagar:0};
 const GOOGLE_SVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
@@ -6606,7 +6651,7 @@ async function contaApi(metodo,dados,tk){
   const get=metodo==='GET';
   const r=await fetch('/api/conta'+(get?'?acao='+encodeURIComponent(dados.acao):''),{method:metodo,headers:Object.assign({authorization:'Bearer '+tk},get?{}:{'content-type':'application/json'}),body:get?undefined:JSON.stringify(dados)});
   let j=null;try{j=await r.json()}catch(e){}
-  if(!r.ok)throw new Error((j&&j.erro)||('Erro '+r.status));
+  if(!r.ok)throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{bloqueada:!!(j&&j.bloqueada)});
   return j;
 }
 // login de mentira para os testes locais (?net=local)
@@ -6655,8 +6700,8 @@ function contaInicia(){
     CONTA.user=u;CONTA.admin=false;if(!u||u.uid!==antes){CONTA.perfil=null;CONTA.dados=null;CONTA.resumo=null;CONTA_HIST.ok=false;BAR.lista=null;BAR.ed=null;BAR.erro=''}
     if(u){
       try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin}
-      catch(e){console.warn(e);CONTA_UI.erro='Você entrou, mas não consegui carregar o perfil agora: '+e.message}
-      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre);dsfConta().catch(e=>console.warn(e));
+      catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
+      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre);dsfConta().catch(e=>console.warn(e));
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }
@@ -6735,7 +6780,7 @@ function contaHtml(){
       <label for="ctemail">E-mail</label><input id="ctemail" type="email" autocomplete="${criar?'email':'username'}" placeholder="voce@exemplo.com" value="${esc(CONTA_UI.email)}" oninput="CONTA_UI.email=this.value">
       <label for="ctsenha">Senha${criar?' <small>(pelo menos 8 caracteres, com letras e números)</small>':''}</label><div class="senhawrap"><input id="ctsenha" type="password" autocomplete="${criar?'new-password':'current-password'}"><button type="button" id="ctolho" class="olho" aria-label="Mostrar a senha" onclick="olhoSenha()">${OLHO[0]}</button></div>
       ${criar?'':`<button type="button" class="linkbtn ctesq" ${dis} onclick="contaEsqueci()">Esqueci minha senha</button>`}
-    </form>${contaMsgs()}${PRIV_LINK}`;
+    </form>${contaMsgs()}${TERMOS_LINK}`;
   }
   const p=CONTA.perfil||{},d=CONTA.dados;
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
@@ -6756,7 +6801,7 @@ function contaHtml(){
       ${tituloEscolhaHtml(d,p)}
       <button class="primary" type="submit" ${dis}>Salvar</button>
     </form>${contaMsgs()}
-    ${CONTA.admin?`<button class="ctpainel" onclick="painelAbre()">🛠 Painel do dono: bugs e perguntas reportadas</button>`:''}
+    ${CONTA.admin?`<button class="ctpainel" onclick="painelAbre()">🛠 Painel do dono: pessoas, bugs e perguntas reportadas</button>`:''}
     <div class="contapes"><button ${dis} onclick="contaSair()">Sair da conta</button><button class="perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Clique de novo para apagar':'Apagar conta'}</button></div>${PRIV_LINK}`;
 }
 const NIVEIS=[null,['Fácil','#00d65c'],['Médio','#ffd000'],['Difícil','#ff7a00'],['Impossível','#ff1f4b']];
@@ -6805,7 +6850,8 @@ function contaRender(){
   const sub=document.getElementById('contasub');if(sub)sub.hidden=!!CONTA.user;
   const pe=document.getElementById('contape');if(pe){const f=!!AUTH&&!CONTA.user;pe.className=f?'escpe':'';pe.innerHTML=f?`<button type="submit" form="ctform" class="eb escok" ${CONTA_UI.ocupado?'disabled':''}>${CONTA_UI.ocupado?'Aguarde…':CONTA_UI.aba==='criar'?'Criar conta':'Entrar'}</button>`:''}
 }
-const PRIV_LINK='<p class="containtro ctpriv"><a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p>';
+const PRIV_LINK='<p class="containtro ctpriv"><a href="/termos/" target="_blank" rel="noopener">Termos de uso</a> · <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p>';
+const TERMOS_LINK='<p class="containtro ctpriv">Ao entrar, você concorda com os <a href="/termos/" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</p>';
 // link da página "Apagar a conta" (/?conta): abre direto na conta
 function contaLinkAbre(){
   if(!CONTA.pronto||contaLinkAbre.feito||URLP.get('conta')===null)return;contaLinkAbre.feito=true;
@@ -6880,7 +6926,7 @@ function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({t
 function amigosAberto(){const b=document.getElementById('amigosbox');return !!b&&b.style.display!=='none'}
 async function amigosCarrega(silencioso){
   if(!CONTA.user||!contaEmailOk())return;
-  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);AMIGOS.dados=j;if(ns&&ROOM)render();AMIGOS.erro='';amigosAvisos(j)}
+  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);AMIGOS.dados=j;if(ns&&ROOM){render();chatBadge();chatPinta()}AMIGOS.erro='';amigosAvisos(j)}
   catch(e){if(!silencioso)AMIGOS.erro=e.message}
   amigosBadge();
   const digitando=document.activeElement&&document.activeElement.id==='amgid';
@@ -6934,8 +6980,8 @@ function amigoBotoes(a,dis){
   return `<button class="small" onclick="event.stopPropagation();dueloNovo('${id}')">Desafiar</button>`;
 }
 function amigosHtml(){
-  if(!CONTA.user)return vazioHtml('amigos','Jogue com seus amigos','Com conta você ganha um ID de 8 números para adicionar amigos e chamar para a sala.',['Entrar ou criar conta','contaAbre()',true]);
-  if(!contaEmailOk())return `<div class="contaerro">Confirme seu e-mail para usar os amigos.</div>`;
+  if(!CONTA.user)return vazioHtml('amigos','Jogue com seus amigos','Com conta você ganha um ID de 8 números para adicionar amigos e chamar para a sala.',['Entrar ou criar conta','contaAbre()',true])+bloqueadosHtml();
+  if(!contaEmailOk())return `<div class="contaerro">Confirme seu e-mail para usar os amigos.</div>`+bloqueadosHtml();
   if(AMIGOS.ver)return amigoPerfilHtml();
   if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
   const d=AMIGOS.dados,dis=AMIGOS.ocupado?'disabled':'',id=meuIdAmigo();
@@ -6949,11 +6995,11 @@ function amigosHtml(){
   h+=`<h4 class="ctsub">Adicionar amigo</h4>
   <form class="amgadd" onsubmit="event.preventDefault();amigoProcura()"><input id="amgid" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-label="ID do amigo" value="${fmtId(AMIGOS.busca)}" oninput="AMIGOS.busca=this.value.replace(/\\D/g,'').slice(0,8);this.value=fmtId(AMIGOS.busca);AMIGOS.achado=null"><button class="small primary" type="submit" ${dis}>Procurar</button></form>
   <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>Copiar ID</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
-  if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
+  if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.bloqueado?'<small>Bloqueado por você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
   h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
   if(d.enviados.length)h+=`<h4 class="ctsub">Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
-  return h;
+  return h+bloqueadosHtml();
 }
 async function amigoProcura(){
   const id=idAm(AMIGOS.busca);AMIGOS.erro='';AMIGOS.ok='';AMIGOS.achado=null;
@@ -6973,8 +7019,8 @@ async function amigoFaz(acao,id){
 // sala de espera: adicionar como amigo quem está na sala com conta
 function amigoSalaBt(d){
   const e=d!==MYDEV&&CONTA.user&&AMIGOS.dados&&AMIGOS.dados.naSala?AMIGOS.dados.naSala[d]:null;
-  if(e==='livre')return `<button class="small lobamg" title="Mandar pedido de amizade" onclick="amigoPedeSala('${d}')">${ICO.chamar}<span>Adicionar</span></button>`;
-  if(e==='recebido')return `<button class="small primary lobamg" title="Essa pessoa te mandou um pedido de amizade" onclick="amigoPedeSala('${d}')">${ICO.chamar}<span>Aceitar</span></button>`;
+  if(e==='livre')return `<button class="small lobamg" title="Mandar pedido de amizade" aria-label="Adicionar como amigo" onclick="amigoPedeSala('${d}')">${ICO.chamar}<span>Adicionar</span></button>`;
+  if(e==='recebido')return `<button class="small primary lobamg" title="Essa pessoa te mandou um pedido de amizade" aria-label="Aceitar o pedido de amizade" onclick="amigoPedeSala('${d}')">${ICO.chamar}<span>Aceitar</span></button>`;
   if(e==='espera')return `<button class="small lobamg" disabled>${ICO.chamar}<span>…</span></button>`;
   if(e==='enviado')return '<small class="lobamgtx">pedido enviado</small>';
   return '';
@@ -7229,6 +7275,11 @@ function notifLinkAbre(){
   try{const u=new URL(location.href);u.searchParams.delete('amigos');history.replaceState(null,'',u.pathname+u.search)}catch(e){}
   if(CONTA.user&&!ROOM)amigosAbre();
 }
+function painelLinkAbre(){ // aviso de reporte (só o dono recebe)
+  if(URLP.get('painel')===null||!CONTA.admin||painelLinkAbre.feito)return;painelLinkAbre.feito=true;
+  try{const u=new URL(location.href);u.searchParams.delete('painel');history.replaceState(null,'',u.pathname+u.search)}catch(e){}
+  PAINEL.aba='pessoas';painelAbre();
+}
 // tocou na notificação com o jogo já aberto
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
   const d=e.data||{};if(d.tipo==='abrir'&&typeof d.url==='string')avisoAbre(d.url);
@@ -7236,6 +7287,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 function avisoAbre(url){
   let u;try{u=new URL(url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
   const sala=sSala(u.searchParams.get('sala')||'');
+  if(u.searchParams.get('painel')){if(CONTA.admin){PAINEL.aba='pessoas';painelAbre()}return}
   const du=u.searchParams.get('duelo');if(DUELO_RE.test(du||'')){if(CONTA.user)dueloEntra(du);return}
   if(sala&&sala===ROOM)return;
   if(!ROOM&&MODE==null){if(sala)enterRoom(sala,false,false,SENHA_OK.test(u.searchParams.get('s')||'')?u.searchParams.get('s'):null);else if(CONTA.user)amigosAbre();return}
@@ -7387,7 +7439,7 @@ function quandoTxt(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleStrin
 function painelAbre(){painelRender();modalAbre('painelbox');painelCarrega()}
 function painelFecha(){modalFecha('painelbox')}
 function painelRender(){const el=document.getElementById('painelcorpo');if(el)el.innerHTML=painelHtml()}
-async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();try{PAINEL.dados=await contaApi('GET',{acao:'painel'})}catch(e){PAINEL.erro=e.message}painelRender()}
+async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();try{const j=await contaApi('GET',{acao:'painel'});if(!PAINEL.viu&&j.pessoas&&j.pessoas.some(x=>!x.resolvido))PAINEL.aba='pessoas';PAINEL.viu=true;PAINEL.dados=j}catch(e){PAINEL.erro=e.message}painelRender()}
 // manda os reportes abertos para o repositório de perguntas, para o Claude revisar (a Vercel também faz isso uma vez por dia)
 async function painelRevisao(){
   const b=document.getElementById('revisaobtn');if(b){b.disabled=true;b.textContent='Enviando…'}
@@ -7398,17 +7450,36 @@ async function painelRevisao(){
   if(b){b.disabled=false;b.textContent='📤 Revisão'}
 }
 function painelHtml(){
-  const d=PAINEL.dados,abertos=k=>d?d[k].filter(x=>!x.resolvido).length:0;
-  let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px"><button class="small${PAINEL.aba==='bugs'?' on':''}" onclick="PAINEL.aba='bugs';painelRender()">🐞 Bugs${d?' ('+abertos('bugs')+')':''}</button><button class="small${PAINEL.aba==='reportes'?' on':''}" onclick="PAINEL.aba='reportes';painelRender()">⚑ Perguntas${d?' ('+abertos('reportes')+')':''}</button><button class="small${PAINEL.aba==='notas'?' on':''}" onclick="PAINEL.aba='notas';painelRender()">👎 Notas${d&&d.notas?' ('+d.notas.lista.length+')':''}</button><button class="small${PAINEL.aba==='erros'?' on':''}" onclick="PAINEL.aba='erros';painelRender()">⚠️ Erros${d&&d.erros?' ('+d.erros.length+')':''}</button></div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
+  const d=PAINEL.dados,abertos=k=>d?(d[k]||[]).filter(x=>!x.resolvido).length:0;
+  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['notas','Notas',d&&d.notas&&d.notas.lista.length],['erros','Erros',d&&d.erros&&d.erros.length]];
+  let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px">${abas.map(([k,t,n])=>`<button class="small${PAINEL.aba===k?' on':''}" aria-pressed="${PAINEL.aba===k}" onclick="PAINEL.aba='${k}';painelRender()">${t}${Number.isFinite(n)?` (${n})`:''}</button>`).join('')}</div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
   if(PAINEL.erro)return h+`<div class="contaerro">${esc(PAINEL.erro)}</div>`;
   if(!d)return h+carregandoHtml();
   if(PAINEL.aba==='notas')return h+notasPainelHtml(d.notas);
   if(PAINEL.aba==='erros')return h+errosPainelHtml(d.erros||[]);
-  const lista=d[PAINEL.aba].filter(x=>PAINEL.resolvidos||!x.resolvido);
-  if(!lista.length)return h+`<p class="pvazio">${PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
-  return h+lista.map(x=>PAINEL.aba==='bugs'?bugItemHtml(x):repItemHtml(x)).join('');
+  const lista=(d[PAINEL.aba]||[]).filter(x=>PAINEL.resolvidos||!x.resolvido);
+  if(!lista.length)return h+`<p class="pvazio">${PAINEL.aba==='pessoas'?'Ninguém reportado em aberto. 🎉':PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
+  return h+lista.map(PAINEL.aba==='pessoas'?pessoaItemHtml:PAINEL.aba==='bugs'?bugItemHtml:repItemHtml).join('');
 }
 function painelBtn(lista,x){const id=String(x._id||'').replace(/[^-A-Za-z0-9_]/g,'');return `<div class="row"><button class="small" onclick="painelResolve('${lista}','${id}',${!x.resolvido})">${x.resolvido?'↩ Reabrir':'✔ Resolvido'}</button></div>`}
+// pessoa reportada na sala (api/_pessoas.js). Apagar e bloquear pedem um segundo toque
+function pessoaItemHtml(x){
+  const id=String(x._id||'').replace(/[^0-9a-z]/g,''),dis=PAINEL.ocupado?'disabled':'',b=(tipo,t,dois,desfaz)=>{const k=id+tipo;return `<button class="small" ${dis} onclick="castigo('${id}','${tipo}',${!!desfaz},${!!dois})">${dois&&PAINEL.certeza===k?'Toque de novo: '+t.toLowerCase():t}</button>`};
+  const dia=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),est=[x.semChat&&!x.fora&&'sem chat até '+dia(x.semChat),x.limpo&&'nome e foto apagados',x.fora&&(x.conta?'conta e aparelho bloqueados':'aparelho bloqueado')].filter(Boolean).join(', ');
+  return `<div class="pitem ppessoa${x.resolvido?' feito':''}"><div class="phead"><b>${esc(x.motivo)}</b><span>${esc(x.nome||'Jogador')}${x.id?', ID '+fmtId(x.id):', sem conta'}</span><span>${quandoTxt(x.quando)}</span></div>
+  <div class="ptexto">${x.semana===1?'1 pessoa reportou':x.semana+' pessoas reportaram'} nesta semana</div>${x.nota?`<div class="ptexto">Escreveu: ${esc(x.nota)}</div>`:''}
+  ${fotoUrl(x.foto)?`<div class="ptexto" style="margin-top:6px">${bolinha(x.foto,'#3a4054','swatch')}</div>`:''}
+  ${(x.msgs||[]).length?`<ul class="pmsgs">${x.msgs.map(m=>`<li${m.esta?' class="esta"':''}><small>Sala ${esc(x.sala)}, ${horaChat(m.ts)}${m.time?', no chat do time':''}${m.esta?', a mensagem reportada':''}</small>${esc(m.t)}</li>`).join('')}</ul>`:`<div class="ptexto muted">Não escreveu no chat da sala ${esc(x.sala)}.</div>`}
+  ${est?`<p class="ppunido">Já feito: ${est}.</p>`:''}
+  <div class="row">${x.fora?'':x.semChat?b('chat','Devolver o chat',false,true):b('chat','Tirar do chat por 7 dias')}${x.limpo?'':b('nome','Apagar nome e foto',true)}${x.fora?b('fora',x.conta?'Desbloquear a conta':'Desbloquear o aparelho',false,true):b('fora',x.conta?'Bloquear a conta':'Bloquear o aparelho',true)}<button class="small primary" ${dis} onclick="painelResolve('pessoas','${id}',${!x.resolvido})">${x.resolvido?'Reabrir':'Resolvido'}</button></div></div>`;
+}
+async function castigo(id,tipo,desfaz,dois){
+  const k=id+tipo;
+  if(dois&&PAINEL.certeza!==k){PAINEL.certeza=k;painelRender();setTimeout(()=>{if(PAINEL.certeza===k){PAINEL.certeza='';painelRender()}},4000);return}
+  PAINEL.certeza='';PAINEL.ocupado=true;painelRender();
+  try{const j=await contaApi('POST',{acao:'castigo',id,tipo,desfaz});if(PAINEL.dados)PAINEL.dados.pessoas=j.pessoas;toast('Feito.')}catch(e){toast('Não consegui: '+e.message)}
+  PAINEL.ocupado=false;painelRender();
+}
 function bugItemHtml(x){
   return `<div class="pitem${x.resolvido?' feito':''}"><div class="phead"><b>${esc(BUG_NOME[x.tipo]||x.tipo||'Outra coisa')}</b><span>${esc(x.nome||'sem nome')}</span><span>${quandoTxt(x.quando)}</span><span>versão ${esc(x.versao||'?')}</span></div>
   <div class="ptexto">${esc(x.texto||'')}</div>${x.info?`<details><summary>Detalhes técnicos</summary><pre>${esc(JSON.stringify(x.info,null,1))}</pre></details>`:''}${painelBtn('bugs',x)}</div>`;
@@ -7849,7 +7920,7 @@ function lobbyHtml(){
   ${!(me.nome||'').trim()?'<p class="note2" style="background:#3a2a12;color:#ffd79a">Digite seu nome para entrar na partida.</p>':''}
   <div class="gentetit"><h2 style="margin-top:16px">${G.sv?'Jogadores':'Na sala, na ordem de jogar'} <span class="muted">(${ord.length})</span></h2>${amHost()&&!G.sv&&ord.length>1?'<button type="button" class="linkbtn" onclick="shuffleLobby()">Sortear a ordem</button>':''}</div><div class="plist">`;
   const eqL=G.equipes&&!G.sv,tl=eqL?timesLobby():{};
-  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${coroaNome(TITULOS[d])}${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.microfone}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${amHost()&&d!==MYDEV?`<button class="small" title="Tirar da sala" onclick="kick('${d}')">✕</button>`:''}</div>`});
+  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${coroaNome(TITULOS[d])}${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.microfone}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${d!==MYDEV?rbBotao(d):''}</div>`});
   h+='</div>'+(eqL?resumoTimesHtml(false):'');
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
@@ -8299,22 +8370,107 @@ const REACOES=['😂','👏','😱','🤔','🔥','🙈','😭','🎉'];
 let CHAT=[],CHAT_OPEN=false,CHAT_INIT=false,CHAT_VISTAS=new Set(),CHAT_CONHECE=new Set(),CHAT_MUDOS_VER=false,CHAT_ENVIOS=[];
 // quem você silenciou some do seu chat (só para você; fica guardado neste aparelho)
 let MUDOS=new Set();try{MUDOS=new Set((JSON.parse(localStorage.getItem('arrisca-mudos')||'[]')||[]).filter(x=>sId(x)))}catch(e){}
-function mudo(dev){return !!dev&&MUDOS.has(dev)}
-function mudoTroca(dev){if(!sId(dev)||dev===MYDEV)return;if(MUDOS.has(dev))MUDOS.delete(dev);else MUDOS.add(dev);try{localStorage.setItem('arrisca-mudos',JSON.stringify([...MUDOS].slice(-200)))}catch(e){}chatBadge();chatPinta()}
+function mudo(dev){return !!dev&&(MUDOS.has(dev)||bloqueado(dev))}
+function mudoTroca(dev){if(!sId(dev)||dev===MYDEV)return;if(MUDOS.has(dev))MUDOS.delete(dev);else MUDOS.add(dev);try{localStorage.setItem('arrisca-mudos',JSON.stringify([...MUDOS].slice(-200)))}catch(e){}if(CHAT_AVISO&&CHAT_AVISO.d===dev)CHAT_AVISO=null;chatBadge();chatPinta()}
+// ----- pessoas da sala: silenciar, bloquear e reportar (api/_pessoas.js). A janela sobe de baixo no celular, como as outras escolhas -----
+// silenciar e bloquear quem joga sem conta ficam neste aparelho; entre duas contas, o bloqueio fica na conta (vale em qualquer aparelho)
+let BLOQ=new Map();try{BLOQ=new Map((JSON.parse(localStorage.getItem('arrisca-bloqueados')||'[]')||[]).filter(x=>Array.isArray(x)&&sId(x[0])).map(x=>[x[0],sStr(x[1],16)]))}catch(e){}
+function bloqGuarda(){try{localStorage.setItem('arrisca-bloqueados',JSON.stringify([...BLOQ].slice(-200)))}catch(e){}}
+const naSalaConta=d=>AMIGOS.dados&&AMIGOS.dados.naSala&&AMIGOS.dados.naSala[d]||null;
+function bloqueado(d){return !!d&&(BLOQ.has(d)||naSalaConta(d)==='bloqueado')}
+const RB_ICO={pontos:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>',bloq:TRACO('<circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/>'),sair:TRACO('<path d="M14 4H6v16h8M10.5 12H20M16.5 8l4 4-4 4"/>'),som:TRACO('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')};
+const RB_MOTIVOS=[['ofensa','Xingamento ou ofensa'],['ameaca','Ameaça ou perseguição'],['sexual','Conteúdo sexual'],['nome','Nome ou foto que não pode'],['outra','Outra coisa']];
+let RB=null,RB_VOLTA=null,CHAT_AVISO=null,SEM_CHAT=0; // RB: a janela aberta {t:'combinado'|'menu'|'reporta',d,msg}; CHAT_AVISO: linha no chat depois de silenciar, bloquear ou reportar
+function rbNome(d){const m=[...CHAT].reverse().find(x=>x.dev===d);return ((LOBBY[d]&&LOBBY[d].nome)||(m&&m.n)||BLOQ.get(d)||'').trim()||'Jogador'}
+function rbAbre(o){RB_VOLTA=document.activeElement;RB=o;rbRender()}
+function rbFecha(){RB=null;rbRender();if(RB_VOLTA&&RB_VOLTA.isConnected)RB_VOLTA.focus({preventScroll:true})}
+function rbMenu(d,id){if(!sId(d)||d===MYDEV)return;const m=id&&CHAT.find(x=>x.id===id);rbAbre({t:'menu',d,nome:rbNome(d),msg:m?m.id:'',txt:m?m.t:''})}
+function rbBotao(d,id){return `<button type="button" class="eb cmais" aria-label="Opções de ${esc(rbNome(d))}" title="Opções" onclick="rbMenu('${d}','${String(id||'').replace(/[^-\w]/g,'')}')">${RB_ICO.pontos}</button>`}
+function rbRender(){
+  let el=document.getElementById('rbjan');
+  if(!RB){if(el){el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}return}
+  const novo=!el,f=!novo&&el.contains(document.activeElement)&&document.activeElement.dataset.f;
+  if(novo){el=document.createElement('div');el.id='rbjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)rbFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
+  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>${RB.t==='combinado'?combinadoHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
+  const a=f&&el.querySelector(`[data-f="${f}"]`)||novo&&el.querySelector('.rbac,.rbok');if(a)a.focus({preventScroll:true});
+}
+function rbCab(t,s){const d=RB.d,f=fotoDe(d),l=LOBBY[d]||{},m=CHAT.find(x=>x.dev===d),cor=corOk(l.cor||(m&&m.c));
+  return `<div class="rbquem"><i style="background:${cor}${fotoUrl(f)?` url(${fotoUrl(f)}) center/cover`:''}">${fotoUrl(f)?'':esc([...RB.nome][0].toUpperCase())}</i><div><h2 id="rbtit">${esc(t)}</h2>${s?`<p>${esc(s)}</p>`:''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="rbFecha()">${ESC_X}</button></div>`}
+function rbMenuHtml(){
+  const d=RB.d,m=MUDOS.has(d),b=bloqueado(d),it=(ico,t,s,f)=>`<button type="button" class="eb rbac" onclick="${f}">${ico}<span><b>${t}</b><small>${s}</small></span></button>`;
+  return rbCab(RB.nome,RB.txt?'“'+RB.txt+'”':b?'Bloqueado por você':m?'Silenciado no seu chat':'')+`<div class="rblista">
+  ${b?'':m?it(RB_ICO.som,'Voltar a ouvir','As mensagens dessa pessoa voltam para o seu chat.','rbSilencia()'):it(ICO.mudo,'Silenciar','Some só do seu chat. Dá para voltar a ouvir depois.','rbSilencia()')}
+  ${b?it(RB_ICO.som,'Desbloquear','Volta para o seu chat e pode te adicionar de novo.','rbDesbloqueia(RB.d)'):it(RB_ICO.bloq,'Bloquear','Some do seu chat e não consegue mais te adicionar, convidar nem desafiar.','rbBloqueiaJa()')}
+  ${it(ICO.bandeira,'Reportar','Avisa quem cuida do jogo que alguém passou do limite.','rbReporta()')}
+  ${amHost()&&LOBBY[d]&&G.phase==='setup'?it(RB_ICO.sair,'Tirar da sala','A pessoa pode voltar pelo link ou pelo código.','rbTira()'):''}</div>`;
+}
+function rbTira(){const d=RB.d;RB=null;rbRender();kick(d)}
+function rbReporta(){RB=Object.assign({},RB,{t:'reporta',motivo:'',nota:'',bloq:!bloqueado(RB.d),ocupado:false,erro:''});rbRender();const x=document.querySelector('#rbjan .rbm');if(x)x.focus({preventScroll:true})}
+function rbReportaHtml(){
+  return rbCab('Reportar '+RB.nome,'Ninguém na sala fica sabendo.')+`<div class="escmeio"><div class="rbmot" role="radiogroup" aria-label="O que aconteceu">${RB_MOTIVOS.map(([k,t])=>`<button type="button" class="eb rbm${RB.motivo===k?' on':''}" role="radio" aria-checked="${RB.motivo===k}" data-f="${k}" onclick="RB.motivo='${k}';RB.erro='';rbRender()"><i></i>${t}</button>`).join('')}</div>
+  <textarea class="rbtxt" maxlength="300" aria-label="Quer contar mais? (opcional)" placeholder="Quer contar mais? (opcional)" oninput="RB.nota=this.value">${esc(RB.nota)}</textarea>
+  ${bloqueado(RB.d)?'':chaveHtml(RB.bloq,'Bloquear '+esc(RB.nome)+' também','','RB.bloq=!RB.bloq;rbRender()','b')}
+  <p class="rbnota">Vão junto as últimas mensagens dessa pessoa na sala.</p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <div class="rbpe"><button type="button" class="eb rbok" data-f="ok" ${RB.ocupado?'disabled':''} onclick="rbEnvia()">${RB.ocupado?'Enviando…':'Enviar'}</button></div>`;
+}
+// linha no chat com o "desfazer" (ou um aviso na tela, se o chat está fechado)
+function rbAvisa(t,d,desfaz){const u=CHAT[CHAT.length-1];CHAT_AVISO={t,d,desfaz,ts:u?u.ts:0};if(!CHAT_OPEN)toast(t);chatBadge();chatPinta();render()}
+function rbAvisoHtml(){const a=CHAT_AVISO;return `<div class="cmaviso" role="status"><span>${esc(a.t)}</span>${a.desfaz?`<button type="button" class="eb" onclick="${a.desfaz==='mudo'?'mudoTroca':'rbDesbloqueia'}('${a.d}')">${a.desfaz==='mudo'?'Voltar a ouvir':'Desbloquear'}</button>`:''}</div>`}
+function rbSilencia(){const {d,nome}=RB,m=MUDOS.has(d);RB=null;rbRender();mudoTroca(d);if(!m)rbAvisa(nome+' sumiu do seu chat.',d,'mudo')}
+async function rbBloqueia(d,nome){ // entre duas contas vai para o servidor; se um dos dois está sem conta, fica neste aparelho
+  if(CONTA.user&&naSalaConta(d)){await amigosApi('POST',{acao:'bloquear',sala:ROOM,dev:d});if(AMIGOS.dados&&AMIGOS.dados.naSala)AMIGOS.dados.naSala[d]='bloqueado';amigosCarrega(true)}
+  else{BLOQ.set(d,nome);bloqGuarda()}
+}
+async function rbBloqueiaJa(){
+  const {d,nome}=RB;RB=null;rbRender();
+  try{await rbBloqueia(d,nome);rbAvisa('Você bloqueou '+nome+'.',d,'bloq')}catch(e){toast('Não consegui bloquear: '+e.message)}
+}
+async function rbDesbloqueia(d,id){ // d: aparelho; id: conta (pela janela Amigos)
+  RB=null;rbRender();
+  try{
+    if(id||naSalaConta(d)==='bloqueado'){await amigosApi('POST',id?{acao:'desbloquear',id}:{acao:'desbloquear',sala:ROOM,dev:d});if(d&&AMIGOS.dados&&AMIGOS.dados.naSala)AMIGOS.dados.naSala[d]='livre';await amigosCarrega(true)}
+    if(d&&BLOQ.delete(d))bloqGuarda();
+    if(CHAT_AVISO&&(!d||CHAT_AVISO.d===d))CHAT_AVISO=null;
+    toast('Desbloqueado.');
+  }catch(e){toast('Não consegui desbloquear: '+e.message)}
+  chatBadge();chatPinta();if(amigosAberto())amigosRender();if(ROOM)render();
+}
+async function rbEnvia(){
+  const r=RB;if(!r||r.ocupado)return;
+  if(!r.motivo){r.erro='Escolha o que aconteceu.';rbRender();return}
+  r.ocupado=true;r.erro='';rbRender();
+  try{await servidorSala('reportar',Object.assign({sala:ROOM,alvo:r.d,motivo:r.motivo,nota:r.nota,msg:r.msg||undefined},LOCALSIM?{chat:CHAT_RAW.slice(-60)}:{}))}
+  catch(e){r.ocupado=false;r.erro=e&&e.status&&e.status!==500?e.message:'Não consegui enviar. Confira a internet e tente de novo.';if(RB===r)rbRender();else toast(r.erro);return}
+  let bl=false;if(r.bloq){try{await rbBloqueia(r.d,r.nome);bl=true}catch(e){console.warn('bloquear:',e.message)}}
+  if(RB===r){RB=null;rbRender()}
+  rbAvisa('Reporte enviado. '+(bl?r.nome+' sumiu do seu chat.':r.bloq?'Mas não consegui bloquear '+r.nome+'.':'Obrigado por avisar.'),r.d,bl?'bloq':'');
+}
+// combinado do chat: aparece uma vez, antes de abrir o chat pela primeira vez neste aparelho
+function combinouChat(){try{return localStorage.getItem('arrisca-combinado')==='1'}catch(e){return true}}
+function combinadoOk(){try{localStorage.setItem('arrisca-combinado','1')}catch(e){}RB=null;rbRender();chatAbre()}
+function combinadoHtml(){
+  return `<div class="esccab"><div><h2 id="rbtit">Combinado do chat</h2><p>Para o jogo ser bom para todo mundo.</p></div></div>
+  <div class="escmeio"><ul class="rbregras">${['Não xingue, ameace nem humilhe ninguém.','Nada de conteúdo sexual, preconceito ou violência.','Não passe telefone, endereço nem senha.'].map(t=>`<li>${ICO.ok}<span>${t}</span></li>`).join('')}</ul>
+  <p class="rbnota">Quem não respeita pode perder o chat ou a conta. Vale também para nome, foto e perguntas da turma. <a href="/termos/" target="_blank" rel="noopener">Termos de uso</a></p></div>
+  <div class="rbpe"><button type="button" class="eb rbok" onclick="combinadoOk()">Concordo</button><button type="button" class="eb rbnao" onclick="rbFecha()">Agora não</button></div>`;
+}
+function bloqueadosHtml(){ // no fim da janela Amigos
+  const l=[...((AMIGOS.dados&&AMIGOS.dados.bloqueados)||[]).map(x=>({nome:x.nome,f:x.f,cor:x.cor,faz:`rbDesbloqueia('','${idAm(x.id)}')`})),...[...BLOQ].map(([d,n])=>({nome:n||'Jogador',cor:(LOBBY[d]||{}).cor,faz:`rbDesbloqueia('${d}')`}))];
+  return l.length?`<h4 class="ctsub">Bloqueados <span class="muted">(${l.length})</span></h4>`+l.map(x=>`<div class="amg">${bolinha(x.f,corOk(x.cor||'#b0b8c4'),'swatch')}<div class="amgtxt"><b>${esc(x.nome)}</b><small>Não te adiciona, convida nem desafia</small></div><div class="amgbts"><button class="small" onclick="${x.faz}">Desbloquear</button></div></div>`).join(''):'';
+}
 function chatMudosTroca(){CHAT_MUDOS_VER=!CHAT_MUDOS_VER;chatPinta()}
 function chatMudosHtml(){
   const outros=Object.entries(LOBBY).filter(([d])=>d!==MYDEV);
-  let h=`<p class="muted" style="margin:0 0 6px;font-size:13px">Quem você silenciar some do seu chat, junto com as reações. Só você deixa de ver, e a pessoa não fica sabendo.</p>`;
-  h+=outros.length?outros.map(([d,l])=>`<div class="mudorow"><span class="cn" style="color:${corOk(l.cor)}">${esc(l.nome||'Sem nome')}</span><button type="button" class="small${mudo(d)?' primary':''}" onclick="mudoTroca('${d}')">${mudo(d)?'🔊 Voltar a ouvir':'🔇 Silenciar'}</button></div>`).join(''):'<p class="muted chatvazio">Ainda não tem mais ninguém na sala.</p>';
+  const h=outros.length?outros.map(([d,l])=>`<div class="mudorow"><span class="cn">${bolinha(fotoDe(d),corOk(l.cor),'chatfoto')}<span class="lnm" style="color:${corOk(l.cor)}">${esc((l.nome||'').trim()||'Sem nome')}</span>${bloqueado(d)?'<small>Bloqueado</small>':MUDOS.has(d)?'<small>Silenciado</small>':''}</span>${rbBotao(d)}</div>`).join(''):'<p class="muted chatvazio">Ainda não tem mais ninguém na sala.</p>';
   return h+`<button type="button" class="small" style="margin-top:8px;align-self:flex-start" onclick="chatMudosTroca()">← Voltar ao chat</button>`;
 }
-function chatZera(){CHAT=[];CHAT_RAW=[];CHAT_ABA='sala';TIME_K=null;CHAT_OPEN=false;CHAT_INIT=false;CHAT_MUDOS_VER=false;CHAT_VISTAS=new Set();CHAT_CONHECE=new Set();const pv=document.getElementById('chatprev');if(pv)pv.style.display='none';chatBadge();chatVis()}
+function chatZera(){CHAT=[];CHAT_RAW=[];CHAT_ABA='sala';TIME_K=null;CHAT_AVISO=null;SEM_CHAT=0;if(RB){RB=null;rbRender()}CHAT_OPEN=false;CHAT_INIT=false;CHAT_MUDOS_VER=false;CHAT_VISTAS=new Set();CHAT_CONHECE=new Set();const pv=document.getElementById('chatprev');if(pv)pv.style.display='none';chatBadge();chatVis()}
 function chatVis(){
   const b=document.getElementById('chatbtn'),x=document.getElementById('chatbox');if(!b||!x)return;
   const on=online();b.style.display=on?'':'none';x.style.display=on&&CHAT_OPEN?'':'none';
   const r=document.getElementById('chatreac');if(r&&!r.childElementCount)r.innerHTML=REACOES.map(e=>`<button type="button" onclick="chatManda('${e}')">${e}</button>`).join('');
 }
-function chatAbre(){CHAT_OPEN=true;chatViu();const pv=document.getElementById('chatprev');if(pv)pv.style.display='none';chatBadge();chatVis();chatPinta();setTimeout(()=>{const i=document.getElementById('chatin');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},60)}
+function chatAbre(){if(!combinouChat()){rbAbre({t:'combinado'});return}CHAT_OPEN=true;chatViu();const pv=document.getElementById('chatprev');if(pv)pv.style.display='none';chatBadge();chatVis();chatPinta();setTimeout(()=>{const i=document.getElementById('chatin');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},60)}
 function chatFecha(){CHAT_OPEN=false;CHAT_MUDOS_VER=false;chatViu();chatBadge();chatVis()}
 function chatViu(){CHAT.filter(chatDaAba).forEach(m=>CHAT_VISTAS.add(m.id))}
 function chatNaoLidas(){return CHAT.filter(m=>!CHAT_VISTAS.has(m.id)&&m.dev!==MYDEV&&!mudo(m.dev)).length}
@@ -8322,15 +8478,19 @@ function chatBadge(){const n=chatNaoLidas(),t=n?(n>9?'9+':n):'';['chatn','ptchat
 function chatPinta(){
   if(!CHAT_OPEN)return;const el=document.getElementById('chatlist');if(!el)return;
   const bx=document.getElementById('chatbox');if(bx)bx.classList.toggle('mudos',CHAT_MUDOS_VER);
-  const aba=chatAbaAtual(),tt=document.getElementById('chattit');tituloSet(tt,CHAT_MUDOS_VER?'mudo':'chat',CHAT_MUDOS_VER?'Silenciar alguém':aba==='time'?'Chat do time':'Chat da sala');
+  const aba=chatAbaAtual(),tt=document.getElementById('chattit');tituloSet(tt,CHAT_MUDOS_VER?'amigos':'chat',CHAT_MUDOS_VER?'Pessoas da sala':aba==='time'?'Chat do time':'Chat da sala');
   const ab=document.getElementById('chatabas'),tem=chatAbaTem()&&!CHAT_MUDOS_VER;
   if(ab){ab.style.display=tem?'':'none';if(tem){const nv=a=>CHAT.filter(m=>!CHAT_VISTAS.has(m.id)&&m.dev!==MYDEV&&!mudo(m.dev)&&(a==='time')===!!m.eq).length;
     ab.innerHTML=['sala','time'].map(a=>{const k=nv(a);return `<button type="button" class="small${aba===a?' on':''}" aria-pressed="${aba===a}" onclick="chatAba('${a}')">${a==='time'?esc(meuTime().name):'Sala toda'}${k?` (${k})`:''}</button>`}).join('')}}
   const ci=document.getElementById('chatin');if(ci){ci.placeholder=aba==='time'?'Só o seu time vê':'Escreva uma mensagem';ci.maxLength=aba==='time'?100:200;ci.setAttribute('aria-label',aba==='time'?'Mensagem para o seu time':'Mensagem para a sala')}
-  const mb=document.getElementById('chatmudobtn');if(mb)mb.classList.toggle('on',CHAT_MUDOS_VER);
+  const mb=document.getElementById('chatmudobtn');if(mb){mb.classList.toggle('on',CHAT_MUDOS_VER);if(!mb.firstElementChild)mb.innerHTML=ICO.amigos}
+  const sv=SEM_CHAT>Date.now(),cs=document.getElementById('chatsem');if(bx)bx.classList.toggle('semvoz',sv);
+  if(cs){cs.style.display=sv&&!CHAT_MUDOS_VER?'':'none';if(sv)cs.textContent='Você está sem chat até '+new Date(SEM_CHAT).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' por desrespeitar o combinado. Dúvidas: contato.arriscaai@gmail.com'}
   if(CHAT_MUDOS_VER){el.innerHTML=chatMudosHtml();return}
   const vis=CHAT.filter(m=>!mudo(m.dev)&&chatDaAba(m));
-  el.innerHTML=vis.length?vis.map(m=>{const emo=REACOES.includes(m.t),eu=m.dev===MYDEV,hr=horaChat(m.ts);return `<div class="cm${eu?' me':''}${emo?' emo':''}">${eu||emo?'':`<span class="cn" style="color:${corOk(chatCor(m))}">${fotoDe(m.dev)?bolinha(fotoDe(m.dev),corOk(chatCor(m)),'chatfoto'):''}${esc(chatNome(m))}</span>`}${esc(m.t)}${hr?`<span class="ch">${emo&&!eu?esc(chatNome(m))+' · ':''}${hr}</span>`:''}</div>`}).join(''):(aba==='time'?'<p class="muted chatvazio">Só quem é do seu time vê as mensagens daqui. Bom lugar para ajudar quem está respondendo.</p>':'<p class="muted chatvazio">Nenhuma mensagem ainda. Mande um oi! 👋</p>');
+  const av=CHAT_AVISO&&aba==='sala'?CHAT_AVISO:null,k=av?vis.filter(m=>m.ts<=av.ts).length:0;
+  if(av)vis.splice(k,0,{aviso:true});
+  el.innerHTML=vis.length?vis.map(m=>{if(m.aviso)return rbAvisoHtml();const emo=REACOES.includes(m.t),eu=m.dev===MYDEV,hr=horaChat(m.ts);return `<div class="cm${eu?' me':''}${emo?' emo':''}">${eu||emo?'':`<span class="cn" style="color:${corOk(chatCor(m))}">${fotoDe(m.dev)?bolinha(fotoDe(m.dev),corOk(chatCor(m)),'chatfoto'):''}${esc(chatNome(m))}</span>`}${esc(m.t)}${hr?`<span class="ch">${emo&&!eu?esc(chatNome(m))+' · ':''}${hr}</span>`:''}${eu||emo||!m.dev?'':rbBotao(m.dev,m.id)}</div>`}).join(''):(aba==='time'?'<p class="muted chatvazio">Só quem é do seu time vê as mensagens daqui. Bom lugar para ajudar quem está respondendo.</p>':'<p class="muted chatvazio">Nenhuma mensagem ainda. Mande um oi! 👋</p>');
   el.scrollTop=el.scrollHeight;
 }
 // ----- chat do time (modo equipes): a mensagem vai no chat da sala, cifrada (AES-GCM) com a chave do time.
@@ -8342,7 +8502,7 @@ function chatAbaTem(){return !!meuTime()&&!!(window.crypto&&crypto.subtle)}
 function chatAbaAtual(){return CHAT_ABA==='time'&&chatAbaTem()?'time':'sala'}
 function chatDaAba(m){return chatAbaAtual()==='time'?!!m.eq:!m.eq}
 function chatAba(a){CHAT_ABA=a;chatViu();chatBadge();chatPinta();const i=document.getElementById('chatin');if(i&&matchMedia('(pointer:fine)').matches)i.focus()}
-function chatTime(){chatAbre();chatAba('time')}
+function chatTime(){CHAT_ABA='time';chatAbre()}
 function b64de(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function enc8(s){return new TextEncoder().encode(s)}
 function b64para(u){let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
@@ -8416,7 +8576,7 @@ function meuNomeCor(){const me=emEquipes()?aparelhosJogo().find(m=>m.dev===MYDEV
 function chatNome(m){const l=LOBBY[m.dev];return (l&&l.nome)||m.n||'Alguém'}
 function chatCor(m){const l=LOBBY[m.dev];return (l&&l.cor)||m.c}
 function chatManda(t){
-  t=String(t||'').replace(/\s+/g,' ').trim().slice(0,200);if(!t||!online()||!NET)return false;
+  t=String(t||'').replace(/\s+/g,' ').trim().slice(0,200);if(!t||!online()||!NET||SEM_CHAT>Date.now())return false;
   const agora=Date.now();CHAT_ENVIOS=CHAT_ENVIOS.filter(x=>agora-x<10000);
   if(CHAT_ENVIOS.length>=5){toast('Calma! Espere uns segundos para mandar outra.');return false}
   CHAT_ENVIOS.push(agora);t=semPalavrao(t);
@@ -8426,7 +8586,7 @@ function chatManda(t){
     timeFecha(t).then(c=>NET.chat(ROOM,Object.assign(m,{t:c}))).catch(()=>toast('A mensagem do time não foi enviada. Tente de novo.'));
     return;
   }
-  NET.chat(ROOM,m).catch(()=>toast('Sem conexão: a mensagem não foi enviada.'));
+  NET.chat(ROOM,m).catch(()=>{toast('A mensagem não foi enviada. Confira a internet.');tituloSala()}); // tituloSala: se foi castigo, a tela fica sabendo
 }
 function chatEnvia(ev){ev.preventDefault();const i=document.getElementById('chatin');if(!i)return;if(chatManda(i.value)!==false)i.value=''}
 

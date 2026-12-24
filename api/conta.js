@@ -10,10 +10,12 @@
 //   GET  ?acao=desafio / POST {acao:'desafio', dia, resp, fim, hist} → desafio do dia guardado na conta
 //   GET  ?acao=painel                    → (só o dono) bugs, perguntas reportadas e perguntas com mais 👎
 //   POST {acao:'resolver', lista, id, resolvido} → (só o dono) marca um aviso como resolvido
+//   POST {acao:'castigo', id, tipo:'chat'|'nome'|'fora', desfaz} → (só o dono) pune quem foi reportado (_pessoas.js)
 const { quemE, ehAdmin } = require('./_auth');
 const { limpa: semPalavrao, tem: temPalavrao } = require('./_palavrao');
 const { DEV, ler, grava, gravaVarios, lerEtag, gravaSe } = require('./_store');
 const ST = require('./_stats');
+const PES = require('./_pessoas');
 const { freia } = require('./_limite');
 const temaOk = t => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(ST.TEMAS, t) || t === 'N'); // N: Natal
 
@@ -53,6 +55,20 @@ async function entrar(u, body) {
   return { perfil: perfilPublico(p, u), admin: ehAdmin(u) };
 }
 
+// perfil novo e, junto, a linha da conta no ranking da semana e do mês atuais (nome, cor, título e foto aparecem lá)
+function mapaPerfil(uid, p, st) {
+  const per = ST.periodo(), s = ST.normaliza(st), t = p.titulo ? ST.titulo(p.titulo, s, uid) : null, mapa = { ['usuarios/' + uid + '/perfil']: p };
+  if (s.sem.id === per.semana && s.sem.p > 0) mapa['ranking/semana/' + per.semana + '/' + uid] = linhaRanking(s.sem.p, p, t);
+  if (s.mes.id === per.mes && s.mes.p > 0) mapa['ranking/mes/' + per.mes + '/' + uid] = linhaRanking(s.mes.p, p, t);
+  return mapa;
+}
+// o dono apagou o nome e a foto de quem foi reportado (na conta, no ranking e nos campeões do mês)
+async function semNomeFoto(uid) {
+  const [atual, st, camp] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler('usuarios/' + uid + '/stats'), require('./_campeoes').apagaDe(uid, 'Jogador')]);
+  if (!atual) return {};
+  const p = Object.assign({}, atual, { nome: 'Jogador' }); delete p.foto; delete p.mini;
+  return Object.assign(mapaPerfil(uid, p, st), camp);
+}
 async function mudaPerfil(u, body) {
   const base = 'usuarios/' + u.uid;
   const muda = {};
@@ -63,14 +79,9 @@ async function mudaPerfil(u, body) {
   const [atual, st] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats')]);
   if (!atual) throw falha(404, 'Conta não encontrada. Entre de novo.');
   if (muda.titulo && !ST.titulo(muda.titulo, st, u.uid)) throw falha(400, 'Você ainda não liberou esse título.');
-  const p = Object.assign({}, atual, muda), per = ST.periodo(), s = ST.normaliza(st);
+  const p = Object.assign({}, atual, muda);
   if (!p.titulo) delete p.titulo;
-  const t = p.titulo ? ST.titulo(p.titulo, s, u.uid) : null;
-  const mapa = { [base + '/perfil']: p };
-  // o nome, a cor e o título aparecem no ranking da semana e do mês atuais
-  if (s.sem.id === per.semana && s.sem.p > 0) mapa['ranking/semana/' + per.semana + '/' + u.uid] = linhaRanking(s.sem.p, p, t);
-  if (s.mes.id === per.mes && s.mes.p > 0) mapa['ranking/mes/' + per.mes + '/' + u.uid] = linhaRanking(s.mes.p, p, t);
-  await gravaVarios(mapa);
+  await gravaVarios(mapaPerfil(u.uid, p, st));
   return { perfil: perfilPublico(p, u) };
 }
 
@@ -81,11 +92,7 @@ async function mudaFoto(u, body) {
   const [atual, st] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats')]);
   if (!atual) throw falha(404, 'Conta não encontrada. Entre de novo.');
   const p = Object.assign({}, atual, { foto, mini }); if (tira) { delete p.foto; delete p.mini }
-  const s = ST.normaliza(st), per = ST.periodo(), t = p.titulo ? ST.titulo(p.titulo, s, u.uid) : null;
-  const mapa = { [base + '/perfil']: p };
-  if (s.sem.id === per.semana && s.sem.p > 0) mapa['ranking/semana/' + per.semana + '/' + u.uid] = linhaRanking(s.sem.p, p, t);
-  if (s.mes.id === per.mes && s.mes.p > 0) mapa['ranking/mes/' + per.mes + '/' + u.uid] = linhaRanking(s.mes.p, p, t);
-  await gravaVarios(mapa);
+  await gravaVarios(mapaPerfil(u.uid, p, st));
   return { perfil: perfilPublico(p, u) };
 }
 
@@ -372,8 +379,8 @@ function lista(obj) {
 }
 async function painel() {
   const q = 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + LIMITE_LISTA;
-  const [bugs, reportes, notas, erros] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('notas'), ler('erros')]);
-  return { bugs: lista(bugs), reportes: lista(reportes), notas: await notasPiores(notas), erros: listaErros(erros) };
+  const [bugs, reportes, notas, erros, pessoas] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('notas'), ler('erros'), PES.painel()]);
+  return { pessoas, bugs: lista(bugs), reportes: lista(reportes), notas: await notasPiores(notas), erros: listaErros(erros) };
 }
 // erros automáticos (api/_erros.js): os mais recentes primeiro
 function listaErros(obj) {
@@ -396,6 +403,7 @@ async function notasPiores(notas) {
   return { votos, bons, lista: top };
 }
 async function resolver(body) {
+  if (body.lista === 'pessoas') { await PES.resolve(body.id, body.resolvido); return { ok: true } }
   if (body.lista === 'erros') { // erro arrumado: apaga a linha (se voltar a acontecer, aparece de novo)
     if (!require('./_erros').idOk(body.id)) throw falha(400, 'Erro inválido.');
     await grava('PUT', 'erros/' + body.id, null);
@@ -424,13 +432,13 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
     freia(req, 'conta', 600, 600e3);
-    const u = await quemE(req);
-    if (!idOk(u.uid)) throw falha(400, 'Conta inválida.');
-    if (!emailOk(u)) throw falha(403, 'Confirme seu e-mail para entrar na conta.');
     let body = req.body;
     if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
     body = body && typeof body === 'object' ? body : {};
     const get = req.method === 'GET', acao = get ? (req.query && req.query.acao) : body.acao;
+    const u = await quemE(req, !get && acao === 'apagar'); // quem foi bloqueado ainda pode apagar a conta
+    if (!idOk(u.uid)) throw falha(400, 'Conta inválida.');
+    if (!emailOk(u)) throw falha(403, 'Confirme seu e-mail para entrar na conta.');
     let r;
     if (get && acao === 'eu') r = await eu(u);
     else if (get && acao === 'painel') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo vê o painel.'); r = await painel() }
@@ -446,11 +454,13 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'apagar') { await apagar(u); r = { ok: true } }
     else if (!get && acao === 'revisao') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await require('./_revisao').revisa(); try { r.backup = await require('./_backup').copia() } catch (e) { r.backup = { erro: e.message } } }
     else if (!get && acao === 'resolver') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await resolver(body) }
+    else if (!get && acao === 'castigo') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); await PES.castiga(body); r = { pessoas: await PES.painel() } }
     else throw falha(400, 'Ação desconhecida.');
     res.status(200).json(r);
   } catch (e) {
     await require('./_erros').doServidor(req, e, 'conta');
-    res.status(e.status || 500).json({ erro: e.message || 'Erro' });
+    res.status(e.status || 500).json(Object.assign({ erro: e.message || 'Erro' }, e.bloqueada ? { bloqueada: true } : {}));
   }
 };
+module.exports.semNomeFoto = semNomeFoto;
 module.exports.notasPiores = notasPiores; // a cópia para revisão (_revisao.js) usa a mesma lista do painel

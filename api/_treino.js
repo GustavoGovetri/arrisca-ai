@@ -131,7 +131,7 @@ async function proxima(body) { // depois de um erro, quando a pessoa toca em "Pr
 async function quemE(req) { // sem login, ou com o e-mail por confirmar, joga do mesmo jeito, só não entra nos recordes (como no ranking)
   const m = /^Bearer\s+(.+)$/i.exec((req.headers && req.headers.authorization) || '');
   if (!m) return null;
-  try { const u = await require('./_auth').verifica(m[1].trim()); return u.verificado || u.provedor === 'google.com' ? u.uid : null } catch (e) { return null }
+  try { const u = await require('./_auth').verifica(m[1].trim()); return (u.verificado || u.provedor === 'google.com') && !(await require('./_pessoas').contaFora(u.uid)) ? u.uid : null } catch (e) { return null }
 }
 async function rota(acao, body, req) {
   if (acao === 'treinos') return recordes(await quemE(req));

@@ -8,7 +8,7 @@ const CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken
 const DEV = !!process.env.ARRISCA_DEV_SALAS; // testes locais: aceita os tokens do simulador
 
 // Contas que podem abrir o painel (bugs e perguntas reportadas).
-const ADMINS = new Set(['gQw0L1zbvTNXHzTHNaxoezfCtD72']); // Gustavo
+const ADMINS = new Set(['gQw0L1zbvTNXHzTHNaxoezfCtD72'].concat(DEV ? ['loc-admin'] : [])); // Gustavo
 
 let CERTS = null, CERTS_EXP = 0;
 async function certs() {
@@ -54,15 +54,17 @@ async function verifica(token) {
   };
 }
 
-async function quemE(req) {
+// bloqueada: true deixa passar a conta que o dono bloqueou (só para apagar a própria conta)
+async function quemE(req, bloqueada) {
   const h = (req.headers && (req.headers.authorization || req.headers.Authorization)) || '';
   const m = /^Bearer\s+(.+)$/i.exec(h);
   if (!m) throw erro('Entre na sua conta.');
   const u = await verifica(m[1].trim());
   if (u.provedor === 'anonymous') throw erro('Entre na sua conta.');
+  if (!bloqueada && await require('./_pessoas').contaFora(u.uid)) throw Object.assign(new Error('Esta conta foi bloqueada por desrespeitar os termos de uso. Dúvidas: contato.arriscaai@gmail.com'), { status: 403, bloqueada: true });
   return u;
 }
 
-const ehAdmin = u => !!u && (ADMINS.has(u.uid) || (DEV && u.uid === 'loc-admin'));
+const ehAdmin = u => !!u && ADMINS.has(u.uid);
 
-module.exports = { verifica, quemE, ehAdmin };
+module.exports = { verifica, quemE, ehAdmin, DONOS: [...ADMINS] };

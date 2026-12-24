@@ -10,8 +10,9 @@ const crypto = require('crypto');
 const ST = require('./_store');
 const juiz = require('./_juiz');
 const STATS = require('./_stats');
+const PES = require('./_pessoas');
 const { freia } = require('./_limite');
-const FREIO = { ver: 200, criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400, senha: 100 };
+const FREIO = { reportar: 15, ver: 200, criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400, senha: 100 };
 
 const MAX = 10;              // jogadores por partida
 const VIVA = 3 * 60 * 1000;  // sem notícia do dono por 3 minutos, a sala sai da lista
@@ -66,6 +67,7 @@ async function leSala(code) {
 //   POST senha   {sala, dev, chave, senha}    quem criou põe, troca ou tira (null) a senha da sala
 //   POST jogada  {sala, dev, chave, base, g}  confere a jogada com o juiz e grava a versão base+1
 //   POST votar   {sala, dev, chave, id, voto} voto na resposta (id = dev) ou no desfazer (id = dev_u)
+//   POST reportar {sala, dev, chave, alvo, motivo, nota, msg}  avisa o dono do jogo sobre alguém da sala (_pessoas.js)
 //   POST sv      {sala, dev, chave, op, ...}   Sobrevivência relâmpago (mais abaixo)
 // O aparelho prova quem é com uma chave aleatória que só ele tem. Ninguém grava "meta", "estado" ou "votos" direto.
 const ID = /^[A-Za-z0-9_-]{1,60}$/;
@@ -106,6 +108,7 @@ async function criar(body) {
   const code = codigo(body.sala), q = quem(body);
   const g = typeof body.g === 'string' && body.g.length < MAX_G_ESPERA ? estadoG({ g: body.g }) : null;
   if (!g) throw erro(400, 'Estado inválido');
+  await PES.aparelhoEntra(q.dev);
   if (await ST.ler('salas/' + code + '/meta')) throw erro(409, 'Esse código já está em uso');
   const r = await juiz.confere({ prev: null, next: g, dev: q.dev, host: q.dev, lobby: {}, votos: {}, hist: [], sala: code, agora: Date.now(), perg: perg() });
   if (!r.ok) throw erro(403, r.motivo);
@@ -123,6 +126,7 @@ async function criar(body) {
 }
 async function entrar(body) {
   const code = codigo(body.sala), q = quem(body);
+  await PES.aparelhoEntra(q.dev);
   const [meta, guardada, hs] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/senhas/' + code)]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   // sala privada: quem chega pela primeira vez precisa da senha (quem já entrou volta sem pedir de novo)
@@ -150,7 +154,7 @@ async function titulo(body) {
   let t = null, foto = null, uid = null, coroa = false;
   if (body.token) {
     const u = await require('./_auth').verifica(String(body.token).slice(0, 4000));
-    if (u.provedor !== 'anonymous' && ID.test(u.uid) && (u.verificado || u.provedor === 'google.com')) {
+    if (u.provedor !== 'anonymous' && ID.test(u.uid) && (u.verificado || u.provedor === 'google.com') && !(await PES.contaFora(u.uid))) {
       uid = u.uid;
       const [p, st] = await Promise.all([ST.ler('usuarios/' + u.uid + '/perfil'), ST.ler('usuarios/' + u.uid + '/stats')]);
       coroa = (await require('./_campeoes').coroas()).has(u.uid);
@@ -162,8 +166,10 @@ async function titulo(body) {
   // junto vai a foto da conta (aparece ao lado do nome na sala)
   const v = (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa)
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
-  await ST.gravaVarios({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid });
-  return { titulo: v };
+  // sem chat por castigo do dono: as regras do banco conferem em srv/semchat, e a tela avisa até quando
+  const semChat = await PES.semChat(q.dev, uid);
+  await ST.gravaVarios({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid, ['srv/semchat/' + code + '/' + q.dev]: semChat || null });
+  return { titulo: v, semChat };
 }
 const liberou = g => !!(g && g.qid && g.tk && (g.resp || (g.chosen !== null && g.chosen !== undefined) || g.phase === 'result' || g.phase === 'won'));
 let PERG = null;
@@ -607,6 +613,11 @@ function segredoTime() {
   if (process.env.ARRISCA_DEV_KEY) return process.env.ARRISCA_DEV_KEY + '|time';
   return require('./_fb').cred().private_key + '|arrisca-time';
 }
+function timeDe(code, g, dev) { // null: não está num time
+  const p = g && g.equipes && Array.isArray(g.players) && g.jogo ? g.players.find(x => x && Array.isArray(x.membros) && juiz.devsDe(x).includes(dev)) : null;
+  if (!p || !/^eq[0-3]$/.test(String(p.dev))) return null;
+  return { eq: p.dev, jogo: g.jogo, k: crypto.createHmac('sha256', segredoTime()).update('time|' + code + '|' + g.jogo + '|' + p.dev).digest() };
+}
 async function chaveTime(body) {
   const code = codigo(body.sala), q = quem(body);
   const [est, guardada] = await Promise.all([ST.ler('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
@@ -614,10 +625,16 @@ async function chaveTime(body) {
   await confereChave(code, q, guardada);
   const g = estadoG(est);
   if (!g || !g.equipes || !Array.isArray(g.players) || !g.jogo) throw erro(409, 'A partida não é em equipes');
-  const p = g.players.find(x => x && Array.isArray(x.membros) && juiz.devsDe(x).includes(q.dev));
-  if (!p || !/^eq[0-3]$/.test(String(p.dev))) throw erro(403, 'Só quem está num time');
-  const k = crypto.createHmac('sha256', segredoTime()).update('time|' + code + '|' + g.jogo + '|' + p.dev).digest('base64');
-  return { eq: p.dev, jogo: g.jogo, k };
+  const t = timeDe(code, g, q.dev);
+  if (!t) throw erro(403, 'Só quem está num time');
+  return { eq: t.eq, jogo: t.jogo, k: t.k.toString('base64') };
+}
+// reportar alguém: só quem entrou na sala com este aparelho
+async function reportar(body) {
+  const code = codigo(body.sala), q = quem(body);
+  const [est, guardada] = await Promise.all([ST.ler('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
+  if (guardada !== q.h) throw erro(403, 'Só quem está na sala pode reportar alguém dela.');
+  return PES.reporta(code, q.dev, body, timeDe(code, estadoG(est), q.dev));
 }
 
 // sala com todo mundo desconectado há 10 minutos sai do banco (varredura no máximo uma vez por minuto, aproveitando quem
@@ -628,6 +645,7 @@ async function handle(acao, body) {
   if (['lista', 'anunciar', 'criar', 'entrar'].includes(acao)) await varre();
   if (acao === 'sv') return sobrev(body);
   if (acao === 'chaveTime') return chaveTime(body);
+  if (acao === 'reportar') return reportar(body);
   if (acao === 'senha') return senhaSala(body);
   if (acao === 'criar') return criar(body);
   if (acao === 'entrar') return entrar(body);

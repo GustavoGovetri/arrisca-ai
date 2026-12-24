@@ -63,11 +63,11 @@ async function galeria() {
   const [a, m, d] = per.dia.split('-').map(Number);
   return { meses, anos, atual: { nome: nomeMes(per.mes), dias: new Date(Date.UTC(a, m, 0)).getUTCDate() - d, l: linhas(doAtual).filter(x => x.pos === 1).slice(0, 3).map(x => publica(x, true)) } };
 }
-// conta apagada: sai o nome e a foto, ficam os pontos e o lugar
-async function apagaDe(uid) {
+// conta apagada: sai o nome e a foto, ficam os pontos e o lugar. Com um nome, a conta continua ali com ele e sem a foto
+async function apagaDe(uid, nome) {
   const mapa = {};
   Object.entries(await ler('ranking/campeoes') || {}).forEach(([mes, v]) => Object.entries((v && v.l) || {}).forEach(([i, x]) => {
-    if (x && x.uid === uid) mapa['ranking/campeoes/' + mes + '/l/' + i] = { pos: x.pos, p: x.p };
+    if (x && x.uid === uid) mapa['ranking/campeoes/' + mes + '/l/' + i] = nome ? { uid, pos: x.pos, p: x.p, n: nome, c: x.c || null } : { pos: x.pos, p: x.p };
   }));
   return mapa;
 }

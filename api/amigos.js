@@ -7,6 +7,7 @@
 //   POST {acao:'aceitar'|'recusar'|'cancelar'|'remover', id}
 //   POST {acao:'convidar', id, sala} chama um amigo para a sala
 //   POST {acao:'dispensar', id}     tira o aviso de convite
+//   POST {acao:'bloquear', id} ou {acao:'bloquear', sala, dev}, e 'desbloquear' do mesmo jeito   quem não pode mais adicionar, convidar nem desafiar
 //   GET  ?acao=perfil&id=           perfil de um amigo (estatísticas e conquistas)
 //   GET  ?acao=ranking&periodo=semana|mes   ranking só com você e seus amigos
 //   GET  ?acao=push                 chave pública das notificações (null se não estiver configurada)
@@ -23,6 +24,7 @@ const ST = require('./_stats');
 const { freia } = require('./_limite');
 const PUSH = require('./_push');
 const DUELO = require('./_duelo');
+const PES = require('./_pessoas');
 
 const MAX_AMIGOS = 200, MAX_ENVIADOS = 30, MAX_PEDIDOS = 100;
 const ONLINE = 90 * 1000, CONVITE = 15 * 60 * 1000;
@@ -80,8 +82,8 @@ async function publico(uid, comVisto) {
 async function lista(u, q) {
   const base = 'usuarios/' + u.uid;
   const sala = SALA_RE.test(String(q.sala || '')) ? q.sala : null;
-  const [perfil, amigos, pedidos, enviados, convites, contas, duelos] = await Promise.all([
-    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null, ler(base + '/duelos')]);
+  const [perfil, amigos, pedidos, enviados, convites, contas, duelos, bloq] = await Promise.all([
+    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null, ler(base + '/duelos'), ler(base + '/bloqueados')]);
   if (!perfil) throw falha(404, 'Conta não encontrada. Entre de novo.');
   const id = await garanteId(u.uid, perfil);
   // quem está na sala com conta (por aparelho): amigo, pedido enviado, pedido recebido ou livre. Só para quem está nela com a conta.
@@ -89,24 +91,26 @@ async function lista(u, q) {
   if (contas && typeof contas === 'object' && Object.values(contas).includes(u.uid)) {
     naSala = {};
     for (const [dev, x] of Object.entries(contas)) if (DEV_RE.test(dev) && typeof x === 'string' && UID_RE.test(x) && x !== u.uid)
-      naSala[dev] = (amigos || {})[x] ? 'amigo' : (enviados || {})[x] ? 'enviado' : (pedidos || {})[x] ? 'recebido' : 'livre';
+      naSala[dev] = (bloq || {})[x] ? 'bloqueado' : (amigos || {})[x] ? 'amigo' : (enviados || {})[x] ? 'enviado' : (pedidos || {})[x] ? 'recebido' : 'livre';
   }
   // "estou online" (e em qual sala, para os amigos poderem entrar)
   const agora = Date.now(), mapa = { [base + '/visto']: { ts: agora, sala } };
   const conv = Object.entries(convites || {}).filter(([k, v]) => UID_RE.test(k) && v && agora - (+v.quando || 0) < CONVITE && SALA_RE.test(v.sala || ''));
   Object.keys(convites || {}).forEach(k => { if (!conv.some(([c]) => c === k)) mapa[base + '/convites/' + k] = null }); // convites vencidos
   await gravaVarios(mapa);
-  const [la, lp, le, lc] = await Promise.all([
+  const [la, lp, le, lc, lb] = await Promise.all([
     Promise.all(chaves(amigos).map(x => publico(x, true))),
     Promise.all(chaves(pedidos).map(x => publico(x).then(o => o && Object.assign(o, { quando: (pedidos[x] || {}).quando || null })))),
     Promise.all(chaves(enviados).map(x => publico(x))),
-    Promise.all(conv.map(([x, v]) => publico(x).then(o => o && Object.assign(o, { sala: v.sala, quando: +v.quando || 0 }, typeof v.senha === 'string' && /^[A-Za-z0-9]{4,20}$/.test(v.senha) ? { senha: v.senha } : {}))))
+    Promise.all(conv.map(([x, v]) => publico(x).then(o => o && Object.assign(o, { sala: v.sala, quando: +v.quando || 0 }, typeof v.senha === 'string' && /^[A-Za-z0-9]{4,20}$/.test(v.senha) ? { senha: v.senha } : {})))),
+    Promise.all(chaves(bloq).map(x => publico(x)))
   ]);
   const ok = a => a.filter(o => o && o.id);
   return {
     id,
     amigos: ok(la).sort((a, b) => (b.on - a.on) || (!!b.sala - !!a.sala) || a.nome.localeCompare(b.nome)),
-    pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando), naSala, duelos: DUELO.pendentes(duelos)
+    pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando), naSala, duelos: DUELO.pendentes(duelos),
+    bloqueados: ok(lb).map(({ id, nome, cor, f }) => ({ id, nome, cor, f })).sort((a, b) => a.nome.localeCompare(b.nome))
   };
 }
 
@@ -115,8 +119,8 @@ async function quem(u, body) {
   const o = await publico(alvo);
   if (!o) throw falha(404, 'Não achei ninguém com esse ID. Confira os números.');
   const base = 'usuarios/' + u.uid;
-  const [am, env, rec] = await Promise.all([ler(base + '/amigos/' + alvo), ler(base + '/enviados/' + alvo), ler(base + '/pedidos/' + alvo)]);
-  return Object.assign(o, { eu: alvo === u.uid, amigo: !!am, pedido: env ? 'enviado' : rec ? 'recebido' : null });
+  const [am, env, rec, bloqueado] = await Promise.all([ler(base + '/amigos/' + alvo), ler(base + '/enviados/' + alvo), ler(base + '/pedidos/' + alvo), PES.bloqueou(u.uid, alvo)]);
+  return Object.assign(o, { eu: alvo === u.uid, amigo: !!am, bloqueado, pedido: env ? 'enviado' : rec ? 'recebido' : null });
 }
 
 async function viramAmigos(a, b) {
@@ -132,9 +136,11 @@ async function pedir(u, body) {
   const alvo = body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id);
   if (alvo === u.uid) throw falha(400, body.dev != null ? 'Esse aparelho está com a sua própria conta.' : 'Esse é o seu próprio ID. Peça o ID do seu amigo.');
   const eu = 'usuarios/' + u.uid, ele = 'usuarios/' + alvo;
-  const [perfilAlvo, ja, recebi, meus, enviados, pedidosDele] = await Promise.all([
-    ler(ele + '/perfil'), ler(eu + '/amigos/' + alvo), ler(eu + '/pedidos/' + alvo), ler(eu + '/amigos'), ler(eu + '/enviados'), ler(ele + '/pedidos')]);
+  const [perfilAlvo, ja, recebi, meus, enviados, pedidosDele, bloqueei, bloqueado] = await Promise.all([
+    ler(ele + '/perfil'), ler(eu + '/amigos/' + alvo), ler(eu + '/pedidos/' + alvo), ler(eu + '/amigos'), ler(eu + '/enviados'), ler(ele + '/pedidos'), PES.bloqueou(u.uid, alvo), PES.bloqueou(alvo, u.uid)]);
   if (!perfilAlvo) throw falha(404, 'Não achei ninguém com esse ID. Confira os números.');
+  if (bloqueei) throw falha(400, 'Você bloqueou essa pessoa. Desbloqueie em Amigos para adicionar.');
+  if (bloqueado) throw falha(403, 'Não dá para adicionar essa pessoa.');
   if (ja) return { estado: 'amigos' };
   if (chaves(meus).length >= MAX_AMIGOS) throw falha(400, 'Você chegou ao limite de ' + MAX_AMIGOS + ' amigos.');
   if (recebi) { await viramAmigos(u.uid, alvo); return { estado: 'amigos' } } // a pessoa já tinha pedido: viram amigos
@@ -252,6 +258,8 @@ module.exports = async (req, res) => {
     else if (!get && ['recusar', 'cancelar', 'remover'].includes(acao)) r = await desfaz(u, body, acao);
     else if (!get && acao === 'convidar') r = await convidar(u, body);
     else if (!get && acao === 'dispensar') r = await dispensar(u, body);
+    else if (!get && acao === 'bloquear') { await PES.bloqueia(u.uid, body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id)); r = { ok: true } }
+    else if (!get && acao === 'desbloquear') { await PES.desbloqueia(u.uid, body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id)); r = { ok: true } }
     else if (get && acao === 'push') r = { chave: PUSH.chavePublica() };
     else if (!get && acao === 'push-liga') { if (body.novo) { freia(req, 'aviso', 20, 3600e3); await PUSH.primeiro(body.inscricao) } r = { ok: true, id: await PUSH.guarda(u.uid, body.inscricao) }; }
     else if (!get && acao === 'push-desliga') { await PUSH.tira(u.uid, body.endpoint); r = { ok: true }; }

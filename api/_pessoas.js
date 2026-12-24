@@ -1,0 +1,151 @@
+// Reportar, bloquear e punir jogador (as perguntas e os bugs têm o caminho deles, em bugs.js).
+//   denuncias/<id>                       reporte de uma pessoa: motivo, quem é, as últimas mensagens dela na sala. Some em 90 dias
+//   usuarios/<uid>/bloqueados/<uid>      quem esta conta bloqueou (quem joga sem conta guarda só no aparelho)
+//   srv/castigos/c/<uid>, .../d/<aparelho>   {chat: sem chat até quando, fora: quando foi bloqueado}, posto pelo dono no Painel
+//   srv/semchat/<sala>/<aparelho>        sem chat até quando: as regras do banco leem daqui (o chat vai direto do aparelho para o banco)
+const crypto = require('crypto');
+const { DEV, ler, grava, gravaVarios } = require('./_store');
+
+const MOTIVOS = { ofensa: 'Xingamento ou ofensa', ameaca: 'Ameaça ou perseguição', sexual: 'Conteúdo sexual', nome: 'Nome ou foto que não pode', outra: 'Outra coisa' };
+const DIAS = 90, SEM_CHAT = 7 * 864e5, SEMANA = 7 * 864e5, MSGS = 12, MAX_BLOQ = 300, LIMITE = 300;
+const UID_RE = /^[-A-Za-z0-9_]{1,128}$/, DEV_RE = /^[-A-Za-z0-9_]{1,60}$/, DEN_RE = /^d\d{8}[0-9a-f]{16}$/, TIME_RE = /^⟦(eq[0-3])⟧([A-Za-z0-9+/=]{20,200})$/;
+const falha = (status, m) => Object.assign(new Error(m), { status });
+const txt = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const fotoMini = f => typeof f === 'string' && f.length <= 12000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(f) ? f : null;
+const CONTATO = 'contato.arriscaai@gmail.com';
+
+// ---------------------------------------------------------------- castigos (lista pequena, guardada 1 minuto)
+let CAST = null, CAST_T = 0;
+async function castigos() {
+  if (!DEV && CAST && Date.now() - CAST_T < 60e3) return CAST;
+  try { CAST = (await ler('srv/castigos')) || {}; CAST_T = Date.now() } catch (e) { CAST = CAST || {} } // banco fora do ar: ninguém é barrado por engano
+  return CAST;
+}
+const de = (c, tipo, id) => (id && c[tipo] && c[tipo][id]) || {};
+async function contaFora(uid) { return !!de(await castigos(), 'c', uid).fora }
+async function aparelhoEntra(dev) { // recusa quem o dono bloqueou
+  if (de(await castigos(), 'd', dev).fora) throw falha(403, 'Este aparelho foi bloqueado das salas online por desrespeitar os termos de uso. Dúvidas: ' + CONTATO);
+}
+async function semChat(dev, uid) { // até quando está sem chat (0: pode falar)
+  const c = await castigos(), ate = Math.max(+de(c, 'd', dev).chat || 0, +de(c, 'c', uid).chat || 0);
+  return ate > Date.now() ? ate : 0;
+}
+
+// ---------------------------------------------------------------- reportar
+// mensagem do time: só abre a do time de quem reportou (é o que essa pessoa já lê na tela)
+function abreTime(sala, t, chave) {
+  const m = TIME_RE.exec(t);
+  if (!m) return { t };
+  if (!chave || chave.eq !== m[1]) return null;
+  try {
+    const b = Buffer.from(m[2], 'base64'), d = crypto.createDecipheriv('aes-256-gcm', chave.k, b.subarray(0, 12));
+    d.setAAD(Buffer.from(sala + '|' + m[1])); d.setAuthTag(b.subarray(b.length - 16));
+    return { t: Buffer.concat([d.update(b.subarray(12, b.length - 16)), d.final()]).toString('utf8'), time: true };
+  } catch (e) { return null }
+}
+// quem: aparelho de quem reporta (já conferido); chave: do time dele, se estiver num
+async function reporta(sala, quem, body, chave) {
+  const alvo = String(body.alvo || '');
+  if (!DEV_RE.test(alvo) || alvo === quem) throw falha(400, 'Jogador inválido.');
+  const motivo = Object.prototype.hasOwnProperty.call(MOTIVOS, body.motivo) ? body.motivo : null;
+  if (!motivo) throw falha(400, 'Escolha o motivo.');
+  const [entrou, jog, contas, chat] = await Promise.all([ler('srv/chaves/' + sala + '/' + alvo), ler('salas/' + sala + '/jogadores/' + alvo), ler('srv/contas/' + sala),
+    ler('salas/' + sala + '/chat', 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=300')]);
+  if (!entrou) throw falha(404, 'Essa pessoa não está nesta sala.');
+  const conta = d => contas && typeof contas[d] === 'string' && UID_RE.test(contas[d]) ? contas[d] : null;
+  const uid = conta(alvo), perfil = uid ? await ler('usuarios/' + uid + '/perfil') : null;
+  // no simulador o chat fica no navegador: vem no pedido
+  const todas = Object.entries(DEV && Array.isArray(body.chat) ? body.chat : chat || {}).map(([id, m]) => Object.assign({ id }, m)).filter(m => m.dev === alvo && typeof m.t === 'string');
+  const msgs = todas.sort((a, b) => (+a.ts || 0) - (+b.ts || 0)).map(m => {
+    const x = abreTime(sala, m.t, chave);
+    return x && Object.assign({ t: txt(x.t, 200), ts: +m.ts || 0 }, x.time ? { time: true } : {}, m.id === body.msg ? { esta: true } : {});
+  }).filter(Boolean);
+  const esta = msgs.findIndex(m => m.esta), ult = msgs.slice(-MSGS);
+  if (esta >= 0 && !ult.some(m => m.esta)) ult[0] = msgs[esta]; // a mensagem escolhida vai sempre, mesmo antiga
+  const agora = Date.now(), quando = new Date(agora).toISOString(), eu = conta(quem);
+  // o mesmo reporte no mesmo dia troca o anterior (não enche a lista)
+  const id = 'd' + quando.slice(0, 10).replace(/-/g, '') + crypto.createHash('sha256').update([sala, eu || quem, uid || alvo].join('|')).digest('hex').slice(0, 16);
+  const nome = txt((jog && jog.nome) || (perfil && perfil.nome) || (todas.length && todas[todas.length - 1].n) || 'Jogador', 16);
+  await grava('PUT', 'denuncias/' + id, {
+    motivo, nota: txt(body.nota, 300) || null, quando, sala, msgs: ult,
+    alvo: { dev: alvo, uid, nome, id: (perfil && perfil.id) || null, foto: motivo === 'nome' ? fotoMini(perfil && perfil.mini) : null },
+    de: { dev: quem, uid: eu }
+  });
+  await avisaDono(MOTIVOS[motivo], sala, agora).catch(e => console.warn('aviso do reporte:', e.message));
+  return { ok: true };
+}
+// aviso no aparelho do dono: no máximo um a cada 10 minutos
+async function avisaDono(motivo, sala, agora) {
+  const PUSH = require('./_push');
+  if (!PUSH.ligado() || agora - (+(await ler('srv/avisodenuncia')) || 0) < 600e3) return;
+  await grava('PUT', 'srv/avisodenuncia', agora);
+  await Promise.all(require('./_auth').DONOS.map(uid => PUSH.avisa(uid, { titulo: 'Alguém foi reportado', corpo: motivo + ', na sala ' + sala + '. Toque para ver no Painel.', url: '/?painel=pessoas', tag: 'reporte' }, 86400)));
+}
+
+// ---------------------------------------------------------------- Painel do dono
+async function painel() {
+  const [todas, cast] = await Promise.all([ler('denuncias', 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + LIMITE), ler('srv/castigos')]);
+  const l = Object.entries(todas || {}).filter(([id, x]) => DEN_RE.test(id) && x && x.alvo), c = cast || {}, agora = Date.now();
+  const chave = p => p.uid || p.dev;
+  return l.map(([id, x]) => {
+    const a = x.alvo, semana = new Set(l.filter(([, y]) => chave(y.alvo) === chave(a) && agora - Date.parse(y.quando) < SEMANA).map(([, y]) => chave(y.de || {}))).size;
+    const chat = Math.max(+de(c, 'd', a.dev).chat || 0, +de(c, 'c', a.uid).chat || 0);
+    return { _id: id, motivo: MOTIVOS[x.motivo] || 'Outra coisa', nota: x.nota || '', quando: x.quando, sala: x.sala, msgs: Object.values(x.msgs || {}), nome: a.nome, id: a.id || null, foto: a.foto || null, conta: !!a.uid,
+      semana, semChat: chat > agora ? chat : 0, fora: !!(de(c, 'd', a.dev).fora || de(c, 'c', a.uid).fora), limpo: !!x.limpo, resolvido: !!x.resolvido };
+  }).sort((a, b) => b.quando.localeCompare(a.quando));
+}
+async function pega(id) {
+  const d = DEN_RE.test(String(id || '')) ? await ler('denuncias/' + id) : null;
+  if (!d || !d.alvo) throw falha(404, 'Esse reporte não existe mais.');
+  return d;
+}
+async function resolve(id, sim) { await pega(id); await grava('PATCH', 'denuncias/' + id, { resolvido: !!sim }) }
+// tipo: 'chat' (7 dias sem chat), 'fora' (não entra mais na conta nem nas salas por esse aparelho) ou 'nome' (apaga nome e foto; não tem volta)
+async function castiga(body) {
+  const d = await pega(body.id), a = d.alvo, volta = !!body.desfaz, agora = Date.now(), mapa = {};
+  if (a.uid && require('./_auth').DONOS.includes(a.uid)) throw falha(400, 'Essa é a sua própria conta.');
+  const temSala = !!(await ler('salas/' + d.sala + '/meta')); // sala que já acabou: não deixa marca solta no banco
+  const alvos = ['srv/castigos/d/' + a.dev].concat(a.uid ? ['srv/castigos/c/' + a.uid] : []);
+  if (body.tipo === 'chat') {
+    const ate = volta ? null : agora + SEM_CHAT;
+    alvos.forEach(k => { mapa[k + '/chat'] = ate });
+    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = ate;
+  } else if (body.tipo === 'fora') {
+    alvos.forEach(k => { mapa[k + '/fora'] = volta ? null : agora });
+    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = volta ? (await semChat(a.dev, a.uid)) || null : agora + 3650 * 864e5; // na sala em que está, para de falar já
+  } else if (body.tipo === 'nome') {
+    if (a.uid) Object.assign(mapa, await require('./conta').semNomeFoto(a.uid));
+    const jog = await ler('salas/' + d.sala + '/jogadores/' + a.dev);
+    if (jog) { mapa['salas/' + d.sala + '/jogadores/' + a.dev + '/nome'] = 'Jogador'; mapa['salas/' + d.sala + '/titulos/' + a.dev + '/f'] = null }
+    mapa['denuncias/' + body.id + '/limpo'] = true;
+  } else throw falha(400, 'Ação desconhecida.');
+  await gravaVarios(mapa);
+  CAST = null;
+}
+
+// ---------------------------------------------------------------- bloquear (entre contas)
+const bloqueou = async (a, b) => !!(await ler('usuarios/' + a + '/bloqueados/' + b));
+async function bloqueia(eu, alvo) { // desfaz a amizade, os pedidos, os convites e os duelos entre os dois
+  if (alvo === eu) throw falha(400, 'Essa é a sua própria conta.');
+  const [ja, perfil, duelos] = await Promise.all([ler('usuarios/' + eu + '/bloqueados'), ler('usuarios/' + alvo + '/perfil'), ler('usuarios/' + eu + '/duelos')]);
+  if (!perfil) throw falha(404, 'Essa conta não existe mais.');
+  if (Object.keys(ja || {}).length >= MAX_BLOQ && !ja[alvo]) throw falha(400, 'Você chegou ao limite de ' + MAX_BLOQ + ' pessoas bloqueadas.');
+  const mapa = { ['usuarios/' + eu + '/bloqueados/' + alvo]: { quando: Date.now() } };
+  for (const [a, b] of [[eu, alvo], [alvo, eu]]) for (const k of ['amigos', 'pedidos', 'enviados', 'convites']) mapa['usuarios/' + a + '/' + k + '/' + b] = null;
+  Object.entries(duelos || {}).forEach(([id, x]) => { if (x && x.com === alvo) [eu, alvo].forEach(u => { mapa['usuarios/' + u + '/duelos/' + id] = null }), mapa['duelos/' + id] = null });
+  await gravaVarios(mapa);
+}
+const desbloqueia = (eu, alvo) => grava('PUT', 'usuarios/' + eu + '/bloqueados/' + alvo, null);
+
+// limpeza diária: reportes com mais de 90 dias e castigos de chat vencidos
+async function limpa(agora = Date.now()) {
+  const corte = new Date(agora - DIAS * 864e5).toISOString().slice(0, 10).replace(/-/g, ''), mapa = {};
+  const [ids, c] = await Promise.all([ler('denuncias', 'shallow=true'), ler('srv/castigos')]);
+  Object.keys(ids || {}).forEach(id => { if (id.slice(1, 9) < corte) mapa['denuncias/' + id] = null });
+  const reportes = Object.keys(mapa).length;
+  for (const t of ['c', 'd']) for (const [id, x] of Object.entries((c && c[t]) || {})) if (x && x.chat && x.chat < agora) mapa['srv/castigos/' + t + '/' + id + '/chat'] = null;
+  await gravaVarios(mapa);
+  return { reportes, castigos: Object.keys(mapa).length - reportes };
+}
+
+module.exports = { MOTIVOS, contaFora, aparelhoEntra, semChat, reporta, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };

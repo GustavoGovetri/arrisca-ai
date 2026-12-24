@@ -10,6 +10,7 @@
   const aberto=id=>{const e=document.getElementById(id);return !!e&&e.style.display!=='none'&&e.offsetParent!==null};
   function volta(){
     // 1) fecha o que estiver aberto por cima, uma coisa por vez
+    if(typeof RB!=='undefined'&&RB)return rbFecha(); // menu, reportar e combinado ficam por cima do chat
     if(CHAT_OPEN)return chatFecha();
     if(aberto('bugbox'))return bugFecha();
     if(ESC||MENU_P||MAIS||SALAS_ABERTO||INFO||CRIAR.aberto||document.getElementById('modalfundo').style.display==='block'){
@@ -53,7 +54,7 @@
     if(!/^(arrisca-ai|palpitao-jogo)\.vercel\.app$/.test(u.hostname))return;
     if(u.pathname+u.search===location.pathname+location.search)return; // o app abriu já nesta página
     const sala=sSala(u.searchParams.get('sala')||'');if(sala&&sala===ROOM)return;
-    if(!sala&&CONTA.user&&(u.searchParams.has('amigos')||u.searchParams.has('duelo')))return avisoAbre(u.pathname+u.search); // aviso de amigo ou duelo: sem recarregar
+    if(!sala&&CONTA.user&&(u.searchParams.has('amigos')||u.searchParams.has('duelo')||u.searchParams.has('painel')))return avisoAbre(u.pathname+u.search); // aviso de amigo, duelo ou reporte: sem recarregar
     const vai=()=>{location.href=location.origin+u.pathname+u.search};
     if(online()&&ROOM){if(!confirm('Sair desta sala e abrir o convite?'))return;leaveRoom();vai();return}
     vai();
