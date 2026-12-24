@@ -64,6 +64,7 @@ if(cfg&&cfg.databaseURL&&!sim){
     window.NET_IMPL={
       agora(){return Date.now()+OFF},
       estado(){return {uso:USO,ligado:LIGADO,conectado:REAL}}, // para conferir se está ocupando vaga no banco
+      aquece(){liga();setTimeout(solta,20000)}, // abriu a janela de criar sala: já vai ligando no banco
       async exists(code){return op(async()=>(await d.get(R('salas/'+code+'/meta'))).exists())},
       watch(code,h){
         liga();let solto=false;SALA=code;

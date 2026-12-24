@@ -108,8 +108,9 @@ async function criar(body) {
   const code = codigo(body.sala), q = quem(body);
   const g = typeof body.g === 'string' && body.g.length < MAX_G_ESPERA ? estadoG({ g: body.g }) : null;
   if (!g) throw erro(400, 'Estado inválido');
-  await PES.aparelhoEntra(q.dev);
-  if (await ST.ler('salas/' + code + '/meta')) throw erro(409, 'Esse código já está em uso');
+  // tudo de uma vez: o banco fica longe (EUA) e cada ida e volta custa uns 170 ms
+  const [, usado, uid] = await Promise.all([PES.aparelhoEntra(q.dev), ST.ler('salas/' + code + '/meta'), donoAnon(body)]);
+  if (usado) throw erro(409, 'Esse código já está em uso');
   const r = await juiz.confere({ prev: null, next: g, dev: q.dev, host: q.dev, lobby: {}, votos: {}, hist: [], sala: code, agora: Date.now(), perg: perg() });
   if (!r.ok) throw erro(403, r.motivo);
   const agora = Date.now();
@@ -119,15 +120,12 @@ async function criar(body) {
     ['salas/' + code + '/meta']: { host: q.dev, criada: agora },
     ['salas/' + code + '/estado']: { v: 1, g: body.g, por: q.dev, ts: agora },
     ['srv/chaves/' + code + '/' + q.dev]: q.h
-  }, senha ? { ['srv/senhas/' + code]: hashSenha(code, senha) } : {}));
-  const uid = await donoAnon(body);
-  if (uid) await ST.grava('PUT', 'srv/donos/' + code + '/' + q.dev, uid);
+  }, senha ? { ['srv/senhas/' + code]: hashSenha(code, senha) } : {}, uid ? { ['srv/donos/' + code + '/' + q.dev]: uid } : {}));
   return { v: 1 };
 }
 async function entrar(body) {
   const code = codigo(body.sala), q = quem(body);
-  await PES.aparelhoEntra(q.dev);
-  const [meta, guardada, hs] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/senhas/' + code)]);
+  const [, meta, guardada, hs, uid] = await Promise.all([PES.aparelhoEntra(q.dev), ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/senhas/' + code), donoAnon(body)]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   // sala privada: quem chega pela primeira vez precisa da senha (quem já entrou volta sem pedir de novo)
   if (hs && guardada == null && q.dev !== meta.host) {
@@ -140,9 +138,8 @@ async function entrar(body) {
       throw erro(403, 'Senha errada.', { senha: true });
     }
   }
-  await confereChave(code, q, guardada, true);
-  const uid = await donoAnon(body);
-  if (uid) await ST.grava('PUT', 'srv/donos/' + code + '/' + q.dev, uid);
+  if (guardada != null) await confereChave(code, q, guardada, true); // chave que não confere para aqui, antes de gravar
+  await ST.gravaVarios(Object.assign(guardada == null ? { ['srv/chaves/' + code + '/' + q.dev]: q.h } : {}, uid ? { ['srv/donos/' + code + '/' + q.dev]: uid } : {}));
   return { host: meta.host || null };
 }
 // título da conta ao lado do nome na sala: o servidor confere a conta (token do login) e grava; ninguém grava "titulos" direto
@@ -308,8 +305,8 @@ async function svSorteiaSemRepetir(code, g, nv, hist) {
   return (hist.length && await svSorteia(svTemas(g), nv, hist.concat(seen))) || svSorteia(svTemas(g), nv, seen);
 }
 // no começo de cada partida: junta o que a sala já guardava, a partida que acabou e o histórico de cada aparelho que vai jogar
-async function svMontaHist(code, g, P) {
-  const [h, us] = await Promise.all([ST.ler('srv/svhist/' + code).catch(() => null), ST.ler('salas/' + code + '/usadas').catch(() => null)]);
+const svLeHist = code => Promise.all([ST.ler('srv/svhist/' + code).catch(() => null), ST.ler('salas/' + code + '/usadas').catch(() => null)]);
+async function svMontaHist(code, g, P, [h, us]) {
   const temas = svTemas(g), devs = new Set(P.map(p => p.dev)), ids = [];
   if (us && typeof us === 'object') for (const [d, o] of Object.entries(us)) {
     if (!devs.has(d) || !o || typeof o !== 'object') continue;
@@ -444,8 +441,8 @@ async function qeSorteia(code, g, hist) { // primeiro o que ninguém ali viu; se
   if (!x) throw erro(503, Q.r.length ? 'Não consegui sortear a próxima rodada. Tente de novo.' : 'O Quem sou eu? ainda não está disponível.');
   return x;
 }
-async function qeHist(code, g, P) { // o que a sala e os aparelhos de quem vai jogar já viram
-  const [h, us, Q] = await Promise.all([ST.ler('srv/svhist/' + code).catch(() => null), ST.ler('salas/' + code + '/usadas').catch(() => null), quemBanco()]);
+async function qeHist(code, g, P, [h, us]) { // o que a sala e os aparelhos de quem vai jogar já viram
+  const Q = await quemBanco();
   const ids = [];
   if (us && typeof us === 'object') P.forEach(p => { const o = us[p.dev]; if (o && typeof o.QE === 'string') ids.push(...o.QE.split(' ').slice(-2000)) });
   if (typeof h === 'string' && h) ids.push(...h.split(' '));
@@ -473,11 +470,14 @@ async function qeAvanca(code, atual, est, g, lobby) {
   }
   return { nada: true };
 }
+// gravar a partida e avisar os aparelhos leva uns 400 ms: a contagem 3, 2, 1 começa um pouco depois, para sair inteira em todos
+const FOLGA_INICIO = 600;
 async function sobrev(body) {
   const code = codigo(body.sala), q = quem(body), op = String(body.op || '');
-  const [meta, est, guardada, jog] = await Promise.all([
+  const [meta, est, guardada, jog, lidos] = await Promise.all([
     ST.ler('salas/' + code + '/meta'), ST.lerEtag('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev),
-    DEV ? Promise.resolve(body.lobby && typeof body.lobby === 'object' ? body.lobby : {}) : ST.ler('salas/' + code + '/jogadores')
+    DEV ? Promise.resolve(body.lobby && typeof body.lobby === 'object' ? body.lobby : {}) : ST.ler('salas/' + code + '/jogadores'),
+    op === 'comeca' ? svLeHist(code) : null
   ]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
@@ -489,7 +489,7 @@ async function sobrev(body) {
     const pi = !!g.pi, tj = !pi && !!g.tj, qe = !pi && !tj && !!g.qe, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : qe ? QE.jogadores(lobby, g.ordem, semPalavrao) : tj ? JT.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
-    const hist = await (qe ? qeHist : svMontaHist)(code, g, P);
+    const hist = await (qe ? qeHist : svMontaHist)(code, g, P, lidos);
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
       theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null },
@@ -497,7 +497,7 @@ async function sobrev(body) {
     if (pi) {
       const xs = await piSorteia(code, base, 1, hist);
       if (!xs) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
-      const next = PI.rodada(base, xs, Date.now(), 1);
+      const next = PI.rodada(base, xs, Date.now() + FOLGA_INICIO, 1);
       const r = await svGrava(code, atual, est, next, Object.assign(piCertas(code, next.so.qid, xs, jogo), { ['srv/svhist/' + code]: hist.join(' ') || null }), null);
       if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
       return { estado: r };
@@ -505,7 +505,7 @@ async function sobrev(body) {
     const x = qe ? await qeSorteia(code, base, hist) : await svSorteiaSemRepetir(code, base, 1, hist);
     if (!x) throw erro(503, 'Não consegui sortear uma pergunta. Tente de novo.');
     const guarda = qe ? qeGuarda(code, x, jogo) : { ['srv/sv/' + code + '/' + x.qid]: { c: x.c, t: x.t, nv: x.nv, jogo } };
-    const r = await svGrava(code, atual, est, (qe ? QE : tj ? JT : SV).rodada(base, x, Date.now(), 1), { ...guarda, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
+    const r = await svGrava(code, atual, est, (qe ? QE : tj ? JT : SV).rodada(base, x, Date.now() + FOLGA_INICIO, 1), { ...guarda, ['srv/svhist/' + code]: hist.join(' ') || null }, null);
     if (!r.v) throw erro(409, 'Alguém mexeu na sala ao mesmo tempo. Tente de novo.');
     return { estado: r };
   }
@@ -642,7 +642,7 @@ async function reportar(body) {
 async function varre() { if (DEV && !process.env.ARRISCA_VARRE) return; try { await require('./_limpeza').varreVazias() } catch (e) { console.warn('varredura:', e.message) } }
 
 async function handle(acao, body) {
-  if (['lista', 'anunciar', 'criar', 'entrar'].includes(acao)) await varre();
+  if (['lista', 'anunciar', 'entrar'].includes(acao)) await varre(); // criar não espera a faxina: quem cria a sala anuncia logo em seguida
   if (acao === 'sv') return sobrev(body);
   if (acao === 'chaveTime') return chaveTime(body);
   if (acao === 'reportar') return reportar(body);
@@ -685,12 +685,15 @@ async function handle(acao, body) {
       const q = quem(body);
       if ((await ST.ler('srv/chaves/' + code + '/' + q.dev)) !== q.h) throw erro(403, 'Só quem está na sala pode anunciar.');
     }
+    // quem criou a sala anuncia enquanto espera a turma: já deixa as perguntas prontas, para o Começar não esperar por isso
+    const quente = require('./perguntas.js')._aquece().catch(() => {});
     let r;
     if (DEV) { const i = body.dev && typeof body.dev === 'object' ? body.dev : {}; r = resumo(i.meta, i.g, i.jog, !!(await ST.ler('srv/senhas/' + code))) }
     else r = await leSala(code);
     if (DEV) { if (r) MEM[code] = r; else delete MEM[code] }
     else if (r) await dbReq('PUT', 'publicas/' + code, r);
     else await dbReq('DELETE', 'publicas/' + code);
+    await quente;
     return { publica: !!r };
   }
   throw Object.assign(new Error('Ação inválida'), { status: 400 });

@@ -1114,7 +1114,8 @@ html.leve .ring svg.lampadas,html.leve .letreiro::after,html.leve #fundo .ficha,
 .fora{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-weight:700;background:#ffcf4a;color:#2a1600;border:2px solid var(--k)}
 
 /* ===== largada: 3, 2, 1, Valendo! numa tela própria que cobre tudo (design/telas/Largada.dc.html) ===== */
-.lg{position:fixed;inset:0;z-index:88;overflow:hidden;pointer-events:none;--r:min(82vw,50vh,440px);background:radial-gradient(70% 45% at 50% 46%,#8E1530 0%,#4A0817 55%,#16020A 100%);color:#FFF3DE;font-family:'Fredoka',sans-serif} /* entra já opaca: o jogo não aparece atrás */
+.lg{position:fixed;inset:0;z-index:88;overflow:hidden;pointer-events:none;--r:min(82vw,50vh,440px);background:radial-gradient(70% 45% at 50% 46%,#8E1530 0%,#4A0817 55%,#16020A 100%) #16020A;color:#FFF3DE;font-family:'Fredoka',sans-serif} /* entra já opaca: o jogo não aparece atrás (a cor sólida no fundo deixa o navegador nem desenhar o que está coberto) */
+body:has(.lg:not(.sai)) #fundo *{animation-play-state:paused!important}
 .lg.sai{opacity:0;transition:opacity .35s ease}
 body:has(.lg) #confetti{z-index:89}
 .lgluz{position:absolute;top:-10%;width:60%;height:120%;background:linear-gradient(180deg,rgba(255,230,170,.16),rgba(255,230,170,0) 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;animation:lgBalanca 3.2s ease-in-out infinite alternate}
@@ -1126,7 +1127,9 @@ body:has(.lg) #confetti{z-index:89}
 .lg .bl{position:absolute;width:4.4%;height:4.4%;border-radius:50%;background:#FFF6E0;box-shadow:0 0 10px 3px rgba(255,214,120,.75);opacity:.18;transform:translate(-50%,-50%);transition:opacity .12s}
 .lg.n3 .bl.k1,.lg.n2 .bl.k1,.lg.n2 .bl.k2,.lg.n1 .bl,.lg.vale .bl{opacity:1}
 .lgmeio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.lgnum{font-family:'Lilita One',sans-serif;font-weight:400;font-size:calc(var(--r)*.59);line-height:1;color:#FFC93C;text-shadow:0 .053em 0 #B9780A,0 .126em .21em rgba(0,0,0,.5);animation:lgNum var(--dur,750ms) linear both}
+.lgnum{font-family:'Lilita One',sans-serif;font-weight:400;font-size:calc(var(--r)*.59);line-height:1;color:#FFC93C;text-shadow:0 .053em 0 #B9780A,0 .126em .21em rgba(0,0,0,.5);animation:lgNum var(--dur,750ms) linear var(--ja,0ms) both}
+.lgprep{font-family:'Lilita One',sans-serif;font-size:calc(var(--r)*.1);color:#FFC93C;animation:lgPrep 1.2s ease-in-out infinite alternate}
+@keyframes lgPrep{from{opacity:.45}to{opacity:1}}
 .lgvale{animation:lgVale .9s cubic-bezier(.2,.9,.3,1.3) both}
 .lgvale span{display:block;padding:.28em .52em;border-radius:.44em;background:#2A0510;box-shadow:inset 0 0 0 4px #FFC93C,0 0 0 6px rgba(255,201,60,.25),0 20px 40px rgba(0,0,0,.5);font-family:'Lilita One',sans-serif;font-size:calc(var(--r)*.156);color:#FFC93C;white-space:nowrap}
 .lgtopo{position:absolute;left:0;right:0;top:max(20px,env(safe-area-inset-top));text-align:center;font-size:14px;color:#F2B8C2}
@@ -1139,7 +1142,7 @@ body:has(.lg) #confetti{z-index:89}
 @keyframes lgVale{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.14)}70%{transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 @keyframes lgHalo{0%{opacity:0;transform:scale(.9)}20%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
 html.leve .lgluz{animation:none}
-@media (prefers-reduced-motion:reduce){.lgluz,.lgnum,.lgvale,.lghalo{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.lgluz,.lgnum,.lgvale,.lghalo,.lgprep{animation:none!important}}
 /* ===== confirmação de todos ===== */
 .lname .pronto,.lname .espera{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-weight:700;border:2px solid var(--k)}
 .lname .pronto{background:#2fbf63;color:#fff}.lname .espera{background:#5a2a3a;color:#ffd79a}
@@ -4698,7 +4701,7 @@ function entrandoHtml(){
   if(ENTRANDO.pedeSenha)return `<div class="entrando"><div class="entrgira">🔒</div><h3>A sala <b>${esc(ENTRANDO.code)}</b> tem senha</h3><p class="muted">Peça a senha para quem criou a sala.</p>
     <form class="senharow" onsubmit="event.preventDefault();senhaEnvia()"><input id="senhain" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Senha" aria-label="Senha da sala"><button class="primary">Entrar</button></form>
     ${ENTRANDO.erro?`<p class="contaerro">${esc(ENTRANDO.erro)}</p>`:''}<button class="small" onclick="entrandoCancela()">Cancelar</button></div>`;
-  return `<div class="entrando"><div class="entrgira">🎡</div><h3>Entrando na sala <b>${esc(ENTRANDO.code)}</b>…</h3><p class="muted">Só um instante.</p><button class="small" onclick="entrandoCancela()">Cancelar</button></div>`}
+  return `<div class="entrando"><div class="entrgira">🎡</div><h3>${ENTRANDO.criando?'Criando a sala…':`Entrando na sala <b>${esc(ENTRANDO.code)}</b>…`}</h3><p class="muted">Só um instante.</p><button class="small" onclick="entrandoCancela()">Cancelar</button></div>`}
 function senhaPede(code,erro,tv){ // a sala tem senha: volta para fora da sala e pede
   clearTimeout(ENTRANDO_T);ENTRANDO={code,pedeSenha:true,erro:erro||'',tv:!!tv};render();
   setTimeout(()=>{const i=document.getElementById('senhain');if(i)i.focus()},60);
@@ -4708,7 +4711,7 @@ function senhaEnvia(){
   if(!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');return}
   const code=ENTRANDO.code;if(ENTRANDO.tv)tvEntra(code,v);else enterRoom(code,false,false,v);
 }
-function entrandoCancela(){PENDING_ROOM=null;ENTRANDO=null;clearTimeout(ENTRANDO_T);try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(e){}if(online())leaveRoom();else{MODE=null;render()}}
+function entrandoCancela(){CREATING=false;PENDING_ROOM=null;ENTRANDO=null;clearTimeout(ENTRANDO_T);try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(e){}if(online())leaveRoom();else{MODE=null;render()}}
 // chave secreta deste aparelho: prova para o servidor que a jogada veio mesmo daqui (nunca aparece na sala)
 // teste local (?net=local&eu=ana): cada aba vira um aparelho diferente, com a chave tirada do nome
 const EU_TESTE=URLP.get('net')==='local'&&/^[a-z0-9]{1,12}$/.test(URLP.get('eu')||'')?URLP.get('eu'):null;
@@ -4798,11 +4801,11 @@ async function svChama(op,extra){
 }
 async function svComeca(){ // quem criou a sala: começa (ou joga de novo) com quem está conectado
   if(!amHost()||SV_COMECANDO)return;
-  SV_COMECANDO=true;render();
+  SV_COMECANDO=true;render();svPrepara();
   try{
     await esperaPush(); // os temas escolhidos precisam estar no servidor antes
     try{await svChama('comeca')}catch(e){if(e.status!==409||!/mexeu/.test(e.message))throw e;await new Promise(r=>setTimeout(r,500));await esperaPush();await svChama('comeca')}
-  }catch(e){toast('⚠️ '+e.message)}
+  }catch(e){lgFecha();toast('⚠️ '+e.message)}
   finally{SV_COMECANDO=false;render()}
 }
 async function svResponde(k){
@@ -4827,23 +4830,29 @@ function svRelogio(){
   svPasso();
 }
 // 3, 2, 1, Valendo! antes de cada pergunta, no relógio do servidor (todo mundo vê junto); o mesmo visual da largada do tabuleiro
-var SV_ETAPA='',SV_CONTA_TXT='';
+var SV_ETAPA='',SV_CONTA_TXT='',SV_CONTA_T=null;
+function svLgAbre(so,nj){
+  const el=lgAbre(lgSub(online()?'Sala '+ROOM:'',so.n>1?'Rodada '+so.n:so.pi?'Todo mundo começa no nível 1':so.tj?so.N+' perguntas, e a última vale o dobro':so.qe?so.N+' rodadas, com cinco pistas cada':'Todo mundo responde junto',`${so.pi?'Pirâmide':so.tj?'Todos juntos':so.qe?'Quem sou eu?':'Sobrevivência'} · ${nj} jogadores`),1000);
+  el.classList.add('svconta');return el;
+}
+// quem criou tocou em Começar: a tela da largada abre na hora e espera ali a pergunta chegar do servidor
+function svPrepara(){if(REDUZ)return;const pi=!!G.pi,tj=!pi&&!!G.tj,qe=!pi&&!tj&&!!G.qe;lgPasso(svLgAbre({n:1,pi,tj,qe,N:tj?tjCfg().N:qe?qeCfg().N:0},lobbyOrder().length),'prep')}
 function svContaFim(){if(!SV_CONTA_TXT)return;SV_CONTA_TXT='';lgFecha()}
 function svContagem(t){
   const so=G.so;
   if(!svOn()||G.phase!=='svq'||!so||!so.ini){svContaFim();return}
   const falta=so.ini-t;
-  if(falta>4200||falta<=-700){svContaFim();return}
-  const txt=falta>3000?'3':falta>2000?'2':falta>1000?'1':'vale';
+  if(falta>6000||falta<=-700){svContaFim();return}
+  // cada número troca na hora exata (o svPasso sozinho só olha de 250 em 250 ms, e a contagem saía picada)
+  clearTimeout(SV_CONTA_T);SV_CONTA_T=setTimeout(svPasso,(falta>4000?falta-4000:falta>0?(falta-1)%1000+1:falta+700)+6);
+  const txt=falta>4000?'prep':falta>3000?'3':falta>2000?'2':falta>1000?'1':'vale';
   if(txt===SV_CONTA_TXT||(REDUZ&&txt!=='vale'))return; // com menos movimento, só o Valendo!
   SV_CONTA_TXT=txt;
   let el=document.querySelector('.lg.svconta:not(.sai)');
-  if(!el){
-    const pi=!!so.pi,nj=(G.players||[]).length;
-    el=lgAbre(lgSub(online()?'Sala '+ROOM:'',so.n>1?'Rodada '+so.n:pi?'Todo mundo começa no nível 1':so.tj?so.N+' perguntas, e a última vale o dobro':so.qe?so.N+' rodadas, com cinco pistas cada':'Todo mundo responde junto',`${pi?'Pirâmide':so.tj?'Todos juntos':so.qe?'Quem sou eu?':'Sobrevivência'} · ${nj} jogadores`),1000);
-    el.classList.add('svconta');
-  }
+  if(!el)el=svLgAbre(so,(G.players||[]).length);
+  el.style.setProperty('--ja',falta>0&&falta<=4000?(falta-1)%1000-999+'ms':'0ms'); // chegou atrasado: o número entra já no ponto em que está para os outros
   lgPasso(el,txt);
+  if(txt==='prep')return;
   if(txt==='vale'){SFX.start&&SFX.start();vib([60,40,60]);if(so.n===1)CONF.burst(120,innerWidth/2,innerHeight*.44,['#ffd23f','#ffffff','#ff4d6d','#3da5ff'],1.3);if(REDUZ)setTimeout(()=>{if(SV_CONTA_TXT==='vale')svContaFim()},600)}
   else SFX.conta&&SFX.conta();
 }
@@ -4851,7 +4860,7 @@ function svPasso(){
   if(!svOn()){clearInterval(SV_TICK);SV_TICK=null;svContaFim();return}
   const so=G.so,t=agora(),eu=svEu();
   const etapa=so.qid+'|'+G.phase+'|'+(G.phase==='svq'&&t<(so.ini||0)?'conta':tjPlacarJa()?'placar':'vale'); // a pergunta aparece quando a contagem acaba; no Todos juntos, o placar vem depois do resultado
-  if(etapa!==SV_ETAPA){const pl=etapa.endsWith('|placar')&&SV_ETAPA.startsWith(so.qid+'|svr'),virou=pl||SV_ETAPA.startsWith(so.qid+'|svq|conta')&&etapa.endsWith('|vale');SV_ETAPA=etapa;if(pl)SFX.pop&&SFX.pop();if(virou){forcePanel();render();return}}
+  if(etapa!==SV_ETAPA){const pl=etapa.endsWith('|placar')&&SV_ETAPA.startsWith(so.qid+'|svr'),virou=pl||SV_ETAPA.startsWith(so.qid+'|svq|conta')&&etapa.endsWith('|vale');SV_ETAPA=etapa;if(pl)SFX.pop&&SFX.pop();if(virou&&!pl&&!document.hidden){svContagem(t);setTimeout(()=>{if(SV_ETAPA===etapa){forcePanel();render()}},80);return}if(virou){forcePanel();render();return}} // o Valendo! aparece antes; a pergunta é montada atrás dele
   svContagem(t);
   if(so.pi&&G.phase==='svq'&&t>=(so.ini||0))piDicaRecupera();
   if(G.phase==='svq'){
@@ -6435,7 +6444,7 @@ async function homeSalasCarrega(forca){
   const el=document.getElementById('homesalas');if(el)el.innerHTML=homeSalasHtml();
 }
 setInterval(()=>{if(!MODE&&!ENTRANDO&&!document.hidden)homeSalasCarrega(true)},30000);
-function criarAbre(){if(!precisaNome())return;CRIAR.aberto=true;criarRender()}
+function criarAbre(){if(!precisaNome())return;if(NET&&NET.aquece)NET.aquece();CRIAR.aberto=true;criarRender()}
 function criarFecha(){CRIAR.aberto=false;criarRender()}
 function criarTipo(k){CRIAR.tipo=k;criarRender();const i=k==='privada'&&document.getElementById('criarsenha'),o=document.querySelector('#criarbox .criarop.on');(i||o)&&(i||o).focus({preventScroll:true})}
 const CRIAR_ICO={aberta:TRACO('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),privada:TRACO('<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>')};
@@ -6462,17 +6471,19 @@ function criarConfirma(){
 function joinFromInput(){if(!precisaNome())return;const v=((document.getElementById('joincode')||{}).value||'').trim();if(v.length<4){toast('Digite o código da sala');return}enterRoom(v,false)}
 function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[rndInt(A.length)];return s} // 6 letras e números (sem I, O, 0 e 1 para não confundir): mais de 1 bilhão de códigos; salas antigas de 4 continuam valendo
 async function createRoom(publica,senha){
-  if(!NET)return;
+  if(!NET||CREATING)return;
   if(!precisaNome())return;
-  try{let code,tries=0;do{code=newCode();tries++}while(tries<8&&await NET.exists(code));
-    CREATING=true;
-    await enterRoom(code,true,!!publica,publica?null:senha);
-  }catch(e){console.error(e);CREATING=false;toast('Não consegui criar a sala. Tente de novo.')}
+  // a tela muda no toque; quem confere se o código já existe é o servidor, na própria criação (uma ida a menos)
+  clearTimeout(ENTRANDO_T);ENTRANDO={criando:true};render();
+  for(let i=0;i<4;i++){CREATING=true;if(await enterRoom(newCode(),true,!!publica,publica?null:senha)!=='ocupado')return}
+  toast('Não consegui criar a sala. Tente de novo.');leaveRoom();
 }
 async function enterRoom(code,created,publica,senha){
   code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(!NET){PENDING_ROOM=code;return}
-  if(!created){ENTRANDO={code};clearTimeout(ENTRANDO_T);ENTRANDO_T=setTimeout(entrandoFim,9000);render()}else ENTRANDO=null;
+  if(!created){ENTRANDO={code};clearTimeout(ENTRANDO_T);ENTRANDO_T=setTimeout(entrandoFim,9000);render()}
+  if(!SENHA_OK.test(senha||''))senha=created?null:senhaDe(code);
+  const pedido=created?null:servidorSala('entrar',{sala:code,senha:senha||undefined});if(pedido)pedido.catch(()=>{}); // vai junto com a consulta, sem esperar
   try{
     if(!created&&!(await NET.exists(code))){ENTRANDO=null;toast('Sala '+code+' não encontrada');if(!online()){MODE=null;try{history.replaceState(null,'',location.pathname)}catch(e){}render()}return}
     if(UNWATCH){UNWATCH();UNWATCH=null}
@@ -6480,13 +6491,16 @@ async function enterRoom(code,created,publica,senha){
     MODE='online';ROOM=code;ESTAVA_SALA=null;RV=0;LASTSYNC='';UNDO=[];HOST=created?MYDEV:null;LOBBY={};TITULOS={};LOBBY_N=0;LOBBY_VISTOS=null;HOSTALL=false;
     G=JSON.parse(G_DEFAULT);G.ordem=created?[MYDEV]:[];G.publica=!!(created&&publica);ANUNCIO.foi=false;ANUNCIO.k='';SALAS_ABERTO=false;
     try{history.replaceState(null,'','?sala='+code+(URLP.get('net')?'&net='+URLP.get('net'):''))}catch(e){}
-    if(!SENHA_OK.test(senha||''))senha=created?null:senhaDe(code);
-    if(created){const j=syncJson();await servidorSala('criar',{sala:code,g:j,senha:senha||undefined});senhaGuarda(code,senha);if(NET.espelha){NET.espelha('salas/'+code+'/meta',{host:MYDEV,criada:Date.now()});NET.espelha('salas/'+code+'/estado',{v:1,g:j,por:MYDEV,ts:Date.now()})}RV=Math.max(RV,1);LASTSYNC=j;CREATING=false}
-    else{await servidorSala('entrar',{sala:code,senha:senha||undefined});if(senha)senhaGuarda(code,senha)}
+    if(created){const j=syncJson();await servidorSala('criar',{sala:code,g:j,senha:senha||undefined});if(ROOM!==code)return;senhaGuarda(code,senha);if(NET.espelha){NET.espelha('salas/'+code+'/meta',{host:MYDEV,criada:Date.now()});NET.espelha('salas/'+code+'/estado',{v:1,g:j,por:MYDEV,ts:Date.now()})}RV=Math.max(RV,1);LASTSYNC=j;CREATING=false}
+    else{await pedido;if(senha)senhaGuarda(code,senha)}
+    if(ROOM!==code)return; // tocou em Cancelar enquanto esperava
     salaRecenteGuarda(code);
     VOTES={};chatZera();
+    if(created)LOBBY={[MYDEV]:{nome:myName(),cor:myColor(),on:true,ts:Date.now(),fora:false,pronto:false,quer:0,rec:0}}; // a sala já abre com quem criou, sem esperar a lista voltar
     UNWATCH=NET.watch(code,{onMeta:m=>{HOST=(m&&m.host)||null;render()},onLobby:l=>{LOBBY=limpaLobby(l);lobbyChanged()},onState:applyRemote,onVotes:v=>{VOTES=v||{};render()},onChat:chatRecebido,onTitulos:t=>{TITULOS=limpaTitulos(t);render()},onRespostas:recebeRespostas});
-    await NET.setMe(code,MYDEV,{nome:myName(),cor:myColor(),on:true,fora:false,pronto:false,ts:Date.now()});
+    const eu=NET.setMe(code,MYDEV,{nome:myName(),cor:myColor(),on:true,fora:false,pronto:false,ts:Date.now()});
+    if(created){ENTRANDO=null;render()}
+    await eu;if(ROOM!==code)return;
     SALA_USADAS={};mandaUsadasSala().then(carregaUsadasSala);
     tituloSala().then(()=>amigosCarrega(true));
     render();
@@ -6496,6 +6510,7 @@ async function enterRoom(code,created,publica,senha){
       try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(x){}
       senhaPede(code,senha?e.message:'');return;
     }
+    if(created&&RV<1){CREATING=false;if(ROOM!==code)return;if(e&&e.status===409)return 'ocupado';console.error(e);toast(e&&e.status&&e.status!==500?e.message:'Não consegui criar a sala. Confira a internet e tente de novo.');ENTRANDO=null;leaveRoom();return}
     console.error(e);CREATING=false;ENTRANDO=null;toast(e&&e.status&&e.status!==500?e.message:'Sem conexão com a sala. Tente de novo.');if(e&&e.status===404||e&&e.status===403){if(UNWATCH){UNWATCH();UNWATCH=null}MODE=null;ROOM=null;render()}}
 }
 // sair da sala pede um segundo toque (igual ao Novo jogo), para ninguém sair sem querer
@@ -9062,9 +9077,9 @@ function lgAbre(sub,dur){
   el.innerHTML=`<span class="lgluz e"></span><span class="lgluz d"></span><div class="lganel"><span class="lgfundo"></span><span class="lghalo"></span>${l}<div class="lgmeio"></div></div>${sub}`;
   document.body.appendChild(el);return el;
 }
-function lgPasso(el,t){ // '3', '2', '1' ou 'vale'
-  el.classList.remove('n3','n2','n1');el.classList.add(t==='vale'?'vale':'n'+t);
-  el.querySelector('.lgmeio').innerHTML=t==='vale'?'<div class="lgvale"><span>Valendo!</span></div>':`<b class="lgnum">${t}</b>`;
+function lgPasso(el,t){ // 'prep' (esperando o servidor), '3', '2', '1' ou 'vale'
+  el.classList.remove('prep','n3','n2','n1');el.classList.add(t==='vale'||t==='prep'?t:'n'+t);
+  el.querySelector('.lgmeio').innerHTML=t==='prep'?'<span class="lgprep">Preparando…</span>':t==='vale'?'<div class="lgvale"><span>Valendo!</span></div>':`<b class="lgnum">${t}</b>`;
 }
 function lgFecha(ja){document.querySelectorAll('.lg').forEach(e=>{if(ja||REDUZ)e.remove();else if(!e.classList.contains('sai')){e.classList.add('sai');setTimeout(()=>e.remove(),380)}})}
 function lgSub(cima,meio,baixo){return `<div class="lgtopo">${esc(cima)}</div><div class="lgbaixo"><span>${esc(baixo)}</span><b>${meio}</b></div>`} // meio já vem em HTML
@@ -9074,10 +9089,13 @@ function largada(){ // quando a partida do Tabuleiro começa
   const el=lgAbre(lgSub(online()?'Sala '+ROOM:'Neste aparelho',quem,`Tabuleiro · ${nj} ${times?'times':'jogadores'}`),750);
   const vale=()=>{lgPasso(el,'vale');SFX.start();turnPop();vib([60,40,60]);CONF.burst(120,innerWidth/2,innerHeight*.44,[...(G.players||[]).map(x=>x.color),'#ffd23f','#ffffff'],1.3)};
   if(REDUZ){vale();setTimeout(()=>lgFecha(),600);return} // com menos movimento, só o Valendo!
-  const T0=750;
-  ['3','2','1'].forEach((t,i)=>setTimeout(()=>{lgPasso(el,t);SFX.conta&&SFX.conta()},i*T0));
-  setTimeout(vale,3*T0);
-  setTimeout(()=>lgFecha(),3*T0+900);
+  // o tabuleiro acabou de ser montado: o 3 só entra depois que ele foi desenhado (atrás desta tela), senão a contagem já começa travada
+  const T0=750;let foi=false;
+  const conta=()=>{if(foi)return;foi=true;
+    ['3','2','1'].forEach((t,i)=>setTimeout(()=>{lgPasso(el,t);SFX.conta&&SFX.conta()},i*T0));
+    setTimeout(vale,3*T0);
+    setTimeout(()=>lgFecha(),3*T0+900)};
+  requestAnimationFrame(()=>requestAnimationFrame(conta));setTimeout(conta,150);
 }
 function turnPop(){anim(document.querySelector('#center .turn,#center .rdmeio'),[{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:550,easing:'cubic-bezier(.2,.9,.3,1.4)'})}
 // som de toque e liberação do áudio (o navegador só deixa tocar depois do primeiro toque)

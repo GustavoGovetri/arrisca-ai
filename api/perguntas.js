@@ -497,6 +497,16 @@ module.exports._svFiltra = async (temas, ids) => {
   for (let k = (ids || []).length - 1; k >= 0; k--) { const id = String(ids[k]); if (ok.has(id) && !vistos.has(id)) { vistos.add(id); out.push(id) } }
   return out.reverse();
 };
+// deixa o banco e as listas de cada tema prontos (a primeira vez num servidor recém-ligado leva alguns segundos).
+// Um tema por vez, com uma pausa no meio, para não segurar as outras jogadas que chegarem junto.
+let QUENTE = null;
+module.exports._aquece = async () => {
+  const B = await banco();
+  if (QUENTE === B) return;
+  QUENTE = B;
+  for (const t of ORDER) { await new Promise(r => setImmediate(r)); await module.exports._svFiltra([t], []) }
+  await idsDesafios(B).catch(() => {});
+};
 // Pirâmide: a certa de uma pergunta que já está na tela (alternativas o, na ordem da tela), pelo banco. -1 se não achar.
 module.exports._svCerta = async (t, id, o) => {
   const B = await banco(), T = B.temas[t], i = T && T.idx.get(String(id));
