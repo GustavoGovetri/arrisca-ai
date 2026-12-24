@@ -325,6 +325,8 @@ button:active:not(:disabled){transform:scale(.94)}
 #desafiobox .pialts{margin-top:16px}
 #desafiobox .pialt{background:rgba(0,18,10,.4)}
 #desafiobox .dsfmsg{margin:14px 0 0}
+#desafiobox .dltempo{margin:14px 0 0}#desafiobox .dltempo.pouco b{color:#FF9DB0}#desafiobox .dltempo.pouco i{background:#FF9DB0}
+.dsfantes{text-align:center;text-wrap:balance}.dsfantes p{margin:10px 0 0;font-size:16px;font-weight:500;line-height:1.4}
 .dsfres{text-align:center;display:flex;flex-direction:column;align-items:center}.dsfres small{font-size:15px;color:#A8E6C6}.dsfres>b{font-size:20px;font-weight:700;margin-top:6px}
 #desafiobox .dsfnota{font-family:'Lilita One',sans-serif;font-size:84px;line-height:1;color:#FFF3DE;text-shadow:0 6px 0 rgba(0,0,0,.35)}
 #desafiobox .dsfnota span{font-size:48px;color:#A8E6C6}
@@ -3064,7 +3066,7 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
       </ul>
       <h4 class="regsub">Extras</h4>
       <ul>
-        <li><b>📅 Desafio do dia:</b> 10 perguntas de múltipla escolha, as mesmas para todo mundo. Mantenha a sequência e mande o resultado no grupo. Em <b>Dias anteriores</b> dá para jogar os que já passaram (não contam para a sequência). Com conta, vale em qualquer aparelho.</li>
+        <li><b>📅 Desafio do dia:</b> 10 perguntas de múltipla escolha, as mesmas para todo mundo, com 20 segundos para cada uma. Mantenha a sequência e mande o resultado no grupo. Em <b>Dias anteriores</b> dá para jogar os que já passaram (não contam para a sequência). Com conta, vale em qualquer aparelho.</li>
         <li><b>🎯 Treino sozinho:</b> escolha um tema e responda até errar 3. São 20 segundos por pergunta, e elas vão ficando difíceis. Com conta, você disputa o recorde de cada tema. Não vale ranking.</li>
         <li><b>⚔️ Duelo:</b> em Amigos, desafie um amigo para 10 perguntas de múltipla escolha, 15 segundos cada, nos temas que você escolher. Você joga primeiro e ele tem 3 dias para responder as mesmas. Empatou nos acertos, ganha quem foi mais rápido. Não vale ranking.</li>
         <li><b>🎄 Natal:</b> em dezembro tem tema de Natal, e quem jogar 5 partidas online com conta ganha o título <span class="titulo tn8">🎄 Natal 2026</span>.</li>
@@ -4068,7 +4070,13 @@ function nivelAtual(){const q=G.q||[];return ehMC()?q[4]:q[3]}
 function motivoMudou(){const sel=document.querySelector('input[name="motivo"]:checked');const box=document.getElementById('repnivel');if(box)box.style.display=(sel&&+sel.value===MOT_NIVEL)?'':'none'}
 // ----- Desafio do dia: 10 perguntas de múltipla escolha, as mesmas para todo mundo; o progresso fica neste aparelho -----
 const DSF_KEY='arrisca-desafio-v1',DSF_HIST='arrisca-desafio-hist',DSF_ARQ='arrisca-desafio-arquivo',DSF_INICIO='2026-11-21';
-let DSF={st:null,ver:0,carregando:false,erro:'',esperando:false,tela:null};
+let DSF={st:null,ver:0,carregando:false,erro:'',esperando:false,tela:null,falhou:null,tick:null,ult:null,parou:0};
+// tempo para responder (pedido dele em 24/12/2026): vale do desafio desse dia em diante; os de antes foram jogados sem tempo e continuam assim.
+// st.ini guarda qual pergunta está correndo e desde quando: fechar ou recarregar não para o relógio. Resposta 4 = acabou o tempo
+const DSF_SEG=20,DSF_TEMPO_DESDE='2026-12-24';
+function dsfComTempo(st){return st.dia>=DSF_TEMPO_DESDE}
+function dsfAntes(st){return dsfComTempo(st)&&!st.fim&&!st.ini&&!st.resp[DSF.ver]} // ainda não viu o relógio: a tela de começar explica
+function dsfResta(st){return st.ini&&st.ini.i===DSF.ver?Math.max(0,Math.min(DSF_SEG*1000,DSF_SEG*1000-(Date.now()-st.ini.t))):DSF_SEG*1000}
 // dias anteriores (arquivo): jogados depois, ficam guardados à parte e não contam para a sequência
 function dsfArq(){let a={};try{a=JSON.parse(localStorage.getItem(DSF_ARQ)||'{}')||{}}catch(e){}return a&&typeof a==='object'?a:{}}
 function dsfArqSalva(a){const k=Object.keys(a).sort();k.slice(0,Math.max(0,k.length-400)).forEach(x=>delete a[x]);try{localStorage.setItem(DSF_ARQ,JSON.stringify(a))}catch(e){}}
@@ -4076,7 +4084,7 @@ function diaBrasilia(ts){return new Date((ts||Date.now())-3*3600e3).toISOString(
 function diaAntes(d){return new Date(Date.parse(d+'T12:00:00Z')-864e5).toISOString().slice(0,10)}
 function dataCurta(d){return d.slice(8,10)+'/'+d.slice(5,7)}
 function dsfLe(){try{const o=JSON.parse(localStorage.getItem(DSF_KEY)||'null');if(o&&typeof o.dia==='string'&&Array.isArray(o.itens)&&o.itens.length&&Array.isArray(o.resp))return o}catch(e){}return null}
-function dsfSalva(){const st=DSF.st;if(st&&st.arq){const a=dsfArq();a[st.dia]={resp:st.resp,fim:!!st.fim};dsfArqSalva(a);return}try{localStorage.setItem(DSF_KEY,JSON.stringify(st))}catch(e){}}
+function dsfSalva(){const st=DSF.st;if(st&&st.arq){const a=dsfArq();a[st.dia]={resp:st.resp,fim:!!st.fim,ini:st.ini};dsfArqSalva(a);return}try{localStorage.setItem(DSF_KEY,JSON.stringify(st))}catch(e){}}
 function dsfHist(){let h={};try{h=JSON.parse(localStorage.getItem(DSF_HIST)||'{}')||{}}catch(e){}return h&&typeof h==='object'?h:{}}
 function dsfHistSalva(h){const k=Object.keys(h).sort();k.slice(0,Math.max(0,k.length-400)).forEach(x=>delete h[x]);try{localStorage.setItem(DSF_HIST,JSON.stringify(h))}catch(e){}}
 function dsfAcertos(st){return st.resp.filter(r=>r&&r.o===r.c).length}
@@ -4133,7 +4141,7 @@ async function dsfConta(){
   const h=dsfHist();let mh=false;
   Object.entries(j.hist||{}).forEach(([k,v])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&!(k in h)&&Number.isFinite(+v)){h[k]=+v;mh=true}});
   if(mh)dsfHistSalva(h);
-  const hoje=j.hoje||diaBrasilia(),srv=j.dias&&j.dias[hoje],par=String(srv&&srv.r||'').match(/[0-3]{2}/g)||[];
+  const hoje=j.hoje||diaBrasilia(),srv=j.dias&&j.dias[hoje],par=String(srv&&srv.r||'').match(/[0-4][0-3]/g)||[];
   let st=dsfLe();if(st&&st.dia!==hoje)st=null;
   if(par.length&&(!st||par.length>st.resp.length||(srv.fim&&!st.fim))){ // jogou (mais) em outro aparelho
     if(!st){const r=await api('desafio',{});if(!r||r.dia!==hoje||!Array.isArray(r.itens))return;st={dia:r.dia,n:r.n,itens:r.itens,resp:[],fim:false}}
@@ -4153,7 +4161,7 @@ async function desafioAbre(){
   if(st&&st.dia===diaBrasilia()){DSF.st=st;dsfPosiciona();desafioRender()}else{DSF.st=null;dsfCarrega()}
 }
 function desafioFecha(){falaPara();modalFecha('desafiobox');dsfCartaoAtualiza()}
-function dsfPosiciona(){const st=DSF.st;DSF.ver=Math.min(st.resp.length,st.itens.length-1);if(st.resp.length>=st.itens.length&&!st.fim)dsfTermina(true)}
+function dsfPosiciona(){const st=DSF.st,f=DSF.falhou;DSF.ver=Math.min(st.resp.length,st.itens.length-1);if(f&&(f.dia!==st.dia||f.i!==DSF.ver)){DSF.falhou=null;DSF.esperando=false}if(st.resp.length>=st.itens.length&&!st.fim)dsfTermina(true)}
 async function dsfCarrega(){
   DSF.carregando=true;DSF.erro='';desafioRender();
   try{
@@ -4166,19 +4174,35 @@ async function dsfCarrega(){
   DSF.carregando=false;desafioRender();
   if(DSF.st&&!DSF.st.fim&&PREF.voz&&SFX.on)setTimeout(dsfFala,300);
 }
-function dsfAltsHtml(st,x){const ja=DSF.esperando!==false,sel=ja?DSF.esperando:ALT_SEL['d:'+st.dia+':'+DSF.ver];return altsHtml(x.o,{sel,fn:'dsfMarca',trava:ja})+confirmaHtml(x.o,sel,'dsfConfirma',ja)}
+function dsfAltsHtml(st,x){const ja=DSF.esperando!==false,sel=ja?(DSF.esperando<4?DSF.esperando:null):ALT_SEL['d:'+st.dia+':'+DSF.ver];return altsHtml(x.o,{sel,fn:'dsfMarca',trava:ja})+(DSF.falhou||DSF.esperando===4?'':confirmaHtml(x.o,sel,'dsfConfirma',ja))}
 function dsfMarca(k){const st=DSF.st;if(!st||st.fim||DSF.esperando!==false||st.resp[DSF.ver])return;ALT_SEL['d:'+st.dia+':'+DSF.ver]=k;SFX.tap&&SFX.tap();desafioRender()}
 function dsfConfirma(){const st=DSF.st,k=st&&ALT_SEL['d:'+st.dia+':'+DSF.ver];if(k!=null)dsfEscolhe(k)}
-async function dsfEscolhe(k){
+async function dsfEscolhe(k,denovo){ // denovo: já tinha confirmado a tempo e a conexão falhou
   const st=DSF.st;if(!st||st.fim||DSF.esperando!==false)return;
   const i=DSF.ver;if(st.resp[i]||i!==st.resp.length)return;
-  DSF.esperando=k;desafioRender();
+  if(!denovo&&dsfComTempo(st)){DSF.parou=dsfResta(st);if(!DSF.parou)k=4}
+  DSF.esperando=k;DSF.falhou=null;desafioRender();
   try{
     const r=await api('desafioResp',{dia:st.dia,i,o:k});
     st.resp[i]={o:k,c:+r.c};dsfSalva();if(!st.arq)dsfEnvia();
     if(k===+r.c){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
-  }catch(e){toast('Não consegui conferir: '+e.message)}
+  }catch(e){DSF.falhou={dia:st.dia,i,k};desafioRender();return} // a resposta fica travada (o tempo parou nela) até conseguir mandar
   DSF.esperando=false;desafioRender();
+}
+function dsfDeNovo(){const f=DSF.falhou;if(!f)return;DSF.falhou=null;DSF.esperando=false;dsfEscolhe(f.k,true)}
+function dsfComeca(){const st=DSF.st;if(!st||!dsfAntes(st))return;st.ini={i:DSF.ver,t:Date.now()};dsfSalva();desafioRender();if(PREF.voz&&SFX.on)setTimeout(dsfFala,250)}
+function dsfRelogio(){ // depois de cada desenho: liga o relógio da pergunta que está na tela, ou para
+  clearInterval(DSF.tick);DSF.tick=null;
+  const st=DSF.st;if(!st||st.fim||DSF.tela||DSF.carregando||DSF.erro||DSF.esperando!==false||!dsfComTempo(st)||st.resp[DSF.ver]||dsfAntes(st))return;
+  if(st.ini.i!==DSF.ver){st.ini={i:DSF.ver,t:Date.now()};DSF.ult=null;dsfSalva()}
+  const passo=()=>{
+    if(document.getElementById('desafiobox').style.display==='none'){clearInterval(DSF.tick);DSF.tick=null;return}
+    const ms=dsfResta(st),s=Math.ceil(ms/1000),el=document.getElementById('dsfseg');
+    if(el){el.textContent=s;el.parentNode.classList.toggle('pouco',s<=5)}
+    if(s!==DSF.ult){if(DSF.ult!==null&&s>0&&s<=5)SFX.hurry&&SFX.hurry();DSF.ult=s}
+    if(!ms)dsfEscolhe(4);
+  };
+  DSF.tick=setInterval(passo,200);passo();
 }
 function dsfProxima(){
   const st=DSF.st;if(!st)return;
@@ -4192,7 +4216,7 @@ function dsfTermina(quieto){
   desafioRender();
   if(!quieto){const ac=dsfAcertos(st);if(ac>=8){SFX.win&&SFX.win();const el=document.querySelector('.dsfnota');if(el){const [x,y]=centro(el);CONF.burst(ac===10?160:90,x,y)}}}
 }
-function dsfFala(){const st=DSF.st;if(!st||st.fim)return;const x=st.itens[DSF.ver];if(x)falaTexto(x.q+'. As alternativas são: '+x.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. ')+'.')}
+function dsfFala(){const st=DSF.st;if(!st||st.fim||dsfAntes(st))return;const x=st.itens[DSF.ver];if(x)falaTexto(x.q+'. As alternativas são: '+x.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. ')+'.')}
 function faltaTxt(){const br=Date.now()-3*3600e3,ms=Math.ceil(br/864e5)*864e5-br,h=Math.floor(ms/36e5),m=Math.max(1,Math.ceil(ms%36e5/6e4));return h?`${h}h ${m}min`:`${m} min`}
 setInterval(()=>{const e=document.getElementById('dsfconta');if(e)e.textContent=faltaTxt();const f=document.getElementById('dsfcfalta');if(f)f.textContent=faltaTxt();if(DSF_DIA_VISTO&&DSF_DIA_VISTO!==diaBrasilia())dsfCartaoAtualiza()},30000); // virou o dia: o cartão volta para "falta jogar"
 // ----- imagens de resultado para o grupo (design/telas/Compartilhar.dc.html): 1080 × 1350 desenhadas aqui no canvas -----
@@ -4298,7 +4322,7 @@ function dsfTexto(){
   return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
 }
 async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t)}
-function desafioRender(){const el=document.getElementById('desafiocorpo');if(el){el.innerHTML=desafioHtml();dsfPrevia()}}
+function desafioRender(){const el=document.getElementById('desafiocorpo');if(el){el.innerHTML=desafioHtml();dsfPrevia();dsfRelogio()}}
 function dsfDias(){ // do mais recente (ontem) ao dia 1
   const out=[];let d=diaAntes(diaBrasilia());
   while(d>=DSF_INICIO&&out.length<400){out.push(d);d=diaAntes(d)}
@@ -4323,7 +4347,7 @@ async function dsfArquivo(dia){ // abre um dia antigo (continua de onde parou, s
     const r=await api('desafio',{dia});
     if(!r||r.dia!==dia||!Array.isArray(r.itens)||!r.itens.length)throw new Error('Não consegui abrir esse dia. Tente de novo.');
     const x=dsfArq()[dia],resp=x&&Array.isArray(x.resp)?x.resp.filter(q=>q&&Number.isInteger(q.o)&&Number.isInteger(q.c)).slice(0,r.itens.length):[];
-    DSF.st={dia,n:r.n,itens:r.itens,resp,fim:!!(x&&x.fim)&&resp.length>=r.itens.length,arq:true};
+    DSF.st={dia,n:r.n,itens:r.itens,resp,fim:!!(x&&x.fim)&&resp.length>=r.itens.length,arq:true,ini:x&&x.ini};
     dsfPosiciona();
   }catch(e){DSF.erro=e.message;DSF.tela='lista'}
   DSF.carregando=false;desafioRender();
@@ -4338,6 +4362,7 @@ function dsfCab(tit,sub,dir){ // dir: 'voz' (ler em voz alta), 'baixar' (imagem 
   return `<div class="dsfcab"><button type="button" class="dsfbt" aria-label="Fechar" title="Fechar" onclick="desafioFecha()">${BICO_X}</button><div class="dsfcabt"><b>${tit}</b>${sub?`<small>${sub}</small>`:''}</div>${dir==='voz'?`<button type="button" class="dsfbt" aria-label="Ler em voz alta" title="Ler em voz alta" onclick="dsfFala()">${ICO.som}</button>`:dir==='baixar'?`<button type="button" class="dsfbt" aria-label="Baixar a imagem do resultado" title="Baixar a imagem" onclick="dsfBaixa()">${TRACO('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',' stroke-width="2.2"')}</button>`:'<span class="dsfbt vazio"></span>'}</div>`;
 }
 function dsfQuadros(st,cls){return `<div class="${cls}">${st.itens.map((x,j)=>{const r=st.resp[j];return `<i class="${r?(r.o===r.c?'ok':'err'):''}${!st.fim&&j===DSF.ver?' cur':''}">${cls==='dsfqd'&&r?(r.o===r.c?BICO_OK:BICO_X):''}</i>`}).join('')}</div>`}
+function dsfTempoHtml(st,parado){const ms=parado?DSF.parou:dsfResta(st);return `<div class="dltempo${ms<=5000?' pouco':''}" role="timer" aria-label="Segundos para responder"><div class="dlbar"><i style="animation-duration:${DSF_SEG}s;animation-delay:${Math.round(ms-DSF_SEG*1000)}ms${parado?';animation-play-state:paused':''}"></i></div><b id="dsfseg">${Math.ceil(ms/1000)}</b></div>`}
 function desafioHtml(){
   if(DSF.tela==='lista')return dsfCab('Dias anteriores','',false)+(DSF.erro?`<div class="contaerro">${esc(DSF.erro)}</div>`:'')+dsfListaHtml();
   const st=DSF.st,sub=st?'nº '+st.n+' · '+dataLonga(st.dia)+(st.arq?' · dia anterior':''):'';
@@ -4346,15 +4371,17 @@ function desafioHtml(){
   if(!st)return dsfCab('Desafio do dia','',false);
   if(st.fim)return dsfCab('Desafio do dia',sub,'baixar')+dsfFimHtml();
   const x=st.itens[DSF.ver],r=st.resp[DSF.ver],tema=T[x.t]||{n:x.t,c:'#555'};
+  if(dsfAntes(st))return dsfCab('Desafio do dia',sub,'')+dsfQuadros(st,'dsftr')+`<div class="dsfcard dsfantes">${DSF_SEG} segundos para cada pergunta<p>São ${st.itens.length} perguntas. Se o tempo acabar, conta como erro. Fechar o jogo não para o relógio.</p></div><button type="button" class="piconfirma" onclick="dsfComeca()">${st.resp.length?'Continuar':'Começar'}</button>`;
   let h=dsfCab('Desafio do dia',sub,VOZ_OK?'voz':'')+dsfQuadros(st,'dsftr');
-  h+=`<div class="dsfetq"><span class="dsfchip" style="background:${tema.c}">${ic(x.t)}${esc(tema.n)}</span>${LEVELS[x.nv]?`<span class="dsfchip" style="background:${LVCOLOR[x.nv]}">${LEVELS[x.nv]}</span>`:''}<span class="dsfnum">${DSF.ver+1} de ${st.itens.length}</span></div>
+  h+=`<div class="dsfetq"><span class="dsfchip" style="background:${tema.c}">${ic(x.t)}${esc(tema.n)}</span>${LEVELS[x.nv]?`<span class="dsfchip" style="background:${LVCOLOR[x.nv]}">${LEVELS[x.nv]}</span>`:''}<span class="dsfnum">${DSF.ver+1} de ${st.itens.length}</span></div>${dsfComTempo(st)?dsfTempoHtml(st,!!r||DSF.esperando!==false):''}
   <div class="dsfcard">${esc(x.q)}</div>
   ${r?altsHtml(x.o,{certa:r.c,minha:r.o,fn:'dsfMarca'}):dsfAltsHtml(st,x)}`;
-  if(r)h+=`<p class="msg dsfmsg">${r.o===r.c?'<b>Acertou!</b>':'Não foi dessa vez. Era <b>'+esc(x.o[r.c])+'</b>.'}</p><button type="button" class="piconfirma" onclick="dsfProxima()">${DSF.ver+1<st.itens.length?'Próxima pergunta':'Ver resultado'}</button>`;
+  if(DSF.falhou)h+='<p class="msg dsfmsg">Não consegui conferir a resposta. Veja a internet e tente de novo.</p><button type="button" class="piconfirma" onclick="dsfDeNovo()">Tentar de novo</button>';
+  if(r)h+=`<p class="msg dsfmsg">${r.o===r.c?'<b>Acertou!</b>':(r.o===4?'Acabou o tempo. Era <b>':'Não foi dessa vez. Era <b>')+esc(x.o[r.c])+'</b>.'}</p><button type="button" class="piconfirma" onclick="dsfProxima()">${DSF.ver+1<st.itens.length?'Próxima pergunta':'Ver resultado'}</button>`;
   return h;
 }
 function dsfFrase(ac,tot){const f=ac/tot;return ac===tot?'Perfeito!':f>=.8?'Quase perfeito.':f>=.5?'Mandou bem.':f>=.2?'Dia difícil.':'Amanhã tem outro.'}
-function dsfRevHtml(st){return `<div class="dsfrevl">${st.itens.map((x,j)=>{const r=st.resp[j]||{},ok=r.o===r.c;return `<div class="dsfrv"><span class="dsfrvn ${ok?'ok':'err'}">${j+1}</span><div><div class="hq">${ic(x.t)} ${esc(x.q)}</div><div class="ha">${ok?'Você acertou: <b>'+esc(x.o[r.c])+'</b>':'Você: '+esc(x.o[r.o]??'—')+' · Certa: <b>'+esc(x.o[r.c]??'')+'</b>'}</div></div></div>`}).join('')}</div>`}
+function dsfRevHtml(st){return `<div class="dsfrevl">${st.itens.map((x,j)=>{const r=st.resp[j]||{},ok=r.o===r.c;return `<div class="dsfrv"><span class="dsfrvn ${ok?'ok':'err'}">${j+1}</span><div><div class="hq">${ic(x.t)} ${esc(x.q)}</div><div class="ha">${ok?'Você acertou: <b>'+esc(x.o[r.c])+'</b>':(r.o===4?'Acabou o tempo':'Você: '+esc(x.o[r.o]??'—'))+' · Certa: <b>'+esc(x.o[r.c]??'')+'</b>'}</div></div></div>`}).join('')}</div>`}
 function dsfFimHtml(){
   const st=DSF.st,ac=dsfAcertos(st),tot=st.itens.length,{seq,rec}=dsfSeq(),no=st.arq?dsfHist()[st.dia]:null;
   const topo=`<div class="dsfres"><small>Você acertou</small><div class="dsfnota">${ac}<span>/${tot}</span></div><b>${st.arq?'Desafio de '+dataLonga(st.dia):dsfFrase(ac,tot)}</b></div>${dsfQuadros(st,'dsfqd')}`;

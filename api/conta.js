@@ -331,7 +331,7 @@ async function usadas(u, body, get) {
 // começou antes da meia-noite) e quantas acertou em cada dia, para a sequência. Sem ranking. Do aparelho vale só a
 // alternativa escolhida: a certa vem do desafio guardado do dia (desafio2/<dia>). Resposta já dada não muda: fica a que chegou primeiro.
 const DIA_OK = /^\d{4}-\d{2}-\d{2}$/;
-const parDe = s => String(s || '').match(/[0-3]{2}/g) || [];
+const parDe = s => String(s || '').match(/[0-4][0-3]/g) || []; // escolhida e certa; escolhida 4 = acabou o tempo
 async function desafio(u, body, get) {
   const base = 'usuarios/' + u.uid + '/desafio';
   const atual = (await ler(base)) || {};
@@ -344,7 +344,7 @@ async function desafio(u, body, get) {
   const plano = (d === hoje || d === ontem) && Array.isArray(body.resp) ? await ler('desafio2/' + d) : null;
   const certas = plano && Array.isArray(plano.itens) ? plano.itens.map(x => x && x.c) : [];
   if (plano && body.resp.length <= certas.length) {
-    const novas = body.resp.map((r, i) => Array.isArray(r) && r.length === 2 && [0, 1, 2, 3].includes(r[0]) && [0, 1, 2, 3].includes(certas[i]) ? '' + r[0] + certas[i] : null);
+    const novas = body.resp.map((r, i) => Array.isArray(r) && r.length === 2 && [0, 1, 2, 3, 4].includes(r[0]) && [0, 1, 2, 3].includes(certas[i]) ? '' + r[0] + certas[i] : null);
     if (novas.every(Boolean)) {
       const ant = parDe(dias[d] && dias[d].r), r = ant.concat(novas.slice(ant.length)), fim = !!(dias[d] && dias[d].fim) || body.fim === true;
       if (r.length !== ant.length || fim !== !!(dias[d] && dias[d].fim)) {
