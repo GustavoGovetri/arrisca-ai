@@ -16,9 +16,9 @@ const VALE = [100, 80, 60, 40, 20], PISTAS = 5;
 const NIVEL = [4, 3, 2, 2, 1];  // para o ranking: descobrir na 1ª pista vale como uma impossível; na 5ª, como uma fácil
 const MOSTRA = 11500;           // a cortina aberta e depois o placar (a tela troca sozinha nos últimos 4,5 s)
 const MOSTRA_FIM = 7000;        // depois da última rodada vem o pódio, sem o placar no meio
-// quem pode estar atrás da cortina: P pessoa, E personagem, L lugar, F filme, S programa de TV. Na sala, F e S são uma escolha só (F).
-const GRUPOS = { P: ['P'], E: ['E'], L: ['L'], F: ['F', 'S'] };
-const TEMA = { P: 'V', E: 'CS', L: 'M', F: 'CS', S: 'CS' }; // tema do acerto nas estatísticas da conta, quando a resposta não diz o seu
+// quem pode estar atrás da cortina: P pessoa, E personagem, L lugar, F filme, S programa de TV, A evento. Na sala, F e S são uma escolha só (F).
+const GRUPOS = { P: ['P'], E: ['E'], L: ['L'], F: ['F', 'S'], A: ['A'] };
+const TEMA = { P: 'V', E: 'CS', L: 'M', F: 'CS', S: 'CS', A: 'H' }; // tema do acerto nas estatísticas da conta, quando a resposta não diz o seu
 const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 // opções da sala (o que vier fora do permitido vira o padrão)
@@ -51,13 +51,14 @@ function monta(raw, id) {
   });
   return { r, l, ok: Object.fromEntries(Object.keys(l).map(c => [c, new Map(l[c].map(s => { const n = s.split('|')[0]; return [norm(n), n] }))])) };
 }
-// sorteia uma resposta dos tipos ligados; cada escolha da sala tem a mesma chance, sem repetir a da rodada anterior se der
+// sorteia uma resposta ainda não vista dos tipos ligados, sem repetir o tipo da rodada anterior se der. Todas têm a mesma chance:
+// o tipo com mais respostas sai mais, e assim nenhum acaba (e começa a repetir) bem antes dos outros
 function sorteia(Q, cats, evitar, ultima, rnd) {
   const ev = new Set(evitar || []);
   let cs = config({ qeC: cats }).C.split('').map(k => [k, Q.r.filter(x => GRUPOS[k].includes(x.c) && !ev.has(x.id))]).filter(x => x[1].length);
   if (cs.length > 1 && ultima) cs = cs.filter(x => !GRUPOS[x[0]].includes(ultima));
   if (!cs.length) return null;
-  const l = cs[rnd(cs.length)][1];
+  const l = [].concat(...cs.map(x => x[1]));
   return l[rnd(l.length)];
 }
 

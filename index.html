@@ -5102,16 +5102,16 @@ function tjHtml(){
 // no Todos juntos (mesma ação "sv", mesmas fases), numa sala com G.qe. Regras: api/_quem.js; telas: design/QUEM-SOU-EU.md (repo das perguntas).
 // G.so.k: a pista de agora; G.so.ps: as pistas que já saíram; G.so.ok: em qual pista cada um descobriu. O nome só chega quando a rodada fecha.
 var QE_VALE=[100,80,60,40,20];
-var QE_CATS={P:'Pessoas',E:'Personagens',L:'Lugares',F:'Filmes e TV'}; // o que quem cria a sala liga e desliga
-var QE_SOU={P:'uma pessoa',E:'um personagem',L:'um lugar',F:'um filme',S:'um programa de TV'};
+var QE_CATS={P:'Pessoas',E:'Personagens',L:'Lugares',F:'Filmes e TV',A:'Eventos'}; // o que quem cria a sala liga e desliga
+var QE_SOU={P:'uma pessoa',E:'um personagem',L:'um lugar',F:'um filme',S:'um programa de TV',A:'um evento'};
 var QE_TXT='',QE_SEL=null,QE_ENV=false,QE_MEU={},QE_ULT=null,QE_FOCO='',QE_NOMES=null,QE_BUSCA=false;
 var QE_CEL=matchMedia('(max-width:760px)'),QE_MOUSE=matchMedia('(hover:hover) and (pointer:fine)');
 function qeOpcoes(o){ // as opções da sala, com as mesmas regras do servidor
   const c=Object.keys(QE_CATS).filter(k=>String(o.qeC||'').includes(k)).join('');
-  return {qeN:[5,8,12].includes(+o.qeN)?+o.qeN:8,qeT:[10,15,20].includes(+o.qeT)?+o.qeT:15,qeC:c||'PELF'};
+  return {qeN:[5,8,12].includes(+o.qeN)?+o.qeN:8,qeT:[10,15,20].includes(+o.qeT)?+o.qeT:15,qeC:c||'PELFA'};
 }
 function qeCfg(){const o=qeOpcoes(G);return {N:o.qeN,T:o.qeT,C:o.qeC}}
-function qeQuem(){const l=qeCfg().C.split('').map(k=>QE_CATS[k]);return piLista(l.map((x,i)=>i&&!x.includes('TV')?x.toLowerCase():i?'filmes e TV':x))}
+function qeQuem(){const l=[].concat(...qeCfg().C.split('').map(k=>k==='F'?['Filmes','TV']:[QE_CATS[k]]));return piLista(l.map((x,i)=>i&&x!=='TV'?x.toLowerCase():x))}
 function qeTroca(k){ // liga ou desliga um tipo; pelo menos um fica ligado
   const c=qeCfg().C,n=c.includes(k)?c.replace(k,''):c+k;
   if(!n){toast('Deixe pelo menos um ligado.');return}
@@ -5126,8 +5126,8 @@ function qeLimpa(so){
   return o.qid&&o.ps.length?o:null;
 }
 // quem este aparelho já viu, para não repetir nas próximas salas (vai junto com as perguntas já usadas)
-function qeVistos(){try{const a=JSON.parse(localStorage.getItem('arrisca-quem-vistos')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&/^[\w-]{1,40}$/.test(x)).slice(-600):[]}catch(e){return []}}
-function qeViu(id){if(TV||!id)return;const l=qeVistos();if(l.includes(id))return;l.push(id);try{localStorage.setItem('arrisca-quem-vistos',JSON.stringify(l.slice(-600)))}catch(e){}mandaUsadasSala()}
+function qeVistos(){try{const a=JSON.parse(localStorage.getItem('arrisca-quem-vistos')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&/^[\w-]{1,40}$/.test(x)).slice(-2000):[]}catch(e){return []}}
+function qeViu(id){if(TV||!id)return;const l=qeVistos();if(l.includes(id))return;l.push(id);try{localStorage.setItem('arrisca-quem-vistos',JSON.stringify(l.slice(-2000)))}catch(e){}mandaUsadasSala()}
 // a lista de nomes do palpite: chega uma vez, com as respostas misturadas com muitos outros nomes
 function qeNorm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function qeCarrega(){
