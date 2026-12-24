@@ -990,6 +990,7 @@ button.tsouvir{position:absolute;left:12px;bottom:12px;height:34px;padding:0 12p
 .rkregra b{color:#FFF3DE}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .containtro{font-size:15px;line-height:1.45;margin:0 0 14px;text-align:center}
+.ctpriv{margin:18px 0 0}.ctpriv a{color:inherit;display:inline-block;padding:10px;text-underline-offset:3px}
 .btgoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f1f1f;padding:12px 14px;font-size:16px}
 .btgoogle:hover:not(:disabled){background:#f1f1f1}
 .btgoogle svg{width:20px;height:20px;flex:none}
@@ -1394,7 +1395,7 @@ html.parado .dsfponto{animation:none}
 .hm-salas{padding:16px;border-radius:20px;background:rgba(0,0,0,.28)}
 .hm-tit{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .hm-tit b{font-size:16px}
-.hm-link{background:none!important;border:0!important;box-shadow:none!important;color:var(--amarelo)!important;font:600 14px 'Fredoka',sans-serif!important;padding:6px 4px!important;min-height:0!important}
+.hm-link{text-decoration:none;background:none!important;border:0!important;box-shadow:none!important;color:var(--amarelo)!important;font:600 14px 'Fredoka',sans-serif!important;padding:6px 4px!important;min-height:0!important}
 .hm-aovivo{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13.5px;color:var(--suave,#f2b8c2)}
 .hm-aovivo i{position:relative;width:9px;height:9px;border-radius:50%;background:#2fd07f}
 .hm-aovivo i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#2fd07f;animation:hmVivo 1.8s ease-out infinite}
@@ -6114,7 +6115,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   </div>
   ${campFaixaHtml()}
   <div class="hm-atalhos">${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
-  <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
+  <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
 // janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
 let INFO=null;
@@ -6659,7 +6660,7 @@ function contaInicia(){
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }
-    CONTA.pronto=true;contaPinta();
+    CONTA.pronto=true;contaPinta();contaLinkAbre();
     if(!u){AMIGOS.dados=null;amigosBadge();conviteEsconde();if(amigosAberto())amigosRender();amigoLinkAbre();dueloLinkAbre()}
   });
 }
@@ -6734,7 +6735,7 @@ function contaHtml(){
       <label for="ctemail">E-mail</label><input id="ctemail" type="email" autocomplete="${criar?'email':'username'}" placeholder="voce@exemplo.com" value="${esc(CONTA_UI.email)}" oninput="CONTA_UI.email=this.value">
       <label for="ctsenha">Senha${criar?' <small>(pelo menos 8 caracteres, com letras e números)</small>':''}</label><div class="senhawrap"><input id="ctsenha" type="password" autocomplete="${criar?'new-password':'current-password'}"><button type="button" id="ctolho" class="olho" aria-label="Mostrar a senha" onclick="olhoSenha()">${OLHO[0]}</button></div>
       ${criar?'':`<button type="button" class="linkbtn ctesq" ${dis} onclick="contaEsqueci()">Esqueci minha senha</button>`}
-    </form>${contaMsgs()}`;
+    </form>${contaMsgs()}${PRIV_LINK}`;
   }
   const p=CONTA.perfil||{},d=CONTA.dados;
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
@@ -6756,7 +6757,7 @@ function contaHtml(){
       <button class="primary" type="submit" ${dis}>Salvar</button>
     </form>${contaMsgs()}
     ${CONTA.admin?`<button class="ctpainel" onclick="painelAbre()">🛠 Painel do dono: bugs e perguntas reportadas</button>`:''}
-    <div class="contapes"><button ${dis} onclick="contaSair()">Sair da conta</button><button class="perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Clique de novo para apagar':'Apagar conta'}</button></div>`;
+    <div class="contapes"><button ${dis} onclick="contaSair()">Sair da conta</button><button class="perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Clique de novo para apagar':'Apagar conta'}</button></div>${PRIV_LINK}`;
 }
 const NIVEIS=[null,['Fácil','#00d65c'],['Médio','#ffd000'],['Difícil','#ff7a00'],['Impossível','#ff1f4b']];
 function statsHtml(d,outro){
@@ -6803,6 +6804,13 @@ function contaRender(){
   const s2=document.getElementById('ctsenha');if(s2){if(sv)s2.value=sv;if(tipo==='text')olhoSenha()}
   const sub=document.getElementById('contasub');if(sub)sub.hidden=!!CONTA.user;
   const pe=document.getElementById('contape');if(pe){const f=!!AUTH&&!CONTA.user;pe.className=f?'escpe':'';pe.innerHTML=f?`<button type="submit" form="ctform" class="eb escok" ${CONTA_UI.ocupado?'disabled':''}>${CONTA_UI.ocupado?'Aguarde…':CONTA_UI.aba==='criar'?'Criar conta':'Entrar'}</button>`:''}
+}
+const PRIV_LINK='<p class="containtro ctpriv"><a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p>';
+// link da página "Apagar a conta" (/?conta): abre direto na conta
+function contaLinkAbre(){
+  if(!CONTA.pronto||contaLinkAbre.feito||URLP.get('conta')===null)return;contaLinkAbre.feito=true;
+  try{const u=new URL(location.href);u.searchParams.delete('conta');history.replaceState(null,'',u.pathname+u.search)}catch(e){}
+  contaAbre();
 }
 function contaAbre(tab){
   Object.assign(CONTA_UI,{erro:'',ok:'',apagar:0,pnome:null,pcor:null,ptit:null,tab:tab||'perfil'});
@@ -7368,8 +7376,9 @@ function contaApaga(){
     const tk=await AUTH.token(true); // pega o token antes: depois de apagar o login, ele ainda prova quem era
     await AUTH.apagar();            // se o login for antigo, o Firebase pede para entrar de novo e nada é apagado
     CONTA_UI.apagar=0;painelFecha();
-    try{await contaApi('POST',{acao:'apagar'},tk)}catch(e){console.warn(e)}
-    toast('Sua conta foi apagada.');
+    let foi=false; // o login já saiu: insiste, para não sobrar dado da conta no banco
+    for(let i=0;i<4&&!foi;i++){if(i)await new Promise(r=>setTimeout(r,i*1500));try{await contaApi('POST',{acao:'apagar'},tk);foi=true}catch(e){console.warn(e)}}
+    toast(foi?'Sua conta foi apagada.':'O acesso foi apagado, mas parte dos dados não saiu agora. Veja o contato em Política de privacidade.');
   }).finally(()=>{CONTA_UI.apagar=0;contaRender()});
 }
 // ----- painel do dono: bugs e perguntas reportadas -----

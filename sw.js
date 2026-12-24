@@ -18,9 +18,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/__/')) return; // nunca guarda respostas do servidor
   if (req.mode === 'navigate') {
+    const inicio = url.pathname === '/' || url.pathname === '/index.html'; // só o jogo fica guardado, não as páginas de texto
     // página: internet primeiro; sem internet, a última cópia
     e.respondWith(fetch(req).then(r => {
-      if (r.ok) { const c = r.clone(); caches.open(CACHE).then(k => k.put('/index.html', c)); }
+      if (r.ok && inicio) { const c = r.clone(); caches.open(CACHE).then(k => k.put('/index.html', c)); }
       return r;
     }).catch(() => caches.match('/index.html')));
     return;

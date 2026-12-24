@@ -14,10 +14,11 @@ const idOk = id => typeof id === 'string' && /^[-A-Za-z0-9_]{1,128}$/.test(id);
 const lista = v => Array.isArray(v) ? v : [];
 const falha = (status, m) => Object.assign(new Error(m), { status });
 
-async function gh(metodo, caminho, corpo) {
+// uma chamada ao GitHub dentro do repositório de perguntas (null quando não existe)
+async function git(metodo, caminho, corpo) {
   const tk = process.env.GITHUB_REVISAO_TOKEN;
   if (!tk) throw falha(503, 'Falta o token do GitHub na Vercel (GITHUB_REVISAO_TOKEN).');
-  const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + caminho + (metodo === 'GET' ? '?ref=' + RAMO : ''), {
+  const r = await fetch('https://api.github.com/repos/' + REPO + '/' + caminho, {
     method: metodo,
     headers: Object.assign({ authorization: 'Bearer ' + tk, accept: 'application/vnd.github+json', 'user-agent': 'arrisca-ai-revisao', 'x-github-api-version': '2022-11-28' },
       corpo ? { 'content-type': 'application/json' } : {}),
@@ -28,6 +29,7 @@ async function gh(metodo, caminho, corpo) {
   if (!r.ok) throw falha(502, 'GitHub respondeu: ' + (j.message || r.status));
   return j;
 }
+const gh = (metodo, caminho, corpo) => git(metodo, 'contents/' + caminho + (metodo === 'GET' ? '?ref=' + RAMO : ''), corpo);
 async function lerArq(caminho) {
   const pasta = process.env.ARRISCA_REVISAO_PASTA;
   if (pasta) { try { return { sha: 'x', dados: JSON.parse(fs.readFileSync(path.join(pasta, caminho), 'utf8')) } } catch (e) { return { sha: null, dados: null } } }
@@ -36,16 +38,6 @@ async function lerArq(caminho) {
   let dados = null;
   try { dados = JSON.parse(Buffer.from(j.content || '', 'base64').toString('utf8')) } catch (e) {}
   return { sha: j.sha, dados };
-}
-// impressões digitais (sha do git) dos arquivos de uma pasta do repositório, numa chamada só e sem baixar nada
-// (vale também para arquivo acima de 1 MB, que o GitHub não entrega pelo caminho do arquivo)
-const blobSha = t => require('crypto').createHash('sha1').update('blob ' + Buffer.byteLength(t) + '\0').update(t).digest('hex');
-async function shasPasta(dir) {
-  const pasta = process.env.ARRISCA_REVISAO_PASTA, out = {};
-  if (pasta) { try { for (const f of fs.readdirSync(path.join(pasta, dir))) out[f] = blobSha(fs.readFileSync(path.join(pasta, dir, f), 'utf8')) } catch (e) {} return out }
-  const j = await gh('GET', dir);
-  for (const f of Array.isArray(j) ? j : []) if (f && f.type === 'file') out[f.name] = f.sha;
-  return out;
 }
 async function gravaArq(caminho, dados, sha, msg) {
   const texto = JSON.stringify(dados, null, 1) + '\n', pasta = process.env.ARRISCA_REVISAO_PASTA;
@@ -107,4 +99,4 @@ async function revisa() {
   return { bugs: novo.bugs.length, perguntas: novo.perguntas.length, notas: novo.notas.lista.length, erros: novo.erros.length, aplicadas, mudou: !igual };
 }
 
-module.exports = { revisa, shasPasta, gravaArq, blobSha };
+module.exports = { revisa, git };
