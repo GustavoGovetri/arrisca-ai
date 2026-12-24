@@ -127,7 +127,8 @@ async function resposta(u, body) {
   const sala = info.s;
   if (body.sala && body.sala !== sala) throw falha(400, 'A pergunta é de outra sala.');
   const jogo = String(body.jogo || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'x';
-  const ok = !!body.ok, dev = String(body.dev || '').slice(0, 40);
+  const ok = !!body.ok, dev = String(body.dev || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if (!dev) throw falha(400, 'Aparelho inválido.');
   const base = 'usuarios/' + u.uid, regC = 'srv/reg/' + sala + '/' + info.qid, chave = sala + '_' + jogo;
   const [dono, reg, st, conq, part0, perfil, estado, jogadores, rr] = await Promise.all([
     ler('srv/contas/' + sala + '/' + dev),

@@ -100,6 +100,8 @@ function estadoG(e) { try { return e && e.g ? JSON.parse(e.g) : null } catch (x)
 
 // identidade anônima do Firebase deste aparelho (a do app da sala): o servidor guarda em srv/donos, e as regras do banco
 // só deixam criar a entrada do aparelho na lista de jogadores para essa identidade. Assim ninguém "guarda o lugar" de outro.
+// srv/membros/<sala>/<identidade> diz quem entrou: na sala com senha, as regras só deixam ler (chat, nomes, fotos) quem está ali.
+const membro = (code, dev, uid) => uid ? { ['srv/donos/' + code + '/' + dev]: uid, ['srv/membros/' + code + '/' + uid]: true } : {};
 async function donoAnon(body) {
   if (!body.anon) return null;
   try { return (await require('./_auth').verifica(String(body.anon).slice(0, 4000))).uid } catch (e) { return null }
@@ -120,7 +122,7 @@ async function criar(body) {
     ['salas/' + code + '/meta']: { host: q.dev, criada: agora },
     ['salas/' + code + '/estado']: { v: 1, g: body.g, por: q.dev, ts: agora },
     ['srv/chaves/' + code + '/' + q.dev]: q.h
-  }, senha ? { ['srv/senhas/' + code]: hashSenha(code, senha) } : {}, uid ? { ['srv/donos/' + code + '/' + q.dev]: uid } : {}));
+  }, senha ? { ['srv/senhas/' + code]: hashSenha(code, senha) } : {}, membro(code, q.dev, uid)));
   return { v: 1 };
 }
 async function entrar(body) {
@@ -139,7 +141,7 @@ async function entrar(body) {
     }
   }
   if (guardada != null) await confereChave(code, q, guardada, true); // chave que não confere para aqui, antes de gravar
-  await ST.gravaVarios(Object.assign(guardada == null ? { ['srv/chaves/' + code + '/' + q.dev]: q.h } : {}, uid ? { ['srv/donos/' + code + '/' + q.dev]: uid } : {}));
+  await ST.gravaVarios(Object.assign(guardada == null ? { ['srv/chaves/' + code + '/' + q.dev]: q.h } : {}, membro(code, q.dev, uid)));
   return { host: meta.host || null };
 }
 // título da conta ao lado do nome na sala: o servidor confere a conta (token do login) e grava; ninguém grava "titulos" direto
@@ -164,9 +166,9 @@ async function titulo(body) {
   const v = (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa)
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
   // sem chat por castigo do dono: as regras do banco conferem em srv/semchat, e a tela avisa até quando
-  const semChat = await PES.semChat(q.dev, uid);
-  await ST.gravaVarios({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid, ['srv/semchat/' + code + '/' + q.dev]: semChat || null });
-  return { titulo: v, semChat };
+  const semChat = await PES.semChatAgora(q.dev, uid).catch(() => null); // não deu para ler: a marca da sala fica como está
+  await ST.gravaVarios(Object.assign({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid }, semChat === null ? {} : { ['srv/semchat/' + code + '/' + q.dev]: semChat || null }));
+  return { titulo: v, semChat: semChat || 0 };
 }
 const liberou = g => !!(g && g.qid && g.tk && (g.resp || (g.chosen !== null && g.chosen !== undefined) || g.phase === 'result' || g.phase === 'won'));
 let PERG = null;

@@ -205,8 +205,8 @@ const DSF_MEM = new Map();
 async function desafioDoDia(B, pedido) {
   const hoje = require('./_stats').periodo().dia;
   const dia = pedido === undefined || pedido === null || pedido === '' ? hoje : String(pedido);
-  // os dias anteriores também valem (arquivo do desafio), desde o dia 1; o de amanhã ainda não
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || dia > hoje || !(DSF.diaN(dia) >= 1)) throw Object.assign(new Error('Esse desafio não existe.'), { status: 400 });
+  // os dias anteriores também valem (arquivo do desafio), desde o dia 1; o de amanhã ainda não, nem data que não existe (2025-24-25)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || dia > hoje || !(DSF.diaN(dia) >= 1) || DSF.diaDe(DSF.diaN(dia)) !== dia) throw Object.assign(new Error('Esse desafio não existe.'), { status: 400 });
   const k = B.v + '|' + dia;
   if (DSF_MEM.has(k)) return DSF_MEM.get(k);
   // o desafio de cada dia fica guardado: se o banco mudar no meio do dia, as perguntas continuam as mesmas
@@ -264,7 +264,7 @@ function confere(tk) {
 async function salaLiberou(sala, id) {
   if (process.env.ARRISCA_DEV_SALAS) return true; // testes locais (simulador de sala no navegador)
   if (!/^[A-Z0-9]{4,6}$/.test(sala || '')) return false;
-  const e = await dbGet('salas/' + sala + '/estado', false).catch(() => dbGet('salas/' + sala + '/estado'));
+  const e = await ST.ler('salas/' + sala + '/estado');
   if (!e || !e.g) return false;
   let g; try { g = JSON.parse(e.g) } catch (x) { return false }
   if (g.qid !== id) return false;
@@ -306,7 +306,12 @@ async function turma(acao, body) {
     const sala = body.sala && /^[A-Z0-9]{4,6}$/.test(body.sala) ? body.sala : null;
     let uid = null;
     if (sala) { // sala online: o baralho de quem criou a sala (a conta que está no aparelho dele)
-      const meta = await ST.ler('salas/' + sala + '/meta');
+      // as perguntas falam da turma: só saem para um aparelho que entrou na sala, e se ela é privada e tem esse tema
+      const dev = String(body.dev || ''), chave = String(body.chave || '');
+      const [meta, est, guardada] = /^[A-Za-z0-9_-]{1,60}$/.test(dev) && chave ? await Promise.all([ST.ler('salas/' + sala + '/meta'), ST.ler('salas/' + sala + '/estado'), ST.ler('srv/chaves/' + sala + '/' + dev)]) : [];
+      if (!guardada || guardada !== crypto.createHash('sha256').update(chave).digest('hex')) throw falhaP(403, 'Só quem está na sala sorteia as perguntas da turma. Recarregue a página.');
+      let g = null; try { g = JSON.parse(est.g) } catch (e) {}
+      if (!g || g.publica || ![].concat(g.selThemes, g.themes).includes('F')) throw falhaP(403, 'Essa sala não tem as perguntas da turma.');
       uid = meta && meta.host ? await ST.ler('srv/contas/' + sala + '/' + meta.host) : null;
       if (!uid) throw falhaP(409, 'Quem criou a sala precisa entrar na conta para usar as perguntas da turma.');
     } else { // num aparelho só: o baralho da conta deste aparelho

@@ -33,16 +33,22 @@ async function token(acesso = BANCO) {
   TOKENS[acesso] = { v: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
   return j.access_token;
 }
-async function dbGet(path, admin = true) {
-  const url = DB + '/' + path + '.json' + (admin ? '?access_token=' + encodeURIComponent(await token()) : '');
+// O caminho às vezes leva um pedaço que veio do aparelho: com ../ ou ? ele apontaria para outro lugar, até o banco inteiro.
+// Nome de nó nunca tem esses sinais (o próprio Firebase recusa), então caminho assim é pedido inválido.
+function endereco(caminho) {
+  if (/[.#$\[\]?%\\\u0000-\u001f]/.test(caminho)) throw Object.assign(new Error('Pedido inválido.'), { status: 400 });
+  return DB + '/' + caminho + '.json';
+}
+async function dbGet(path) {
+  const url = endereco(path) + '?access_token=' + encodeURIComponent(await token());
   const r = await fetch(url);
   if (!r.ok) throw new Error('Firebase respondeu ' + r.status);
   return r.json();
 }
 async function dbReq(method, path, body) {
-  const url = DB + '/' + path + '.json?access_token=' + encodeURIComponent(await token());
+  const url = endereco(path) + '?access_token=' + encodeURIComponent(await token());
   const r = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
   if (!r.ok) throw new Error('Firebase respondeu ' + r.status);
   return r.json();
 }
-module.exports = { DB, cred, token, dbGet, dbReq };
+module.exports = { DB, endereco, cred, token, dbGet, dbReq };

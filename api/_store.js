@@ -1,5 +1,5 @@
 // Leitura e gravação no banco (Firebase) com a conta de serviço. Nos testes locais, tudo fica na memória.
-const { DB, token, dbReq } = require('./_fb');
+const { endereco, token, dbReq } = require('./_fb');
 
 const DEV = !!process.env.ARRISCA_DEV_SALAS;
 const MEM = DEV ? { usuarios: {}, ranking: {}, srv: {}, reportes: {
@@ -12,8 +12,9 @@ const copia = v => v == null ? null : JSON.parse(JSON.stringify(v));
 
 function lerMem(caminho) { let o = MEM; for (const k of partes(caminho)) { if (o == null || typeof o !== 'object') return null; o = o[k] } return copia(o === undefined ? null : o) }
 async function ler(caminho, consulta) {
+  const onde = endereco(caminho);
   if (DEV) return lerMem(caminho);
-  const url = DB + '/' + caminho + '.json?access_token=' + encodeURIComponent(await token()) + (consulta ? '&' + consulta : '');
+  const url = onde + '?access_token=' + encodeURIComponent(await token()) + (consulta ? '&' + consulta : '');
   const r = await fetch(url);
   if (!r.ok) throw Object.assign(new Error('O banco respondeu ' + r.status), { status: 502 });
   return r.json();
@@ -28,6 +29,7 @@ function memGrava(caminho, metodo, valor) {
 }
 
 async function grava(metodo, caminho, valor) {
+  endereco(caminho);
   if (DEV) return memGrava(caminho, metodo, valor);
   await dbReq(metodo, caminho, valor);
 }
@@ -42,14 +44,15 @@ async function gravaVarios(mapa) {
 // leitura com "etiqueta" e gravação só se ninguém mudou no meio (para duas jogadas ao mesmo tempo não se atropelarem)
 async function lerEtag(caminho) {
   if (DEV) { const v = await ler(caminho); return { v, etag: JSON.stringify(v) } }
-  const r = await fetch(DB + '/' + caminho + '.json?access_token=' + encodeURIComponent(await token()), { headers: { 'X-Firebase-ETag': 'true' } });
+  const r = await fetch(endereco(caminho) + '?access_token=' + encodeURIComponent(await token()), { headers: { 'X-Firebase-ETag': 'true' } });
   if (!r.ok) throw Object.assign(new Error('O banco respondeu ' + r.status), { status: 502 });
   return { v: await r.json(), etag: r.headers.get('etag') };
 }
 async function gravaSe(caminho, valor, etag) {
+  const onde = endereco(caminho);
   // na memória, confere e grava sem pausa no meio (como o Firebase): duas gravações juntas não passam as duas
   if (DEV) { if (JSON.stringify(lerMem(caminho)) !== etag) return false; memGrava(caminho, 'PUT', valor); return true }
-  const r = await fetch(DB + '/' + caminho + '.json?access_token=' + encodeURIComponent(await token()), {
+  const r = await fetch(onde + '?access_token=' + encodeURIComponent(await token()), {
     method: 'PUT', headers: { 'content-type': 'application/json', 'if-match': etag || 'null_etag' }, body: JSON.stringify(valor) });
   if (r.status === 412) return false;
   if (!r.ok) throw Object.assign(new Error('O banco respondeu ' + r.status), { status: 502 });

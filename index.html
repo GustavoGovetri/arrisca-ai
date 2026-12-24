@@ -15,6 +15,7 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
 // é preso a cada endereço. Os dados vão depois do "#" (não passam por servidor nenhum), compactados quando o navegador sabe.
 // Aqui, o que ficou guardado é de antes de 07/12. Por isso, na primeira vez, o que vem de lá vale mais; e quem abre direto aqui
 // passa lá uma vez para buscar (até 31/03/2027). Depois disso só entram as chaves que ainda não existiam.
+// Só vale quando a pessoa chegou mesmo do endereço antigo (referrer): num link comum, qualquer um escreveria o que quisesse aqui.
 // O aviso no celular do outro endereço é desligado (para não chegar em dobro); aqui, a pessoa liga de novo em Amigos.
 (function(){
   var NOVO='arrisca-ai.vercel.app',ANTIGO='palpitao-jogo.vercel.app',P='arrisca-',F=P+'casa',FEITO='arrisca-casa';
@@ -51,6 +52,7 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
       if(v.length<3){localStorage.setItem(F,v+'0');para();location.replace('https://'+ANTIGO+location.pathname+location.search);return}
       localStorage.setItem(F,'1');
     }
+    if(veio&&(/ArriscaAiApp/.test(navigator.userAgent)||document.referrer.indexOf('https://'+ANTIGO+'/')!==0)){para();location.replace(location.pathname+location.search);return}
     if(/[#&]migra=n/.test(location.hash)){try{localStorage.setItem(F,'1')}catch(e){}window.name=FEITO;history.replaceState(null,'',location.pathname+location.search);return}
     var m=/[#&]migra=([zj])([A-Za-z0-9_-]+)/.exec(location.hash);
     if(m){
@@ -3346,7 +3348,8 @@ async function initGameDb(ref){
 function rndInt(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 // ---------- perguntas vêm do servidor, uma por vez ----------
 async function api(acao,body){
-  if(acao==='sortear'&&body&&body.t==='F'&&!body.sala&&AUTH&&CONTA.user){try{body=Object.assign({},body,{conta:await AUTH.token()})}catch(e){}}
+  if(acao==='sortear'&&body&&body.t==='F'&&body.sala)body=Object.assign({},body,{dev:MYDEV,chave:MYKEY}); // perguntas da turma: só para quem está na sala
+  else if(acao==='sortear'&&body&&body.t==='F'&&AUTH&&CONTA.user){try{body=Object.assign({},body,{conta:await AUTH.token()})}catch(e){}}
   API_N++;
   const r=await fetch('/api/perguntas?acao='+acao,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});
   let j=null;try{j=await r.json()}catch(e){}
@@ -4781,7 +4784,7 @@ async function servidorSala(acao,body){ // criar, entrar, jogada e votar: quem g
   return j||{};
 }
 function myName(){try{return localStorage.getItem('arrisca-nome')||''}catch(e){return ''}}
-function myColor(){try{return localStorage.getItem('arrisca-cor')||''}catch(e){return ''}}
+function myColor(){try{const c=localStorage.getItem('arrisca-cor')||'';return /^#[0-9a-f]{6}$/i.test(c)?c:''}catch(e){return ''}} // vai direto para o HTML: só cor de verdade
 function online(){return MODE==='online'}
 function amHost(){return online()&&HOST===MYDEV}
 // ----- modo equipes: cada peça do tabuleiro é um time; os membros respondem em rodízio (p.membros, p.vez) -----
@@ -5755,7 +5758,7 @@ async function tvEntra(code,senha){
     if(!(await NET.exists(code))){ENTRANDO=null;toast('Sala '+code+' não encontrada');MODE=null;try{history.replaceState(null,'',location.pathname+(URLP.get('net')?'?net='+URLP.get('net'):''))}catch(e){}render();return}
     // sala privada: a TV também precisa da senha (o QR dela leva a senha para os celulares)
     try{await servidorSala('entrar',{sala:code,senha:senha||undefined});if(senha)senhaGuarda(code,senha)}
-    catch(e){if(e&&e.senha){senhaPede(code,senha?e.message:'',true);return}}
+    catch(e){if(e&&e.senha){senhaPede(code,senha?e.message:'',true);return}throw e}
     if(UNWATCH){UNWATCH();UNWATCH=null}
     stopTimer();
     if(!TV){NET_REAL=NET;NET=tvNet(NET)}TV=true;
@@ -8527,7 +8530,7 @@ function chatPinta(){
   const ci=document.getElementById('chatin');if(ci){ci.placeholder=aba==='time'?'Só o seu time vê':'Escreva uma mensagem';ci.maxLength=aba==='time'?100:200;ci.setAttribute('aria-label',aba==='time'?'Mensagem para o seu time':'Mensagem para a sala')}
   const mb=document.getElementById('chatmudobtn');if(mb){mb.classList.toggle('on',CHAT_MUDOS_VER);if(!mb.firstElementChild)mb.innerHTML=ICO.amigos}
   const sv=SEM_CHAT>Date.now(),cs=document.getElementById('chatsem');if(bx)bx.classList.toggle('semvoz',sv);
-  if(cs){cs.style.display=sv&&!CHAT_MUDOS_VER?'':'none';if(sv)cs.textContent='Você está sem chat até '+new Date(SEM_CHAT).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' por desrespeitar o combinado. Dúvidas: contato.arriscaai@gmail.com'}
+  if(cs){cs.style.display=sv&&!CHAT_MUDOS_VER?'':'none';if(sv)cs.textContent='Você está sem chat'+(SEM_CHAT-Date.now()>366*864e5?'':' até '+new Date(SEM_CHAT).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))+' por desrespeitar o combinado. Dúvidas: contato.arriscaai@gmail.com'}
   if(CHAT_MUDOS_VER){el.innerHTML=chatMudosHtml();return}
   const vis=CHAT.filter(m=>!mudo(m.dev)&&chatDaAba(m));
   const av=CHAT_AVISO&&aba==='sala'?CHAT_AVISO:null,k=av?vis.filter(m=>m.ts<=av.ts).length:0;

@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const { DEV, ler, grava, gravaVarios } = require('./_store');
 
 const MOTIVOS = { ofensa: 'Xingamento ou ofensa', ameaca: 'Ameaça ou perseguição', sexual: 'Conteúdo sexual', nome: 'Nome ou foto que não pode', outra: 'Outra coisa' };
-const DIAS = 90, SEM_CHAT = 7 * 864e5, SEMANA = 7 * 864e5, MSGS = 12, MAX_BLOQ = 300, LIMITE = 300;
+const DIAS = 90, SEM_CHAT = 7 * 864e5, SEMPRE = 3650 * 864e5, SEMANA = 7 * 864e5, MSGS = 12, MAX_BLOQ = 300, LIMITE = 300;
 const UID_RE = /^[-A-Za-z0-9_]{1,128}$/, DEV_RE = /^[-A-Za-z0-9_]{1,60}$/, DEN_RE = /^d\d{8}[0-9a-f]{16}$/, TIME_RE = /^⟦(eq[0-3])⟧([A-Za-z0-9+/=]{20,200})$/;
 const falha = (status, m) => Object.assign(new Error(m), { status });
 const txt = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -29,6 +29,14 @@ async function aparelhoEntra(dev) { // recusa quem o dono bloqueou
 async function semChat(dev, uid) { // até quando está sem chat (0: pode falar)
   const c = await castigos(), ate = Math.max(+de(c, 'd', dev).chat || 0, +de(c, 'c', uid).chat || 0);
   return ate > Date.now() ? ate : 0;
+}
+
+// o castigo lido na hora, sem a cópia de 1 minuto: é o que decide se alguém volta a falar na sala (bloqueado: não volta)
+async function semChatAgora(dev, uid) {
+  const [d, c] = await Promise.all([ler('srv/castigos/d/' + dev), uid ? ler('srv/castigos/c/' + uid) : null]), agora = Date.now();
+  if (d && d.fora) return agora + SEMPRE;
+  const ate = Math.max(+(d && d.chat) || 0, +(c && c.chat) || 0);
+  return ate > agora ? ate : 0;
 }
 
 // ---------------------------------------------------------------- reportar
@@ -112,7 +120,7 @@ async function castiga(body) {
     if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = ate;
   } else if (body.tipo === 'fora') {
     alvos.forEach(k => { mapa[k + '/fora'] = volta ? null : agora });
-    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = volta ? (await semChat(a.dev, a.uid)) || null : agora + 3650 * 864e5; // na sala em que está, para de falar já
+    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = volta ? (await semChat(a.dev, a.uid)) || null : agora + SEMPRE; // na sala em que está, para de falar já
   } else if (body.tipo === 'nome') {
     if (a.uid) Object.assign(mapa, await require('./conta').semNomeFoto(a.uid));
     const jog = await ler('salas/' + d.sala + '/jogadores/' + a.dev);
@@ -148,4 +156,4 @@ async function limpa(agora = Date.now()) {
   return { reportes, castigos: Object.keys(mapa).length - reportes };
 }
 
-module.exports = { MOTIVOS, contaFora, aparelhoEntra, semChat, reporta, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };
+module.exports = { MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };
