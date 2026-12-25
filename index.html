@@ -2714,7 +2714,7 @@ body.tv .pvdeg{font-size:clamp(13px,.95vw,20px)}
 body.tv .pvcart b{font-size:clamp(15px,1vw,20px)}
 body.tv.salaespera.salaprevia .wrap{max-width:none}
 .tipojogo{display:grid;grid-template-columns:1fr 1fr}.tipojogo button{white-space:nowrap}
-.tipojogo.cinco{grid-template-columns:repeat(6,1fr)}.tipojogo.cinco button{grid-column:span 2;padding-left:4px;padding-right:4px}.tipojogo.cinco button:nth-child(n+4){grid-column:span 3}
+.tipojogo button:last-child:nth-child(odd){grid-column:1/-1}
 /* Duelo com amigo */
 .dlintro{margin:2px 0 6px;color:var(--suave);font-size:14px}
 .dlcom{display:flex;align-items:center;gap:10px;margin:4px 0 2px;font-size:16px}
@@ -3282,11 +3282,11 @@ body.tabjogo #panel :is(.piconfirma,.rdprox button,.opts button,.respbox button,
         <li><b>Ajudas</b>, uma vez por partida: ⏭ Pular troca a pergunta e 💡 Dica mostra a primeira letra (ou tira uma alternativa errada).</li>
         <li>No fim, cada um ganha um prêmio 🏅 pelo que fez de melhor na partida.</li>
       </ul>
-      <h4 class="regsub">Sobrevivência relâmpago</h4>
+      <h4 class="regsub">Sobrevivência</h4>
       <ul>
-        <li>Só online. Todo mundo responde a mesma pergunta de múltipla escolha em 15 segundos.</li>
-        <li>Errou ou não respondeu, perde uma vida; cada um tem 3. As perguntas vão ficando mais difíceis, e quem sobrar por último ganha.</li>
-        <li>Se todo mundo que sobrou errar junto, ninguém sai naquela rodada. Na rodada 30, vence quem tiver mais vidas.</li>
+        <li>Só online. Todo mundo responde a mesma pergunta de múltipla escolha, e elas vão ficando mais difíceis. Quem cria a sala escolhe a velocidade (10, 15, 20 ou 30 segundos) e um dos dois jeitos de jogar.</li>
+        <li><b>Com vidas:</b> cada um começa com 1, 3 ou 5. Errou ou não respondeu, perde uma. Quem sobrar por último ganha. Se todo mundo que sobrou errar junto, ninguém sai naquela rodada. Na rodada 30, vence quem tiver mais vidas.</li>
+        <li><b>Todos juntos:</b> ninguém sai do jogo. Cada certa vale 100 pontos, e até mais 100 pela rapidez (dá para desligar). São 10, 15 ou 20 perguntas, com o placar entre elas, e a última vale o dobro. Vence quem tiver mais pontos. Quem chegar no meio pode entrar, começando com 0.</li>
       </ul>
       <h4 class="regsub">Pirâmide</h4>
       <ul>
@@ -3295,13 +3295,6 @@ body.tabjogo #panel :is(.piconfirma,.rdprox button,.opts button,.respbox button,
         <li>Vence quem acertar a pergunta do topo (se mais de um acertar na mesma rodada, o mais rápido). Se acabarem as rodadas, vence quem estiver mais alto.</li>
         <li>Dicas, uma de cada por partida, antes de responder (menos na pergunta do topo): 50/50 tira duas erradas; os Universitários dão cinco palpites (nas difíceis eles erram mais); Pular troca a pergunta por outra do mesmo nível, com o tempo que sobrou.</li>
         <li>Quem cria a sala escolhe quantos níveis, os checkpoints, o tempo, o limite de rodadas e se tem dicas.</li>
-      </ul>
-      <h4 class="regsub">Todos juntos</h4>
-      <ul>
-        <li>Só online. Todo mundo responde a mesma pergunta de múltipla escolha, e ninguém sai do jogo.</li>
-        <li>Acertou, ganha 100 pontos e até mais 100 pela rapidez. Errou ou não respondeu, não ganha nem perde.</li>
-        <li>As perguntas vão das fáceis às difíceis, com o placar entre elas. A última vale o dobro. Vence quem tiver mais pontos.</li>
-        <li>Quem cria a sala escolhe quantas perguntas (10, 15 ou 20), o tempo e se a rapidez vale ponto. Quem chegar no meio pode entrar, começando com 0.</li>
       </ul>
       <h4 class="regsub">Quem sou eu?</h4>
       <ul>
@@ -5967,7 +5960,7 @@ function previaHtml(){
   }
   if(G.tj){
     const c=tjCfg(),a=Math.ceil(c.N/3),b=Math.ceil(c.N*2/3);
-    return `<section class="previa" aria-label="Prévia do Todos juntos"><div class="pvcab"><h2>Todos juntos</h2><span>${c.N} perguntas, ${c.T} s cada</span></div>
+    return `<section class="previa" aria-label="Prévia da Sobrevivência, Todos juntos"><div class="pvcab"><h2>Sobrevivência</h2><span>Todos juntos: ${c.N} perguntas, ${c.T} s cada</span></div>
     <p class="pvtxt">Todo mundo responde a mesma pergunta ao mesmo tempo, e ninguém sai do jogo. O placar aparece depois de cada uma.</p>
     <div class="pvvale"><div><b>100</b><span>pontos pela certa</span></div><div><b>${c.R?'até +100':'sem pressa'}</b><span>${c.R?'pela rapidez':'a rapidez não vale ponto'}</span></div><div><b>em dobro</b><span>a última pergunta</span></div></div>
     <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Vence quem fizer mais pontos</span></div>
@@ -5976,7 +5969,7 @@ function previaHtml(){
   }
   if(G.qe)return qePreviaHtml(ps);
   const cor=`<svg viewBox="0 0 24 24" aria-hidden="true">${SV_CORACAO}</svg>`,sc=svCfg(),vd=sc.V+(sc.V===1?' vida':' vidas');
-  return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência relâmpago</h2><span>${vd}, ${sc.T} s por pergunta</span></div>
+  return `<section class="previa" aria-label="Prévia da Sobrevivência"><div class="pvcab"><h2>Sobrevivência</h2><span>Com ${vd}, ${sc.T} s por pergunta</span></div>
   <p class="pvtxt">Todo mundo responde a mesma pergunta. Errou ou não respondeu, perde uma vida. Quem sobrar por último ganha.</p>
   <div class="pvpalco">${ps.map(d=>`<div class="pvcart">${pvAv(d)}<b>${esc((LOBBY[d].nome||'').trim()||'Sem nome')}</b><span class="pvcor" role="img" aria-label="${vd}">${cor.repeat(sc.V)}</span></div>`).join('')}</div>
   <div class="pvrampa"><h3>As perguntas vão ficando mais difíceis</h3><div class="pvfx" role="img" aria-label="Rodadas 1 a 3 fáceis, 4 a 7 médias, 8 a 11 difíceis, 12 em diante impossíveis">${[[1,'rodadas 1 a 3'],[2,'4 a 7'],[3,'8 a 11'],[4,'12 a 30']].map(([f,r])=>`<div style="background:${PI_COR[f]}"><b>${LEVELS[f]}</b><small>${r}</small></div>`).join('')}</div>
@@ -6004,7 +5997,7 @@ function opLinha(k,n,d,v,pode){
 }
 function opcoesHtml(pode){
   let h='';
-  if(!pode)h=opLinha('','Jogo','',G.sv?(G.pi?'Pirâmide':G.tj?'Todos juntos':G.qe?'Quem sou eu?':'Sobrevivência'):'Tabuleiro');
+  if(!pode)h=opLinha('','Jogo','',G.sv?(G.pi?'Pirâmide':G.qe?'Quem sou eu?':'Sobrevivência'):'Tabuleiro');
   if(!G.sv){const s=niveisSel();
     h+=opLinha('modo','Modo',MODO_CURTO[modo()],MODOS[modo()].n,pode)
       +opLinha('eq','Como jogar',G.equipes?'Cada time anda junto':'Cada peça é uma pessoa',G.equipes?(G.nEq||2)+' times':'Cada um por si',pode)
@@ -6015,12 +6008,12 @@ function opcoesHtml(pode){
   }else if(G.pi){const c=piCfg();
     h+=pode?piSalaHtml():opLinha('','Níveis','',c.N)+opLinha('','Checkpoints',piCpsTxt(piCps(c.N,c.K)),c.K?'a cada '+c.K:'Nenhum')+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s')+opLinha('','Limite de rodadas','Se ninguém chegar ao topo, vence o mais alto',c.L)+opLinha('','Dicas','50/50, Universitários e Pular, uma vez cada',c.D?'Ligadas':'Desligadas');
   }else if(G.tj){const c=tjCfg(),op=(n,d,seg,v)=>pode?`<div class="piop"><span class="piopt"><b>${n}</b><small>${d}</small></span>${seg}</div>`:opLinha('',n,d,v);
-    h+=op('Perguntas','A última vale o dobro',opSeg('Perguntas',[10,15,20],c.N,'tjN',v=>v),c.N)+op('Tempo para responder','Igual para todo mundo',opSeg('Tempo para responder',[10,15,20,30],c.T,'tjT',v=>v+' s'),c.T+' s')
+    h+=svJeitoHtml(pode)+op('Perguntas','A última vale o dobro',opSeg('Perguntas',[10,15,20],c.N,'tjN',v=>v),c.N)
       +op('Rapidez vale ponto',c.R?'Até 100 pontos a mais':'Toda certa vale 100',opSeg('Rapidez vale ponto',[1,0],c.R,'tjR',v=>v?'Sim':'Não'),c.R?'Sim':'Não');
   }else if(G.qe)h+=qeOpcoesHtml(pode);
   else{const c=svCfg();
-    h+=(pode?`<div class="piop"><span class="piopt"><b>Vidas</b><small>Errou ou não respondeu, perde uma</small></span>${opSeg('Vidas',[1,3,5],c.V,'svV',v=>v)}</div><div class="piop"><span class="piopt"><b>Tempo para responder</b><small>Igual para todo mundo</small></span>${opSeg('Tempo para responder',[10,15,20,30],c.T,'svT',v=>v+' s')}</div>`
-      :opLinha('','Vidas','',c.V)+opLinha('','Tempo para responder','Igual para todo mundo',c.T+' s'))+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
+    h+=svJeitoHtml(pode)+(pode?`<div class="piop"><span class="piopt"><b>Vidas</b><small>Errou ou não respondeu, perde uma</small></span>${opSeg('Vidas',[1,3,5],c.V,'svV',v=>v)}</div>`
+      :opLinha('','Vidas','Errou ou não respondeu, perde uma',c.V))+opLinha('','Rodadas no máximo','Depois, vence quem tiver mais vidas',30);
   }
   const l=temasEscolha(),n=G.selThemes.filter(k=>l.includes(k)).length,s=senhaDe(ROOM);
   const tem=pode?(l.includes('N')?(G.selThemes.includes('N')?'Natal ligado, ':'Natal desligado, '):'')+n+' de '+l.length:G.selThemes.map(k=>T[k]?T[k].n:'').filter(Boolean).join(', ');
@@ -6260,11 +6253,25 @@ function tvLobbyHtml(){ // sala de espera na TV: código grande, QR code e quem 
   <p class="wait">Esperando ${hn} começar a partida…</p><div class="row" style="justify-content:center"><button class="small hb" onclick="tvSai()">Sair do modo TV</button></div></div>`;
 }
 function tipoJogoHtml(){
-  const tipo=G.sv?(G.pi?'pi':G.tj?'tj':G.qe?'qe':'sv'):'tab',qe=tipo==='qe'||(Q&&Q.quem>=12),b=(k,n)=>`<button class="${tipo===k?'on':''}" aria-pressed="${tipo===k}" onclick="jogoSet('${k}');render()">${n}</button>`; // sem respostas no banco (nó banco/quem), o Quem sou eu? não aparece
-  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo${qe?' cinco':''}" role="group" aria-label="Jogo">${b('tab','Tabuleiro')}${b('sv','Sobrevivência')}${b('pi','Pirâmide')}${b('tj','Todos juntos')}${qe?b('qe','Quem sou eu?'):''}</div>`;
+  const tipo=G.sv?(G.pi?'pi':G.qe?'qe':'sv'):'tab',qe=tipo==='qe'||(Q&&Q.quem>=12),b=(k,n)=>`<button class="${tipo===k?'on':''}" aria-pressed="${tipo===k}" onclick="jogoSet('${k==='sv'?G.sv&&G.tj?'tj':SV_JEITO:k}');render()">${n}</button>`; // sem respostas no banco (nó banco/quem), o Quem sou eu? não aparece
+  return `<h2 style="margin-top:16px">Jogo</h2><div class="visib tipojogo" role="group" aria-label="Jogo">${b('tab','Tabuleiro')}${b('sv','Sobrevivência')}${b('pi','Pirâmide')}${qe?b('qe','Quem sou eu?'):''}</div>`;
 }
-function jogoSet(k){G.sv=k!=='tab';G.pi=k==='pi';G.tj=k==='tj';G.qe=k==='qe'}
-function jogoNome(){return G.qe?`Quem sou eu?, ${qeCfg().N} rodadas`:G.pi?`Pirâmide de ${piCfg().N} níveis`:G.tj?`Todos juntos, ${tjCfg().N} perguntas`:'Sobrevivência relâmpago'}
+// a Sobrevivência tem dois jeitos: 'sv' (com vidas) e 'tj' (Todos juntos, por pontos). Trocar de um para o outro mantém a velocidade
+let SV_JEITO='sv';
+function jogoSet(k){
+  const t=G.sv&&!G.pi&&!G.qe?(G.tj?tjCfg():svCfg()).T:0;
+  G.sv=k!=='tab';G.pi=k==='pi';G.tj=k==='tj';G.qe=k==='qe';
+  if(k==='sv'||k==='tj'){SV_JEITO=k;if(t)G.svT=G.tjT=t}
+}
+const SV_VEL={10:'Relâmpago',15:'Rápida',20:'Normal',30:'Com calma'};
+function svJeitoHtml(pode){ // as duas primeiras opções da Sobrevivência: como se ganha e a velocidade
+  const tj=!!G.tj,t=(tj?tjCfg():svCfg()).T,d=tj?'Ninguém sai. Vence quem fizer mais pontos':'Errou, perde uma vida. Vence quem sobrar',v=SV_VEL[t]+', igual para todo mundo';
+  if(!pode)return opLinha('','Jeito de jogar',d,tj?'Todos juntos':'Com vidas')+opLinha('','Velocidade',v,t+' s');
+  const b=(k,n)=>`<button role="radio" aria-checked="${tj===(k==='tj')}" class="${tj===(k==='tj')?'on':''}" onclick="jogoSet('${k}');render()">${n}</button>`;
+  return `<div class="piop"><span class="piopt"><b>Jeito de jogar</b><small>${d}</small></span><div class="piseg" role="radiogroup" aria-label="Jeito de jogar">${b('sv','Com vidas')}${b('tj','Todos juntos')}</div></div>
+  <div class="piop"><span class="piopt"><b>Velocidade</b><small>${v}</small></span>${opSeg('Velocidade: segundos para responder',[10,15,20,30],t,tj?'tjT':'svT',x=>x+' s')}</div>`;
+}
+function jogoNome(){return G.qe?`Quem sou eu?, ${qeCfg().N} rodadas`:G.pi?`Pirâmide de ${piCfg().N} níveis`:G.tj?`Sobrevivência, todos juntos, ${tjCfg().N} perguntas`:'Sobrevivência com vidas'}
 function ligado(d){return !!d&&!!LOBBY[d]&&LOBBY[d].on!==false}
 // no modo equipes, quem mexe pelo time da vez é quem responde; se o aparelho dele caiu, qualquer um do time
 function souResp(){if(!online())return true;const p=G.players&&G.players[G.cur];if(!p||myIdx()!==G.cur)return false;if(!Array.isArray(p.membros))return true;const r=respDe(p);return r===MYDEV||!ligado(r)}
@@ -6612,16 +6619,16 @@ const ICONES={
   desafio:'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5" fill="none" stroke-width="2.6"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9 15.2l2 2 4-4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
 };
 const COMO=[
-  {i:'🎡',t:'Monte a roda',d:'Escolham o jogo (Tabuleiro, Sobrevivência, Pirâmide, Todos juntos ou Quem sou eu?), os temas e as opções. Online, todo mundo toca em “Estou pronto” e a partida começa no 3, 2, 1.'},
+  {i:'🎡',t:'Monte a roda',d:'Escolham o jogo (Tabuleiro, Sobrevivência, Pirâmide ou Quem sou eu?), os temas e as opções. Online, todo mundo toca em “Estou pronto” e a partida começa no 3, 2, 1.'},
   {i:'fichas',t:'Aposte uma ficha',d:'No Tabuleiro, escolha uma ficha na sua vez, antes de ver a pergunta. O número dela é quanto você anda se acertar.'},
   {i:'❓',t:'Responda',d:'A pergunta é do tema da sua casa. Online, você tem 30 segundos para digitar a resposta e o pessoal vota se vale.'},
   {i:'🗺️',t:'Adivinhe pela silhueta',d:'Em Mundo podem cair silhuetas de países: na resposta, o país aparece no mapa. Em Games e Geek, de personagens e objetos famosos.'},
   {i:'✔️',t:'Acertou ou errou?',d:'Acertou, anda as casas da ficha. Errou, perde a ficha e responde o mesmo tema na próxima vez.'},
   {i:'⭐',t:'Arrisque nas difíceis',d:'Nos modos Bônus e Arriscado, difícil e impossível valem casas a mais, e cada impossível acertada vira uma estrela.'},
   {i:'🏆',t:'Chegue ao fim',d:'Na última casa, os outros votam no tema da pergunta final. Acertou, ganhou!'},
-  {i:'❤️',t:'Sobreviva',d:'Na Sobrevivência relâmpago, todo mundo responde a mesma pergunta em 15 segundos. Errou, perde uma das 3 vidas. Quem sobrar por último ganha.'},
+  {i:'❤️',t:'Sobreviva',d:'Na Sobrevivência, todo mundo responde a mesma pergunta ao mesmo tempo. Com vidas, errou, perde uma, e quem sobrar por último ganha.'},
+  {i:'👏',t:'Ou joguem todos juntos',d:'A Sobrevivência também tem o jeito Todos juntos: ninguém sai do jogo. Cada certa vale 100 pontos e até mais 100 pela rapidez, o placar aparece entre as perguntas e a última vale o dobro.'},
   {i:'🔺',t:'Suba a pirâmide',d:'Na Pirâmide, acertou sobe um nível, errou desce um, sem cair abaixo do último checkpoint. Dá para usar 50/50, Universitários e Pular uma vez cada. Quem acertar a pergunta do topo ganha.'},
-  {i:'👏',t:'Joguem todos juntos',d:'No Todos juntos, ninguém sai do jogo. Cada certa vale 100 pontos e até mais 100 pela rapidez, o placar aparece entre as perguntas e a última vale o dobro.'},
   {i:'🎭',t:'Descubra quem é',d:'No Quem sou eu?, alguém está atrás da cortina e dá cinco pistas, da mais difícil para a mais fácil. Quem descobre antes ganha mais pontos.'},
   {i:'🏅',t:'Ganhe títulos',d:'Com conta, as partidas online valem pontos no ranking e conquistas. Coloque sua foto, mostre um título ao lado do nome e desafie os amigos para um duelo.'}
 ];
@@ -7076,7 +7083,7 @@ function infoSala(s){
 function infoSalaJogo(s){
   const m=MODOS[s.modo]||MODOS.classico;
   if(s.qeN)return 'Quem sou eu? · '+s.qeN+' rodadas';
-  if(s.sv)return `${s.pi?'Pirâmide':s.tjN?'Todos juntos':'Sobrevivência relâmpago'} · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
+  if(s.sv)return `${s.pi?'Pirâmide':s.tjN?'Sobrevivência, todos juntos':'Sobrevivência com vidas'} · ${s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas'}`;
   const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+' temas';
   const nv=nivelNorm(s.nivel),nivel=nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + ');
   return `${m.e} ${m.n} · ${temas} · ${nivel}`;
@@ -7086,7 +7093,7 @@ const SALA_ICO={tab:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.
 const salaSvg=k=>`<svg class="salaic" viewBox="0 0 24 24" aria-hidden="true">${SALA_ICO[k]}</svg>`;
 function salaCard(s){
   const cor=/^#[0-9a-f]{6}$/i.test(s.cor||'')?s.cor:'#ffd23f',ini=([...String(s.dono||'?').trim()][0]||'?').toUpperCase();
-  const jogo=s.pi?['pi','Pirâmide',s.piN?s.piN+' níveis':'']:s.tjN?['tj','Todos juntos',s.tjN+' perguntas']:s.qeN?['qe','Quem sou eu?',s.qeN+' rodadas']:s.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',(MODOS[s.modo]||MODOS.classico).n];
+  const jogo=s.pi?['pi','Pirâmide',s.piN?s.piN+' níveis':'']:s.tjN?['tj','Sobrevivência','Todos juntos, '+s.tjN+' perguntas']:s.qeN?['qe','Quem sou eu?',s.qeN+' rodadas']:s.sv?['sv','Sobrevivência','Com vidas']:['tab','Tabuleiro',(MODOS[s.modo]||MODOS.classico).n];
   const temas=s.classico?'6 temas clássicos':s.temas===ORDER.length?'Todos os temas':s.temas+(s.temas===1?' tema':' temas');
   const nv=nivelNorm(s.nivel),det=s.qeN?'Cinco pistas para descobrir':s.sv?temas:temas+' · '+(nv==='misto'?'Todos os níveis':nv.split('').map(l=>({'1':'Fácil','2':'Médio','3':'Difícil','4':'Impossível'})[l]).join(' + '));
   const etq=(s.jogando?'<span class="salaetq">Em partida</span>':'')+(s.privada?`<span class="salaetq senha">${salaSvg('cadeado')}Com senha</span>`:'');
@@ -7378,7 +7385,7 @@ function historicoHtml(d){
   if(!d)return carregandoHtml();
   const l=d.historico||[];
   if(!l.length)return vazioHtml('hist','Nenhuma partida online ainda','As partidas que você jogar com a conta aparecem aqui.');
-  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+ICI(MODOS[x.modo].ico)+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':x.modo==='juntos'?' · Todos juntos':x.modo==='quem'?' · Quem sou eu?':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
+  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+ICI(MODOS[x.modo].ico)+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':x.modo==='juntos'?' · Sobrevivência, todos juntos':x.modo==='quem'?' · Quem sou eu?':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
 }
 function contaRender(){
   const el=document.getElementById('contacorpo');if(!el)return;
@@ -8218,7 +8225,7 @@ function conviteHtml(){
   if(cv.fechou)return `${topo}<div class="cvfechou"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><h1>Essa sala já fechou</h1><p>A sala ${c} não existe mais. Peça um link novo para quem te chamou ou entre numa sala aberta.</p></div>
   <div class="cvpe"><button type="button" class="eb cvok" onclick="conviteSai('rapido')">Jogar numa sala aberta</button><div class="cvsecs"><button type="button" class="eb cvsec" onclick="conviteSai('criar')">Criar sala</button><button type="button" class="eb cvsec" onclick="conviteSai('codigo')">Digitar código</button></div></div>`;
   const dono=i&&!i.privada&&i.dono?esc(i.dono):'';
-  let card=`<div class="cvcard"><div class="cvlin"><span class="cvjogo">${i&&!i.privada?(()=>{const j=i.pi?['pi','Pirâmide',i.piN?i.piN+' níveis':'']:i.tjN?['tj','Todos juntos',i.tjN+' perguntas']:i.qeN?['qe','Quem sou eu?',i.qeN+' rodadas']:i.sv?['sv','Sobrevivência','Relâmpago']:['tab','Tabuleiro',[(MODOS[i.modo]||MODOS.classico).n,i.tam?i.tam+' casas':''].filter(Boolean).join(' · ')];return salaSvg(j[0])+j[1]+(j[2]?` <small>· ${esc(j[2])}</small>`:'')})():i&&i.privada?salaSvg('cadeado')+'Sala com senha':'Código da sala'}</span><b class="cvcod">${c}</b></div>`;
+  let card=`<div class="cvcard"><div class="cvlin"><span class="cvjogo">${i&&!i.privada?(()=>{const j=i.pi?['pi','Pirâmide',i.piN?i.piN+' níveis':'']:i.tjN?['tj','Sobrevivência','Todos juntos, '+i.tjN+' perguntas']:i.qeN?['qe','Quem sou eu?',i.qeN+' rodadas']:i.sv?['sv','Sobrevivência','Com vidas']:['tab','Tabuleiro',[(MODOS[i.modo]||MODOS.classico).n,i.tam?i.tam+' casas':''].filter(Boolean).join(' · ')];return salaSvg(j[0])+j[1]+(j[2]?` <small>· ${esc(j[2])}</small>`:'')})():i&&i.privada?salaSvg('cadeado')+'Sala com senha':'Código da sala'}</span><b class="cvcod">${c}</b></div>`;
   if(dono&&i.n){const q=(i.quem||[]).slice(0,5);card+=`<div class="cvgente"><span class="cvavs">${q.map(x=>`<i style="background:${/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'#ffd23f'}" title="${esc(x.n)}">${esc(([...String(x.n||'?').trim()][0]||'?').toUpperCase())}</i>`).join('')}</span><span><b>${i.n} ${i.n===1?'pessoa':'pessoas'} ${i.jogando?'jogando':'esperando'}</b>${q.length?`<small>${cvNomes(q,i.n)}</small>`:''}</span></div>`}
   card+='</div>';
   const cores=CV_CORES.map(k=>`<button type="button" class="eb cvcor${cv.cor===k?' on':''}" style="background:${k}" aria-label="Cor" aria-pressed="${cv.cor===k}" onclick="conviteCor('${k}')"></button>`).join('');
