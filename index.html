@@ -2448,6 +2448,12 @@ button.tnt:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 .tnentra{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px;box-sizing:border-box;border-radius:20px;text-align:left}
 button.tnentra{--eb:rgba(0,0,0,.28);--es:inset 0 0 0 1px rgba(255,243,222,.07);--ec:#FFF3DE}button.tnentra:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 .tnentra i{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,201,60,.14);color:#FFC93C;display:grid;place-items:center}.tnentra i svg.traco{width:26px;height:26px}
+/* modo solo no app: cor da noite do jogo, uma luz por fase vencida */
+.solocar{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px;box-sizing:border-box;border-radius:20px;text-align:left}
+button.solocar{--eb:#3A2A96;--es:0 5px 0 #1E1258;--ec:#fff}button.solocar:active{transform:translateY(5px);--es:0 0 0 #1E1258}button.solocar:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+.solocar i{flex:none;width:52px}.solocar i svg{display:block;width:100%}.solocar span{flex:1;min-width:0}.solocar b{display:block;font:700 18px 'Fredoka',sans-serif}.solocar small{font:500 14px 'Fredoka',sans-serif;color:#D5C8F5}
+.solocar u{display:flex;gap:5px;margin-top:8px;text-decoration:none}.solocar s{width:9px;height:9px;border-radius:50%;background:#1E1258}.solocar s.on{background:#FFC21A}.solocar>svg.traco{width:20px;height:20px;color:#D5C8F5}
+@media(prefers-reduced-motion:no-preference){.soloolho{transform-box:fill-box;transform-origin:50% 50%;animation:solopisca 4.6s linear infinite}}@keyframes solopisca{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 .tnentra span{flex:1}.tnentra b{display:block;font:700 17px 'Fredoka',sans-serif}.tnentra small{font:500 14px 'Fredoka',sans-serif;color:#F2B8C2}.tnentra>svg.traco{width:20px;height:20px;color:#F2B8C2}
 body.treino #scores,body.treino #sbarra{display:none!important}
 .tnav{display:grid;place-items:center;flex:none;width:var(--t);height:var(--t);box-sizing:border-box;border-radius:50%;background:var(--c) center/cover no-repeat;color:#fff;font:400 calc(var(--t)*.46)/1 'Lilita One',sans-serif}.tnav.escuro{color:#1a0e14}
@@ -2937,15 +2943,9 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
 html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:nth-child(3n+1){fill:#7DF0AE;stroke:rgba(75,227,143,.4)}
 /* ===================== Pisca, o mascote (design/mascote/): só transform e opacity se mexem ===================== */
 .mscot{position:relative;display:block;flex:none;width:var(--mw,170px);aspect-ratio:3/4}
-.mscot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pk{position:absolute;left:-20%;top:-25%;width:140%;height:125%;pointer-events:none} /* o desenho passa da caixa: pulo, braços e fio (pisca.js) */
 button.eb.mscot,button.eb.mscot:hover:not(:disabled){padding:0;margin:0;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mscot:focus-visible{outline:3px solid #FFF3DE;outline-offset:4px;border-radius:24px}
-.mscluz{position:absolute;left:50%;top:47%;width:104%;aspect-ratio:1;margin:-52% 0 0 -52%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,201,60,.5) 40%,rgba(255,201,60,0));pointer-events:none}
-.msccor{position:absolute;inset:0;transform-origin:50% 95%}
-.mscbra{transform-origin:68% 65%}
-.mscc,.mscd,.mscfel{opacity:0}
-.mscot.feliz .mscfel{opacity:1}.mscot.feliz .msccor{visibility:hidden}
-.mscgorro{display:none}html[data-estilo="natal"] .mscgorro{display:inline}
 .mscfala{position:relative;min-width:0;padding:16px 24px 18px;border-radius:24px;background:color-mix(in srgb,var(--painel2) 70%,#000);border:2px solid color-mix(in srgb,var(--amarelo) 42%,var(--painel2));text-align:left}
 .mscfala::before{content:'';position:absolute;left:-11px;top:50%;width:18px;height:18px;margin-top:-10px;background:inherit;border:inherit;border-width:0 0 2px 2px;border-radius:0 0 0 5px;transform:rotate(45deg)}
 .mscnome{font:400 clamp(32px,9.4vw,60px)/1.05 'Lilita One',sans-serif;color:var(--amarelo);white-space:nowrap}
@@ -2956,8 +2956,7 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
 #center .mscab{display:flex;align-items:center;justify-content:center;gap:2.6cqw;--mw:16cqw}#center .mscfala{padding:2cqw 2.8cqw 2.2cqw;border-radius:3cqw}#center .mscnome{font-size:5.6cqw}#center .homesub{font-size:max(11px,1.9cqw)!important;text-transform:none;letter-spacing:.2px;font-weight:600;white-space:nowrap}
 .mscfim{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 18px;--mw:120px}
 #panel .mscfim .fimtit{margin:0;font:400 32px/1.05 'Lilita One',sans-serif;color:#FFC93C;text-shadow:none;overflow-wrap:anywhere;text-wrap:balance}.mscfim .fimsub{margin-top:6px}
-.mscr{position:absolute;inset:0}.mscr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mscr .mscon,.mscfum{opacity:0}
+.mscr{position:absolute;inset:0}.mscr>.pk{left:-20%;top:-54%;width:140%;height:154%}
 .msci{position:absolute;right:-7%;bottom:-7%;width:36%;height:36%;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:2px solid #1a0e14;background:#2FD07F;color:#06301B}
 .msci.errado{background:#D02A4A;color:#fff}.msci .bico{width:66%!important;height:66%!important;stroke-width:4.4!important}
 .mscdisco{position:relative;display:inline-block;flex:none;width:var(--md,60px);height:var(--md,60px);border-radius:50%;background:radial-gradient(circle at 50% 30%,#a8ffcb,#2fd07f 60%,#1fa862)}
@@ -2970,39 +2969,20 @@ html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="nat
   .mscfim{gap:26px;--mw:150px}#panel .mscfim .fimtit{font-size:36px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .mscot :is(.msccor,.mscbra,.msca,.mscb,.mscc,.mscd,.mscsom,.mscpula,.mscluz){will-change:transform,opacity}
-  .msccor{animation:mscresp 1.8s ease-in-out infinite}.mscbra{animation:mscaceno 7.2s ease-in-out infinite}
-  .msca{animation:mscolho 7.2s steps(1,end) infinite}.mscc{animation:mscfecha 7.2s steps(1,end) infinite}
-  .mscb{animation:mscolhod 7.2s steps(1,end) infinite}.mscd{animation:mscpisca 7.2s steps(1,end) infinite}
-  .mscab .mscluz{animation:mscbrilho 7.2s ease-in-out infinite}
-  .mscot.feliz .mscfel,.mscpula{animation:mscpulo .75s cubic-bezier(.4,0,.5,1) infinite}.mscot.feliz .mscsom,.mscfim .mscsom{transform-origin:50% 95%;animation:mscsombra .75s cubic-bezier(.4,0,.5,1) infinite}
-  body.mscentra .mscok{animation:mscacende .7s cubic-bezier(.3,1.5,.5,1) both}
-  body.mscentra .mscr .mscon{animation:mscfalha 1s steps(1,end) both}
-  body.mscentra .mscfum{animation:mscfumo 1s ease-out .6s both}
-  html.parado .mscot *{animation-play-state:paused}
+  body.mscentra .mscr .pk{animation:mscacende .5s cubic-bezier(.3,1.5,.5,1) both}
   html.parado body.mscentra .mscr *{animation-play-state:running!important} /* a entrada roda até na TV e na janela sem foco: parada no começo, a bolinha ficava vazia */
 }
-/* o giro de .03deg não se vê: sem ele o Firefox arredonda cada peça para o pixel inteiro e o Pisca treme */
-@keyframes mscresp{0%,100%{transform:rotate(.03deg)}50%{transform:rotate(.03deg) scale(1.022,.972)}}
-@keyframes mscaceno{0%,54%,82%,100%{transform:none}58%,70%{transform:rotate(-4deg)}64%,76%{transform:rotate(19deg)}}
-@keyframes mscolho{0%,24%,26.5%,100%{opacity:1}25%{opacity:0}}
-@keyframes mscfecha{0%,26.5%,100%{opacity:0}25%{opacity:1}}
-@keyframes mscolhod{0%{opacity:1}25%{opacity:0}26.5%{opacity:1}56%{opacity:0}78%,100%{opacity:1}}
-@keyframes mscpisca{0%{opacity:0}25%{opacity:1}26.5%{opacity:0}56%{opacity:1}78%,100%{opacity:0}}
-@keyframes mscbrilho{0%,50%,86%,100%{opacity:.75;transform:rotate(.03deg)}58%,74%{opacity:1;transform:rotate(.03deg) scale(1.1)}}
-@keyframes mscpulo{0%,100%{transform:rotate(.03deg)}12%{transform:rotate(.03deg) translateY(2%) scale(1.04,.95)}50%{transform:rotate(.03deg) translateY(-13%) scale(.98,1.03)}}
-@keyframes mscsombra{0%,100%{transform:rotate(.03deg);opacity:1}50%{transform:rotate(.03deg) scale(.72);opacity:.55}}
+/* balão do nome (início e TV esperando): o de sempre, só com luzinhas na borda e uma faltando, a do Pisca */
+.mscplaca{--l:7px}.mscl{position:absolute;inset:-1px;pointer-events:none}
+.mscl i{position:absolute;width:var(--l);height:var(--l);margin:calc(var(--l)/-2) 0 0 calc(var(--l)/-2);border-radius:50%;background:color-mix(in srgb,var(--amarelo) 38%,#2a1008)}
+.mscl i::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--amarelo);box-shadow:0 0 var(--l) color-mix(in srgb,var(--amarelo) 55%,transparent)}
+.mscl .falta{background:#14060a;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--amarelo) 42%,var(--painel2))}.mscl .falta::after{content:none}
+#center .mscplaca{--l:1cqw}@media(min-width:981px){body.inicio .mscplaca{--l:9px}}
+@media(prefers-reduced-motion:no-preference){html:not(.leve) .mscl .b::after{animation:msclamp 2.4s ease-in-out infinite}html:not(.leve) .mscl .a::after{animation:msclamp 2.4s ease-in-out -1.2s infinite}html.parado .mscl i::after{animation-play-state:paused}}
+@keyframes msclamp{0%,100%{opacity:1}50%{opacity:.4}}
 @keyframes mscacende{0%{opacity:0;transform:translateY(34%) scale(.5)}100%{opacity:1;transform:none}}
-@keyframes mscfalha{0%{opacity:1}24%{opacity:0}30%{opacity:1}44%{opacity:0}50%{opacity:1}62%,100%{opacity:0}}
-@keyframes mscfumo{0%{opacity:0;transform:translateY(16%) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-18%) scale(1.1)}}
 /* Desafio do dia animado (25/12/2026): o Pisca faz a pergunta, a lâmpada anda na barra e a resposta sobe numa folha */
 .mscv{position:relative;display:block;flex:none;width:var(--mw,108px);aspect-ratio:3/4}
-.mscv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mscv :is(.vtudo,.vpensa,.volhos){position:absolute;inset:0}
-.mscv .vtudo,.mscv .vsom{transform-origin:50% 94%}.mscv .vpensa{transform-origin:50% 84%}.mscv .volhos{transform-origin:50% 48%}
-.mscv .vp{visibility:hidden}.mscv .vfum{opacity:0}
-.mscv[data-h=pensa] .vpensa,.mscv[data-h=feliz] .vfeliz,.mscv:is([data-h=pressa],[data-h=erra]) .vsusto,.mscv[data-h=erra] .vapaga{visibility:visible}
-.mscv .vpup{transform:translate(var(--ox,0),var(--oy,0));transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
 #desafiobox .histcorpo{overflow-x:hidden}
 .dsftrl{position:relative;padding:7px 0}.dsftrl .dsftr i{height:10px;transform-origin:left}
 .dsflamp{position:absolute;left:0;top:0;width:100%;height:24px;pointer-events:none;transform:translateX(calc(var(--v)*(100% + 5px)/var(--tot)));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
@@ -3039,11 +3019,6 @@ html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="nat
 @media(min-width:601px){.dsfquem{--mw:128px}.dsfpe{min-height:164px;display:flex;flex-direction:column;justify-content:flex-end}.dsffala{font-size:22px;padding:22px}.dsffala.m{font-size:20px}.dsffala.g{font-size:18px}}
 @media(min-width:601px) and (max-height:860px){.dsfquem{--mw:96px;margin-top:8px}.dsffala{font-size:20px;padding:16px 18px}.dsffala.m{font-size:18px}.dsffala.g{font-size:17px}#desafiobox .pialts{gap:9px;margin-top:10px}}
 @media(prefers-reduced-motion:no-preference){
-  .mscv :is(.vtudo,.vpensa,.volhos,.vsom){will-change:transform}
-  .mscv[data-h=pensa] .vtudo{animation:mscresp 1.8s ease-in-out infinite}.mscv[data-h=pensa] .vpensa{animation:vpende 3.4s ease-in-out infinite}.mscv .volhos{animation:vfecha 4.2s linear infinite}
-  .mscv[data-h=feliz] .vtudo{animation:mscpulo .68s cubic-bezier(.4,0,.5,1) infinite}.mscv[data-h=feliz] .vsom{animation:mscsombra .68s cubic-bezier(.4,0,.5,1) infinite}
-  .mscv[data-h=pressa] .vtudo{animation:vtreme .3s linear infinite}.mscv[data-h=erra] .vtudo{animation:vtreme .5s linear}
-  .mscv[data-h=erra] .vapaga{animation:vfalha .9s steps(1,end) both}.mscv[data-h=erra] .vfum{animation:mscfumo 1.2s ease-out .75s both}
   .dsfquem .mscv,.dsfquem .dsffala{animation:dsfzum .45s cubic-bezier(.25,1.5,.45,1) both}.dsffala{transform-origin:0 50%}
   .dsfalts.entra .pialt{animation:dsfentra .42s cubic-bezier(.25,1.4,.45,1) .1s both}.dsfalts.entra .pialt:nth-child(2){animation-delay:.16s}.dsfalts.entra .pialt:nth-child(3){animation-delay:.22s}.dsfalts.entra .pialt:nth-child(4){animation-delay:.28s}
   #desafiobox .pialt.sel{animation:dsfquica .3s cubic-bezier(.3,1.6,.5,1)}#desafiobox .pialt.certa{animation:dsfquica .45s cubic-bezier(.3,1.8,.5,1)}#desafiobox .pialt.errada{animation:vtreme .42s linear}
@@ -3053,12 +3028,9 @@ html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="nat
   .dsffim.novo .mscot{animation:dsfzum .5s cubic-bezier(.25,1.6,.45,1) both}.dsffim.novo .dsfqd i{animation:dsfzum .4s cubic-bezier(.25,1.8,.45,1) both}
   .dsffim.novo .dsfqd i:nth-child(1){animation-delay:350ms}  .dsffim.novo .dsfqd i:nth-child(2){animation-delay:460ms}  .dsffim.novo .dsfqd i:nth-child(3){animation-delay:570ms}  .dsffim.novo .dsfqd i:nth-child(4){animation-delay:680ms}  .dsffim.novo .dsfqd i:nth-child(5){animation-delay:790ms}  .dsffim.novo .dsfqd i:nth-child(6){animation-delay:900ms}  .dsffim.novo .dsfqd i:nth-child(7){animation-delay:1010ms}  .dsffim.novo .dsfqd i:nth-child(8){animation-delay:1120ms}  .dsffim.novo .dsfqd i:nth-child(9){animation-delay:1230ms}  .dsffim.novo .dsfqd i:nth-child(10){animation-delay:1340ms}
   .dsffim.novo .hoje.a i::after{animation:dsfacende .8s cubic-bezier(.3,1.7,.5,1) 1.7s both}
-  html.parado #desafiocorpo :is(.mscv,.dsffala,.pialt,.dsftr i,.dsfnum,.dsffolha,.dltempo:not(.para) .dlbar i,.vapaga,.vfum,.dsffim .mscot,.dsfqd i),html.parado #desafiocorpo .hoje i::after,html.parado .dsfluz *{animation-play-state:running!important} /* entradas de uma vez só: paradas no começo, sumiriam */
+  html.parado #desafiocorpo :is(.mscv,.dsffala,.pialt,.dsftr i,.dsfnum,.dsffolha,.dltempo:not(.para) .dlbar i,.dsffim .mscot,.dsfqd i),html.parado #desafiocorpo .hoje i::after,html.parado .dsfluz *{animation-play-state:running!important} /* entradas de uma vez só: paradas no começo, sumiriam */
 }
-@keyframes vpende{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
-@keyframes vfecha{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
 @keyframes vtreme{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-@keyframes vfalha{0%{opacity:0}20%{opacity:1}32%{opacity:0}46%{opacity:1}58%{opacity:0}70%,100%{opacity:1}}
 @keyframes dsfzum{from{opacity:0;transform:scale(.6)}}
 @keyframes dsfentra{from{opacity:0;transform:translateY(26px) scale(.95)}}
 @keyframes dsfquica{40%{transform:scale(1.03)}}
@@ -3107,7 +3079,7 @@ body.svsolo #panel .piconfirma{transition:transform .14s cubic-bezier(.3,1.8,.5,
   .svvidas .cai{animation:svcai 1s cubic-bezier(.4,0,.8,.5) .25s both}
   .svfm .mscfim .mscot{animation:dsfzum .5s cubic-bezier(.25,1.6,.45,1) both}
   .svfm .svfimpl{animation:dsfentra .45s cubic-bezier(.25,1.4,.45,1) calc(.25s + var(--i,0)*.13s) both}
-  html.parado #panel :is(.svpalco.entra .mscv,.svpalco.entra .svsign,.pialts .pialt,.altav i,.svdisc .bico,.svfolha,.tjmais,.vapaga,.vfum,.svfm .mscot,.svfimpl),html.parado #scores :is(.svtela,.svtela>*,.svpod,.cai){animation-play-state:running!important} /* entradas de uma vez só: paradas no começo, sumiriam */
+  html.parado #panel :is(.svpalco.entra .mscv,.svpalco.entra .svsign,.pialts .pialt,.altav i,.svdisc .bico,.svfolha,.tjmais,.svfm .mscot,.svfimpl),html.parado #scores :is(.svtela,.svtela>*,.svpod,.cai){animation-play-state:running!important} /* entradas de uma vez só: paradas no começo, sumiriam */
 }
 @keyframes svdesce{from{opacity:0;transform:translateY(-34px) scale(.95)}}
 @keyframes svpulsa{0%{scale:1.14}45%,100%{scale:1}}
@@ -3117,8 +3089,7 @@ body.svsolo #panel .piconfirma{transition:transform .14s cubic-bezier(.3,1.8,.5,
 @keyframes svcaiu{30%{transform:rotate(3deg)}60%{transform:rotate(-7deg) translateY(4px)}100%{transform:rotate(-5deg) translateY(9px) scale(.94);opacity:.5}}
 @keyframes svcai{0%{opacity:1;transform:none}25%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:translateY(170%) rotate(38deg) scale(.8)}}
 /* Início animado (25/12/2026): botões que afundam, cartão do Desafio que chama e a entrada em ordem */
-.msca,.mscb{position:absolute;inset:0}
-.mscpu{transform:translate(var(--ox,1.33%),var(--oy,0%));transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+
 .homesub{display:grid;align-items:center}.homesub>span{grid-area:1/1}.homesub .some{opacity:0}.homesub .papo{width:0;min-width:100%;height:1.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.16em;line-height:1.2;color:#FFF3DE;transform-origin:0 50%}
 @media(min-width:981px){.homesub .papo{font-size:20px}}@media(max-width:350px){.homesub .papo{font-size:1em}}
 .hm-jogar{transition:transform .16s cubic-bezier(.3,1.9,.5,1),box-shadow .1s}
@@ -3144,7 +3115,6 @@ button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;t
   .dsfc:not(.feito) .dsfc-quad span::after{animation:iniluz 5.2s linear infinite}
   .dsfc-quad span:nth-child(1)::after{animation-delay:1.71s!important}.dsfc-quad span:nth-child(2)::after{animation-delay:1.82s!important}.dsfc-quad span:nth-child(3)::after{animation-delay:1.93s!important}.dsfc-quad span:nth-child(4)::after{animation-delay:2.04s!important}.dsfc-quad span:nth-child(5)::after{animation-delay:2.15s!important}.dsfc-quad span:nth-child(6)::after{animation-delay:2.26s!important}.dsfc-quad span:nth-child(7)::after{animation-delay:2.37s!important}.dsfc-quad span:nth-child(8)::after{animation-delay:2.48s!important}.dsfc-quad span:nth-child(9)::after{animation-delay:2.59s!important}.dsfc-quad span:nth-child(10)::after{animation-delay:2.70s!important}
   body.inientra .hm .mscot{animation:inipula .62s cubic-bezier(.3,.9,.4,1) .05s both}
-  body.inientra .hm .mscluz{animation:mscbrilho 7.2s ease-in-out infinite,vfalha .9s steps(1,end) .3s both}
   body.inientra .hm .mscfala{transform-origin:0 62%;animation:dsfzum .42s cubic-bezier(.25,1.6,.45,1) .38s both}
   body.inientra :is(.hm-palco>:not(.mscab):not(.hm-marca),.hm-lado>*,#homecamp,.hm-atalhos>*,.hm-rodape){animation:dsfentra .44s cubic-bezier(.25,1.4,.45,1) var(--dl,.5s) both}
   body.inientra .hm-palco>:nth-child(2){--dl:.24s}body.inientra .hm-palco>:nth-child(3){--dl:.31s}body.inientra .hm-palco>:nth-child(4){--dl:.38s}body.inientra .hm-palco>:nth-child(5){--dl:.45s}body.inientra .hm-palco>:nth-child(6){--dl:.52s}
@@ -3152,7 +3122,7 @@ button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;t
   body.inientra .hm-atalhos>:nth-child(2){--dl:.56s}body.inientra .hm-atalhos>:nth-child(3){--dl:.62s}body.inientra .hm-atalhos>:nth-child(4){--dl:.68s}body.inientra .hm-rodape{--dl:.74s}
   body.inientra .dsfc-quad span{animation:dsfzum .36s cubic-bezier(.25,1.8,.45,1) both}
   body.inientra .dsfc-quad span:nth-child(1){animation-delay:0.59s}body.inientra .dsfc-quad span:nth-child(2){animation-delay:0.63s}body.inientra .dsfc-quad span:nth-child(3){animation-delay:0.67s}body.inientra .dsfc-quad span:nth-child(4){animation-delay:0.71s}body.inientra .dsfc-quad span:nth-child(5){animation-delay:0.75s}body.inientra .dsfc-quad span:nth-child(6){animation-delay:0.79s}body.inientra .dsfc-quad span:nth-child(7){animation-delay:0.83s}body.inientra .dsfc-quad span:nth-child(8){animation-delay:0.87s}body.inientra .dsfc-quad span:nth-child(9){animation-delay:0.91s}body.inientra .dsfc-quad span:nth-child(10){animation-delay:0.95s}
-  html.parado body.inientra .hm :is(.mscot,.mscluz,.mscfala,.hm-palco>*,.hm-lado>*,.dsfc-quad span),html.parado body.inientra :is(#homecamp,.hm-atalhos>*,.hm-rodape){animation-play-state:running!important} /* entrada de uma vez só: parada no começo, sumiria */
+  html.parado body.inientra .hm :is(.mscot,.mscfala,.hm-palco>*,.hm-lado>*,.dsfc-quad span),html.parado body.inientra :is(#homecamp,.hm-atalhos>*,.hm-rodape){animation-play-state:running!important} /* entrada de uma vez só: parada no começo, sumiria */
 }
 @keyframes inipula{0%{opacity:0;transform:translateY(46%) scale(.5)}35%{opacity:1}62%{transform:translateY(-9%) scale(.97,1.05)}82%{transform:translateY(1%) scale(1.05,.94)}100%{opacity:1;transform:none}}
 @keyframes iniseta{0%,100%{transform:rotate(.03deg)}50%{transform:rotate(.03deg) translateX(5px) scale(1.08)}}
@@ -3162,7 +3132,7 @@ button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;t
 @keyframes iniluz{0%,12%,100%{opacity:0}4%{opacity:.95}}
 /* Tabuleiro animado (25/12/2026): o Pisca apresenta a partida (no meio da roda ou em pé no letreiro), botões que afundam, ficha que voa, peões que pulam */
 .rdmsc{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:2.2cqw;--mw:12.6cqw}
-.rdmsc .mscv{--ox:3%;--oy:.4%}:is(.rdmsc,.rdfala) [data-o=b]{--ox:1.8%;--oy:2.8%}:is(.rdmsc,.rdfala) .mscluz{opacity:.55}
+.rdmsc .mscv{--ox:3%;--oy:.4%}:is(.rdmsc,.rdfala) [data-o=b]{--ox:1.8%;--oy:2.8%}
 .rdmsc.mini{--mw:7.2cqw;gap:1.4cqw}.rdmsc.mini+.rdtemas.muitos{margin-top:1.2cqw}
 .rdmeio .rdmsc+h2{margin-top:1cqw}
 .rdperg .rdmsc{margin-bottom:-.6cqw;align-items:center}.comsilh .rdmsc{--mw:9.4cqw}.rdmeio:has(.rdq.enorme) .rdmsc{--mw:10cqw}.rdq.enorme~.rdvai{max-width:46cqw;margin-top:1.8cqw}
@@ -3207,7 +3177,7 @@ body.tabjogo #panel :is(.piconfirma,.rdprox button,.opts button,.respbox button,
   .rdpts i.agora{animation:rdgasta .7s cubic-bezier(.4,0,.6,1) .3s backwards}
   .trcam{animation:rdcresce .6s cubic-bezier(.3,1.2,.5,1) .3s backwards}
   .rdtaca{animation:inisino 5.2s ease-in-out infinite 1s}
-  html.parado :is(#center,#panel) :is(.vapaga,.vfum),html.parado body.tabjogo #panel .pialt,html.parado .trcam{animation-play-state:running!important}
+  html.parado body.tabjogo #panel .pialt,html.parado .trcam{animation-play-state:running!important}
 }
 @keyframes rdgasta{0%{transform:none;background:var(--c)}35%{transform:scale(1.7);background:var(--c)}100%{transform:scale(.2);background:var(--c);opacity:0}}
 @keyframes rdcresce{from{transform:scaleX(0)}}
@@ -3358,7 +3328,7 @@ body:not(.tv) .pptopo{padding-left:0}
 
 /* Quem sou eu? animado (25/12/2026): o Pisca na frente da cortina, que balança, espia quando chega pista e abre para os lados; pistas e pontos que se mexem */
 .qspal{position:relative;display:grid;min-width:0;--mw:112px;--px:16px;--pe:88px}
-.qspal>:is(.mscv,.mscot){position:absolute;left:var(--px);bottom:12px;z-index:3;pointer-events:none}.qspal>.mscot .mscluz{opacity:.5}
+.qspal>:is(.mscv,.mscot){position:absolute;left:var(--px);bottom:12px;z-index:3;pointer-events:none}
 .qspal .mscv{--ox:3%;--oy:-.6%}.qspal .mscv[data-o=t]{--ox:.6%;--oy:3.2%}.qspal .mscv[data-o=e]{--ox:2.2%;--oy:2.6%}
 .qspal.ab>.mscv{left:calc(50% - var(--mw)/2)}
 .qsc .pano{width:59%;transform-origin:0 0}.qsc .pano.e{left:-5%}.qsc .pano.d{right:-5%;transform-origin:100% 0}
@@ -3426,7 +3396,6 @@ body:not(.tv) .pptopo{padding-left:0}
 </style>
 </head>
 <body>
-<svg id="mscdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="mscon" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#FFF7CF"/><stop offset=".5" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFA51C"/></radialGradient><radialGradient id="mscoff" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#B7A3AC"/><stop offset=".5" stop-color="#8B7480"/><stop offset="1" stop-color="#665059"/></radialGradient><clipPath id="mscrec"><path d="M-50-80H350V158H250A100 100 0 0 1 50 158H-50Z"/></clipPath></defs></svg>
 <div id="fundo" aria-hidden="true"></div>
 <button id="bugbtn" class="bugflut" title="Reportar um problema no site" aria-label="Reportar um problema no site" onclick="bugAbre()"><span>!</span><em>Reportar problema</em></button>
 <div class="wrap">
@@ -3521,6 +3490,7 @@ body:not(.tv) .pptopo{padding-left:0}
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
 <div id="histbox" class="chatbox modal histbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="histtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="histtit">Histórico</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="setTab('jogo')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hist" class="escmeio"></div></div>
 <div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Pessoas da sala" aria-label="Pessoas da sala" onclick="chatMudosTroca()"></button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><p id="chatsem" class="chatsem" style="display:none"></p><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
+<script src="pisca.js"></script>
 <script>
 window.ARRISCA_JS=1; // o jogo começou a rodar (o aviso de navegador antigo, logo depois deste bloco, confere isto)
 // ----- erros que acontecem sozinhos: vão agrupados para o Painel do dono (aba Erros), sem nome, conta nem aparelho -----
@@ -3638,53 +3608,14 @@ function icoBarra(){
 icoBarra();
 setTimeout(janelasIco,0);
 // ----- Pisca, o mascote (design/mascote/): a lâmpada que fugiu do letreiro -----
-// Cada parte que mexe é um <svg> separado, para animar só com transform e opacity (nada é redesenhado). Os degradês ficam no <svg id="mscdefs">.
-const PISCA=(()=>{
-  const V='#3A0612',L='#F0A21E',D='#94868B',F='#5E0A1E';
-  const li=(d,l,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const membro=(d,c=L)=>li(d,24,V)+li(d,11,c);
-  const mao=(x,y,c=L,d='')=>(d?li(d,20,V):'')+`<circle cx="${x}" cy="${y}" r="15.5" fill="${c}" stroke="${V}" stroke-width="6"/>`+(d?li(d,8.5,c):'');
-  const aberta=(x,y)=>`M${x-9} ${y-6}L${x-17} ${y-20}M${x} ${y-8}L${x} ${y-27}M${x+9} ${y-6}L${x+16} ${y-20}`;
-  const pe=(x,y,e,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${e} 1)"><path d="M-14 9V-9Q0-17 9-5Q27-4 27 9Z" fill="#E8335A" stroke="${V}" stroke-width="7" stroke-linejoin="round"/><path d="M-13 9H26" stroke="#FFF3DE" stroke-width="5" stroke-linecap="round"/><path d="M1-5L8 1" stroke="#FFF3DE" stroke-width="3.4" stroke-linecap="round"/></g>`;
-  const globo=x=>`<ellipse cx="${x}" cy="142" rx="21" ry="25" fill="#fff" stroke="${V}" stroke-width="5.5"/>`,pup=x=>`<circle cx="${x}" cy="143" r="11.5" fill="${V}"/><circle cx="${x+4}" cy="138.5" r="3.9" fill="#fff"/>`; // olho com a pupila em outra camada
-  const olho=(x,y,px,py,r,rx=21,ry=25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${V}" stroke-width="5.5"/><circle cx="${x+px}" cy="${y+py}" r="${r}" fill="${V}"/><circle cx="${x+px+r*.36}" cy="${y+py-r*.4}" r="${r*.34}" fill="#fff"/>`;
-  const palp=x=>`<path d="M${x-23} 146A23 27 0 0 1 ${x+23} 146Z" fill="#8B7480" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/>`;
-  const duv='<g transform="translate(108.6 43.5) scale(.69)"><path d="M45.5 45a14.5 14.5 0 1 1 21 13c-4.2 2.2-6.5 4.6-6.5 9.5" fill="none" stroke="'+F+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="84" r="7.4" fill="'+F+'"/></g>';
-  const exc=`<path d="M150 62V88" stroke="${F}" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="103" r="5.4" fill="${F}"/>`;
-  const corpo=off=>`<path d="M124 270H176L168 286H132Z" fill="${V}" stroke="${V}" stroke-width="7" stroke-linejoin="round"/>`
-    +[[108,230,84],[111,245,78],[116,260,68]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="17" rx="8.5" fill="${off?'#97888D':'#E39A1B'}" stroke="${V}" stroke-width="5.5"/><path d="M${x+11} ${y+6.5}H${x+w*.5}" stroke="${off?'#C4B7BC':'#FFE08A'}" stroke-width="4" stroke-linecap="round"/>`).join('')
-    +`<path d="M114 236C114 224 100 217 82 196A88 88 0 1 1 218 196C200 217 186 224 186 236Z" fill="url(#${off?'mscoff':'mscon'})" stroke="${V}" stroke-width="7" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="${off?.35:.85}"><path d="M80 122Q86 86 114 70M76.5 141v.01"/></g>`
-    +(off?'':'<g fill="#FF5A6E" opacity=".45"><ellipse cx="95" cy="177" rx="13" ry="8.5"/><ellipse cx="206" cy="177" rx="12" ry="8.5"/></g>');
-  const sorriso=`<path d="M119 178Q150 189 186 170Q186 211 153 211Q124 210 119 178Z" fill="${F}" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/><path d="M124 181.5Q152 190 182 175L181 184Q152 197 126 189Z" fill="#fff"/><path d="M136 205Q153 192 172 203Q164 209 153 209Q143 209 136 205Z" fill="#FF6B86"/>`;
-  const grito=`<path d="M112 174Q150 184 188 174Q190 220 150 220Q110 220 112 174Z" fill="${F}" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/><path d="M116 177.5Q150 186 184 177.5L183 186Q150 195 117 186Z" fill="#fff"/><path d="M128 211Q150 194 172 211Q163 217.5 150 217.5Q137 217.5 128 211Z" fill="#FF6B86"/>`;
-  const gorro=`<g class="mscgorro"><path d="M84 56Q104-18 178-14Q236-10 244 44Q214 18 206 58Q150 34 84 56Z" fill="#E3263F" stroke="${V}" stroke-width="6" stroke-linejoin="round"/>${li('M82 60Q150 32 212 60',27,V)+li('M82 60Q150 32 212 60',16,'#fff')}<circle cx="244" cy="50" r="15" fill="#fff" stroke="${V}" stroke-width="6"/></g>`;
-  const quadril='M96 210C58 214 46 244 72 256Q84 261 104 256';
-  const feliz=membro('M96 208C52 200 38 166 40 134')+membro('M204 208C248 200 262 166 260 134')+corpo()+exc+li('M97 150Q118 122 139 150',9.5,V)+li('M161 150Q182 122 203 150',9.5,V)+grito+gorro+mao(40,124,L,aberta(40,124))+mao(260,124,L,aberta(260,124));
-  const pulando=membro('M134 274Q122 292 112 296')+membro('M166 274Q178 292 188 296')+pe(104,306,-1,14)+pe(196,306,1,-14);
-  const susto=corpo()+duv+olho(118,140,0,1,6.5,23,27)+olho(182,140,0,1,6.5,23,27)+li('M96 104Q110 94 128 104',8.5,V)+li('M204 104Q190 94 172 104',8.5,V)+li('M138 196Q150 186 162 196',8,V)+gorro;
-  const apagado=corpo(1)+`<g transform="rotate(38 150 84)">${duv}</g>`+olho(118,146,-3,9,10)+olho(182,146,-3,9,10)+palp(118)+palp(182)+li('M94 116Q108 100 128 102',8.5,V)+li('M206 116Q192 100 172 102',8.5,V)+li('M124 200Q132 188 141 196T159 196T177 198',7,V)+gorro;
-  const fumaca=`<g fill="#D9C8CF" stroke="${V}" stroke-width="5"><circle cx="150" cy="44" r="10"/><circle cx="166" cy="24" r="14"/><circle cx="190" cy="4" r="18"/></g>`;
-  const inteiro=(c,d)=>`<svg class="${c}" viewBox="0 -50 300 400" aria-hidden="true">${d}</svg>`,rosto=(c,d)=>`<svg class="${c}" viewBox="50 58 200 200" aria-hidden="true"><g clip-path="url(#mscrec)">${d}</g></svg>`;
-  const som='<ellipse cx="150" cy="332" rx="62" ry="8" fill="#000" opacity=".3"/>',pernas=membro('M134 274V308')+membro('M166 274V308')+pe(130,318,-1)+pe(170,318,1);
-  const caidos=membro('M96 210C70 218 62 240 62 262')+membro('M204 210C230 218 238 240 238 262')+mao(62,272)+mao(238,272),dois=f=>[118,182].map(f).join('');
-  return{
-    vivo:inteiro('vsom',som)+'<span class="vtudo"><span class="vp vpensa">'+inteiro('',pernas+membro(quadril)+membro('M205 211Q238 228 240 246Q226 254 194 225')+corpo()+duv+li('M130 193Q142 185 156 192',7,V)+mao(104,256)+mao(189,219,L,'M194 214L206 194'))
-      +'<span class="volhos">'+inteiro('',dois(x=>`<ellipse cx="${x}" cy="142" rx="21" ry="25" fill="#fff" stroke="${V}" stroke-width="5.5"/>`))+inteiro('vpup',dois(x=>`<circle cx="${x}" cy="143" r="11.5" fill="${V}"/><circle cx="${x+4}" cy="138.5" r="3.9" fill="#fff"/>`))+'</span>'
-      +inteiro('',li('M96 107Q114 94 134 103',8.5,V)+li('M166 103Q186 94 204 107',8.5,V)+gorro)+'</span>'
-      +inteiro('vp vfeliz',pulando+feliz)+inteiro('vp vsusto',pernas+caidos+susto)+inteiro('vp vapaga',pernas+caidos+apagado)+inteiro('vfum',fumaca)+'</span>',
-    inicio:'<i class="mscluz"></i>'+inteiro('mscsom',som)
-      +`<span class="msccor">${inteiro('mscbra',membro('M204 210C240 214 254 196 254 172')+mao(254,160,L,'M257 154L261 127'))}${inteiro('',membro('M134 274V308')+membro('M166 274V308')+pe(130,318,-1)+pe(170,318,1)+membro(quadril)+corpo()+duv+sorriso+mao(104,256))}`
-      +`<span class="msca">${inteiro('',globo(118)+li('M96 107Q114 94 134 103',8.5,V))+inteiro('mscpu',pup(118))}</span><span class="mscb">${inteiro('',globo(182)+li('M166 103Q186 94 204 107',8.5,V))+inteiro('mscpu',pup(182))}</span>`
-      +inteiro('mscc',li('M98 146Q118 160 138 146',8.5,V)+li('M97 113Q114 104 133 110',8.5,V))+inteiro('mscd',li('M160 146Q180 128 201 143',8.5,V)+li('M168 116Q184 110 199 119',8.5,V))+inteiro('mscg',gorro)+'</span>'
-      +inteiro('mscfel',pulando+feliz),
-    festa:'<i class="mscluz"></i>'+inteiro('mscsom',som)+inteiro('mscpula',pulando+feliz),
-    certo:rosto('mscok',feliz),
-    errado:rosto('mscoff',apagado)+rosto('mscon',susto)+`<svg class="mscfum" viewBox="50 58 200 200" aria-hidden="true">${fumaca}</svg>`
-  };
-})();
+// Quem desenha é o pisca.js, num <canvas>; a cara sai do data-p e, no 'vivo', do data-h de quem está em volta.
+const PISCA=Object.fromEntries(['vivo','inicio','festa','certo','errado'].map(k=>[k,`<canvas class="pk" data-p="${k}" width="1" height="1" aria-hidden="true"></canvas>`]));
 function piscaRosto(ok){return `<span class="mscr">${ok?PISCA.certo:PISCA.errado}<i class="msci ${ok?'certo':'errado'}">${ok?BICO_OK:BICO_X}</i></span>`} // no lugar do ✔/✘ do círculo
 function piscaDisco(ok){return `<span class="mscdisco ${ok?'certo':'errado'}">${piscaRosto(ok)}</span>`} // onde não há círculo (Desafio, Pirâmide, duelo)
-function piscaMarca(ini){return `<div class="homelogo mscab"><button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button><div class="mscfala"><div class="mscnome">Arrisca Aí</div><div class="homesub"><span${ini&&INI.txt?' class="some"':''}>o jogo de perguntas da turma</span>${ini?`<span class="papo" aria-hidden="true">${esc(INI.txt)}</span>`:''}</div></div></div>`}
+// luzinhas na borda do balão do nome, com uma faltando: o lugar de onde o Pisca fugiu
+const MSC_LAMP=(()=>{const L=[],n=[0,1,2,3,4,5,6];n.forEach(i=>L.push([13+i*74/6,0]));L.push([100,34],[100,66]);n.reverse().forEach(i=>L.push([13+i*74/6,100]));L.push([0,76],[0,24]);
+  return `<span class="mscl" aria-hidden="true">${L.map(([x,y],i)=>`<i class="${i===1?'falta':i%2?'a':'b'}" style="left:${x.toFixed(1)}%;top:${y}%"></i>`).join('')}</span>`})();
+function piscaMarca(ini){return `<div class="homelogo mscab"><button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button><div class="mscfala mscplaca">${MSC_LAMP}<div class="mscnome">Arrisca Aí</div><div class="homesub"><span${ini&&INI.txt?' class="some"':''}>o jogo de perguntas da turma</span>${ini?`<span class="papo" aria-hidden="true">${esc(INI.txt)}</span>`:''}</div></div></div>`}
 function piscaFim(tit,sub,h='h2'){return `<div class="mscfim"><span class="mscot" aria-hidden="true">${PISCA.festa}</span><div class="mscfala"><${h} class="fimtit">${tit}</${h}>${sub?`<p class="fimsub">${sub}</p>`:''}</div></div>`}
 let PISCA_T=null;
 function piscaEntra(){const c=document.body.classList;c.add('mscentra');clearTimeout(PISCA_T);PISCA_T=setTimeout(()=>c.remove('mscentra'),1700)} // acende ou apaga uma vez, no resultado
@@ -4090,6 +4021,7 @@ function targetPos(){
   return Math.min(FINAL,p.pos+rodaPassos(G.token));
 }
 let BOARD_KEY='',SQ=[],SZ=8.4,CENTER_H='',PAWN_KEY='',PAWN_EL=[],PAWN_POS=[],PAWN_ANIM=[];
+let SOLO_AP=null; // modo solo, só no app: {feitas, abre}, posto pelo app-nativo.js quando o app tem o modo
 const NOAPP=/ArriscaAiApp/.test(navigator.userAgent); // no app nada se copia (app-trava.js): os botões de copiar dão lugar ao Compartilhar
 const REDUZ=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function anim(el,kf,o){try{return el&&el.animate&&!REDUZ?el.animate(kf,o):null}catch(e){return null}}
@@ -5570,6 +5502,7 @@ function svMorfa(a,b){
   if(a.nodeType===1&&a.classList.contains('mscab')&&b.classList&&b.classList.contains('mscab'))return; // a marca do início cuida de si (iniDiz, iniOlha)
   if(a.nodeName!==b.nodeName||a.dataset&&b.dataset&&a.dataset.rig!==b.dataset.rig){a.replaceWith(b);return}
   if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
+  if(a.className==='pk'&&b.className==='pk'){if(a.dataset.p!==b.dataset.p)a.dataset.p=b.dataset.p;return} // o Pisca: mexer no tamanho apagaria o desenho
   if(a.isEqualNode(b))return;
   [...a.attributes].forEach(x=>{if(!b.hasAttribute(x.name)&&!(ent&&x.name==='style'))a.removeAttribute(x.name)});
   [...b.attributes].forEach(x=>{const v=ent&&x.name==='class'?x.value+' entra':x.value;if(a.getAttribute(x.name)!==v)a.setAttribute(x.name,v)});
@@ -6834,7 +6767,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   </aside>
   </div>
   ${campFaixaHtml()}
-  <div class="hm-atalhos">${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
+  <div class="hm-atalhos">${SOLO_AP?at(TRACO(TN_ALVO),'Pisca e a Mariposa','O modo solo','SOLO_AP.abre()'):at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
   <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/termos/">Termos</a><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
 // janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
@@ -7060,6 +6993,10 @@ async function campManda(){
   let b=null;try{b=await imgBlob(await campImagem(d))}catch(e){}
   imgEnvia(b,'arrisca-ai-campeao-'+d.mes+'.png',t);
 }
+// cartão do modo solo (só no app, onde ele entra no lugar do Treino sozinho): o pote com alguém espiando lá de dentro
+function soloCartaoHtml(){
+  const n=SOLO_AP.feitas,t=n>=10?'A praça está toda acesa':n?`Fase ${n+1} de 10`:'Solte os amigos presos nos potes';
+  return `<button type="button" class="eb solocar" onclick="SOLO_AP.abre()"><i aria-hidden="true"><svg viewBox="0 0 80 94"><path d="M15 17h50v7q10 5 10 18v36q0 14-14 14H19Q5 92 5 78V42q0-13 10-18z" fill="#8FB8FF"/><path d="M19 27h42q9 5 9 16v34q0 10-10 10H20q-10 0-10-10V43q0-11 9-16z" fill="#4B38B4"/><g class="soloolho"><ellipse cx="30" cy="54" rx="9" ry="11" fill="#fff"/><ellipse cx="50" cy="54" rx="9" ry="11" fill="#fff"/><circle cx="32" cy="55" r="5" fill="#2E0F5E"/><circle cx="52" cy="55" r="5" fill="#2E0F5E"/></g><path d="M14.500 42v22" stroke="#DCEBFF" stroke-width="5" stroke-linecap="round"/><rect x="12" y="3" width="56" height="18" rx="7" fill="#FF4B6E"/><path d="M12 13h56v1q0 7-7 7H19q-7 0-7-7z" fill="#D9305A"/></svg></i><span><b>Pisca e a Mariposa</b><small>${t}</small><u aria-hidden="true">${Array.from({length:10},(_,i)=>`<s${i<n?' class="on"':''}></s>`).join('')}</u></span>${ICO.seta}</button>`}
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
   if(HM_PCL.matches){setTimeout(homeSalasCarrega,0);return homePcHtml(ok,cor,dsf)}
@@ -7079,8 +7016,8 @@ function homeHtml(){
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>${pc?'':dsf}
-    <button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>
+    </div>${SOLO_AP?soloCartaoHtml():''}${pc?'':dsf}
+    ${SOLO_AP?'':`<button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>`}
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}

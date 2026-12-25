@@ -80,6 +80,17 @@
     NOTIF.ok=true;notifEstado().then(()=>{if(amigosAberto())amigosRender()});
   }
 
+  // ----- modo solo: mora dentro do app (Solo.java); aqui é só o cartão do início -----
+  if(C.isPluginAvailable('Solo')){
+    const le=()=>nativo('Solo','estado').then(r=>{
+      let p=null;try{p=JSON.parse(r.progresso)}catch(e){}
+      const antes=SOLO_AP&&SOLO_AP.feitas;
+      SOLO_AP={feitas:((p&&p.est)||[]).filter(Boolean).length,abre:()=>nativo('Solo','abre')};
+      if(!MODE&&SOLO_AP.feitas!==antes)render();
+    }).catch(()=>{});
+    le();C.addListener('Solo','fechou',le); // voltou da fase: o cartão anda junto
+  }
+
   // ----- abertura: some assim que o jogo aparece -----
   requestAnimationFrame(()=>setTimeout(()=>nativo('SplashScreen','hide',{fadeOutDuration:200}).catch(()=>{}),60));
 })();
