@@ -4,7 +4,12 @@
     "target": {
       "namespace": "android_app",
       "package_name": "br.com.arriscaai.app",
-      "sha256_cert_fingerprints": ["0C:C2:D9:B9:69:00:37:0E:6E:4D:6A:0D:92:E8:28:4E:EC:1C:0E:F7:94:DD:E8:43:8D:DE:62:A6:3D:68:42:DF"]
+      "sha256_cert_fingerprints": [
+        "0C:C2:D9:B9:69:00:37:0E:6E:4D:6A:0D:92:E8:28:4E:EC:1C:0E:F7:94:DD:E8:43:8D:DE:62:A6:3D:68:42:DF",
+        "40:9C:2E:32:9A:F1:90:AC:5C:14:EC:C8:95:43:A7:84:A3:9C:AF:48:C9:11:BA:C4:47:78:97:AA:8F:35:75:67",
+        "18:3B:70:FA:FD:BA:E8:08:97:0F:05:D9:5B:FD:34:A7:08:76:7D:0A:D6:7E:9A:D8:B4:18:4A:BA:6D:F3:1A:7E",
+        "57:22:DD:12:5D:A1:A4:17:C3:C7:AD:7E:7E:BD:59:D8:8F:96:98:1F:80:15:0E:CA:DB:CC:79:68:6E:AC:5D:90"
+      ]
     }
   }
 ]
