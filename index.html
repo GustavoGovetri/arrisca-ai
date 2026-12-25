@@ -3645,6 +3645,7 @@ function targetPos(){
   return Math.min(FINAL,p.pos+rodaPassos(G.token));
 }
 let BOARD_KEY='',SQ=[],SZ=8.4,CENTER_H='',PAWN_KEY='',PAWN_EL=[],PAWN_POS=[],PAWN_ANIM=[];
+const NOAPP=/ArriscaAiApp/.test(navigator.userAgent); // no app nada se copia (app-trava.js): os botões de copiar dão lugar ao Compartilhar
 const REDUZ=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function anim(el,kf,o){try{return el&&el.animate&&!REDUZ?el.animate(kf,o):null}catch(e){return null}}
 const TC='translate(-50%,-50%)';
@@ -6912,7 +6913,7 @@ function contaHtml(){
   const p=CONTA.perfil||{},d=CONTA.dados;
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
   const google=u.provedor==='google.com';
-  const topo=`<div class="ctbanner" style="--c:${p.cor||cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${p.cor||cor}${fotoUrl(p.foto)?`;background:${p.cor||cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b><small>${esc(u.email)} · ${google?'Google':'e-mail e senha'}</small>${p.id?`<small class="ctid">ID ${fmtId(p.id)} <button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','📋 ID copiado')">copiar</button> · <button type="button" class="linkbtn" onclick="amigosAbre()">👥 amigos</button></small>`:''}</div></div>
+  const topo=`<div class="ctbanner" style="--c:${p.cor||cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${p.cor||cor}${fotoUrl(p.foto)?`;background:${p.cor||cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b><small>${esc(u.email)} · ${google?'Google':'e-mail e senha'}</small>${p.id?`<small class="ctid">ID ${fmtId(p.id)} ${NOAPP?'':`<button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','📋 ID copiado')">copiar</button> `}· <button type="button" class="linkbtn" onclick="amigosAbre()">👥 amigos</button></small>`:''}</div></div>
     <div class="abas ctabas">${[['perfil','Perfil'],['conq','Conquistas'],['hist','Histórico'],['perg','Perguntas']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
   if(CONTA_UI.tab==='conq')return topo+conquistasHtml(d);
   if(CONTA_UI.tab==='hist')return topo+historicoHtml(d);
@@ -7112,7 +7113,7 @@ function amigosHtml(){
   if(AMIGOS.ver)return amigoPerfilHtml();
   if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
   const d=AMIGOS.dados,dis=AMIGOS.ocupado?'disabled':'',id=meuIdAmigo();
-  let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
+  let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row">${NOAPP?'':`<button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">Copiar link</button>`}${NOAPP||navigator.share?`<button class="small${NOAPP?' primary':''}" onclick="mandaAmigo()">Compartilhar</button>`:''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
   if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
   h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
@@ -7121,7 +7122,7 @@ function amigosHtml(){
   const a=AMIGOS.achado;
   h+=`<h4 class="ctsub">Adicionar amigo</h4>
   <form class="amgadd" onsubmit="event.preventDefault();amigoProcura()"><input id="amgid" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-label="ID do amigo" value="${fmtId(AMIGOS.busca)}" oninput="AMIGOS.busca=this.value.replace(/\\D/g,'').slice(0,8);this.value=fmtId(AMIGOS.busca);AMIGOS.achado=null"><button class="small primary" type="submit" ${dis}>Procurar</button></form>
-  <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>Copiar ID</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
+  <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e ${NOAPP?'manda com o botão <b>Compartilhar</b>':'copia com o botão <b>Copiar ID</b>'}. Se ele te mandar o link de amigo, é só abrir.</p>`;
   if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.bloqueado?'<small>Bloqueado por você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
   h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
@@ -8040,7 +8041,7 @@ function lobbyHtml(){
   const usadas=ord.filter(d=>d!==MYDEV).map(d=>LOBBY[d].cor).filter(Boolean);
   let h=`<div class="salagrid${G.sv?'':' semprevia'}"><div class="sg-cod">${!G.publica&&senhaDe(ROOM)?`<p class="lobsenha">Senha da sala: <b>${esc(senhaDe(ROOM))}</b></p>`:''}
   <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
-  ${amHost()?`<button type="button" class="oplin tvdica" onclick="infoAbre('tv')" aria-haspopup="dialog">${ICO.tv}<span><b>Tem TV?</b><small>Veja como mostrar o jogo nela</small></span>${ICO.seta}</button>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button><button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
+  ${amHost()?`<button type="button" class="oplin tvdica" onclick="infoAbre('tv')" aria-haspopup="dialog">${ICO.tv}<span><b>Tem TV?</b><small>Veja como mostrar o jogo nela</small></span>${ICO.seta}</button>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button>${NOAPP?'':`<button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button>`}<button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
   </div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="sg-gente"><h2 style="margin-top:16px">Você</h2>
   <div class="setup-row"><button class="swatch${me.cor?'':' vazio'}" style="background:${me.cor||'#3a4054'}" title="Escolher a cor" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()"></button><input id="meunome" aria-label="Seu nome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Seu nome" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></div>
   ${G.pickColor==='me'||(!me.cor&&(me.nome||'').trim())?`<div class="pal-wrap"><span class="muted">Escolha sua cor:</span><div class="palette">${PALETA.map(([c,n])=>{const tomada=usadas.includes(c);return `<button class="swatch${c===me.cor?' on':''}${tomada?' taken':''}" style="background:${c}" title="${n}${tomada?' (já escolhida)':''}" ${tomada?'disabled':''} onclick="setMyColor('${c}')"></button>`}).join('')}</div></div>`:''}
@@ -9241,6 +9242,6 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
 </script>
 <script src="config.js"></script>
 <script type="module" src="net-firebase.js"></script>
-<script>if(/ArriscaAiApp/.test(navigator.userAgent)){const s=document.createElement('script');s.src='/app-nativo.js';document.body.appendChild(s)}</script>
+<script>if(NOAPP)for(const f of ['/app-trava.js','/app-nativo.js']){const s=document.createElement('script');s.src=f;document.body.appendChild(s)}</script>
 </body>
 </html>
