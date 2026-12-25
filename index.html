@@ -331,7 +331,6 @@ button:active:not(:disabled){transform:scale(.94)}
 #desafiobox .pialt{background:rgba(0,18,10,.4)}
 #desafiobox .dsfmsg{margin:14px 0 0}
 #desafiobox .dltempo{margin:14px 0 0}#desafiobox .dltempo.pouco b{color:#FF9DB0}#desafiobox .dltempo.pouco i{background:#FF9DB0}
-.dsfantes{text-align:center;text-wrap:balance}.dsfantes p{margin:10px 0 0;font-size:16px;font-weight:500;line-height:1.4}
 .dsfres{text-align:center;display:flex;flex-direction:column;align-items:center}.dsfres small{font-size:15px;color:#A8E6C6}.dsfres>b{font-size:20px;font-weight:700;margin-top:6px}
 #desafiobox .dsfnota{font-family:'Lilita One',sans-serif;font-size:84px;line-height:1;color:#FFF3DE;text-shadow:0 6px 0 rgba(0,0,0,.35)}
 #desafiobox .dsfnota span{font-size:48px;color:#A8E6C6}
@@ -3038,6 +3037,78 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
 @keyframes mscacende{0%{opacity:0;transform:translateY(34%) scale(.5)}100%{opacity:1;transform:none}}
 @keyframes mscfalha{0%{opacity:1}24%{opacity:0}30%{opacity:1}44%{opacity:0}50%{opacity:1}62%,100%{opacity:0}}
 @keyframes mscfumo{0%{opacity:0;transform:translateY(16%) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-18%) scale(1.1)}}
+/* Desafio do dia animado (25/12/2026): o Pisca faz a pergunta, a lâmpada anda na barra e a resposta sobe numa folha */
+.mscv{position:relative;display:block;flex:none;width:var(--mw,108px);aspect-ratio:3/4}
+.mscv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mscv :is(.vtudo,.vpensa,.volhos){position:absolute;inset:0}
+.mscv .vtudo,.mscv .vsom{transform-origin:50% 94%}.mscv .vpensa{transform-origin:50% 84%}.mscv .volhos{transform-origin:50% 48%}
+.mscv .vp{visibility:hidden}.mscv .vfum{opacity:0}
+.mscv[data-h=pensa] .vpensa,.mscv[data-h=feliz] .vfeliz,.mscv:is([data-h=pressa],[data-h=erra]) .vsusto,.mscv[data-h=erra] .vapaga{visibility:visible}
+.mscv .vpup{transform:translate(var(--ox,0),var(--oy,0));transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+#desafiobox .histcorpo{overflow-x:hidden}
+.dsftrl{position:relative;padding:7px 0}.dsftrl .dsftr i{height:10px;transform-origin:left}
+.dsflamp{position:absolute;left:0;top:0;width:100%;height:24px;pointer-events:none;transform:translateX(calc(var(--v)*(100% + 5px)/var(--tot)));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.dsflamp b{position:absolute;left:calc((100% + 5px)/var(--tot)/2 - 14.5px);top:0;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2.5px solid #3A0612;background:radial-gradient(circle at 38% 30%,#FFF7CF,#FFD54F 55%,#FFA51C);box-shadow:0 0 0 5px rgba(255,201,60,.2)}
+#desafiobox .dsfetq{margin-top:9px}.dsfnum.seg{font:400 18px/1 'Lilita One',sans-serif;color:#FFC93C}
+.dsfquem{display:flex;align-items:center;gap:15px;margin:12px 0 0 -6px}
+.dsffala{position:relative;flex:1;min-width:0;margin:0;padding:18px;font-size:20px;line-height:1.26;overflow-wrap:anywhere}.dsffala.m{font-size:18px}.dsffala.g{font-size:16.5px;padding:15px 16px}
+.dsffala::before{content:'';position:absolute;left:-7px;top:50%;width:18px;height:18px;margin-top:-9px;background:inherit;border-radius:0 0 0 5px;transform:rotate(45deg)}
+.dsfquem.antes{--mw:112px;margin-top:18px}#desafiobox .dsfquem.antes+.piconfirma{margin-top:26px!important}.dsfquem.antes p{margin:8px 0 0;font-size:16px;font-weight:500;line-height:1.38}
+#desafiobox .pialt{box-shadow:0 4px 0 rgba(0,10,5,.55);transition:transform .14s cubic-bezier(.3,1.8,.5,1)}
+#desafiobox .pialts{gap:12px;margin-top:14px}
+#desafiobox .pialt:active:not(:disabled){transform:translateY(4px);transition-duration:.04s}
+#desafiobox .pialt.sel{box-shadow:0 4px 0 #8A6410}
+#desafiobox .pialt.certa{background:#2FD07F;border-color:#2FD07F;color:#04291A;box-shadow:0 4px 0 #17824F}#desafiobox .pialt.certa :is(small,.bico){color:#04291A}#desafiobox .pialt.certa .pil{background:#04291A;color:#2FD07F}
+#desafiobox .pialt.errada{background:#C42347;border-color:#C42347;box-shadow:0 4px 0 #7A0F28}#desafiobox .pialt.errada :is(small,.bico){color:#FFE3E9}#desafiobox .pialt.errada .pil{background:#5E0A1E;color:#fff}
+#desafiobox .piconfirma,.dsfshare{transition:transform .14s cubic-bezier(.3,1.8,.5,1)}#desafiobox .piconfirma:active:not(:disabled),.dsfshare:active{transform:translateY(4px);transition-duration:.04s}
+.dsfpe{margin-top:auto;flex:none}
+.dsfpe>.piconfirma{margin-top:18px!important;margin-bottom:5px!important}
+.dsfpe.fl{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));z-index:2;margin:auto -16px calc(-22px - env(safe-area-inset-bottom));padding-top:18px;overflow:hidden;overflow:clip}
+.dsffolha{position:relative;padding:18px 16px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#FFF3DE;color:#2A0510}
+.dsffolha::after{content:'';position:absolute;left:0;right:0;top:99%;height:40px;background:inherit}
+.dsffolha .dsfft{display:block;font:400 26px/1.1 'Lilita One',sans-serif;color:#12784A}.dsffolha.r .dsfft{color:#B5173C}
+.dsffolha p{margin:5px 0 0;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}
+#desafiobox .dsffolha .piconfirma{background:#2FD07F;box-shadow:0 5px 0 #17824F;color:#04291A}#desafiobox .dsffolha.r .piconfirma{background:#D02A4A;box-shadow:0 5px 0 #8A1530;color:#fff}#desafiobox .dsffolha .piconfirma:focus-visible{outline-color:#3A0612}
+.dsfluz{position:absolute;inset:0;z-index:5;overflow:hidden;border-radius:inherit;display:grid;place-items:center;pointer-events:none}
+.dsfluz i{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle,#FFF7CF,#FFD54F 55%,#FFB52E)}.dsfluz b{position:relative;font:400 56px/1 'Lilita One',sans-serif;color:#5E0A1E}
+.dsfpod{display:flex;align-items:center;justify-content:center;gap:18px;--mw:112px;margin-top:6px}.dsfn{font-style:normal}
+.dsfseqc.lamp{flex-wrap:wrap;justify-content:space-between;row-gap:14px;padding:14px 16px}.dsflz{display:flex;gap:11px;flex-direction:row!important}
+.dsflz span{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;line-height:1;color:#A8E6C6}.dsflz i{position:relative;width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(168,230,198,.25)}
+.dsflz .a i::after{content:'';position:absolute;inset:-2px;box-sizing:border-box;border-radius:50%;border:2px solid #3A0612;background:radial-gradient(circle at 38% 30%,#FFF7CF,#FFD54F 55%,#FFA51C);box-shadow:0 0 0 4px rgba(255,201,60,.2)}.dsflz .hoje{color:#FFF3DE;font-weight:700}
+@media(max-width:600px){.dsfseqc.lamp>div:first-child{flex:1 1 100%}.dsflz{width:100%;justify-content:space-between;gap:4px}}
+@media(max-width:350px){.dsfquem{--mw:88px;gap:12px}.dsffala{font-size:18px;padding:14px}}
+@media(max-height:700px){.dsfquem{--mw:90px}#desafiobox .pialt{min-height:50px}#desafiobox .pialts{gap:10px}.dsffala{font-size:18px}.dsffala.m{font-size:17px}}
+@media(min-width:601px){.dsfquem{--mw:128px}.dsfpe{min-height:164px;display:flex;flex-direction:column;justify-content:flex-end}.dsffala{font-size:22px;padding:22px}.dsffala.m{font-size:20px}.dsffala.g{font-size:18px}}
+@media(min-width:601px) and (max-height:860px){.dsfquem{--mw:96px;margin-top:8px}.dsffala{font-size:20px;padding:16px 18px}.dsffala.m{font-size:18px}.dsffala.g{font-size:17px}#desafiobox .pialts{gap:9px;margin-top:10px}}
+@media(prefers-reduced-motion:no-preference){
+  .mscv :is(.vtudo,.vpensa,.volhos,.vsom){will-change:transform}
+  .mscv[data-h=pensa] .vtudo{animation:mscresp 1.8s ease-in-out infinite}.mscv[data-h=pensa] .vpensa{animation:vpende 3.4s ease-in-out infinite}.mscv .volhos{animation:vfecha 4.2s linear infinite}
+  .mscv[data-h=feliz] .vtudo{animation:mscpulo .68s cubic-bezier(.4,0,.5,1) infinite}.mscv[data-h=feliz] .vsom{animation:mscsombra .68s cubic-bezier(.4,0,.5,1) infinite}
+  .mscv[data-h=pressa] .vtudo{animation:vtreme .3s linear infinite}.mscv[data-h=erra] .vtudo{animation:vtreme .5s linear}
+  .mscv[data-h=erra] .vapaga{animation:vfalha .9s steps(1,end) both}.mscv[data-h=erra] .vfum{animation:mscfumo 1.2s ease-out .75s both}
+  .dsfquem .mscv,.dsfquem .dsffala{animation:dsfzum .45s cubic-bezier(.25,1.5,.45,1) both}.dsffala{transform-origin:0 50%}
+  .dsfalts.entra .pialt{animation:dsfentra .42s cubic-bezier(.25,1.4,.45,1) .1s both}.dsfalts.entra .pialt:nth-child(2){animation-delay:.16s}.dsfalts.entra .pialt:nth-child(3){animation-delay:.22s}.dsfalts.entra .pialt:nth-child(4){animation-delay:.28s}
+  #desafiobox .pialt.sel{animation:dsfquica .3s cubic-bezier(.3,1.6,.5,1)}#desafiobox .pialt.certa{animation:dsfquica .45s cubic-bezier(.3,1.8,.5,1)}#desafiobox .pialt.errada{animation:vtreme .42s linear}
+  .dsftr i.novo{animation:dsfenche .4s ease-out}.dsfnum.seg{animation:dsfzum .5s cubic-bezier(.25,1.8,.45,1)}
+  .dsffolha{animation:dsfsobe .42s cubic-bezier(.25,1.2,.45,1) .28s both}
+  .dsfluz i{animation:dsfabre 1.2s both}.dsfluz b{animation:dsfvale 1.2s both}
+  .dsffim.novo .mscot{animation:dsfzum .5s cubic-bezier(.25,1.6,.45,1) both}.dsffim.novo .dsfqd i{animation:dsfzum .4s cubic-bezier(.25,1.8,.45,1) both}
+  .dsffim.novo .dsfqd i:nth-child(1){animation-delay:350ms}  .dsffim.novo .dsfqd i:nth-child(2){animation-delay:460ms}  .dsffim.novo .dsfqd i:nth-child(3){animation-delay:570ms}  .dsffim.novo .dsfqd i:nth-child(4){animation-delay:680ms}  .dsffim.novo .dsfqd i:nth-child(5){animation-delay:790ms}  .dsffim.novo .dsfqd i:nth-child(6){animation-delay:900ms}  .dsffim.novo .dsfqd i:nth-child(7){animation-delay:1010ms}  .dsffim.novo .dsfqd i:nth-child(8){animation-delay:1120ms}  .dsffim.novo .dsfqd i:nth-child(9){animation-delay:1230ms}  .dsffim.novo .dsfqd i:nth-child(10){animation-delay:1340ms}
+  .dsffim.novo .hoje.a i::after{animation:dsfacende .8s cubic-bezier(.3,1.7,.5,1) 1.7s both}
+  html.parado #desafiocorpo :is(.mscv,.dsffala,.pialt,.dsftr i,.dsfnum,.dsffolha,.dltempo:not(.para) .dlbar i,.vapaga,.vfum,.dsffim .mscot,.dsfqd i),html.parado #desafiocorpo .hoje i::after,html.parado .dsfluz *{animation-play-state:running!important} /* entradas de uma vez só: paradas no começo, sumiriam */
+}
+@keyframes vpende{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes vfecha{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes vtreme{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes vfalha{0%{opacity:0}20%{opacity:1}32%{opacity:0}46%{opacity:1}58%{opacity:0}70%,100%{opacity:1}}
+@keyframes dsfzum{from{opacity:0;transform:scale(.6)}}
+@keyframes dsfentra{from{opacity:0;transform:translateY(26px) scale(.95)}}
+@keyframes dsfquica{40%{transform:scale(1.03)}}
+@keyframes dsfenche{from{transform:scaleX(0)}}
+@keyframes dsfsobe{from{transform:translateY(105%)}}
+@keyframes dsfabre{0%{transform:scale(0);animation-timing-function:cubic-bezier(.5,0,.3,1)}36%,72%{transform:scale(4.4);opacity:1}100%{transform:scale(4.4);opacity:0}}
+@keyframes dsfvale{0%,20%{opacity:0;transform:scale(.3)}42%{opacity:1;transform:scale(1.1)}52%,74%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes dsfacende{0%{opacity:0;transform:scale(.3)}25%{opacity:1}35%{opacity:.2}50%{opacity:1;transform:scale(1.45)}100%{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -3286,8 +3357,13 @@ const PISCA=(()=>{
   const apagado=corpo(1)+`<g transform="rotate(38 150 84)">${duv}</g>`+olho(118,146,-3,9,10)+olho(182,146,-3,9,10)+palp(118)+palp(182)+li('M94 116Q108 100 128 102',8.5,V)+li('M206 116Q192 100 172 102',8.5,V)+li('M124 200Q132 188 141 196T159 196T177 198',7,V)+gorro;
   const fumaca=`<g fill="#D9C8CF" stroke="${V}" stroke-width="5"><circle cx="150" cy="44" r="10"/><circle cx="166" cy="24" r="14"/><circle cx="190" cy="4" r="18"/></g>`;
   const inteiro=(c,d)=>`<svg class="${c}" viewBox="0 -50 300 400" aria-hidden="true">${d}</svg>`,rosto=(c,d)=>`<svg class="${c}" viewBox="50 58 200 200" aria-hidden="true"><g clip-path="url(#mscrec)">${d}</g></svg>`;
-  const som='<ellipse cx="150" cy="332" rx="62" ry="8" fill="#000" opacity=".3"/>';
+  const som='<ellipse cx="150" cy="332" rx="62" ry="8" fill="#000" opacity=".3"/>',pernas=membro('M134 274V308')+membro('M166 274V308')+pe(130,318,-1)+pe(170,318,1);
+  const caidos=membro('M96 210C70 218 62 240 62 262')+membro('M204 210C230 218 238 240 238 262')+mao(62,272)+mao(238,272),dois=f=>[118,182].map(f).join('');
   return{
+    vivo:inteiro('vsom',som)+'<span class="vtudo"><span class="vp vpensa">'+inteiro('',pernas+membro(quadril)+membro('M205 211Q238 228 240 246Q226 254 194 225')+corpo()+duv+li('M130 193Q142 185 156 192',7,V)+mao(104,256)+mao(189,219,L,'M194 214L206 194'))
+      +'<span class="volhos">'+inteiro('',dois(x=>`<ellipse cx="${x}" cy="142" rx="21" ry="25" fill="#fff" stroke="${V}" stroke-width="5.5"/>`))+inteiro('vpup',dois(x=>`<circle cx="${x}" cy="143" r="11.5" fill="${V}"/><circle cx="${x+4}" cy="138.5" r="3.9" fill="#fff"/>`))+'</span>'
+      +inteiro('',li('M96 107Q114 94 134 103',8.5,V)+li('M166 103Q186 94 204 107',8.5,V)+gorro)+'</span>'
+      +inteiro('vp vfeliz',pulando+feliz)+inteiro('vp vsusto',pernas+caidos+susto)+inteiro('vp vapaga',pernas+caidos+apagado)+inteiro('vfum',fumaca)+'</span>',
     inicio:'<i class="mscluz"></i>'+inteiro('mscsom',som)
       +`<span class="msccor">${inteiro('mscbra',membro('M204 210C240 214 254 196 254 172')+mao(254,160,L,'M257 154L261 127'))}${inteiro('',membro('M134 274V308')+membro('M166 274V308')+pe(130,318,-1)+pe(170,318,1)+membro(quadril)+corpo()+duv+sorriso+mao(104,256))}`
       +inteiro('msca',olho(118,142,4,1,11.5)+li('M96 107Q114 94 134 103',8.5,V))+inteiro('mscb',olho(182,142,4,1,11.5)+li('M166 103Q186 94 204 107',8.5,V))
@@ -4168,6 +4244,7 @@ let DSF={st:null,ver:0,carregando:false,erro:'',esperando:false,tela:null,falhou
 const DSF_SEG=20,DSF_TEMPO_DESDE='2026-12-24';
 function dsfComTempo(st){return st.dia>=DSF_TEMPO_DESDE}
 function dsfAntes(st){return dsfComTempo(st)&&!st.fim&&!st.ini&&!st.resp[DSF.ver]} // ainda não viu o relógio: a tela de começar explica
+const DSF_ENTRA=500,DSF_LUZ=900; // ms: a pergunta entrando na tela e o "Valendo!" não gastam o tempo de responder
 function dsfResta(st){return st.ini&&st.ini.i===DSF.ver?Math.max(0,Math.min(DSF_SEG*1000,DSF_SEG*1000-(Date.now()-st.ini.t))):DSF_SEG*1000}
 // dias anteriores (arquivo): jogados depois, ficam guardados à parte e não contam para a sequência
 function dsfArq(){let a={};try{a=JSON.parse(localStorage.getItem(DSF_ARQ)||'{}')||{}}catch(e){}return a&&typeof a==='object'?a:{}}
@@ -4250,7 +4327,7 @@ async function desafioAbre(){
   modalAbre('desafiobox');DSF.erro='';DSF.tela=null;
   if(CONTA.user){DSF.carregando=true;desafioRender();try{await dsfConta()}catch(e){console.warn(e)}DSF.carregando=false}
   const st=dsfLe();
-  if(st&&st.dia===diaBrasilia()){DSF.st=st;dsfPosiciona();desafioRender()}else{DSF.st=null;dsfCarrega()}
+  DSF.k='';if(st&&st.dia===diaBrasilia()){DSF.st=st;dsfPosiciona();desafioRender()}else{DSF.st=null;dsfCarrega()}
 }
 function desafioFecha(){falaPara();modalFecha('desafiobox');dsfCartaoAtualiza()}
 function dsfPosiciona(){const st=DSF.st,f=DSF.falhou;DSF.ver=Math.min(st.resp.length,st.itens.length-1);if(f&&(f.dia!==st.dia||f.i!==DSF.ver)){DSF.falhou=null;DSF.esperando=false}if(st.resp.length>=st.itens.length&&!st.fim)dsfTermina(true)}
@@ -4266,7 +4343,8 @@ async function dsfCarrega(){
   DSF.carregando=false;desafioRender();
   if(DSF.st&&!DSF.st.fim&&PREF.voz&&SFX.on)setTimeout(dsfFala,300);
 }
-function dsfAltsHtml(st,x){const ja=DSF.esperando!==false,sel=ja?(DSF.esperando<4?DSF.esperando:null):ALT_SEL['d:'+st.dia+':'+DSF.ver];return altsHtml(x.o,{sel,fn:'dsfMarca',trava:ja})+(DSF.falhou||DSF.esperando===4?'':confirmaHtml(x.o,sel,'dsfConfirma',ja))}
+function dsfSel(st){return DSF.esperando!==false?(DSF.esperando<4?DSF.esperando:null):ALT_SEL['d:'+st.dia+':'+DSF.ver]}
+function dsfAltsHtml(st,x){const r=st.resp[DSF.ver];return r?altsHtml(x.o,{certa:r.c,minha:r.o,fn:'dsfMarca'}):altsHtml(x.o,{sel:dsfSel(st),fn:'dsfMarca',trava:DSF.esperando!==false})}
 function dsfMarca(k){const st=DSF.st;if(!st||st.fim||DSF.esperando!==false||st.resp[DSF.ver])return;ALT_SEL['d:'+st.dia+':'+DSF.ver]=k;SFX.tap&&SFX.tap();desafioRender()}
 function dsfConfirma(){const st=DSF.st,k=st&&ALT_SEL['d:'+st.dia+':'+DSF.ver];if(k!=null)dsfEscolhe(k)}
 async function dsfEscolhe(k,denovo){ // denovo: já tinha confirmado a tempo e a conexão falhou
@@ -4277,20 +4355,27 @@ async function dsfEscolhe(k,denovo){ // denovo: já tinha confirmado a tempo e a
   try{
     const r=await api('desafioResp',{dia:st.dia,i,o:k});
     st.resp[i]={o:k,c:+r.c};dsfSalva();if(!st.arq)dsfEnvia();
-    piscaEntra();if(k===+r.c){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
+    if(k===+r.c){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
   }catch(e){DSF.falhou={dia:st.dia,i,k};desafioRender();return} // a resposta fica travada (o tempo parou nela) até conseguir mandar
   DSF.esperando=false;desafioRender();
+  const c=document.querySelector('#desafiocorpo .pialt.certa');if(c&&k===st.resp[i].c){const b=c.getBoundingClientRect();CONF.burst(16,b.left+b.width/2,b.top+b.height/2,['#FFE08A','#FFC93C','#FFF3DE'],.6)}
 }
 function dsfDeNovo(){const f=DSF.falhou;if(!f)return;DSF.falhou=null;DSF.esperando=false;dsfEscolhe(f.k,true)}
-function dsfComeca(){const st=DSF.st;if(!st||!dsfAntes(st))return;st.ini={i:DSF.ver,t:Date.now()};dsfSalva();desafioRender();if(PREF.voz&&SFX.on)setTimeout(dsfFala,250)}
+function dsfComeca(){if(document.querySelector('.dsfluz'))return;const st=DSF.st;if(!st||!dsfAntes(st))return;st.ini={i:DSF.ver,t:Date.now()+(REDUZ?0:DSF_LUZ)};dsfSalva();dsfLuz(()=>{desafioRender();if(PREF.voz&&SFX.on)setTimeout(dsfFala,250)})}
+function dsfLuz(fn){ // a luz do Pisca toma a tela ("Valendo!") e some com a pergunta já montada
+  const box=document.getElementById('desafiobox');if(REDUZ||!box){fn();return}
+  const l=document.createElement('div');l.className='dsfluz';l.setAttribute('aria-hidden','true');l.innerHTML='<i></i><b>Valendo!</b>';box.appendChild(l);
+  setTimeout(fn,430);setTimeout(()=>l.remove(),1200);
+}
 function dsfRelogio(){ // depois de cada desenho: liga o relógio da pergunta que está na tela, ou para
   clearInterval(DSF.tick);DSF.tick=null;
   const st=DSF.st;if(!st||st.fim||DSF.tela||DSF.carregando||DSF.erro||DSF.esperando!==false||!dsfComTempo(st)||st.resp[DSF.ver]||dsfAntes(st))return;
-  if(st.ini.i!==DSF.ver){st.ini={i:DSF.ver,t:Date.now()};DSF.ult=null;dsfSalva()}
+  if(st.ini.i!==DSF.ver){st.ini={i:DSF.ver,t:Date.now()+(REDUZ?0:DSF_ENTRA)};DSF.ult=null;dsfSalva()}
   const passo=()=>{
     if(document.getElementById('desafiobox').style.display==='none'){clearInterval(DSF.tick);DSF.tick=null;return}
     const ms=dsfResta(st),s=Math.ceil(ms/1000),el=document.getElementById('dsfseg');
     if(el){el.textContent=s;el.parentNode.classList.toggle('pouco',s<=5)}
+    if(s<=5)dsfHumor();
     if(s!==DSF.ult){if(DSF.ult!==null&&s>0&&s<=5)SFX.hurry&&SFX.hurry();DSF.ult=s}
     if(!ms)dsfEscolhe(4);
   };
@@ -4305,8 +4390,13 @@ function dsfProxima(){
 function dsfTermina(quieto){
   const st=DSF.st;st.fim=true;dsfSalva();
   if(!st.arq){const h=dsfHist();h[st.dia]=dsfAcertos(st);dsfHistSalva(h);dsfEnvia()}
-  desafioRender();
-  if(!quieto){const ac=dsfAcertos(st);if(ac>=8){SFX.win&&SFX.win();const el=document.querySelector('.dsfnota');if(el){const [x,y]=centro(el);CONF.burst(ac===10?160:90,x,y)}}}
+  DSF.festa=!quieto&&!REDUZ;desafioRender();DSF.festa=false;
+  if(!quieto){
+    const ac=dsfAcertos(st),n=document.querySelector('#desafiocorpo .dsfn'),fim=()=>{if(ac>=8&&DSF.st===st){SFX.win&&SFX.win();const el=document.querySelector('#desafiocorpo .dsfnota');if(el){const [x,y]=centro(el);CONF.burst(ac===10?160:90,x,y)}}};
+    if(REDUZ||!n){fim();return}
+    let c=0;n.textContent=0;st.resp.forEach((r,j)=>{if(r.o===r.c)setTimeout(()=>{n.textContent=++c},420+j*110)}); // sobe junto com os quadradinhos
+    setTimeout(fim,420+st.resp.length*110);
+  }
 }
 function dsfFala(){const st=DSF.st;if(!st||st.fim||dsfAntes(st))return;const x=st.itens[DSF.ver];if(x)falaTexto(x.q+'. As alternativas são: '+x.o.map((o,i)=>'ABCD'[i]+'. '+o).join('. ')+'.')}
 function faltaTxt(){const br=Date.now()-3*3600e3,ms=Math.ceil(br/864e5)*864e5-br,h=Math.floor(ms/36e5),m=Math.max(1,Math.ceil(ms%36e5/6e4));return h?`${h}h ${m}min`:`${m} min`}
@@ -4414,7 +4504,35 @@ function dsfTexto(){
   return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
 }
 async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t)}
-function desafioRender(){const el=document.getElementById('desafiocorpo');if(el){el.innerHTML=desafioHtml();dsfPrevia();dsfRelogio()}}
+function desafioRender(){ // na mesma pergunta só troca o que mudou, para o Pisca e as alternativas não entrarem de novo
+  const el=document.getElementById('desafiocorpo');if(!el)return;
+  const st=DSF.st,k=DSF.tela||DSF.carregando||DSF.erro||!st||st.fim||dsfAntes(st)?'':st.dia+':'+DSF.ver;
+  if(k&&DSF.k===k&&el.querySelector('.dsfalts'))dsfPinta(el);else{DSF.k=k;el.innerHTML=desafioHtml();dsfHumor()}
+  dsfPrevia();dsfRelogio();
+}
+function dsfPinta(el){
+  const st=DSF.st,x=st.itens[DSF.ver],r=st.resp[DSF.ver],alts=el.querySelector('.dsfalts'),pe=el.querySelector('.dsfpe'),t=el.querySelector('.dltempo'),tr=el.querySelector('.dsftrl'),para=!!r||DSF.esperando!==false,foco=el.contains(document.activeElement),sel=dsfSel(st);
+  tr.querySelectorAll('i').forEach((e,j)=>{const q=st.resp[j],c=q?(q.o===q.c?'ok':'err'):'';if(c&&!e.classList.contains(c))e.className=c+' novo';e.classList.toggle('cur',!q&&j===dsfLugar(st))});tr.style.setProperty('--v',dsfLugar(st));
+  if(t&&t.classList.contains('para')!==para)t.outerHTML=dsfTempoHtml(st,para);
+  alts.classList.remove('entra');
+  if(r){if(!alts.querySelector('.certa'))alts.innerHTML=dsfAltsHtml(st,x)}
+  else alts.querySelectorAll('.pialt').forEach((b,j)=>{b.classList.toggle('sel',j===sel);b.setAttribute('aria-pressed',j===sel);b.disabled=para});
+  const c=pe.querySelector('.dsfconf');
+  if(c&&!r&&!DSF.falhou&&DSF.esperando!==4){c.disabled=sel==null||para;c.textContent=sel==null?'Escolha uma alternativa':'Confirmar '+x.o[sel]}
+  else{pe.classList.toggle('fl',!!r);pe.innerHTML=dsfPeHtml(st,x)}
+  const n=el.querySelector('.dsfnum'),seg=r?dsfSeguidas(st):0;if(n&&seg>1){n.textContent=seg+' seguidas!';n.classList.add('seg')}
+  if(r&&foco){const b=pe.querySelector('.piconfirma');if(b)b.focus({preventScroll:true})}
+  const cx=r&&alts.querySelector('.certa'),falta=cx?cx.getBoundingClientRect().bottom+12-el.getBoundingClientRect().bottom+pe.offsetHeight-18:0;if(falta>0)el.scrollBy({top:falta,behavior:REDUZ?'auto':'smooth'}); // tela baixa: a certa não fica atrás da folha
+  dsfHumor();
+}
+function dsfLugar(st){return Math.min(st.resp.length,st.itens.length-1)} // onde a lâmpada da barra está
+function dsfSeguidas(st){let n=0;for(let j=DSF.ver;j>=0&&st.resp[j]&&st.resp[j].o===st.resp[j].c;j--)n++;return n}
+function dsfHumor(){ // cara do Pisca na pergunta: pensa olhando para a escolhida, se assusta no fim do tempo, comemora ou queima
+  const p=document.querySelector('#desafiocorpo .mscv'),st=DSF.st;if(!p||!st)return;
+  const r=st.resp[DSF.ver],k=r?null:dsfSel(st),h=r?(r.o===r.c?'feliz':'erra'):DSF.esperando===false&&dsfComTempo(st)&&dsfResta(st)<=5000?'pressa':'pensa';
+  if(p.dataset.h!==h)p.dataset.h=h;
+  p.style.setProperty('--ox',k==null?'2.7%':'3%');p.style.setProperty('--oy',k==null?'-2.2%':(k-.75)+'%');
+}
 function dsfDias(){ // do mais recente (ontem) ao dia 1
   const out=[];let d=diaAntes(diaBrasilia());
   while(d>=DSF_INICIO&&out.length<400){out.push(d);d=diaAntes(d)}
@@ -4455,7 +4573,8 @@ function dsfCab(tit,sub,dir){ // dir: 'voz' (ler em voz alta), 'baixar' (imagem 
   return `<div class="dsfcab">${esq}<div class="dsfcabt"><b>${tit}</b>${sub?`<small>${sub}</small>`:''}</div><button type="button" class="dsfbt" aria-label="Fechar" title="Fechar" onclick="desafioFecha()">${BICO_X}</button></div>`;
 }
 function dsfQuadros(st,cls){return `<div class="${cls}">${st.itens.map((x,j)=>{const r=st.resp[j];return `<i class="${r?(r.o===r.c?'ok':'err'):''}${!st.fim&&j===DSF.ver?' cur':''}">${cls==='dsfqd'&&r?(r.o===r.c?BICO_OK:BICO_X):''}</i>`}).join('')}</div>`}
-function dsfTempoHtml(st,parado){const ms=parado?DSF.parou:dsfResta(st);return `<div class="dltempo${ms<=5000?' pouco':''}" role="timer" aria-label="Segundos para responder"><div class="dlbar"><i style="animation-duration:${DSF_SEG}s;animation-delay:${Math.round(ms-DSF_SEG*1000)}ms${parado?';animation-play-state:paused':''}"></i></div><b id="dsfseg">${Math.ceil(ms/1000)}</b></div>`}
+function dsfTrilho(st){return `<div class="dsftrl" style="--v:${dsfLugar(st)};--tot:${st.itens.length}">${dsfQuadros(st,'dsftr')}<span class="dsflamp"><b></b></span></div>`}
+function dsfTempoHtml(st,parado){const ms=parado?DSF.parou:dsfResta(st)+(st.ini&&st.ini.i===DSF.ver?Math.max(0,st.ini.t-Date.now()):0);return `<div class="dltempo${parado?' para':''}${ms<=5000?' pouco':''}" role="timer" aria-label="Segundos para responder"><div class="dlbar"><i style="animation-duration:${DSF_SEG}s;animation-delay:${Math.round(ms-DSF_SEG*1000)}ms${parado?';animation-play-state:paused':''}"></i></div><b id="dsfseg">${Math.min(DSF_SEG,Math.ceil(ms/1000))}</b></div>`}
 function desafioHtml(){
   if(DSF.tela==='lista')return dsfCab('Dias anteriores','',false)+(DSF.erro?`<div class="contaerro">${esc(DSF.erro)}</div>`:'')+dsfListaHtml();
   const st=DSF.st,sub=st?'nº '+st.n+' · '+dataLonga(st.dia)+(st.arq?' · dia anterior':''):'';
@@ -4464,28 +4583,37 @@ function desafioHtml(){
   if(!st)return dsfCab('Desafio do dia','',false);
   if(st.fim)return dsfCab('Desafio do dia',sub,'baixar')+dsfFimHtml();
   const x=st.itens[DSF.ver],r=st.resp[DSF.ver],tema=T[x.t]||{n:x.t,c:'#555'};
-  if(dsfAntes(st))return dsfCab('Desafio do dia',sub,'')+dsfQuadros(st,'dsftr')+`<div class="dsfcard dsfantes">${DSF_SEG} segundos para cada pergunta<p>São ${st.itens.length} perguntas. Se o tempo acabar, conta como erro. Fechar o jogo não para o relógio.</p></div><button type="button" class="piconfirma" onclick="dsfComeca()">${st.resp.length?'Continuar':'Começar'}</button>`;
-  let h=dsfCab('Desafio do dia',sub,VOZ_OK?'voz':'')+dsfQuadros(st,'dsftr');
-  h+=`<div class="dsfetq"><span class="dsfchip" style="background:${tema.c}">${ic(x.t)}${esc(tema.n)}</span>${LEVELS[x.nv]?`<span class="dsfchip" style="background:${LVCOLOR[x.nv]}">${LEVELS[x.nv]}</span>`:''}<span class="dsfnum">${DSF.ver+1} de ${st.itens.length}</span></div>${dsfComTempo(st)?dsfTempoHtml(st,!!r||DSF.esperando!==false):''}
-  <div class="dsfcard">${esc(x.q)}</div>
-  ${r?altsHtml(x.o,{certa:r.c,minha:r.o,fn:'dsfMarca'}):dsfAltsHtml(st,x)}`;
-  if(DSF.falhou)h+='<p class="msg dsfmsg">Não consegui conferir a resposta. Veja a internet e tente de novo.</p><button type="button" class="piconfirma" onclick="dsfDeNovo()">Tentar de novo</button>';
-  if(r)h+=`<p class="msg dsfmsg commsc">${piscaDisco(r.o===r.c)}<span>${r.o===r.c?'<b>Acertou!</b>':(r.o===4?'Acabou o tempo. Era <b>':'Não foi dessa vez. Era <b>')+esc(x.o[r.c])+'</b>.'}</span></p><button type="button" class="piconfirma" onclick="dsfProxima()">${DSF.ver+1<st.itens.length?'Próxima pergunta':'Ver resultado'}</button>`;
-  return h;
+  if(dsfAntes(st))return dsfCab('Desafio do dia',sub,'')+dsfTrilho(st)+`<div class="dsfquem antes"><span class="mscot" aria-hidden="true">${PISCA.inicio}</span><div class="dsfcard dsffala">${DSF_SEG} segundos para cada pergunta<p>São ${st.itens.length} perguntas. Se o tempo acabar, conta como erro. Fechar o jogo não para o relógio.</p></div></div><button type="button" class="piconfirma" onclick="dsfComeca()">${st.resp.length?'Continuar':'Começar'}</button>`;
+  const n=x.q.length,seg=r?dsfSeguidas(st):0;
+  return dsfCab('Desafio do dia',sub,VOZ_OK?'voz':'')+dsfTrilho(st)
+    +`<div class="dsfetq"><span class="dsfchip" style="background:${tema.c}">${ic(x.t)}${esc(tema.n)}</span>${LEVELS[x.nv]?`<span class="dsfchip" style="background:${LVCOLOR[x.nv]}">${LEVELS[x.nv]}</span>`:''}<span class="dsfnum${seg>1?' seg':''}">${seg>1?seg+' seguidas!':DSF.ver+1+' de '+st.itens.length}</span></div>${dsfComTempo(st)?dsfTempoHtml(st,!!r||DSF.esperando!==false):''}
+  <div class="dsfquem"><span class="mscv" data-h="pensa" aria-hidden="true">${PISCA.vivo}</span><div class="dsfcard dsffala${n>120?' g':n>70?' m':''}">${esc(x.q)}</div></div>
+  <div class="dsfalts entra">${dsfAltsHtml(st,x)}</div><div class="dsfpe${r?' fl':''}" aria-live="polite">${dsfPeHtml(st,x)}</div>`;
+}
+const DSF_BOAS=['Isso aí!','Na mosca!','Brilhou!','Mandou bem!','Acertou em cheio!'],DSF_MAS=['Queimou!','Essa apagou.','Não foi dessa vez.'];
+function dsfPeHtml(st,x){ // rodapé da pergunta: Confirmar, a folha da resposta ou "Tentar de novo"
+  const i=DSF.ver,r=st.resp[i],ok=r&&r.o===r.c;
+  if(r)return `<div class="dsffolha${ok?'':' r'}"><b class="dsfft">${ok?DSF_BOAS[i%5]:r.o===4?'Acabou o tempo!':DSF_MAS[i%3]}</b><p>${ok?'Resposta: ':'A resposta era '}<b>${esc(x.o[r.c])}</b>.</p><button type="button" class="piconfirma" onclick="dsfProxima()">${i+1<st.itens.length?'Próxima pergunta':'Ver resultado'}</button></div>`;
+  if(DSF.falhou)return '<p class="msg dsfmsg">Não consegui conferir a resposta. Veja a internet e tente de novo.</p><button type="button" class="piconfirma" onclick="dsfDeNovo()">Tentar de novo</button>';
+  return DSF.esperando===4?'':confirmaHtml(x.o,dsfSel(st),'dsfConfirma',DSF.esperando!==false).replace('class="','class="dsfconf ');
 }
 function dsfFrase(ac,tot){const f=ac/tot;return ac===tot?'Perfeito!':f>=.8?'Quase perfeito.':f>=.5?'Mandou bem.':f>=.2?'Dia difícil.':'Amanhã tem outro.'}
 function dsfRevHtml(st){return `<div class="dsfrevl">${st.itens.map((x,j)=>{const r=st.resp[j]||{},ok=r.o===r.c;return `<div class="dsfrv"><span class="dsfrvn ${ok?'ok':'err'}">${j+1}</span><div><div class="hq">${ic(x.t)} ${esc(x.q)}</div><div class="ha">${ok?'Você acertou: <b>'+esc(x.o[r.c])+'</b>':(r.o===4?'Acabou o tempo':'Você: '+esc(x.o[r.o]??'—'))+' · Certa: <b>'+esc(x.o[r.c]??'')+'</b>'}</div></div></div>`}).join('')}</div>`}
+function dsfLampadas(){ // os últimos 7 dias como lâmpadas do letreiro: acesa = jogou; a de hoje acende na hora
+  const h=dsfHist(),l=[];let d=diaBrasilia();for(let i=0;i<7;i++){l.unshift(d);d=diaAntes(d)}
+  return `<div class="dsflz" aria-hidden="true">${l.map((k,i)=>`<span class="${k in h?'a':''}${i===6?' hoje':''}"><i></i>${'DSTQQSS'[new Date(k+'T12:00:00Z').getUTCDay()]}</span>`).join('')}</div>`;
+}
 function dsfFimHtml(){
   const st=DSF.st,ac=dsfAcertos(st),tot=st.itens.length,{seq,rec}=dsfSeq(),no=st.arq?dsfHist()[st.dia]:null;
-  const topo=`<div class="dsfres"><small>Você acertou</small><div class="dsfnota">${ac}<span>/${tot}</span></div><b>${st.arq?'Desafio de '+dataLonga(st.dia):dsfFrase(ac,tot)}</b></div>${dsfQuadros(st,'dsfqd')}`;
+  const topo=`<div class="dsfpod"><span class="mscot" aria-hidden="true">${ac/tot>=.5?PISCA.festa:PISCA.inicio}</span><div class="dsfres"><small>Você acertou</small><div class="dsfnota" role="img" aria-label="${ac} de ${tot}"><em class="dsfn">${ac}</em><span>/${tot}</span></div><b>${st.arq?'Desafio de '+dataLonga(st.dia):dsfFrase(ac,tot)}</b></div></div>${dsfQuadros(st,'dsfqd')}`;
   const card=st.arq?`<div class="dsfseqc">${DSF_ICO.cal}<div><b>${no!=null?`No dia você fez ${no}/${tot}`:'Dia anterior'}</b><small>Dias anteriores não contam para a sequência.</small></div></div>`
-    :`<div class="dsfseqc">${DSF_ICO.fogo}<div><b>${seq===1?'1 dia':seq+' dias seguidos'}</b><small>${rec>seq?`Seu recorde é ${rec}. `:''}Volte amanhã para continuar.</small></div></div>`;
+    :`<div class="dsfseqc lamp"><div><b>${seq===1?'1 dia':seq+' dias seguidos'}</b><small>${rec>seq?`Seu recorde é ${rec}. `:''}Volte amanhã para continuar.</small></div>${dsfLampadas()}</div>`;
   const dias=dsfDias().length?`<button type="button" class="dsfsec" onclick="dsfListaAbre()">Dias anteriores</button>`:'';
   const bts=`<button type="button" class="dsfshare" onclick="dsfCompartilha()">${ICO.compartilhar}Compartilhar resultado</button>
   <div class="dsfsecs"><button type="button" class="dsfsec${DSF.rev?' on':''}" aria-expanded="${!!DSF.rev}" onclick="DSF.rev=!DSF.rev;desafioRender()">${DSF.rev?'Esconder respostas':'Ver respostas'}</button>${st.arq?`<button type="button" class="dsfsec" onclick="dsfHoje()">Voltar para hoje</button>`:dias}</div>`;
   const pe=st.arq?'':`<p class="dsfprox">${DSF_ICO.relogio}Próximo desafio em <b id="dsfconta">${faltaTxt()}</b></p>${CONTA.user?'':'<p class="muted dsfvolta">Sem conta, a sequência fica só neste aparelho. <button type="button" class="small" onclick="desafioFecha();contaAbre()">Entrar</button></p>'}`;
   const prev=`<div class="dsfprev"><small>Vai assim para o grupo</small><img id="dsfprevimg" alt="Imagem do resultado para mandar no grupo" width="164" height="205"></div>`;
-  return `<div class="dsffim">${topo}${card}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
+  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
 }
 
 // ----- 👍/👎 em cada pergunta (vai para o painel do dono; uma nota por aparelho) -----
