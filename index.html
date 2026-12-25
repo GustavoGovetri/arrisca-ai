@@ -2220,6 +2220,7 @@ button.criarop.on{--eb:rgba(255,201,60,.1);--es:inset 0 0 0 2.5px #FFC93C}
 .criartx b{font-size:17px;font-weight:700}.criartx span{font-size:13.5px;color:var(--suave,#f2b8c2)}
 .criarmarca{width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,243,222,.3);display:flex;align-items:center;justify-content:center}
 .criarop.on .criarmarca{background:#FFC93C;color:#3A0612;box-shadow:none}
+.criarseta{flex:none;opacity:.75}.criarseta svg{display:block;width:22px;height:22px}.semsala{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .criarmarca .bico{width:16px;height:16px;stroke-width:3.2}
 .criarsenha{margin:4px 0 -4px;font-size:15px;font-weight:700}
 #criarsenha{width:100%;height:52px;font-size:17px}
@@ -7050,16 +7051,17 @@ async function homeSalasCarrega(forca){
   const el=document.getElementById('homesalas');if(el)el.innerHTML=homeSalasHtml();
 }
 setInterval(()=>{if(!MODE&&!ENTRANDO&&!document.hidden)homeSalasCarrega(true)},30000);
-function criarAbre(){if(!precisaNome())return;if(NET&&NET.aquece)NET.aquece();CRIAR.aberto=true;criarRender()}
+function criarAbre(){if(!precisaNome())return;if(NET&&NET.aquece)NET.aquece();CRIAR.vazia=false;CRIAR.aberto=true;criarRender()}
 function criarFecha(){CRIAR.aberto=false;criarRender()}
 function criarTipo(k){CRIAR.tipo=k;criarRender();const i=k==='privada'&&document.getElementById('criarsenha'),o=document.querySelector('#criarbox .criarop.on');(i||o)&&(i||o).focus({preventScroll:true})}
-const CRIAR_ICO={aberta:TRACO('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),privada:TRACO('<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>')};
+const CRIAR_ICO={gente:TRACO('<path d="M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0M5 20a7 7 0 0 1 14 0"/>'),aberta:TRACO('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),privada:TRACO('<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>')};
 function criarRender(){ // Criar sala numa janela (design/JANELAS-BARRA-CRIAR.md, parte 3)
   let el=document.getElementById('criarbox');
   if(!CRIAR.aberto){if(el){el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}return}
   const priv=CRIAR.tipo==='privada',novo=!el;
   const op=(k,t,d)=>{const on=CRIAR.tipo===k;return `<button type="button" class="eb criarop${on?' on':''}" aria-pressed="${on}" onclick="criarTipo('${k}')"><span class="criarico">${CRIAR_ICO[k]}</span><span class="criartx"><b>${t}</b><span>${d}</span></span><span class="criarmarca">${on?BICO_OK:''}</span></button>`};
   if(novo){el=document.createElement('div');el.id='criarbox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)criarFecha()};document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
+  if(CRIAR.vazia){el.innerHTML=semSalaHtml();return}
   el.innerHTML=`<div class="escjan criarjan" role="dialog" aria-modal="true" aria-labelledby="criartit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
   <div class="esccab"><div><h2 id="criartit">Criar sala</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
   <form id="criarform" class="escmeio criarform" onsubmit="event.preventDefault();criarConfirma()"><p class="criarq">Quem pode entrar?</p>
@@ -7069,6 +7071,17 @@ function criarRender(){ // Criar sala numa janela (design/JANELAS-BARRA-CRIAR.md
   <div class="escpe"><button type="submit" form="criarform" class="eb escok">Criar sala</button></div></div>`;
   if(novo){const f=priv?el.querySelector('#criarsenha'):el.querySelector('.criarop.on');if(f)setTimeout(()=>f.focus({preventScroll:true}),60)}
 }
+// Jogar agora sem ninguém esperando: em vez de deixar a pessoa sozinha numa sala, mostra o que dá para jogar já
+function semSalaHtml(){
+  const op=(k,ic,t,d)=>`<button type="button" class="eb criarop" onclick="semSalaVai('${k}')"><span class="criarico">${ic}</span><span class="criartx"><b>${t}</b><span>${d}</span></span><span class="criarseta">${ICO.seta}</span></button>`;
+  return `<div class="escjan criarjan" role="dialog" aria-modal="true" aria-labelledby="criartit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
+  <div class="esccab"><div><h2 id="criartit">${SALAS_ERRO?'Não consegui procurar salas':'Ninguém esperando agora'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
+  <div class="escmeio criarform semsala"><p class="criarq">${SALAS_ERRO?'Confira a internet. Enquanto isso:':'Dá para jogar assim mesmo:'}</p>
+  ${SALAS_ERRO?'':op('chama',CRIAR_ICO.gente,'Chamar alguém','Abre uma sala e manda o convite')+(dsfFeito(dsfDeHoje())?'':op('dia',ICO.desafio,'Desafio do dia','Dez perguntas, iguais para todo mundo'))}
+  ${SOLO_AP?op('solo',TRACO(TN_ALVO),'Jogar sozinho','As histórias do Pisca, fase por fase'):op('solo',TRACO(TN_ALVO),'Treino sozinho','Escolha um tema e vá até errar 3')}</div></div>`;
+}
+function semSalaVai(k){criarFecha();if(k==='chama')chamaTurma();else if(k==='dia')desafioAbre();else if(SOLO_AP)SOLO_AP.abre();else tnAbre()}
+async function chamaTurma(){await createRoom(true);if(online()&&ROOM&&navigator.share)shareRoom()}
 function criarConfirma(){
   const priv=CRIAR.tipo==='privada',v=String(CRIAR.senha||'').trim();
   if(priv&&!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');const i=document.getElementById('criarsenha');if(i)i.focus();return}
@@ -7208,13 +7221,13 @@ function renderSalas(){
 function entraSala(code){if(!precisaNome())return;fechaSalas();enterRoom(code,false)}
 async function jogarRapido(){
   if(!NET){toast('O modo online não está disponível agora.');return}
-  if(!precisaNome())return;
   toast('Procurando uma sala aberta…');
   const lista=await carregaSalas();
   const livre=(lista||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando)[0];
-  if(livre){enterRoom(livre.sala,false);return}
-  await createRoom(true);
-  if(online())toast('Nenhuma sala aberta esperando gente: abrimos uma para você. É só esperar a turma chegar!');
+  if(MODE||ENTRANDO)return; // enquanto procurava, a pessoa já foi para outro lugar
+  if(livre){if(precisaNome())enterRoom(livre.sala,false);return}
+  if(SALAS_ERRO&&!SOLO_AP){toast('Não consegui procurar salas agora. Confira a internet e tente de novo.');return}
+  CRIAR.vazia=CRIAR.aberto=true;criarRender();
 }
 // ----- reportar bug: vai para /api/bugs (guardado no Firebase, fechado para o público) -----
 const BUG_TIPOS=[['travou','😵 Travou ou não carregou'],['visual','🎨 Tela estranha'],['online','🌐 Sala online'],['som','🔊 Som'],['outro','💬 Outra coisa']];

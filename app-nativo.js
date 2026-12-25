@@ -110,7 +110,7 @@
     }
     nativo('Solo','estado').then(r=>{pinta(lido(r.progresso));junta()}).catch(()=>{});
     for(const e of ['online','offline'])addEventListener(e,()=>{if(!MODE)render()}); // sem internet, o cartão do modo solo sobe
-    C.addListener('Solo','fechou',junta); // voltou da fase: o cartão anda e a conta guarda
+    C.addListener('Solo','fechou',e=>{junta();if(e&&e.conta)contaAbre()}); // voltou da fase: o cartão anda e a conta guarda
   }
 
   // ----- abertura: some assim que o jogo aparece -----
