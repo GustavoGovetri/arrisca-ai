@@ -20,6 +20,7 @@ module.exports = async (req, res) => {
     try { out.duelos = await require('./_duelo').limpa() } catch (e) { out.duelos = { erro: e.message } } // duelos com mais de 10 dias
     try { out.treinos = await require('./_treino').limpa() } catch (e) { out.treinos = { erro: e.message } } // treinos começados há mais de um dia
     try { out.pessoas = await require('./_pessoas').limpa() } catch (e) { out.pessoas = { erro: e.message } } // reportes de jogador com mais de 90 dias
+    try { out.idade = await require('./_idade').limpa() } catch (e) { out.idade = { erro: e.message } } // pedidos de liberar o chat com mais de 3 dias
     res.status(200).json(out);
   } catch (e) {
     res.status(e.status || 500).json({ erro: e.message || 'Erro' });

@@ -2165,6 +2165,7 @@ button.rbnao{width:100%;height:46px;font-weight:600;font-size:16px;--ec:#F2B8C2}
 .rbregras li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.4}
 .rbregras svg{width:32px;height:32px;box-sizing:border-box;color:#2FD07F;padding:6px;border-radius:50%;background:rgba(47,208,127,.14)}
 .rbregras + .rbnota{margin-top:18px}
+.rbsou{margin-top:18px}.rbsou .flintx span{font-size:14px;font-weight:400;line-height:1.35;color:#F2B8C2}.ctcuida{margin:2px 0 12px;text-align:right}.pidade{margin:0 0 14px;font-size:14px;line-height:1.4}.pidade label{display:block;margin-bottom:6px}.pidade input{width:130px}
 /* Painel: aba Pessoas */
 #painelcorpo .abas button{padding:0 9px;min-width:0;flex:1 1 auto;font-size:14px!important;white-space:normal;line-height:1.25;min-height:50px}
 @media(max-width:420px){#painelcorpo .abas button{padding:0 2px;font-size:13px!important}}
@@ -6469,9 +6470,10 @@ async function tituloSalaJa(){
   if(!ROOM||!NET||MODE!=='online')return;
   try{
     const token=CONTA.user&&AUTH?await AUTH.token():null;
-    const r=await servidorSala('titulo',{sala:ROOM,token});
+    const r=await servidorSala('titulo',{sala:ROOM,token,idade:idadeAqui()||undefined});
     if(NET.espelhaTitulo)NET.espelhaTitulo(ROOM,MYDEV,r.titulo||null);
-    SEM_CHAT=+r.semChat||0;chatPinta();
+    SEM_CHAT=+r.semChat||0;if(r.idade&&CONTA.user)CONTA.idade=Object.assign({},CONTA.idade,r.idade);
+    if(CHAT_OPEN&&!chatLivre())chatFecha();chatBadge();chatPinta();
   }catch(e){console.warn('título:',e.message)}
 }
 function plTag(p){if(!online())return '';let s='';if(Array.isArray(p.membros)){if(devsDe(p).includes(MYDEV))s+=' <span class="you">seu time</span>';if(!devsDe(p).some(ligado))s+=' <span class="off" title="Sem conexão">offline</span>';return s}if(p.dev===MYDEV)s+=' <span class="you">você</span>';const l=LOBBY[p.dev];if(!l||l.on===false)s+=' <span class="off" title="Sem conexão">offline</span>';else if(l.fora)s+=' <span class="fora" title="Está em outra aba">👀 fora da aba</span>';return s}
@@ -7331,16 +7333,16 @@ function contaInicia(){
       u=n;
     }
     const antes=CONTA.user&&CONTA.user.uid;
-    CONTA.user=u;CONTA.admin=false;if(!u||u.uid!==antes){CONTA.perfil=null;CONTA.dados=null;CONTA.resumo=null;CONTA_HIST.ok=false;BAR.lista=null;BAR.ed=null;BAR.erro=''}
+    CONTA.user=u;CONTA.admin=false;if(!u||u.uid!==antes){CONTA.idade=null;CONTA.perfil=null;CONTA.dados=null;CONTA.resumo=null;CONTA_HIST.ok=false;BAR.lista=null;BAR.ed=null;BAR.erro=''}
     if(u){
-      try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin}
+      try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null}
       catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
-      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>{if(SOLO_AP)SOLO_AP.junta()});
+      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre).then(respLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>{if(SOLO_AP)SOLO_AP.junta()});
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }
     CONTA.pronto=true;contaPinta();contaLinkAbre();
-    if(!u){AMIGOS.dados=null;amigosBadge();conviteEsconde();if(amigosAberto())amigosRender();amigoLinkAbre();dueloLinkAbre()}
+    if(!u){AMIGOS.dados=null;amigosBadge();conviteEsconde();if(amigosAberto())amigosRender();amigoLinkAbre();dueloLinkAbre();respLinkAbre();if(antes&&ROOM)tituloSala()}
   });
 }
 window.addEventListener('auth-ready',contaInicia);
@@ -7443,7 +7445,7 @@ function contaHtml(){
 function privacidadeHtml(p){
   const e=p.esconde||{},como=e.on?(e.visto?'sempre <b>Offline</b>, mesmo jogando':'<b>Visto hoje</b>, mesmo jogando. Os minutos não aparecem'):`<b>Online agora</b> e, depois que você sai, ${e.visto?'<b>Offline</b>':'<b>Visto há 5 min</b>'}`;
   return `<h4 class="ctsub">O que seus amigos veem</h4>`+chaveHtml(!e.on,'Quando estou online','Inclui a sala em que você está',"privTroca('on')",'pv-on')+chaveHtml(!e.visto,'Quando fui visto por último','Há quanto tempo você saiu do jogo',"privTroca('visto')",'pv-visto')
-    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>`;
+    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>${chatContaHtml()}`;
 }
 async function privTroca(k){ // muda na hora; se não der para guardar, volta como estava
   const p=CONTA.perfil;if(!p||CONTA_UI.priv)return;
@@ -8108,8 +8110,9 @@ function painelHtml(){
   if(PAINEL.aba==='notas')return h+notasPainelHtml(d.notas);
   if(PAINEL.aba==='erros')return h+errosPainelHtml(d.erros||[]);
   const lista=(d[PAINEL.aba]||[]).filter(x=>PAINEL.resolvidos||!x.resolvido);
-  if(!lista.length)return h+`<p class="pvazio">${PAINEL.aba==='pessoas'?'Ninguém reportado em aberto. 🎉':PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
-  return h+lista.map(PAINEL.aba==='pessoas'?pessoaItemHtml:PAINEL.aba==='bugs'?bugItemHtml:repItemHtml).join('');
+  const idd=PAINEL.aba==='pessoas'?`<form class="pidade" onsubmit="event.preventDefault();idadeCorrige()"><label for="pidade">Alguém marcou a idade errada? Digite o ID da conta para mudar para 18 anos ou mais.</label><div class="row"><input id="pidade" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"><button class="small">Mudar para 18 ou mais</button></div></form>`:'';
+  if(!lista.length)return h+idd+`<p class="pvazio">${PAINEL.aba==='pessoas'?'Ninguém reportado em aberto. 🎉':PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
+  return h+idd+lista.map(PAINEL.aba==='pessoas'?pessoaItemHtml:PAINEL.aba==='bugs'?bugItemHtml:repItemHtml).join('');
 }
 function painelBtn(lista,x){const id=String(x._id||'').replace(/[^-A-Za-z0-9_]/g,'');return `<div class="row"><button class="small" onclick="painelResolve('${lista}','${id}',${!x.resolvido})">${x.resolvido?'↩ Reabrir':'✔ Resolvido'}</button></div>`}
 // pessoa reportada na sala (api/_pessoas.js). Apagar e bloquear pedem um segundo toque
@@ -8790,7 +8793,7 @@ function expulsarHtml(){
   const c=contaExpulsar(),meu=VOTES[MYDEV+'_x'],mv=meu&&meu.k==='x:'+ex.id?meu.v:null;
   let h=`<div class="dzbox exbox"><div class="dztit">🚫 <b>${esc(ex.nome)}</b> quer tirar <b>${esc(ex.nomeAlvo)}</b> da partida <span class="muted" id="extempo">${Math.max(0,Math.ceil((ex.ate-agora())/1000))} s</span></div>`;
   if(ex.dev===MYDEV)h+=`<p class="muted">Esperando a turma votar… precisa da maioria.</p><div class="row"><button class="small" onclick="G.expulsar=null;render()">Cancelar pedido</button></div>`;
-  else if(alvoSouEu(ex))h+=`<p class="muted">A turma está votando se você sai. Se estiver aí, mande uma mensagem no chat 💬.</p>`;
+  else if(alvoSouEu(ex))h+=`<p class="muted">A turma está votando se você sai. ${chatLivre()?'Se estiver aí, mande uma mensagem no chat 💬.':'Se estiver aí, continue jogando.'}</p>`;
   else if(myIdx()>=0)h+=`<div class="row votos"><button class="bad${mv===true?' on':''}" onclick="votoExpulsar(true)">🚫 Tirar</button><button class="ok${mv===false?' on':''}" onclick="votoExpulsar(false)">✋ Deixa jogar</button></div>`;
   h+=`<p class="muted">Votos para tirar: ${c.sim} de ${c.n} (precisa de mais da metade)${c.falta.length?' · falta: '+c.falta.map(p=>esc(p.name)).join(', '):''}</p></div>`;
   return h;
@@ -9041,8 +9044,8 @@ function rbRender(){
   if(!RB){if(el){el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}return}
   const novo=!el,f=!novo&&el.contains(document.activeElement)&&document.activeElement.dataset.f;
   if(novo){el=document.createElement('div');el.id='rbjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)rbFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
-  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>${RB.t==='combinado'?combinadoHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
-  const a=f&&el.querySelector(`[data-f="${f}"]`)||novo&&el.querySelector('.rbac,.rbok');if(a)a.focus({preventScroll:true});
+  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>${RB.t==='combinado'?combinadoHtml():RB.t==='idade'?idadeHtml():RB.t==='fechado'?chatFechadoHtml():RB.t==='resp'?respHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
+  const a=f&&el.querySelector(`[data-f="${f}"]`)||novo&&el.querySelector('.rbac,.rbm,.rbok');if(a)a.focus({preventScroll:true});
 }
 function rbCab(t,s){const d=RB.d,f=fotoDe(d),l=LOBBY[d]||{},m=CHAT.find(x=>x.dev===d),cor=corOk(l.cor||(m&&m.c));
   return `<div class="rbquem"><i style="background:${cor}${fotoUrl(f)?` url(${fotoUrl(f)}) center/cover`:''}">${fotoUrl(f)?'':esc([...RB.nome][0].toUpperCase())}</i><div><h2 id="rbtit">${esc(t)}</h2>${s?`<p>${esc(s)}</p>`:''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="rbFecha()">${ESC_X}</button></div>`}
@@ -9095,6 +9098,99 @@ async function rbEnvia(){
   if(RB===r){RB=null;rbRender()}
   rbAvisa('Reporte enviado. '+(bl?r.nome+' sumiu do seu chat.':r.bloq?'Mas não consegui bloquear '+r.nome+'.':'Obrigado por avisar.'),r.d,bl?'bloq':'');
 }
+// ----- idade e chat de menores de 18 (api/_idade.js): o chat vem fechado e só abre quando o responsável libera pela conta dele.
+// Pergunta a faixa uma vez por conta (ou por aparelho, para quem joga sem conta); quem barra a mensagem é o servidor -----
+const IDADE_K='arrisca-idade'+(EU_TESTE?'-'+EU_TESTE:''),IDADES=[['c','Menos de 13'],['j','De 13 a 17'],['a','18 ou mais']];
+function idadeAqui(){try{const v=localStorage.getItem(IDADE_K);return IDADES.some(x=>x[0]===v)?v:null}catch(e){return null}}
+function idadeQual(){return CONTA.user?(CONTA.idade&&CONTA.idade.f)||null:idadeAqui()} // null: ainda não disse
+function chatLivre(){return CONTA.user?!!(CONTA.idade&&CONTA.idade.chat):idadeAqui()==='a'}
+function chatMenor(){return !!idadeQual()&&!chatLivre()}
+function chatTrancado(){
+  rbAbre(idadeQual()?{t:'fechado'}:{t:'idade',f:'',erro:'',ocupado:false});
+  if(CONTA.user)idadeConfere(); // o responsável pode ter acabado de liberar
+}
+async function idadeConfere(){
+  try{CONTA.idade=(await contaApi('GET',{acao:'idade'})).idade}catch(e){return}
+  if(!RB||(RB.t!=='idade'&&RB.t!=='fechado'))return;
+  if(chatLivre()){RB=null;rbRender();if(ROOM){tituloSala();chatAbre()}}
+  else if(RB.t==='idade'&&idadeQual()){RB={t:'fechado'};rbRender()}
+  else if(RB.t==='fechado')rbRender();
+}
+function idadeHtml(){
+  return `<div class="esccab"><div><h2 id="rbtit">Quantos anos você tem?</h2><p>Perguntamos só uma vez, antes de abrir o chat.</p></div></div>
+  <div class="escmeio"><div class="rbmot" role="radiogroup" aria-labelledby="rbtit">${IDADES.map(([k,t])=>`<button type="button" class="eb rbm${RB.f===k?' on':''}" role="radio" aria-checked="${RB.f===k}" data-f="${k}" onclick="RB.f='${k}';RB.erro='';rbRender()"><i></i>${t}</button>`).join('')}</div>
+  <p class="rbnota">O jogo guarda só essa resposta, sem a data de nascimento. Os outros jogadores não veem. <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <div class="rbpe"><button type="button" class="eb rbok" data-f="ok" ${RB.ocupado?'disabled':''} onclick="idadeDiz()">${RB.ocupado?'Guardando…':'Continuar'}</button><button type="button" class="eb rbnao" onclick="rbFecha()">Agora não</button></div>`;
+}
+async function idadeDiz(){
+  const r=RB;if(!r||r.t!=='idade'||r.ocupado)return;
+  if(!r.f){r.erro='Escolha uma das opções.';rbRender();return}
+  if(CONTA.user){
+    r.ocupado=true;r.erro='';rbRender();
+    try{CONTA.idade=(await contaApi('POST',{acao:'idade',f:r.f})).idade}
+    catch(e){r.ocupado=false;r.erro='Não consegui guardar. Confira a internet e tente de novo.';if(RB===r)rbRender();return}
+  }else try{localStorage.setItem(IDADE_K,r.f)}catch(e){}
+  if(ROOM)tituloSala();chatBadge();
+  if(RB!==r)return;
+  if(chatLivre()){RB=null;rbRender();if(ROOM)chatAbre()}else{RB={t:'fechado'};rbRender()}
+}
+function chatFechadoHtml(){
+  const c=CONTA.user,p=(c&&CONTA.idade&&CONTA.idade.resp)||null,crianca=idadeQual()==='c',b=(t,f)=>`<button type="button" class="eb rbok" ${RB.ocupado?'disabled':''} onclick="${f}">${t}</button>`;
+  return `<div class="esccab"><div><h2 id="rbtit">O chat está fechado</h2><p>${p?esc(p.nome)+' cuida da sua conta e fechou o chat.':'Quem tem menos de 18 anos só usa o chat quando a mãe, o pai ou o responsável libera.'}</p></div></div>
+  <div class="escmeio"><ul class="rbregras">${(p?['Para abrir de novo, fale com '+p.nome+'.']:c?['Mande o link para a sua mãe, o seu pai ou o seu responsável.','Essa pessoa abre o link, entra na conta dela e libera.']:[crianca?'Peça para um adulto da sua família criar uma conta com você.':'Entre na sua conta ou crie uma.','Depois, toque no chat de novo e mande o pedido para o responsável.']).map(t=>`<li>${ICO.ok}<span>${esc(t)}</span></li>`).join('')}</ul>
+  <p class="rbnota">O resto do jogo funciona igual. Marcou a idade errada? ${c?`Escreva para contato.arriscaai@gmail.com e diga o seu ID${CONTA.perfil&&CONTA.perfil.id?', '+fmtId(CONTA.perfil.id):''}.`:'Entre na sua conta e responda de novo.'}</p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <div class="rbpe">${p?'':c?b(RB.ocupado?'Preparando o link…':'Mandar para o responsável','respPede()'):b('Entrar ou criar conta','rbFecha();contaAbre()')}<button type="button" class="eb rbnao" onclick="rbFecha()">${p?'Entendi':'Agora não'}</button></div>`;
+}
+async function respPede(){ // cria o link e abre a janela de mandar (na janela do chat ou na aba Privacidade)
+  const r=RB&&RB.t==='fechado'?RB:null;if((r||CONTA_UI).ocupado)return;
+  const poe=(k,v)=>{(r||CONTA_UI)[k]=v},pinta=()=>{if(r){if(RB===r)rbRender()}else contaRender()};
+  poe('erro','');poe('ocupado',true);pinta();let cod=null;
+  try{cod=(await contaApi('POST',{acao:'resp-pede'})).codigo}catch(e){poe('erro',e.message)}
+  poe('ocupado',false);pinta();if(!cod)return;
+  const t='Quero usar o chat do Arrisca Aí e preciso que você libere. Abra o link, entre na sua conta e veja o pedido: '+location.origin+'/?responsavel='+cod;
+  if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(e=>{if(!e||e.name!=='AbortError')copia(t,'Link copiado. Mande para o seu responsável!')});else copia(t,'Link copiado. Mande para o seu responsável!');
+}
+// o responsável abriu o link
+const RESP_LINK=/^[0-9a-f]{24}$/.test(URLP.get('responsavel')||'')?URLP.get('responsavel'):null;
+async function respLinkAbre(){
+  if(!RESP_LINK||respLinkAbre.feito)return;
+  if(!CONTA.user){if(CONTA.pronto&&!respLinkAbre.pediu){respLinkAbre.pediu=true;contaAbre();CONTA_UI.ok='Alguém pediu para usar o chat. Entre na sua conta ou crie uma para ver o pedido.';contaRender()}return}
+  respLinkAbre.feito=true;contaFecha();
+  try{const u=new URL(location.href);u.searchParams.delete('responsavel');history.replaceState(null,'',u.pathname+u.search)}catch(e){}
+  try{const x=await contaApi('POST',{acao:'resp-ve',codigo:RESP_LINK});rbAbre({t:'resp',x,sou:false,erro:'',ocupado:false})}
+  catch(e){rbAbre({t:'resp',falhou:e.message})}
+}
+function respHtml(){
+  if(RB.falhou)return `<div class="esccab"><div><h2 id="rbtit">Não deu para abrir o pedido</h2><p>${esc(RB.falhou)}</p></div></div><div class="rbpe"><button type="button" class="eb rbok" onclick="rbFecha()">Entendi</button></div>`;
+  const x=RB.x,n=esc(x.nome),foto=fotoUrl(x.f);
+  return `<div class="rbquem"><i style="background:${corOk(x.cor||'#b0b8c4')}${foto?` url(${foto}) center/cover`:''}">${foto?'':esc([...x.nome][0].toUpperCase())}</i><div><h2 id="rbtit">${n} quer usar o chat</h2><p>Disse que tem ${esc(x.idade)}.</p></div><button type="button" class="eb escx" aria-label="Fechar" onclick="rbFecha()">${ESC_X}</button></div>
+  <div class="escmeio"><ul class="rbregras">${['O chat é com quem está na mesma sala. Nas salas abertas, pode ter gente que vocês não conhecem.','Dá para silenciar, bloquear e reportar qualquer pessoa.','Você fecha o chat quando quiser: na sua conta, aba Privacidade.'].map(t=>`<li>${ICO.ok}<span>${t}</span></li>`).join('')}</ul>
+  <div class="rbsou">${chaveHtml(RB.sou,'Sou responsável por '+n,'Sou mãe, pai ou responsável legal e tenho 18 anos ou mais',"RB.sou=!RB.sou;RB.erro='';rbRender()",'sou')}</div>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <div class="rbpe"><button type="button" class="eb rbok" data-f="ok" ${RB.ocupado?'disabled':''} onclick="respLibera()">${RB.ocupado?'Liberando…':'Liberar o chat'}</button><button type="button" class="eb rbnao" onclick="rbFecha()">Não liberar</button></div>`;
+}
+async function respLibera(){
+  const r=RB;if(!r||r.t!=='resp'||r.ocupado)return;
+  if(!r.sou){r.erro='Confirme que você é responsável por '+r.x.nome+'.';rbRender();return}
+  r.ocupado=true;r.erro='';rbRender();
+  try{CONTA.idade=(await contaApi('POST',{acao:'resp-libera',codigo:RESP_LINK,sou:true})).idade}
+  catch(e){r.ocupado=false;r.erro=e.message;if(RB===r)rbRender();return}
+  if(RB===r)rbFecha();toast('Chat liberado para '+r.x.nome+'.');if(ROOM)tituloSala();
+}
+// aba Privacidade da conta: o chat de quem é menor e as contas de quem é responsável
+function chatContaHtml(){
+  const i=CONTA.idade;if(!i)return '';let h='';
+  if(i.f&&i.f!=='a')h+=`<h4 class="ctsub">Chat</h4><p class="ctdica">${i.chat?`Aberto. Quem liberou foi <b>${esc(i.resp?i.resp.nome:'o responsável')}</b>.`:i.resp?`Fechado por <b>${esc(i.resp.nome)}</b>, que cuida da sua conta.`:'Fechado. Quem tem menos de 18 anos só usa o chat quando o responsável libera.'}</p>${i.resp?'':`<button type="button" class="eb escok" ${CONTA_UI.ocupado?'disabled':''} onclick="respPede()">Mandar para o responsável</button>`}`;
+  const l=i.cuida||[];
+  if(l.length)h+=`<h4 class="ctsub">Contas que você cuida</h4>`+l.map(x=>{const id=idAm(x.id);return chaveHtml(x.chat,'Chat de '+esc(x.nome),x.chat?'Pode ler e escrever no chat das salas':'Fechado',`respTroca('${id}',${!x.chat})`,'ch-'+id)+`<div class="ctcuida"><button type="button" class="linkbtn" onclick="respSai('${id}')">${CONTA_UI.sai===id?'Toque de novo: o chat fecha':'Deixar de cuidar'}</button></div>`}).join('');
+  return h;
+}
+async function respMuda(id,o){if(CONTA_UI.priv)return;CONTA_UI.priv=true;CONTA_UI.erro='';try{CONTA.idade=(await contaApi('POST',Object.assign({acao:'resp-cuida',id},o))).idade}catch(e){CONTA_UI.erro='Não consegui mudar: '+e.message}CONTA_UI.priv=false;contaRender()}
+function respTroca(id,chat){return respMuda(id,{chat})}
+function respSai(id){if(CONTA_UI.sai!==id){CONTA_UI.sai=id;contaRender();setTimeout(()=>{if(CONTA_UI.sai===id){CONTA_UI.sai='';contaRender()}},4000);return}CONTA_UI.sai='';return respMuda(id,{sai:true})}
+async function idadeCorrige(){ // Painel do dono: a pessoa marcou a idade errada e escreveu para o contato
+  const i=document.getElementById('pidade'),id=idAm(i&&i.value);if(id.length!==8){toast('O ID tem 8 números.');return}
+  try{const j=await contaApi('POST',{acao:'idade-corrige',id});if(i)i.value='';toast('Feito: '+j.nome+' agora está com 18 anos ou mais.')}catch(e){toast('Não consegui: '+e.message)}
+}
 // combinado do chat: aparece uma vez, antes de abrir o chat pela primeira vez neste aparelho
 function combinouChat(){try{return localStorage.getItem('arrisca-combinado')==='1'}catch(e){return true}}
 function combinadoOk(){try{localStorage.setItem('arrisca-combinado','1')}catch(e){}RB=null;rbRender();chatAbre()}
@@ -9120,10 +9216,10 @@ function chatVis(){
   const on=online();b.style.display=on?'':'none';x.style.display=on&&CHAT_OPEN?'':'none';
   const r=document.getElementById('chatreac');if(r&&!r.childElementCount)r.innerHTML=REACOES.map(e=>`<button type="button" onclick="chatManda('${e}')">${e}</button>`).join('');
 }
-function chatAbre(){if(!combinouChat()){rbAbre({t:'combinado'});return}CHAT_OPEN=true;chatViu();const pv=document.getElementById('chatprev');if(pv)pv.style.display='none';chatBadge();chatVis();chatPinta();setTimeout(()=>{const i=document.getElementById('chatin');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},60)}
+function chatAbre(){if(!chatLivre()){chatTrancado();return}if(!combinouChat()){rbAbre({t:'combinado'});return}CHAT_OPEN=true;chatViu();const pv=document.getElementById('chatprev');if(pv)pv.style.display='none';chatBadge();chatVis();chatPinta();setTimeout(()=>{const i=document.getElementById('chatin');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},60)}
 function chatFecha(){CHAT_OPEN=false;CHAT_MUDOS_VER=false;chatViu();chatBadge();chatVis()}
 function chatViu(){CHAT.filter(chatDaAba).forEach(m=>CHAT_VISTAS.add(m.id))}
-function chatNaoLidas(){return CHAT.filter(m=>!CHAT_VISTAS.has(m.id)&&m.dev!==MYDEV&&!mudo(m.dev)).length}
+function chatNaoLidas(){if(chatMenor())return 0;return CHAT.filter(m=>!CHAT_VISTAS.has(m.id)&&m.dev!==MYDEV&&!mudo(m.dev)).length}
 function chatBadge(){const n=chatNaoLidas(),t=n?(n>9?'9+':n):'';['chatn','ptchatn','sbchatn'].forEach(i=>{const el=document.getElementById(i);if(el)el.textContent=t})}
 function chatPinta(){
   if(!CHAT_OPEN)return;const el=document.getElementById('chatlist');if(!el)return;
@@ -9206,7 +9302,7 @@ function chatMonta(){
   else{
     const novos=CHAT.filter(m=>!CHAT_CONHECE.has(m.id)&&m.dev!==MYDEV&&!mudo(m.dev));
     CHAT.forEach(m=>CHAT_CONHECE.add(m.id));
-    if(novos.length){SFX.msg();novos.forEach(m=>{if(REACOES.includes(m.t))emojiVoa(m.t)});if(!CHAT_OPEN)chatPrevia(novos[novos.length-1])}
+    if(novos.length){if(!chatMenor())SFX.msg();novos.forEach(m=>{if(REACOES.includes(m.t))emojiVoa(m.t)});if(!CHAT_OPEN)chatPrevia(novos[novos.length-1])}
   }
   if(CHAT_OPEN)chatViu();
   chatBadge();chatPinta();
@@ -9214,7 +9310,7 @@ function chatMonta(){
 function horaChat(ts){if(!ts)return '';try{return new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function chatPrevia(m){
   const el=document.getElementById('chatprev');if(!el)return;
-  if(REACOES.includes(m.t))return;
+  if(REACOES.includes(m.t)||!chatLivre())return;
   el.innerHTML=`<b style="color:${corOk(chatCor(m))}">${esc(chatNome(m))}${m.eq?' (time)':''}:</b> ${esc(m.t)}`;el.style.display='';
   clearTimeout(el._h);el._h=setTimeout(()=>{el.style.display='none'},4000);
 }
@@ -9226,7 +9322,7 @@ function meuNomeCor(){const me=emEquipes()?aparelhosJogo().find(m=>m.dev===MYDEV
 function chatNome(m){const l=LOBBY[m.dev];return (l&&l.nome)||m.n||'Alguém'}
 function chatCor(m){const l=LOBBY[m.dev];return (l&&l.cor)||m.c}
 function chatManda(t){
-  t=String(t||'').replace(/\s+/g,' ').trim().slice(0,200);if(!t||!online()||!NET||SEM_CHAT>Date.now())return false;
+  t=String(t||'').replace(/\s+/g,' ').trim().slice(0,200);if(!t||!online()||!NET||SEM_CHAT>Date.now()||!chatLivre())return false;
   const agora=Date.now();CHAT_ENVIOS=CHAT_ENVIOS.filter(x=>agora-x<10000);
   if(CHAT_ENVIOS.length>=5){toast('Calma! Espere uns segundos para mandar outra.');return false}
   CHAT_ENVIOS.push(agora);t=semPalavrao(t);

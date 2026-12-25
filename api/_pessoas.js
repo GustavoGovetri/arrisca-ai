@@ -108,6 +108,8 @@ async function pega(id) {
   return d;
 }
 async function resolve(id, sim) { await pega(id); await grava('PATCH', 'denuncias/' + id, { resolvido: !!sim }) }
+// o castigo acabou, mas a conta de menor sem liberação continua sem chat (sem conta, a tela confere de novo ao abrir)
+const semIdade = async uid => uid && !(await require('./_idade').pode(uid)).chat ? Date.now() + SEMPRE : null;
 // tipo: 'chat' (7 dias sem chat), 'fora' (não entra mais na conta nem nas salas por esse aparelho) ou 'nome' (apaga nome e foto; não tem volta)
 async function castiga(body) {
   const d = await pega(body.id), a = d.alvo, volta = !!body.desfaz, agora = Date.now(), mapa = {};
@@ -117,10 +119,10 @@ async function castiga(body) {
   if (body.tipo === 'chat') {
     const ate = volta ? null : agora + SEM_CHAT;
     alvos.forEach(k => { mapa[k + '/chat'] = ate });
-    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = ate;
+    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = volta ? await semIdade(a.uid) : ate;
   } else if (body.tipo === 'fora') {
     alvos.forEach(k => { mapa[k + '/fora'] = volta ? null : agora });
-    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = volta ? (await semChat(a.dev, a.uid)) || null : agora + SEMPRE; // na sala em que está, para de falar já
+    if (temSala) mapa['srv/semchat/' + d.sala + '/' + a.dev] = volta ? (await semChat(a.dev, a.uid)) || (await semIdade(a.uid)) : agora + SEMPRE; // na sala em que está, para de falar já
   } else if (body.tipo === 'nome') {
     if (a.uid) Object.assign(mapa, await require('./conta').semNomeFoto(a.uid));
     const jog = await ler('salas/' + d.sala + '/jogadores/' + a.dev);

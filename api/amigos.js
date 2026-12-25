@@ -282,5 +282,6 @@ module.exports = async (req, res) => {
 };
 // o que o duelo usa daqui (ID do amigo, nome e foto, notificação)
 const AUX = { uidDoId, publico: uid => publico(uid, false), notifica };
+module.exports._aux = AUX;
 module.exports.garanteId = garanteId;
 module.exports.apagaDe = apagaDe;

@@ -11,6 +11,7 @@ const ST = require('./_store');
 const juiz = require('./_juiz');
 const STATS = require('./_stats');
 const PES = require('./_pessoas');
+const IDADE = require('./_idade');
 const { freia } = require('./_limite');
 const FREIO = { reportar: 15, ver: 200, criar: 40, entrar: 200, jogada: 3000, votar: 1000, palpite: 1000, titulo: 200, lista: 400, anunciar: 400, sv: 4000, chaveTime: 400, senha: 100 };
 
@@ -165,10 +166,10 @@ async function titulo(body) {
   // junto vai a foto da conta (aparece ao lado do nome na sala)
   const v = (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa)
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
-  // sem chat por castigo do dono: as regras do banco conferem em srv/semchat, e a tela avisa até quando
-  const semChat = await PES.semChatAgora(q.dev, uid).catch(() => null); // não deu para ler: a marca da sala fica como está
-  await ST.gravaVarios(Object.assign({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid }, semChat === null ? {} : { ['srv/semchat/' + code + '/' + q.dev]: semChat || null }));
-  return { titulo: v, semChat: semChat || 0 };
+  // sem chat por castigo do dono ou por ser menor sem a liberação do responsável (_idade.js): as regras do banco conferem em srv/semchat, e a tela diz o motivo
+  const [semChat, idade] = await Promise.all([PES.semChatAgora(q.dev, uid), IDADE.pode(uid, body.idade)]).catch(() => [null, null]); // não deu para ler: a marca da sala fica como está
+  await ST.gravaVarios(Object.assign({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid }, idade ? { ['srv/semchat/' + code + '/' + q.dev]: idade.chat ? semChat || null : Date.now() + 3650 * 864e5 } : {}));
+  return Object.assign({ titulo: v, semChat: semChat || 0 }, idade ? { idade } : {});
 }
 const liberou = g => !!(g && g.qid && g.tk && (g.resp || (g.chosen !== null && g.chosen !== undefined) || g.phase === 'result' || g.phase === 'won'));
 let PERG = null;

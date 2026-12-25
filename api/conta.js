@@ -9,6 +9,9 @@
 //   POST {acao:'apagar'}                 → apaga os dados da conta guardados no banco
 //   GET  ?acao=desafio / POST {acao:'desafio', dia, resp, fim, hist} → desafio do dia guardado na conta
 //   POST {acao:'solo', solo}            → junta o progresso do modo solo do app com o da conta e devolve (_solo.js)
+//   GET  ?acao=idade / POST {acao:'idade', f} → faixa de idade, chat e responsável (_idade.js)
+//   POST {acao:'resp-pede'} / {acao:'resp-ve'|'resp-libera', codigo, sou} / {acao:'resp-cuida', id, chat|sai} → o responsável libera o chat do menor
+//   POST {acao:'idade-corrige', id}      → (só o dono) a pessoa marcou a idade errada
 //   GET  ?acao=painel                    → (só o dono) bugs, perguntas reportadas e perguntas com mais 👎
 //   POST {acao:'resolver', lista, id, resolvido} → (só o dono) marca um aviso como resolvido
 //   POST {acao:'castigo', id, tipo:'chat'|'nome'|'fora', desfaz} → (só o dono) pune quem foi reportado (_pessoas.js)
@@ -17,6 +20,7 @@ const { limpa: semPalavrao, tem: temPalavrao } = require('./_palavrao');
 const { DEV, ler, grava, gravaVarios, lerEtag, gravaSe } = require('./_store');
 const ST = require('./_stats');
 const PES = require('./_pessoas');
+const IDADE = require('./_idade');
 const { freia } = require('./_limite');
 const temaOk = t => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(ST.TEMAS, t) || t === 'N'); // N: Natal
 
@@ -53,7 +57,7 @@ async function entrar(u, body) {
   }
   // ID público de 8 números (para os amigos acharem a conta sem ver o e-mail)
   if (!/^\d{8}$/.test(p.id || '')) p.id = await require('./amigos.js').garanteId(u.uid, p);
-  return { perfil: perfilPublico(p, u), admin: ehAdmin(u) };
+  return { perfil: perfilPublico(p, u), admin: ehAdmin(u), idade: await IDADE.estado(u.uid) };
 }
 
 // perfil novo e, junto, a linha da conta no ranking da semana e do mês atuais (nome, cor, título e foto aparecem lá)
@@ -381,7 +385,7 @@ async function desafio(u, body, get) {
 async function apagar(u) {
   const base = 'usuarios/' + u.uid;
   const rk = await ler(base + '/rk');
-  const mapa = Object.assign(await require('./amigos.js').apagaDe(u.uid), await require('./_campeoes').apagaDe(u.uid), await require('./_treino').apagaDe(u.uid), { [base]: null }); // some da lista dos amigos e libera o ID
+  const mapa = Object.assign(await require('./amigos.js').apagaDe(u.uid), await require('./_campeoes').apagaDe(u.uid), await require('./_treino').apagaDe(u.uid), await IDADE.apagaDe(u.uid), { [base]: null }); // some da lista dos amigos e libera o ID
   Object.keys(rk || {}).forEach(k => { const m = /^(semana|mes)_([-A-Za-z0-9]+)$/.exec(k); if (m) mapa['ranking/' + m[1] + '/' + m[2] + '/' + u.uid] = null });
   await gravaVarios(mapa);
 }
@@ -459,6 +463,12 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'perfil') r = await mudaPerfil(u, body);
     else if (!get && acao === 'foto') r = await mudaFoto(u, body);
     else if (!get && acao === 'privacidade') r = await privacidade(u, body);
+    else if (acao === 'idade') r = { idade: await (get ? IDADE.estado(u.uid) : IDADE.diz(u.uid, body.f)) };
+    else if (!get && acao === 'resp-pede') r = await IDADE.pede(u.uid);
+    else if (!get && acao === 'resp-ve') r = await IDADE.ve(u.uid, body.codigo);
+    else if (!get && acao === 'resp-libera') r = { idade: await IDADE.libera(u.uid, body.codigo, body.sou) };
+    else if (!get && acao === 'resp-cuida') r = { idade: await IDADE.cuida(u.uid, body.id, body) };
+    else if (!get && acao === 'idade-corrige') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await IDADE.corrige(body.id) }
     else if (!get && acao === 'resposta') r = await umDeCadaVez(u.uid, () => resposta(u, body));
     else if (!get && acao === 'vitoria') r = await umDeCadaVez(u.uid, () => vitoriaTime(u, body));
     else if (!get && acao === 'sobrevivencia') r = await umDeCadaVez(u.uid, () => sobrevivencia(u, body));
