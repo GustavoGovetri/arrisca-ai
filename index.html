@@ -3159,6 +3159,50 @@ body.svsolo #panel .piconfirma{transition:transform .14s cubic-bezier(.3,1.8,.5,
 @keyframes svsalta{0%,100%{transform:none}45%{transform:translateY(-15px) scale(1.04)}}
 @keyframes svcaiu{30%{transform:rotate(3deg)}60%{transform:rotate(-7deg) translateY(4px)}100%{transform:rotate(-5deg) translateY(9px) scale(.94);opacity:.5}}
 @keyframes svcai{0%{opacity:1;transform:none}25%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:translateY(170%) rotate(38deg) scale(.8)}}
+/* Início animado (25/12/2026): botões que afundam, cartão do Desafio que chama e a entrada em ordem */
+.msca,.mscb{position:absolute;inset:0}
+.mscpu{transform:translate(var(--ox,1.33%),var(--oy,0%));transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+.homesub{display:grid;align-items:center}.homesub>span{grid-area:1/1}.homesub .some{opacity:0}.homesub .papo{width:0;min-width:100%;height:1.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.16em;line-height:1.2;color:#FFF3DE;transform-origin:0 50%}
+@media(min-width:981px){.homesub .papo{font-size:20px}}@media(max-width:350px){.homesub .papo{font-size:1em}}
+.hm-jogar{transition:transform .16s cubic-bezier(.3,1.9,.5,1),box-shadow .1s}
+.hm-btn{box-shadow:0 4px 0 rgba(0,0,0,.38)!important;transition:transform .16s cubic-bezier(.3,1.9,.5,1),box-shadow .1s,background .15s}
+.hm .joinrow button{box-shadow:0 4px 0 #BFA987!important;transition:transform .16s cubic-bezier(.3,1.9,.5,1),box-shadow .1s}
+button.tnentra{--es:inset 0 0 0 1px rgba(255,243,222,.07),0 4px 0 rgba(0,0,0,.38)}
+@media(min-width:981px){button.hm-at{--es:inset 0 0 0 1px rgba(255,243,222,.07),0 4px 0 rgba(0,0,0,.38)}}
+button.eb:is(.hm-at,.tnentra,.dsfc-jogar),button.eb:is(.hm-at,.tnentra,.dsfc-jogar):hover:not(:disabled){transition:transform .16s cubic-bezier(.3,1.9,.5,1),box-shadow .1s,filter .15s}
+.hm-btn:active:not(:disabled),.hm .joinrow button:active:not(:disabled){transform:translateY(4px)!important;box-shadow:none!important;transition-duration:.04s}
+button.eb:is(.hm-at,.tnentra):active:not(:disabled){transform:translateY(4px);--es:inset 0 0 0 1px rgba(255,243,222,.07);transition-duration:.04s}
+button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;transition-duration:.04s}
+.hm-jogar:active:not(:disabled){transform:translateY(6px)!important;box-shadow:none!important;transition-duration:.04s}
+.hm-sala{transition:transform .16s cubic-bezier(.3,1.9,.5,1),background .15s}.hm-sala:hover:not(:disabled){transform:none}.hm-sala:active:not(:disabled){transform:scale(.975)}
+.abaico,.hm-atico svg,.tnentra i svg{transition:transform .22s cubic-bezier(.3,2,.5,1)}.nvaba:active .abaico{transform:scale(.8)}
+@media(hover:hover){button:is(.hm-at,.tnentra):hover :is(.hm-atico svg,i svg){transform:scale(1.16) rotate(-8deg)}}
+.dsfc-jogar{position:relative}.dsfc:not(.feito) .dsfc-jogar::after{content:'';position:absolute;inset:-5px -5px -10px;border-radius:22px;border:3px solid #2FD07F;opacity:0;pointer-events:none}
+.dsfc-quad span{position:relative}.dsfc:not(.feito) .dsfc-quad span:not(.ok):not(.err)::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 40% 32%,#FFF7CF,#FFD54F 60%,#FFA51C);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .hm-jogar>svg.traco{animation:iniseta 1.8s ease-in-out infinite}
+  .dsfc:not(.feito) .dsfc-jogar::after{animation:inichama 2.6s ease-out infinite 2s}
+  .dsfc:not(.feito) .dsfc-ico svg{animation:inisino 5.2s ease-in-out infinite 2s}
+  .dsfc-seq>svg.traco{transform-origin:50% 92%;animation:inifogo 1.3s ease-in-out infinite}
+  .dsfc:not(.feito) .dsfc-quad span::after{animation:iniluz 5.2s linear infinite}
+  .dsfc-quad span:nth-child(1)::after{animation-delay:1.71s!important}.dsfc-quad span:nth-child(2)::after{animation-delay:1.82s!important}.dsfc-quad span:nth-child(3)::after{animation-delay:1.93s!important}.dsfc-quad span:nth-child(4)::after{animation-delay:2.04s!important}.dsfc-quad span:nth-child(5)::after{animation-delay:2.15s!important}.dsfc-quad span:nth-child(6)::after{animation-delay:2.26s!important}.dsfc-quad span:nth-child(7)::after{animation-delay:2.37s!important}.dsfc-quad span:nth-child(8)::after{animation-delay:2.48s!important}.dsfc-quad span:nth-child(9)::after{animation-delay:2.59s!important}.dsfc-quad span:nth-child(10)::after{animation-delay:2.70s!important}
+  body.inientra .hm .mscot{animation:inipula .62s cubic-bezier(.3,.9,.4,1) .05s both}
+  body.inientra .hm .mscluz{animation:mscbrilho 7.2s ease-in-out infinite,vfalha .9s steps(1,end) .3s both}
+  body.inientra .hm .mscfala{transform-origin:0 62%;animation:dsfzum .42s cubic-bezier(.25,1.6,.45,1) .38s both}
+  body.inientra :is(.hm-palco>:not(.mscab):not(.hm-marca),.hm-lado>*,#homecamp,.hm-atalhos>*,.hm-rodape){animation:dsfentra .44s cubic-bezier(.25,1.4,.45,1) var(--dl,.5s) both}
+  body.inientra .hm-palco>:nth-child(2){--dl:.24s}body.inientra .hm-palco>:nth-child(3){--dl:.31s}body.inientra .hm-palco>:nth-child(4){--dl:.38s}body.inientra .hm-palco>:nth-child(5){--dl:.45s}body.inientra .hm-palco>:nth-child(6){--dl:.52s}
+  body.inientra .hm-lado>:nth-child(1){--dl:.34s}body.inientra .hm-lado>:nth-child(2){--dl:.46s}
+  body.inientra .hm-atalhos>:nth-child(2){--dl:.56s}body.inientra .hm-atalhos>:nth-child(3){--dl:.62s}body.inientra .hm-atalhos>:nth-child(4){--dl:.68s}body.inientra .hm-rodape{--dl:.74s}
+  body.inientra .dsfc-quad span{animation:dsfzum .36s cubic-bezier(.25,1.8,.45,1) both}
+  body.inientra .dsfc-quad span:nth-child(1){animation-delay:0.59s}body.inientra .dsfc-quad span:nth-child(2){animation-delay:0.63s}body.inientra .dsfc-quad span:nth-child(3){animation-delay:0.67s}body.inientra .dsfc-quad span:nth-child(4){animation-delay:0.71s}body.inientra .dsfc-quad span:nth-child(5){animation-delay:0.75s}body.inientra .dsfc-quad span:nth-child(6){animation-delay:0.79s}body.inientra .dsfc-quad span:nth-child(7){animation-delay:0.83s}body.inientra .dsfc-quad span:nth-child(8){animation-delay:0.87s}body.inientra .dsfc-quad span:nth-child(9){animation-delay:0.91s}body.inientra .dsfc-quad span:nth-child(10){animation-delay:0.95s}
+  html.parado body.inientra .hm :is(.mscot,.mscluz,.mscfala,.hm-palco>*,.hm-lado>*,.dsfc-quad span),html.parado body.inientra :is(#homecamp,.hm-atalhos>*,.hm-rodape){animation-play-state:running!important} /* entrada de uma vez só: parada no começo, sumiria */
+}
+@keyframes inipula{0%{opacity:0;transform:translateY(46%) scale(.5)}35%{opacity:1}62%{transform:translateY(-9%) scale(.97,1.05)}82%{transform:translateY(1%) scale(1.05,.94)}100%{opacity:1;transform:none}}
+@keyframes iniseta{0%,100%{transform:rotate(.03deg)}50%{transform:rotate(.03deg) translateX(5px) scale(1.08)}}
+@keyframes inichama{0%{opacity:0;transform:rotate(.03deg) scale(.97)}18%{opacity:.75}55%,100%{opacity:0;transform:rotate(.03deg) scale(1.05,1.16)}}
+@keyframes inisino{0%,82%,100%{transform:none}85%,91%{transform:rotate(-14deg)}88%,94%{transform:rotate(14deg)}}
+@keyframes inifogo{0%,100%{transform:none}30%{transform:scale(.93,1.12) rotate(-4deg)}65%{transform:scale(1.07,.93) rotate(4deg)}}
+@keyframes iniluz{0%,12%,100%{opacity:0}4%{opacity:.95}}
 </style>
 </head>
 <body>
@@ -3389,6 +3433,7 @@ const PISCA=(()=>{
   const mao=(x,y,c=L,d='')=>(d?li(d,20,V):'')+`<circle cx="${x}" cy="${y}" r="15.5" fill="${c}" stroke="${V}" stroke-width="6"/>`+(d?li(d,8.5,c):'');
   const aberta=(x,y)=>`M${x-9} ${y-6}L${x-17} ${y-20}M${x} ${y-8}L${x} ${y-27}M${x+9} ${y-6}L${x+16} ${y-20}`;
   const pe=(x,y,e,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${e} 1)"><path d="M-14 9V-9Q0-17 9-5Q27-4 27 9Z" fill="#E8335A" stroke="${V}" stroke-width="7" stroke-linejoin="round"/><path d="M-13 9H26" stroke="#FFF3DE" stroke-width="5" stroke-linecap="round"/><path d="M1-5L8 1" stroke="#FFF3DE" stroke-width="3.4" stroke-linecap="round"/></g>`;
+  const globo=x=>`<ellipse cx="${x}" cy="142" rx="21" ry="25" fill="#fff" stroke="${V}" stroke-width="5.5"/>`,pup=x=>`<circle cx="${x}" cy="143" r="11.5" fill="${V}"/><circle cx="${x+4}" cy="138.5" r="3.9" fill="#fff"/>`; // olho com a pupila em outra camada
   const olho=(x,y,px,py,r,rx=21,ry=25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${V}" stroke-width="5.5"/><circle cx="${x+px}" cy="${y+py}" r="${r}" fill="${V}"/><circle cx="${x+px+r*.36}" cy="${y+py-r*.4}" r="${r*.34}" fill="#fff"/>`;
   const palp=x=>`<path d="M${x-23} 146A23 27 0 0 1 ${x+23} 146Z" fill="#8B7480" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/>`;
   const duv='<g transform="translate(108.6 43.5) scale(.69)"><path d="M45.5 45a14.5 14.5 0 1 1 21 13c-4.2 2.2-6.5 4.6-6.5 9.5" fill="none" stroke="'+F+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="84" r="7.4" fill="'+F+'"/></g>';
@@ -3416,7 +3461,7 @@ const PISCA=(()=>{
       +inteiro('vp vfeliz',pulando+feliz)+inteiro('vp vsusto',pernas+caidos+susto)+inteiro('vp vapaga',pernas+caidos+apagado)+inteiro('vfum',fumaca)+'</span>',
     inicio:'<i class="mscluz"></i>'+inteiro('mscsom',som)
       +`<span class="msccor">${inteiro('mscbra',membro('M204 210C240 214 254 196 254 172')+mao(254,160,L,'M257 154L261 127'))}${inteiro('',membro('M134 274V308')+membro('M166 274V308')+pe(130,318,-1)+pe(170,318,1)+membro(quadril)+corpo()+duv+sorriso+mao(104,256))}`
-      +inteiro('msca',olho(118,142,4,1,11.5)+li('M96 107Q114 94 134 103',8.5,V))+inteiro('mscb',olho(182,142,4,1,11.5)+li('M166 103Q186 94 204 107',8.5,V))
+      +`<span class="msca">${inteiro('',globo(118)+li('M96 107Q114 94 134 103',8.5,V))+inteiro('mscpu',pup(118))}</span><span class="mscb">${inteiro('',globo(182)+li('M166 103Q186 94 204 107',8.5,V))+inteiro('mscpu',pup(182))}</span>`
       +inteiro('mscc',li('M98 146Q118 160 138 146',8.5,V)+li('M97 113Q114 104 133 110',8.5,V))+inteiro('mscd',li('M160 146Q180 128 201 143',8.5,V)+li('M168 116Q184 110 199 119',8.5,V))+inteiro('mscg',gorro)+'</span>'
       +inteiro('mscfel',pulando+feliz),
     festa:'<i class="mscluz"></i>'+inteiro('mscsom',som)+inteiro('mscpula',pulando+feliz),
@@ -3426,11 +3471,64 @@ const PISCA=(()=>{
 })();
 function piscaRosto(ok){return `<span class="mscr">${ok?PISCA.certo:PISCA.errado}<i class="msci ${ok?'certo':'errado'}">${ok?BICO_OK:BICO_X}</i></span>`} // no lugar do ✔/✘ do círculo
 function piscaDisco(ok){return `<span class="mscdisco ${ok?'certo':'errado'}">${piscaRosto(ok)}</span>`} // onde não há círculo (Desafio, Pirâmide, duelo)
-function piscaMarca(){return `<div class="homelogo mscab"><button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button><div class="mscfala"><div class="mscnome">Arrisca Aí</div><div class="homesub">o jogo de perguntas da turma</div></div></div>`}
+function piscaMarca(ini){return `<div class="homelogo mscab"><button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button><div class="mscfala"><div class="mscnome">Arrisca Aí</div><div class="homesub"><span${ini&&INI.txt?' class="some"':''}>o jogo de perguntas da turma</span>${ini?`<span class="papo" aria-hidden="true">${esc(INI.txt)}</span>`:''}</div></div></div>`}
 function piscaFim(tit,sub,h='h2'){return `<div class="mscfim"><span class="mscot" aria-hidden="true">${PISCA.festa}</span><div class="mscfala"><${h} class="fimtit">${tit}</${h}>${sub?`<p class="fimsub">${sub}</p>`:''}</div></div>`}
 let PISCA_T=null;
 function piscaEntra(){const c=document.body.classList;c.add('mscentra');clearTimeout(PISCA_T);PISCA_T=setTimeout(()=>c.remove('mscentra'),1700)} // acende ou apaga uma vez, no resultado
-function piscaToca(b){if(b.classList.contains('feliz'))return;b.classList.add('feliz');SFX.ok&&SFX.ok();setTimeout(()=>b.classList.remove('feliz'),1500)}
+function piscaToca(b){if(b.classList.contains('feliz'))return;b.classList.add('feliz');SFX.ok&&SFX.ok();setTimeout(()=>b.classList.remove('feliz'),1500);if(b.closest('.hm')){iniDiz(INI_COCEGAS[INI.toque++%INI_COCEGAS.length]);INI.prox=Date.now()+5000}}
+/* ----- Início animado (25/12/2026): o Pisca conversa no balão e olha para onde você mexe -----
+   As falas têm até 28 letras: cabem no lugar de "o jogo de perguntas da turma" sem mudar o tamanho do balão. */
+const INI={txt:'',n:0,toque:0,prox:0,olho:0,volta:0,fim:0};
+const INI_COCEGAS=['Faz cócegas!','Epa, acendi!','De novo? Tá bom!','Ei, eu queimo, hein!'];
+function iniNaTela(){return !MODE&&!ENTRANDO&&!(TN&&TN.on)?document.querySelector('.hm .mscot'):null}
+function iniFalas(){ // [texto, para onde ele olha]; texto vazio volta para a frase do jogo
+  const n=myName().trim().split(/\s+/)[0].slice(0,14),st=dsfDeHoje(),{seq}=dsfSeq(),hoje=diaBrasilia().slice(5),salas=(HOME_SALAS.lista||[]).filter(x=>!x.jogando&&!x.privada&&x.n<x.max).length;
+  return [[n?`Oi, ${n}!`:'Oi, eu sou o Pisca!'],
+    dsfFeito(st)?[`Hoje: ${dsfAcertos(st)} de ${st.itens.length} certas!`,'#dsfcartao']:[seq>1?`${seq} dias seguidos. Bora?`:'Já fez o desafio de hoje?','.dsfc-jogar'],
+    ...(hoje==='12-24'||hoje==='12-25'?[['Feliz Natal!']]:[]),
+    [''],
+    salas?[salas>1?`Tem ${salas} salas esperando.`:'Tem uma sala esperando.','.hm-salas']:['Chame a turma toda!','.hm-btn'],
+    ['Fugi do letreiro pra jogar.'],
+    ['Bora uma partida?','.hm-jogar'],
+    ['']];
+}
+function iniDiz(txt,alvo){
+  INI.txt=txt;const p=document.querySelector('.hm .papo');if(!p)return;
+  p.textContent=txt;p.previousElementSibling.classList.toggle('some',!!txt);
+  anim(txt?p:p.previousElementSibling,[{opacity:0,transform:'translateY(8px) scale(.9)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.25,1.6,.45,1)'});
+  if(txt)anim(p.closest('.mscab').querySelector('.mscot'),[{transform:'rotate(.03deg)'},{transform:'rotate(.03deg) translateY(-4%)'},{transform:'rotate(.03deg)'}],{duration:340,easing:'ease-out'});
+  const a=alvo&&document.querySelector('.hm '+alvo);if(a)iniOlhaEl(a,1700);
+}
+function iniOlha(x,y,ms){ // pupilas até a borda do olho, na direção do ponto (x,y) da tela
+  cancelAnimationFrame(INI.olho);INI.olho=requestAnimationFrame(()=>{
+    const e=iniNaTela();if(!e)return;const r=e.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height*.48,lim=v=>Math.max(-1,Math.min(1,v));
+    e.style.setProperty('--ox',(lim(dx/240)*2).toFixed(2)+'%');e.style.setProperty('--oy',(lim(dy/200)*2.1).toFixed(2)+'%')});
+  clearTimeout(INI.volta);if(ms)INI.volta=setTimeout(iniOlhaFrente,ms);
+}
+function iniOlhaEl(a,ms){const r=a.getBoundingClientRect();iniOlha(r.left+Math.min(r.width/2,200),r.top+r.height/2,ms)}
+function iniOlhaFrente(){const e=document.querySelector('.hm .mscot');if(e){e.style.removeProperty('--ox');e.style.removeProperty('--oy')}}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&iniNaTela())iniOlha(e.clientX,e.clientY,2500)},{passive:true});
+document.addEventListener('pointerdown',e=>{if(iniNaTela()&&!(e.target.closest&&e.target.closest('.mscot')))iniOlha(e.clientX,e.clientY,1500)},{passive:true});
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.hm input')&&iniNaTela())iniOlhaEl(e.target,4000)});
+setInterval(()=>{ // uma fala de cada vez; quieto com a janela sem foco, digitando, com outra janela aberta ou com menos movimento
+  if(REDUZ||Date.now()<INI.prox||!iniNaTela()||estaFora())return;const a=document.activeElement;
+  if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)||document.body.style.overflow==='hidden')return;
+  const l=iniFalas(),f=l[INI.n++%l.length];INI.prox=Date.now()+(f[0]?6500:9000);iniDiz(f[0],f[1]);
+},700);
+function iniPatch(p,v){ // o mesmo início com um pedaço diferente (internet, conta, foto): troca só o pedaço, sem recomeçar as animações
+  const h=p.id==='panel'&&p.querySelector('.hm');if(!h||!v.startsWith('<div class="hm'))return false;
+  const n=document.createElement('div');n.innerHTML=v;if(!n.firstElementChild||n.firstElementChild.className!==h.className)return false;
+  const foco=document.activeElement,cod=p.querySelector('#joincode'),cv=cod?cod.value:'',conta=e=>e.querySelector('.hm-palco').children.length;
+  if(foco&&foco.id==='joincode'&&conta(n)!==conta(p))return false; // digitando o código e a tela mudou de forma: o redesenho inteiro devolve o cursor
+  const nome=n.querySelector('#homenome'),val=nome?nome.value:'';if(p.querySelector('.hm-como[open]'))n.querySelector('.hm-como').open=true;
+  svFilhos(p,n);const i=document.getElementById('homenome');if(i&&i!==document.activeElement&&i.value!==val)i.value=val;
+  const c=document.getElementById('joincode');if(c&&c.value!==cv)c.value=cv;return true;
+}
+function iniEntra(p){ // abriu o site ou voltou de uma partida: o Pisca pula para dentro, o balão abre e o resto sobe em ordem
+  if(p.id!=='panel'||!p.querySelector('.hm'))return;
+  INI.n=0;INI.prox=Date.now()+1500;if(REDUZ)return;
+  const c=document.body.classList;c.remove('inientra');void p.offsetWidth;c.add('inientra');clearTimeout(INI.fim);INI.fim=setTimeout(()=>c.remove('inientra'),1700);
+}
 setTimeout(()=>{fetch('/api/perguntas?acao=aquece',{cache:'no-store'}).catch(()=>{})},1200);
 (function montaFundo(){ // palco: cortinas, bambinela, holofotes passando e brilhos
   const f=document.getElementById('fundo');if(!f)return;
@@ -5241,6 +5339,7 @@ function svPatch(p,v){
 }
 function svFilhos(a,b){const p=[...a.childNodes],q=[...b.childNodes];q.forEach((n,i)=>p[i]?svMorfa(p[i],n):a.appendChild(n));p.slice(q.length).forEach(n=>n.remove())}
 function svMorfa(a,b){
+  if(a.nodeType===1&&a.classList.contains('mscab')&&b.classList&&b.classList.contains('mscab'))return; // a marca do início cuida de si (iniDiz, iniOlha)
   if(a.nodeName!==b.nodeName){a.replaceWith(b);return}
   if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
   if(a.isEqualNode(b))return;
@@ -6492,7 +6591,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   const at=(ico,t,l,f,dis)=>`<button type="button" class="eb hm-at" ${dis?'disabled':''} onclick="${f}"><span class="hm-atico">${ico}</span><span class="hm-attx"><b>${t}</b><small>${l}</small></span>${ICO.seta}</button>`;
   return `<div class="hm hmpc">
   <section class="hm-palco" aria-label="Jogar">
-    <div class="hm-marca">${piscaMarca()}</div>
+    <div class="hm-marca">${piscaMarca(true)}</div>
     <div class="perfil hm-perfil">
       <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
@@ -6744,7 +6843,7 @@ function homeHtml(){
   setTimeout(homeSalasCarrega,0);
   return `<div class="hm">
   <section class="hm-palco" aria-label="Jogar">
-    ${piscaMarca()}
+    ${piscaMarca(true)}
     <div class="perfil">
       <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>
@@ -9370,9 +9469,9 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 (()=>{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
   ['panel','scores'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
     Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(this)},set(v){if(this.__h===v)return;this.__h=v;
-      if(qePatch(this,v)||svPatch(this,v))return;
+      if(qePatch(this,v)||svPatch(this,v)||iniPatch(this,v))return;const ini=!!d.get.call(this).includes('class="hm');
       const a=document.activeElement,id=a&&a.id&&this.contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')?a.id:null,val=id?a.value:null,s0=id?a.selectionStart:0,s1=id?a.selectionEnd:0;
-      d.set.call(this,v);svEntra(this);
+      d.set.call(this,v);svEntra(this);if(!ini)iniEntra(this);
       if(id){const n=document.getElementById(id);if(n){n.value=val;try{n.focus({preventScroll:true});n.setSelectionRange(s0,s1)}catch(e){}}}
     }})});
 })();
@@ -9389,7 +9488,7 @@ function fx(){
   if(!a||!Q)return;
   const panel=document.getElementById('panel');
   const nova=s.mode!==a.mode||s.phase!==a.phase||s.qid!==a.qid||s.cur!==a.cur||s.pl!==a.pl;
-  if(nova&&!panel.querySelector('.svpalco'))pinAnim(panel); // com o Pisca na tela, a entrada é a do svEntra
+  if(nova&&!panel.querySelector('.svpalco,.hm'))pinAnim(panel); // com o Pisca na tela, a entrada é a do svEntra ou do iniEntra
   if(s.mode!==a.mode){falaPara();return}
   if(!G.players||s.phase==='setup')return;
   if(svFase()){svFx();return}
