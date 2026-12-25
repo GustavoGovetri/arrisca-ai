@@ -51,7 +51,7 @@
   // ----- convite tocado com o app aberto (com o app fechado, ele já abre na página do convite) -----
   C.addListener('App','appUrlOpen',e=>{
     let u;try{u=new URL(e&&e.url)}catch(x){return}
-    if(!/^(arrisca-ai|palpitao-jogo)\.vercel\.app$/.test(u.hostname))return;
+    if(!/^(arriscaai\.com\.br|(arrisca-ai|palpitao-jogo)\.vercel\.app)$/.test(u.hostname))return;
     if(u.pathname+u.search===location.pathname+location.search)return; // o app abriu já nesta página
     const sala=sSala(u.searchParams.get('sala')||'');if(sala&&sala===ROOM)return;
     if(!sala&&CONTA.user&&(u.searchParams.has('amigos')||u.searchParams.has('duelo')||u.searchParams.has('painel')))return avisoAbre(u.pathname+u.search); // aviso de amigo, duelo ou reporte: sem recarregar
