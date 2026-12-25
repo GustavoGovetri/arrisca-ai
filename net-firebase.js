@@ -74,7 +74,7 @@ if(cfg&&cfg.databaseURL&&!sim){
                  d.onValue(R('salas/'+code+'/jogadores'),s=>h.onLobby(s.val()||{})),
                  d.onValue(R('salas/'+code+'/estado'),s=>h.onState(s.val())),
                  d.onValue(R('salas/'+code+'/votos'),s=>h.onVotes&&h.onVotes(s.val()||{})),
-                 d.onValue(d.query(R('salas/'+code+'/chat'),d.limitToLast(60)),s=>{const a=[];s.forEach(c=>{const v=c.val();if(v&&typeof v==='object')a.push(Object.assign({},v,{id:c.key}))});h.onChat&&h.onChat(a)})];
+                 d.onValue(d.query(R('salas/'+code+'/chat'),d.orderByChild('ts'),d.limitToLast(60)),s=>{const a=[];s.forEach(c=>{const v=c.val();if(v&&typeof v==='object')a.push(Object.assign({},v,{id:c.key}))});h.onChat&&h.onChat(a)})];
         return ()=>{u.forEach(f=>f());if(!solto){solto=true;if(SALA===code)SALA=null;solta()}};
       },
       reconecta(){volta()}, // um pedido ao servidor falhou: confere a conexão da sala também
@@ -89,13 +89,13 @@ if(cfg&&cfg.databaseURL&&!sim){
       // histórico de perguntas de cada aparelho na sala: quem sorteia evita o que qualquer um ali já viu
       async setUsadas(code,dev,obj){return op(async()=>{await ANON;await d.set(R('salas/'+code+'/usadas/'+dev),comId(obj))})},
       async getUsadas(code){return op(async()=>(await d.get(R('salas/'+code+'/usadas'))).val()||{})},
-      // hora do servidor: a ordem não depende do relógio de cada aparelho. Junto vai chatult/<identidade> com a mesma hora:
-      // as regras do banco recusam mensagem a menos de meio segundo da anterior da mesma identidade.
+      // hora do servidor: a ordem não depende do relógio de cada aparelho. Junto vai chatult/<identidade> com a mesma hora e o nome
+      // da mensagem: as regras do banco recusam mensagem a menos de meio segundo da anterior e mais de uma por carimbo.
       async chat(code,msg){return op(async()=>{await ANON;
         const espera=CHAT_ULT+700-Date.now();CHAT_ULT=Math.max(Date.now(),CHAT_ULT+700);if(espera>0)await new Promise(r=>setTimeout(r,espera));
         const m=comId(Object.assign({},msg,{ts:d.serverTimestamp()})),k=d.push(R('salas/'+code+'/chat')).key;
-        try{await d.update(R('salas/'+code),{['chat/'+k]:m,['chatult/'+UID]:d.serverTimestamp()})}
-        catch(e){await d.push(R('salas/'+code+'/chat'),m)} // regras antigas, ainda sem chatult
+        const hora=d.serverTimestamp(),manda=c=>d.update(R('salas/'+code),{['chat/'+k]:m,['chatult/'+UID]:c});
+        try{await manda({t:hora,m:k})}catch(e){await manda(hora)} // regras antigas: o carimbo era só a hora
       })},
       onConnected(cb){AVISA.push(cb);cb(AVISADO===null?(AVISADO=REAL||!USO):AVISADO,REAL)},
       // token da identidade anônima: o servidor guarda de quem é este aparelho na sala (as regras conferem)

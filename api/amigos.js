@@ -267,6 +267,7 @@ module.exports = async (req, res) => {
     else if (get && acao === 'push') r = { chave: PUSH.chavePublica() };
     else if (!get && acao === 'push-liga') { if (body.novo) { freia(req, 'aviso', 20, 3600e3); await PUSH.primeiro(body.inscricao) } r = { ok: true, id: await PUSH.guarda(u.uid, body.inscricao) }; }
     else if (!get && acao === 'push-desliga') { await PUSH.tira(u.uid, body.endpoint); r = { ok: true }; }
+    else if (!get && acao === 'push-so-este') r = { ok: true, desligados: await PUSH.soEste(u.uid, body.endpoint) };
     else if (get && acao === 'duelos') r = await DUELO.lista(u, AUX);
     else if (get && acao === 'duelo') r = await DUELO.ver(u, q, AUX);
     else if (!get && acao === 'duelo-cria') { freia(req, 'duelo-cria', 30, 3600e3); r = await DUELO.cria(u, body, AUX) }

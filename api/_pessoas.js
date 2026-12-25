@@ -8,7 +8,7 @@ const { DEV, ler, grava, gravaVarios } = require('./_store');
 
 const MOTIVOS = { ofensa: 'Xingamento ou ofensa', ameaca: 'Ameaça ou perseguição', sexual: 'Conteúdo sexual', nome: 'Nome ou foto que não pode', outra: 'Outra coisa' };
 const DIAS = 90, SEM_CHAT = 7 * 864e5, SEMPRE = 3650 * 864e5, SEMANA = 7 * 864e5, MSGS = 12, MAX_BLOQ = 300, LIMITE = 300;
-const UID_RE = /^[-A-Za-z0-9_]{1,128}$/, DEV_RE = /^[-A-Za-z0-9_]{1,60}$/, DEN_RE = /^d\d{8}[0-9a-f]{16}$/, TIME_RE = /^⟦(eq[0-3])⟧([A-Za-z0-9+/=]{20,200})$/;
+const UID_RE = /^[-A-Za-z0-9_]{1,128}$/, DEV_RE = /^[-A-Za-z0-9_]{1,60}$/, DEN_RE = /^d\d{8}[0-9a-f]{16}$/, MSG_RE = /^[-A-Za-z0-9_]{1,40}$/, TIME_RE = /^⟦(eq[0-3])⟧([A-Za-z0-9+/=]{20,200})$/;
 const falha = (status, m) => Object.assign(new Error(m), { status });
 const txt = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const fotoMini = f => typeof f === 'string' && f.length <= 12000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(f) ? f : null;
@@ -57,13 +57,16 @@ async function reporta(sala, quem, body, chave) {
   if (!DEV_RE.test(alvo) || alvo === quem) throw falha(400, 'Jogador inválido.');
   const motivo = Object.prototype.hasOwnProperty.call(MOTIVOS, body.motivo) ? body.motivo : null;
   if (!motivo) throw falha(400, 'Escolha o motivo.');
-  const [entrou, jog, contas, chat] = await Promise.all([ler('srv/chaves/' + sala + '/' + alvo), ler('salas/' + sala + '/jogadores/' + alvo), ler('srv/contas/' + sala),
-    ler('salas/' + sala + '/chat', 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=300')]);
-  if (!entrou) throw falha(404, 'Essa pessoa não está nesta sala.');
+  const cam = 'salas/' + sala + '/chat', por = c => ler(cam, 'orderBy=' + encodeURIComponent('"' + c + '"') + '&limitToLast=300'), escolhida = MSG_RE.test(String(body.msg || '')) ? body.msg : null;
+  const [entrou, jog, contas, ultimas, uma] = await Promise.all([ler('srv/chaves/' + sala + '/' + alvo), ler('salas/' + sala + '/jogadores/' + alvo), ler('srv/contas/' + sala),
+    por('ts').catch(() => por('$key')), // pela hora do servidor (precisa do índice nas regras do banco; sem ele, pelo nome da mensagem)
+    escolhida ? ler(cam + '/' + escolhida) : null]); // a mensagem que a pessoa apontou vai sempre, por mais antiga que seja
+  const chat = Object.assign({}, ultimas, uma ? { [escolhida]: uma } : {});
   const conta = d => contas && typeof contas[d] === 'string' && UID_RE.test(contas[d]) ? contas[d] : null;
   const uid = conta(alvo), perfil = uid ? await ler('usuarios/' + uid + '/perfil') : null;
   // no simulador o chat fica no navegador: vem no pedido
-  const todas = Object.entries(DEV && Array.isArray(body.chat) ? body.chat : chat || {}).map(([id, m]) => Object.assign({ id }, m)).filter(m => m.dev === alvo && typeof m.t === 'string');
+  const todas = Object.entries(DEV && Array.isArray(body.chat) ? body.chat : chat).map(([id, m]) => Object.assign({ id }, m)).filter(m => m.dev === alvo && typeof m.t === 'string');
+  if (!entrou && !todas.length && !conta(alvo)) throw falha(404, 'Essa pessoa não está nesta sala.'); // quem foi tirado ainda pode ser reportado
   const msgs = todas.sort((a, b) => (+a.ts || 0) - (+b.ts || 0)).map(m => {
     const x = abreTime(sala, m.t, chave);
     return x && Object.assign({ t: txt(x.t, 200), ts: +m.ts || 0 }, x.time ? { time: true } : {}, m.id === body.msg ? { esta: true } : {});
@@ -137,12 +140,13 @@ async function castiga(body) {
 const bloqueou = async (a, b) => !!(await ler('usuarios/' + a + '/bloqueados/' + b));
 async function bloqueia(eu, alvo) { // desfaz a amizade, os pedidos, os convites e os duelos entre os dois
   if (alvo === eu) throw falha(400, 'Essa é a sua própria conta.');
-  const [ja, perfil, duelos] = await Promise.all([ler('usuarios/' + eu + '/bloqueados'), ler('usuarios/' + alvo + '/perfil'), ler('usuarios/' + eu + '/duelos')]);
+  const [ja, perfil, duelos, dele] = await Promise.all([ler('usuarios/' + eu + '/bloqueados'), ler('usuarios/' + alvo + '/perfil'), ler('usuarios/' + eu + '/duelos'), ler('usuarios/' + alvo + '/duelos')]);
   if (!perfil) throw falha(404, 'Essa conta não existe mais.');
   if (Object.keys(ja || {}).length >= MAX_BLOQ && !ja[alvo]) throw falha(400, 'Você chegou ao limite de ' + MAX_BLOQ + ' pessoas bloqueadas.');
   const mapa = { ['usuarios/' + eu + '/bloqueados/' + alvo]: { quando: Date.now() } };
   for (const [a, b] of [[eu, alvo], [alvo, eu]]) for (const k of ['amigos', 'pedidos', 'enviados', 'convites']) mapa['usuarios/' + a + '/' + k + '/' + b] = null;
-  Object.entries(duelos || {}).forEach(([id, x]) => { if (x && x.com === alvo) [eu, alvo].forEach(u => { mapa['usuarios/' + u + '/duelos/' + id] = null }), mapa['duelos/' + id] = null });
+  // os duelos dos dois lados: o que a outra pessoa ainda não terminou só aparece na lista dela
+  Object.entries(duelos || {}).filter(([, x]) => x && x.com === alvo).concat(Object.entries(dele || {}).filter(([, x]) => x && x.com === eu)).forEach(([id]) => { [eu, alvo].forEach(u => { mapa['usuarios/' + u + '/duelos/' + id] = null }), mapa['duelos/' + id] = null });
   await gravaVarios(mapa);
 }
 const desbloqueia = (eu, alvo) => grava('PUT', 'usuarios/' + eu + '/bloqueados/' + alvo, null);

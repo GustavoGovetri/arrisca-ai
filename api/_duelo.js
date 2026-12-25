@@ -56,6 +56,11 @@ async function cria(u, body, aux) {
 // quem terminou: avisa o outro e acerta os índices
 async function termina(u, id, d, eu, aux) {
   const agora = Date.now(), mapa = {}, ac = placar(eu).ac;
+  // deixaram de ser amigos (ou um bloqueou o outro) no meio: o duelo não chega a ninguém e não há aviso
+  if (!(await ler('usuarios/' + d.de + '/amigos/' + d.para))) {
+    await gravaVarios(u.uid === d.de ? { ['duelos/' + id + '/ate']: 0 } : { ['usuarios/' + d.para + '/duelos/' + id + '/vez']: null });
+    return;
+  }
   if (u.uid === d.de) {
     mapa['duelos/' + id + '/ate'] = agora + PRAZO;
     mapa['usuarios/' + d.para + '/duelos/' + id] = { com: d.de, quando: agora, vez: true };

@@ -21,4 +21,12 @@ function freia(req, nome, max, janela) {
   if (c.n > max) throw Object.assign(new Error('Muitos pedidos seguidos. Espere um pouco e tente de novo.'), { status: 429 });
 }
 
-module.exports = { freia, ip };
+// a rede de quem pede: no IPv6 cada casa tem milhões de endereços, então vale o começo dele (/64)
+function rede(req) {
+  const v = ip(req).toLowerCase();
+  if (!v.includes(':') || v.includes('.')) return v.replace(/^.*:/, ''); // IPv4, também escrito como ::ffff:1.2.3.4
+  const [a, b = ''] = v.split('::'), x = a.split(':').filter(Boolean), y = b.split(':').filter(Boolean);
+  return x.concat(v.includes('::') ? Array(Math.max(0, 8 - x.length - y.length)).fill('0') : [], y).slice(0, 4).map(p => p.replace(/^0+(?=.)/, '')).join(':');
+}
+
+module.exports = { freia, ip, rede };

@@ -58,6 +58,14 @@ async function tira(uid, endpoint) {
   await gravaVarios({ ['usuarios/' + uid + '/push/' + idDe(endpoint)]: null });
 }
 
+// celular perdido ou emprestado: desliga em todos os outros e deixa só o aparelho que pediu (ou nenhum, se ele não recebe avisos)
+async function soEste(uid, endpoint) {
+  const atuais = (await ler('usuarios/' + uid + '/push')) || {}, fica = typeof endpoint === 'string' && endpoint.length <= 1000 ? idDe(endpoint) : '';
+  const mudas = Object.fromEntries(Object.keys(atuais).filter(k => k !== fica).map(k => ['usuarios/' + uid + '/push/' + k, null]));
+  if (Object.keys(mudas).length) await gravaVarios(mudas);
+  return Object.keys(mudas).length;
+}
+
 // assinatura do servidor (VAPID, RFC 8292)
 function vapid(endpoint, k) {
   const aud = new URL(endpoint).origin, now = Math.floor(Date.now() / 1000);
@@ -120,4 +128,4 @@ async function avisa(uid, msg, ttl = 900) {
   } catch (e) { return 0 }
 }
 
-module.exports = { ligado, chavePublica, guarda, primeiro, tira, avisa, inscricaoOk, cifra, vapid, _b64u: b64u };
+module.exports = { ligado, chavePublica, guarda, primeiro, tira, soEste, avisa, inscricaoOk, cifra, vapid, _b64u: b64u };
