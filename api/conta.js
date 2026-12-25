@@ -39,7 +39,7 @@ function fotoOk(x, max) {
 // linha da conta no ranking: pontos, nome, cor, título e foto pequena
 const linhaRanking = (pts, p, t) => ({ p: pts, n: p.nome || 'Jogador', c: p.cor || null, t: t || null, f: p.mini || null });
 function perfilPublico(p, u) {
-  return { nome: p.nome || '', cor: p.cor || null, titulo: p.titulo || '', foto: p.foto || null, criado: p.criado || '', id: /^\d{8}$/.test(p.id || '') ? p.id : null, email: u.email, verificado: u.verificado, provedor: u.provedor };
+  return { nome: p.nome || '', cor: p.cor || null, titulo: p.titulo || '', foto: p.foto || null, criado: p.criado || '', esconde: { on: !!(p.esconde && p.esconde.on), visto: !!(p.esconde && p.esconde.visto) }, id: /^\d{8}$/.test(p.id || '') ? p.id : null, email: u.email, verificado: u.verificado, provedor: u.provedor };
 }
 
 async function entrar(u, body) {
@@ -83,6 +83,17 @@ async function mudaPerfil(u, body) {
   if (!p.titulo) delete p.titulo;
   await gravaVarios(mapaPerfil(u.uid, p, st));
   return { perfil: perfilPublico(p, u) };
+}
+
+// aba Privacidade: o que os amigos não veem (o "online" com a sala, e o "visto por último"). Quem esconde é o api/amigos.js
+async function privacidade(u, body) {
+  const cam = 'usuarios/' + u.uid + '/perfil', atual = await ler(cam);
+  if (!atual) throw falha(404, 'Conta não encontrada. Entre de novo.');
+  const e = Object.assign({}, atual.esconde);
+  for (const k of ['on', 'visto']) if (typeof body[k] === 'boolean') { if (body[k]) e[k] = 1; else delete e[k] }
+  const esconde = Object.keys(e).length ? e : null;
+  await gravaVarios({ [cam + '/esconde']: esconde });
+  return { perfil: perfilPublico(Object.assign({}, atual, { esconde }), u) };
 }
 
 async function mudaFoto(u, body) {
@@ -446,6 +457,7 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'entrar') r = await entrar(u, body);
     else if (!get && acao === 'perfil') r = await mudaPerfil(u, body);
     else if (!get && acao === 'foto') r = await mudaFoto(u, body);
+    else if (!get && acao === 'privacidade') r = await privacidade(u, body);
     else if (!get && acao === 'resposta') r = await umDeCadaVez(u.uid, () => resposta(u, body));
     else if (!get && acao === 'vitoria') r = await umDeCadaVez(u.uid, () => vitoriaTime(u, body));
     else if (!get && acao === 'sobrevivencia') r = await umDeCadaVez(u.uid, () => sobrevivencia(u, body));

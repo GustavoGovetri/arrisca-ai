@@ -288,7 +288,7 @@ async function votar(body) {
 // ---------------------------------------------------------------- Sobrevivência relâmpago (quem conduz é o servidor)
 //   POST sv {sala, dev, chave, op:'comeca'}        quem criou a sala começa (ou joga de novo) com quem está conectado
 //   POST sv {sala, dev, chave, op:'responde', qid, o} a alternativa escolhida (a primeira é a que vale)
-//   POST sv {sala, dev, chave, op:'palpite', qid, k, p} Quem sou eu?: o nome escolhido na pista k (um por pista)
+//   POST sv {sala, dev, chave, op:'palpite', qid, k, p | ns:1} Quem sou eu?: o nome escolhido na pista k (um por pista), ou ns: "Não sei"
 //   POST sv {sala, dev, chave, op:'avanca'}         fecha a rodada (tempo esgotado ou todo mundo respondeu) ou sorteia a próxima
 //   POST sv {sala, dev, chave, op:'admite', alvo}   Pirâmide: quem criou aceita quem pediu para entrar no meio
 //   POST sv {sala, dev, chave, op:'dica', qid, tipo} Pirâmide: m = 50/50 (devolve fora), u = universitários (devolve votos),
@@ -516,19 +516,19 @@ async function sobrev(body) {
     const comEstado = { estado: { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } };
     const motivo = QE.palpiteOk(g, q.dev, qid, k, agora);
     if (motivo) throw erro(409, motivo, comEstado);
-    const so = g.so, p = Array.isArray(so.o) ? so.o.find(x => x === nome) : ((await quemBanco()).ok[so.cat] || new Map()).get(QE.norm(nome));
-    if (!p) throw erro(400, 'Escolha um nome da lista');
+    const so = g.so, ns = body.ns === 1, p = ns ? '' : Array.isArray(so.o) ? so.o.find(x => x === nome) : ((await quemBanco()).ok[so.cat] || new Map()).get(QE.norm(nome));
+    if (!p && !ns) throw erro(400, 'Escolha um nome da lista');
     const base = 'srv/svresp/' + code + '/' + qid + '/' + q.dev, cam = base + '/p' + k;
     const [seg, meus, ja] = await Promise.all([ST.ler('srv/sv/' + code + '/' + qid), ST.ler(base), ST.lerEtag(cam)]);
     if (!seg || !seg.n) throw erro(500, 'Rodada sem a resposta guardada');
     if (QE.acertos({ eu: meus }).eu) throw erro(409, 'Você já descobriu. Espere a cortina abrir.', comEstado);
     let v = ja.v;
-    if (!v) { v = { p, ok: QE.norm(p) === QE.norm(seg.n) ? 1 : 0, ts: agora }; if (!(await ST.gravaSe(cam, v, ja.etag))) v = (await ST.ler(cam)) || v }
-    // os outros veem só que acertou (e com quantas pistas) ou que errou, nunca o nome
-    const marca = { k: 's:' + qid, q: k, r: v.ok ? 1 : 0, ts: agora };
+    if (!v) { v = ns ? { p: '', ok: 0, ns: 1, ts: agora } : { p, ok: QE.norm(p) === QE.norm(seg.n) ? 1 : 0, ts: agora }; if (!(await ST.gravaSe(cam, v, ja.etag))) v = (await ST.ler(cam)) || v }
+    // os outros veem só que acertou (e com quantas pistas), que errou ou que não sabe, nunca o nome
+    const marca = Object.assign({ k: 's:' + qid, q: k, r: v.ok ? 1 : 0, ts: agora }, v.ns ? { ns: 1 } : {});
     await ST.grava('PUT', 'salas/' + code + '/votos/' + q.dev + '_s', marca);
     const r = await svAvanca(code, atual, est, g, lobby).catch(() => null);
-    return Object.assign({ ok: true, p: v.p, certo: !!v.ok, k, marca }, r && r.v ? { estado: r } : {});
+    return Object.assign({ ok: true, p: v.p, certo: !!v.ok, ns: !!v.ns, k, marca }, r && r.v ? { estado: r } : {});
   }
   if (op === 'responde') {
     const qid = String(body.qid || ''), o = Number(body.o), agora = Date.now();

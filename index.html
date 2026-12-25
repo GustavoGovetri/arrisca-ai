@@ -796,6 +796,7 @@ button.olho,button.olho:hover:not(:disabled),button.olho:active:not(:disabled){t
 .ctquem b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:22px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctquem small{display:block;opacity:.85;font-size:12.5px;word-break:break-all}
 .ctabas{margin-bottom:14px}
+@media(max-width:560px){.chatbox .ctabas{flex-wrap:wrap}.chatbox .ctabas>button.small,.chatbox .ctabas>button.small:not(.on){flex:1 1 30%}} /* cinco abas: em duas linhas, nenhuma fora da tela */
 .ctstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ctstats div{background:rgba(0,0,0,.22);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .ctstats span{font-size:18px}
@@ -1828,6 +1829,8 @@ body.svsolo .tjfim .fimcab{text-align:center}
 #panel .qsnm:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
 .qsdica{font:500 17px 'Fredoka',sans-serif;color:#f7dce1}
 .qsa .svacao{grid-column:1/-1;margin-top:0}
+/* "Não sei" ao lado do Confirmar */
+.qsbts{display:flex;justify-content:center;align-items:stretch;gap:12px;width:100%}.qsbts .qsns{flex:none;height:auto;padding:0 26px;font-size:18px}@media(max-width:480px){.qsbts{gap:9px}.qsbts .qsns{padding:0 18px;font-size:16.5px}.qscn{display:none}}
 .qsch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:12px 0 0;font:500 16px 'Fredoka',sans-serif;color:#f7dce1}.qsch b{color:#fff3de;font-weight:600}
 .qsmsg{margin:0;padding:24px 0 14px;text-align:center;text-wrap:balance;font:500 18px/1.4 'Fredoka',sans-serif;color:#fff3de}
 body.svsolo .qs5 .pialts{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -3084,7 +3087,7 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
       <h4 class="regsub">Quem sou eu?</h4>
       <ul>
         <li>Só online. Alguém está atrás da cortina: uma pessoa, um personagem, um lugar, um filme ou um programa de TV. São cinco pistas, da mais difícil para a mais fácil.</li>
-        <li>Descobriu na primeira pista, ganha 100 pontos; depois, 80, 60, 40 e 20. Quem erra não perde nada, mas só tenta de novo na pista seguinte.</li>
+        <li>Descobriu na primeira pista, ganha 100 pontos; depois, 80, 60, 40 e 20. Quem erra ou toca em Não sei não perde nada, mas só tenta de novo na pista seguinte.</li>
         <li>Escreva duas letras e escolha o nome na lista. Na quinta pista aparecem quatro alternativas.</li>
         <li>Vence quem tiver mais pontos. Quem cria a sala escolhe quantas rodadas (5, 8 ou 12), o tempo de cada pista e quem pode aparecer. Quem chegar no meio pode entrar, começando com 0.</li>
       </ul>
@@ -5079,7 +5082,7 @@ function svBancada(p){
   const so=G.so,l=LOBBY[p.dev],off=!l||l.on===false,f=fotoUrl(fotoDe(p.dev)),eu=p.dev===MYDEV,ac=`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
   const nesta=G.phase==='svr'&&so.esc&&p.dev in so.esc,certo=nesta&&so.esc[p.dev]===so.c,saiu=!so.tj&&!so.qe&&!(p.vidas>0)&&!nesta; // quem caiu agora só apaga na próxima pergunta
   let c='',v='<span class="svpts"><i></i><i></i><i></i></span>',diz='pensando';
-  if(so.qe&&tjJoga(p)&&G.phase==='svq'&&svRespondeu(p.dev)){const v2=VOTES[p.dev+'_s']||{},k=(so.ok||{})[p.dev]||(v2.r===1?v2.q:0);c=k?' t-certo':' t-errado';v=k?'+'+(QE_VALE[k-1]||0):BICO_X;diz=k?`descobriu, mais ${QE_VALE[k-1]} pontos`:'errou nesta pista'}
+  if(so.qe&&tjJoga(p)&&G.phase==='svq'&&svRespondeu(p.dev)){const v2=VOTES[p.dev+'_s']||{},k=(so.ok||{})[p.dev]||(v2.r===1?v2.q:0);c=k?' t-certo':' t-errado';v=k?'+'+(QE_VALE[k-1]||0):BICO_X;diz=k?`descobriu, mais ${QE_VALE[k-1]} pontos`:'errou nesta pista';if(!k&&v2.ns){c=' t-txt';v='não sei';diz='não sabe nesta pista'}}
   else if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':so.tj?'errou':'perdeu uma vida')}
   else if((so.tj||so.qe)&&!tjJoga(p)){c=' t-txt';v='entra já';diz=so.qe?'entra na próxima rodada':'entra na próxima pergunta'}
   else if(saiu){c=' t-txt';v='saiu';diz='saiu do jogo'}
@@ -5235,22 +5238,22 @@ function qeTecla(e){
   if(e.key==='Enter'){e.preventDefault();if(QE_SEL)qeConfirma();else if(l.length)qeEscolhe(0)}
   else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&l.length){e.preventDefault();qeEscolhe(e.key==='ArrowDown'?(i+1)%l.length:(i<1?l.length:i)-1)}
 }
-function qeMeu(){ // o que este aparelho já fez nesta pista: {certo: em qual pista} ou {errou: nome}; null = ainda pode palpitar
+function qeMeu(){ // o que este aparelho já fez nesta pista: {certo: em qual pista}, {errou: nome} ou {passou: true} (Não sei); null = ainda pode palpitar
   const so=G.so,v=VOTES[MYDEV+'_s'],m=QE_MEU[so.qid]||{},dele=!!v&&v.k==='s:'+so.qid,k=(so.ok||{})[MYDEV]||m.certo||(dele&&v.r===1?v.q:0);
-  return k?{certo:k}:m.k===so.k?{errou:m.p}:dele&&v.q===so.k?{errou:''}:null;
+  return k?{certo:k}:m.k===so.k?(m.ns?{passou:true}:{errou:m.p}):dele&&v.q===so.k?(v.ns?{passou:true}:{errou:''}):null;
 }
-async function qeConfirma(){
+async function qeConfirma(ns){ // ns: tocou em "Não sei" e passa esta pista
   const so=G.so;if(!svOn()||!so.qe||G.phase!=='svq'||QE_ENV||!tjJoga(svEu())||qeMeu())return;
-  const {qid,k}=so,p=so.o?so.o[PI_SEL[qid]]:QE_SEL;if(!p)return;
-  QE_ENV=true;const a=document.activeElement;if(a&&a.id==='qein')a.blur();
+  const {qid,k}=so,p=ns?'':so.o?so.o[PI_SEL[qid]]:QE_SEL;if(!p&&!ns)return;
+  QE_ENV=ns?'ns':true;const a=document.activeElement;if(a&&a.id==='qein')a.blur();if(ns){SFX.tap&&SFX.tap();vib(15)}
   forcePanel();render();
   try{
-    const r=await svChama('palpite',{qid,k,p});
-    if(r.certo)QE_MEU[qid]={certo:k};else if(!(QE_MEU[qid]||{}).certo)QE_MEU[qid]={k,p:r.p};
+    const r=await svChama('palpite',ns?{qid,k,ns:1}:{qid,k,p});
+    if(r.certo)QE_MEU[qid]={certo:k};else if(!(QE_MEU[qid]||{}).certo)QE_MEU[qid]={k,p:r.p,ns:!!r.ns};
     if(r.marca){VOTES[MYDEV+'_s']=r.marca;if(NET&&NET.espelhaVoto)NET.espelhaVoto(ROOM,MYDEV+'_s',r.marca)}
-    QE_TXT='';QE_SEL=null;delete PI_SEL[qid];QE_ULT=r.certo?null:{qid,p:r.p};
-    if(G.phase==='svq'&&G.so&&G.so.qid===qid){if(r.certo){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}} // se a cortina já abriu, o som é o dela
-  }catch(e){toast('⚠️ Palpite não enviado: '+e.message)}
+    QE_TXT='';QE_SEL=null;delete PI_SEL[qid];QE_ULT=r.certo||r.ns?null:{qid,p:r.p};
+    if(!r.ns&&G.phase==='svq'&&G.so&&G.so.qid===qid){if(r.certo){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}} // se a cortina já abriu, o som é o dela
+  }catch(e){toast((ns?'⚠️ Não deu para passar: ':'⚠️ Palpite não enviado: ')+e.message)}
   finally{QE_ENV=false;forcePanel();render()}
 }
 function qePatch(p,v){ // com o palpite sendo escrito, troca só os pedaços que mudaram: recriar o campo fecharia o teclado do celular
@@ -5298,6 +5301,10 @@ function qeListaHtml(k,fim){ // as cinco pistas e quanto cada uma vale; no fim, 
     return `<li class="${cl}"><b>${v}<small>pontos</small></b><span>${fim||p<=k?esc(so.ps[i]||''):p+'ª pista'}</span>${q.length?`<span class="qsr" role="img" aria-label="Descobriram aqui: ${esc(piLista(q.map(x=>x.name)))}">${q.slice(0,5).map(x=>fimAv(x)).join('')}${q.length>5?`<i>+${q.length-5}</i>`:''}</span>`:''}</li>`}).join('')}</ol>`;
 }
 function qePistas(k){return k+(k===1?' pista':' pistas')}
+function qeBotoesHtml(n,vazio){ // Não sei e Confirmar (no celular, sem o nome: ele já está marcado em cima)
+  const b='type="button" onmousedown="event.preventDefault()"';
+  return `<div class="qsbts"><button ${b} class="eb tnb2 qsns" ${QE_ENV?'disabled':''} onclick="qeConfirma(true)">Não sei</button><button ${b} class="piconfirma" ${n&&!QE_ENV?'':'disabled'} onclick="qeConfirma()"${n?` aria-label="Confirmar ${esc(n)}"`:''}>${QE_ENV===true?'Enviando…':n?`Confirmar<span class="qscn"> ${esc(n)}</span>`:vazio}</button></div>`;
+}
 function qeHtml(){
   const so=G.so,eu=svEu(),joga=tjJoga(eu);
   if(G.phase==='svfim')return (TV?`<div class="row" style="justify-content:flex-end">${headBtns()}</div>`:'')+tjFimHtml();
@@ -5314,16 +5321,16 @@ function qeHtml(){
   const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),m=joga?qeMeu():null;
   const palco=`<div class="qsg">${qePalcoHtml(`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para a próxima pista">${Math.min(so.T,r)}</div>`,r<=5?' pouco':'')}${qeListaHtml(so.k)}</div>`;
   if(!joga||m||(so.o&&TV)){
-    const vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'palpitou':'palpitaram'} nesta pista.`;
-    const txt=!m?`${eu?'Você entra na próxima rodada. ':TV?'':'Você está assistindo. '}${cont}`:m.certo?`<b class="svok">Você descobriu com ${qePistas(m.certo)}: +${QE_VALE[m.certo-1]}.</b> Espere a cortina abrir.`:`<b class="sverr">${m.errou?esc(m.errou)+' não.':'Não era.'}</b> ${so.k<5?'Você tenta de novo na próxima pista.':'Espere a cortina abrir.'}`;
+    const vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'respondeu':'responderam'} nesta pista.`;
+    const txt=!m?`${eu?'Você entra na próxima rodada. ':TV?'':'Você está assistindo. '}${cont}`:m.certo?`<b class="svok">Você descobriu com ${qePistas(m.certo)}: +${QE_VALE[m.certo-1]}.</b> Espere a cortina abrir.`:`${m.passou?'<b>Você passou esta pista.</b>':`<b class="sverr">${m.errou?esc(m.errou)+' não.':'Não era.'}</b>`} ${so.k<5?(m.passou?'A próxima vem quando todos responderem.':'Você tenta de novo na próxima pista.'):'Espere a cortina abrir.'}`;
     return cab+palco+(so.o&&!joga?`<div class="qs5">${altsHtml(so.o,{fn:'piEscolhe',trava:true})}</div>`:'')+`<p class="qsmsg" role="status">${txt}</p>`;
   }
-  if(so.o)return cab+palco+`<div class="qs5">${altsHtml(so.o,{sel:PI_SEL[so.qid],fn:'piEscolhe',trava:QE_ENV})}</div><div class="svacao">${confirmaHtml(so.o,PI_SEL[so.qid],'qeConfirma',QE_ENV)}</div>`;
+  if(so.o)return cab+palco+`<div class="qs5">${altsHtml(so.o,{sel:PI_SEL[so.qid],fn:'piEscolhe',trava:QE_ENV})}</div><div class="svacao">${qeBotoesHtml(so.o[PI_SEL[so.qid]],'Escolha uma')}</div>`;
   const l=qeAcha(QE_TXT),q=qeNorm(QE_TXT),marca=n=>{const i=q?n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().indexOf(q):-1;return i<0||n.normalize('NFC').length!==n.length?esc(n):`${esc(n.slice(0,i))}<u>${esc(n.slice(i,i+q.length))}</u>${esc(n.slice(i+q.length))}`};
   const sug=l.length?l.map((n,i)=>`<button type="button" role="option" aria-selected="${n===QE_SEL}" class="qsnm${n===QE_SEL?' on':''}" onmousedown="event.preventDefault()" onclick="qeEscolhe(${i})"><span>${marca(n)}</span></button>`).join(''):`<span class="qsdica">${q.length<2?'Escreva duas letras e escolha na lista.':QE_NOMES?'Nenhum nome assim na lista. Tente outro jeito.':'Carregando os nomes…'}</span>`;
   return cab+palco+`<div class="qsa"><input id="qein" class="qsin" maxlength="60" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Seu palpite" aria-controls="qesug" oninput="qeDigita(this.value)" onkeydown="qeTecla(event)" onfocus="setTimeout(qeRola,0)" onblur="setTimeout(qeRola,120)">
   <div class="qss" id="qesug" role="listbox" aria-label="Nomes" data-qp="nomes">${sug}</div>
-  <div class="svacao" data-qp="acao"><button type="button" class="piconfirma" ${QE_SEL&&!QE_ENV?'':'disabled'} onmousedown="event.preventDefault()" onclick="qeConfirma()">${QE_ENV?'Enviando…':QE_SEL?'Confirmar '+esc(QE_SEL):'Escolha na lista'}</button></div></div>`;
+  <div class="svacao" data-qp="acao">${qeBotoesHtml(QE_SEL,'Escolha na lista')}</div></div>`;
 }
 function qePremios(ord){ // até três prêmios, para quem mais se destacou em cada coisa
   const l=[],max=(f,min)=>{const x=Math.max(...ord.map(f));return x>=min?ord.filter(p=>f(p)===x):[]};
@@ -5336,7 +5343,7 @@ function qePremios(ord){ // até três prêmios, para quem mais se destacou em c
 }
 function qeOpcoesHtml(pode){
   const c=qeCfg(),op=(n,d,seg,v)=>pode?`<div class="piop"><span class="piopt"><b>${n}</b><small>${d}</small></span>${seg}</div>`:opLinha('',n,d,v);
-  return op('Rodadas','Alguém diferente em cada uma',opSeg('Rodadas',[5,8,12],c.N,'qeN',v=>v),c.N)+op('Tempo de cada pista','Se todo mundo palpitar, passa antes',opSeg('Tempo de cada pista',[10,15,20],c.T,'qeT',v=>v+' s'),c.T+' s')
+  return op('Rodadas','Alguém diferente em cada uma',opSeg('Rodadas',[5,8,12],c.N,'qeN',v=>v),c.N)+op('Tempo de cada pista','Se todo mundo responder, passa antes',opSeg('Tempo de cada pista',[10,15,20],c.T,'qeT',v=>v+' s'),c.T+' s')
     +(pode?`<div class="piop qeop"><span class="piopt"><b>Quem aparece</b><small>Toque para ligar ou desligar</small></span><div class="piseg" role="group" aria-label="Quem aparece">${Object.keys(QE_CATS).map(k=>`<button aria-pressed="${c.C.includes(k)}" class="${c.C.includes(k)?'on':''}" onclick="qeTroca('${k}')">${QE_CATS[k]}</button>`).join('')}</div></div>`:opLinha('','Quem aparece','',qeQuem()));
 }
 function qePreviaHtml(ps){ // o exemplo não está entre as respostas do jogo
@@ -5345,7 +5352,7 @@ function qePreviaHtml(ps){ // o exemplo não está entre as respostas do jogo
   <p class="pvtxt">Alguém está atrás da cortina e dá cinco pistas, da mais difícil para a mais fácil. Quem descobre antes ganha mais pontos.</p>
   <ol class="qsl qspv" aria-label="Exemplo de pistas">${QE_VALE.map((v,i)=>`<li class="${i===1?'ja':i?'falta':'foi'}"><b>${v}<small>pontos</small></b><span>${ex[i]||i+1+'ª pista'}</span></li>`).join('')}</ol>
   <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Vence quem fizer mais pontos</span></div>
-  <p class="pvregra">É um palpite por pista: errou, espera a próxima. Na quinta aparecem quatro alternativas. Quem chegar no meio pode entrar, começando com 0.</p></section>`;
+  <p class="pvregra">É um palpite por pista: errou ou tocou em Não sei, espera a próxima. Na quinta aparecem quatro alternativas. Quem chegar no meio pode entrar, começando com 0.</p></section>`;
 }
 // ----- Pirâmide (só online): o servidor conduz como na Sobrevivência (mesma ação "sv", mesmas fases), numa sala com G.pi.
 // Regras e telas: design/PIRAMIDE.md (repo das perguntas). Cada jogador tem um nível (lv), o chão do último checkpoint que
@@ -6914,10 +6921,11 @@ function contaHtml(){
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
   const google=u.provedor==='google.com';
   const topo=`<div class="ctbanner" style="--c:${p.cor||cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${p.cor||cor}${fotoUrl(p.foto)?`;background:${p.cor||cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b><small>${esc(u.email)} · ${google?'Google':'e-mail e senha'}</small>${p.id?`<small class="ctid">ID ${fmtId(p.id)} ${NOAPP?'':`<button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','📋 ID copiado')">copiar</button> `}· <button type="button" class="linkbtn" onclick="amigosAbre()">👥 amigos</button></small>`:''}</div></div>
-    <div class="abas ctabas">${[['perfil','Perfil'],['conq','Conquistas'],['hist','Histórico'],['perg','Perguntas']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
+    <div class="abas ctabas">${[['perfil','Perfil'],['conq','Conquistas'],['hist','Histórico'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
   if(CONTA_UI.tab==='conq')return topo+conquistasHtml(d);
   if(CONTA_UI.tab==='hist')return topo+historicoHtml(d);
   if(CONTA_UI.tab==='perg')return topo+baralhoHtml();
+  if(CONTA_UI.tab==='priv')return topo+privacidadeHtml(p);
   const nome=CONTA_UI.pnome!=null?CONTA_UI.pnome:(p.nome||'');
   return topo+`${!google&&!u.verificado?`<div class="contaerro">📩 Confirme seu e-mail: mandamos um link para <b>${esc(u.email)}</b>. Enquanto não confirmar, suas partidas não contam no ranking. Não chegou? Olhe o spam. <button class="linkbtn" ${dis} onclick="contaReenvia()">Mandar de novo</button><button class="linkbtn" ${dis} onclick="contaJaConfirmei()">Já confirmei</button></div>`:''}
     ${statsHtml(d)}
@@ -6931,6 +6939,20 @@ function contaHtml(){
     </form>${contaMsgs()}
     ${CONTA.admin?`<button class="ctpainel" onclick="painelAbre()">🛠 Painel do dono: pessoas, bugs e perguntas reportadas</button>`:''}
     <div class="contapes"><button ${dis} onclick="contaSair()">Sair da conta</button><button class="perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Clique de novo para apagar':'Apagar conta'}</button></div>${PRIV_LINK}`;
+}
+// aba Privacidade: o que os amigos veem. Quem esconde é o servidor (api/amigos.js); aqui só guarda a escolha na conta
+function privacidadeHtml(p){
+  const e=p.esconde||{},como=e.on?(e.visto?'sempre <b>Offline</b>, mesmo jogando':'<b>Visto hoje</b>, mesmo jogando. Os minutos não aparecem'):`<b>Online agora</b> e, depois que você sai, ${e.visto?'<b>Offline</b>':'<b>Visto há 5 min</b>'}`;
+  return `<h4 class="ctsub">O que seus amigos veem</h4>`+chaveHtml(!e.on,'Quando estou online','Inclui a sala em que você está',"privTroca('on')",'pv-on')+chaveHtml(!e.visto,'Quando fui visto por último','Há quanto tempo você saiu do jogo',"privTroca('visto')",'pv-visto')
+    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>`;
+}
+async function privTroca(k){ // muda na hora; se não der para guardar, volta como estava
+  const p=CONTA.perfil;if(!p||CONTA_UI.priv)return;
+  const antes=p.esconde||{};p.esconde=Object.assign({},antes,{[k]:!antes[k]});CONTA_UI.priv=true;CONTA_UI.erro='';CONTA_UI.ok='';
+  const pinta=()=>{contaRender();const b=document.querySelector(`#contacorpo [data-f="pv-${k}"]`);if(b)b.focus({preventScroll:true})};pinta();
+  try{const j=await contaApi('POST',{acao:'privacidade',[k]:!!p.esconde[k]});if(j&&j.perfil)CONTA.perfil=j.perfil}
+  catch(e){p.esconde=antes;CONTA_UI.erro='Não deu para guardar: '+contaErroTxt(e)}
+  CONTA_UI.priv=false;if(CONTA_UI.tab==='priv')pinta();
 }
 const NIVEIS=[null,['Fácil','#00d65c'],['Médio','#ffd000'],['Difícil','#ff7a00'],['Impossível','#ff1f4b']];
 function statsHtml(d,outro){
@@ -7097,9 +7119,10 @@ function chamarHtml(){
 function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;const fa=el.contains(document.activeElement)&&document.activeElement.dataset.f;el.innerHTML=amigosHtml();if(fa){const b=el.querySelector(`[data-f="${fa}"]`);if(b)b.focus()}const t=document.getElementById('amigostit');if(t)t.textContent=(AMIGOS.ver?'Perfil do amigo':AMIGOS.modo==='chamar'&&online()&&ROOM?'Chamar amigos':'Amigos')}
 function amigosMsgs(){return (AMIGOS.erro?`<div class="contaerro">${esc(AMIGOS.erro)}</div>`:'')+(AMIGOS.ok?`<div class="contaok">${esc(AMIGOS.ok)}</div>`:'')}
 function vistoTxt(ts){if(!ts)return 'Offline';const m=Math.round((Date.now()-ts)/60000);if(m<60)return 'Visto há '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'Visto há '+h+' h';const d=Math.round(h/24);return 'Visto há '+d+(d===1?' dia':' dias')}
+function vistoDia(d){return d<1?'Visto hoje':d===1?'Visto ontem':'Visto há '+d+' dias'} // quem esconde o online mostra só o dia
 function amigoStatus(a){
   if(a.sala)return a.sala===ROOM?'<span class="amgst jogo">Na sua sala</span>':`<span class="amgst jogo">Numa sala · ${esc(sSala(a.sala))}</span>`;
-  return a.on?'<span class="amgst on">Online agora</span>':`<span class="amgst">${vistoTxt(a.visto)}</span>`;
+  return a.on?'<span class="amgst on">Online agora</span>':`<span class="amgst">${Number.isInteger(a.dia)?vistoDia(a.dia):vistoTxt(a.visto)}</span>`;
 }
 function amigoBotoes(a,dis){
   const id=idAm(a.id);
