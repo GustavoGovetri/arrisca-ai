@@ -2785,7 +2785,7 @@ body.rodameio .center{width:58cqw}
 .rdmeio h2{margin:0;font:400 6.2cqw/1.05 'Lilita One',sans-serif;color:var(--amarelo,#FFC93C);text-shadow:0 .4cqw 0 var(--k);letter-spacing:0;text-wrap:balance}
 .rdmeio h2.menor{font-size:4.8cqw}
 .rdmeio p{margin:1.2cqw 0 0;font:500 max(13px,2.4cqw)/1.35 'Fredoka',sans-serif;color:#FFE3E9;text-wrap:balance}
-.rdmeio>.rdtema{width:11cqw;height:11cqw;margin-bottom:1.8cqw}
+.rdmeio .rdmsc>.rdtema{width:11cqw;height:11cqw}
 .rdfichas{display:flex;justify-content:center;gap:calc(9cqw/var(--n));margin-top:3.4cqw}
 .rdfichas .ficha{--s:min(9.6cqw,calc(48cqw/var(--n)))}
 .rdtemas{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3cqw;margin-top:4cqw}
@@ -2794,14 +2794,12 @@ body.rodameio .center{width:58cqw}
 .rdtemas.muitos{gap:1.8cqw 1cqw;margin-top:2.6cqw;width:100%}
 .rdtemas.muitos .rdtema{width:7.6cqw;height:7.6cqw;box-shadow:0 .4cqw 0 rgba(20,0,6,.5)}
 .rdtemas.muitos b{margin-top:.8cqw;font-size:max(11.5px,1.8cqw)}
-.rdmeio .rdtempo{height:10cqw;display:flex;align-items:center;justify-content:center;margin-bottom:1.4cqw}
+.rdmeio .rdtempo{min-width:12cqw;display:flex;align-items:center;justify-content:center}
 .rdtempo .timer{all:unset;display:block;font:400 9cqw/1 'Lilita One',sans-serif;font-variant-numeric:tabular-nums;color:#FFC93C;text-shadow:0 .5cqw 0 var(--k)}
 .rdtempo .timer:is(.low,.done){color:#FF8A9B}
 button.rdrel{padding:0;--eb:none;border-radius:14px}
 .rdrel:has(>span:not(.timer)){display:flex;align-items:center;gap:8px;padding:10px 18px;--eb:rgba(20,0,6,.4);--es:inset 0 0 0 2px rgba(255,243,222,.2);font:600 max(14px,2.2cqw)/1 'Fredoka',sans-serif;color:#FFF3DE}
 .rdrel svg{width:1.4em;height:1.4em;color:#FFC93C}.rdrel .ein{display:flex}
-.rdselo{width:9cqw;height:9cqw;border-radius:50%;display:grid;place-items:center;background:#2FD07F;color:#06301B;box-shadow:0 .5cqw 0 rgba(20,0,6,.5)}
-.rdselo.errado{background:#D02A4A;color:#fff}.rdselo .bico{width:56%;height:56%;stroke-width:3.6}
 .rdmeio .rdplaca{gap:1cqw;padding:1.1cqw 2.2cqw;margin-bottom:-2.2cqw;font-size:max(13px,2.2cqw)}
 .rdmeio .rdplaca svg.tsvg{width:1.3em;height:1.3em}.rdmeio .rdplaca i{padding-left:1cqw}
 .rdq{position:relative;width:100%;box-sizing:border-box;margin:0;padding:4.8cqw 3.4cqw 3.6cqw;border-radius:2.8cqw;background:#FFF3DE;color:#2A0510;text-shadow:none;font:600 4.1cqw/1.25 'Fredoka',sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere;box-shadow:inset 0 -.6cqw 0 rgba(120,70,20,.14),0 2cqw 4cqw rgba(0,0,0,.35)}
@@ -2815,7 +2813,7 @@ button.falabtn{width:36px;height:36px;padding:0;border-radius:50%;--eb:#2A0510;-
 .rdtaca{display:flex;color:#FFC93C}.rdtaca svg{width:4.4cqw;height:4.4cqw}
 .rdmeio .silhbox{flex-direction:row;justify-content:center;gap:2cqw;margin:1.8cqw 0 0}
 .rdmeio .silh{width:19cqw;border-width:.4cqw;padding:1cqw;border-radius:2cqw}.rdmeio .bandeira img{width:auto;height:19cqw}.rdmeio .silhmapa{width:30cqw}.rdmeio .silhmapa.br{width:18cqw}
-.comsilh .rdtempo{height:7cqw;margin-bottom:.8cqw}.comsilh .rdtempo .timer{font-size:7cqw}.comsilh .rdselo{width:7cqw;height:7cqw}
+.comsilh .rdtempo .timer{font-size:7cqw}
 .comsilh .rdq{font-size:3.2cqw;padding:3.8cqw 3cqw 2.4cqw}.comsilh .rdvai{margin-top:1.4cqw}
 /* pódio no meio da roda */
 .rdfim .fimcab{text-align:center}
@@ -2920,7 +2918,6 @@ body.tabjogo #scores:not(:has(.rdmesas)){background:color-mix(in srgb,var(--k) 7
   .rdle{margin:-4px 0 22px}
   .rdtempo{flex:none;min-width:46px;display:flex;justify-content:center}
   .rdtempo .timer{font-size:42px;text-shadow:0 3px 0 var(--k)}
-  .rdselo{width:44px;height:44px}
   .rdrel:has(>span:not(.timer)){padding:0 14px;height:44px;font-size:15px}
   .rdsign{margin:16px 0 14px}
   .rdsign .rdplaca{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);gap:7px;padding:8px 14px;max-width:calc(100% - 40px)}
@@ -3002,7 +2999,6 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
 .mscr .mscon,.mscfum{opacity:0}
 .msci{position:absolute;right:-7%;bottom:-7%;width:36%;height:36%;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:2px solid #1a0e14;background:#2FD07F;color:#06301B}
 .msci.errado{background:#D02A4A;color:#fff}.msci .bico{width:66%!important;height:66%!important;stroke-width:4.4!important}
-.rdselo{position:relative}.rdmeio:not(.comsilh) .rdselo{width:11cqw;height:11cqw}
 .mscdisco{position:relative;display:inline-block;flex:none;width:var(--md,60px);height:var(--md,60px);border-radius:50%;background:radial-gradient(circle at 50% 30%,#a8ffcb,#2fd07f 60%,#1fa862)}
 .mscdisco.errado{background:radial-gradient(circle at 50% 30%,#f0607a,#d02a4a 60%,#a81a38)}
 .dsfmsg.commsc{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}html[data-estilo="natal"] .dsfmsg.commsc{margin-top:26px!important}
@@ -3203,6 +3199,57 @@ button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;t
 @keyframes inisino{0%,82%,100%{transform:none}85%,91%{transform:rotate(-14deg)}88%,94%{transform:rotate(14deg)}}
 @keyframes inifogo{0%,100%{transform:none}30%{transform:scale(.93,1.12) rotate(-4deg)}65%{transform:scale(1.07,.93) rotate(4deg)}}
 @keyframes iniluz{0%,12%,100%{opacity:0}4%{opacity:.95}}
+/* Tabuleiro animado (25/12/2026): o Pisca apresenta a partida (no meio da roda ou em pé no letreiro), botões que afundam, ficha que voa, peões que pulam */
+.rdmsc{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:2.2cqw;--mw:12.6cqw}
+.rdmsc .mscv{--ox:3%;--oy:.4%}:is(.rdmsc,.rdfala) [data-o=b]{--ox:1.8%;--oy:2.8%}:is(.rdmsc,.rdfala) .mscluz{opacity:.55}
+.rdmsc.mini{--mw:7.2cqw;gap:1.4cqw}.rdmsc.mini+.rdtemas.muitos{margin-top:1.2cqw}
+.rdmeio .rdmsc+h2{margin-top:1cqw}
+.rdperg .rdmsc{margin-bottom:-.6cqw;align-items:center}.comsilh .rdmsc{--mw:9.4cqw}.rdmeio:has(.rdq.enorme) .rdmsc{--mw:10cqw}.rdq.enorme~.rdvai{max-width:46cqw;margin-top:1.8cqw}
+.rdgrito{font:400 6.4cqw/1 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 .45cqw 0 var(--k);white-space:nowrap}
+.rdgrito.certo{color:#6BF0A6}.rdgrito.errado{color:#FF9AAA}.comsilh .rdgrito{font-size:5cqw}
+.rdcab .ficha.mini{display:none}
+.rdfala{display:flex;align-items:center;gap:20px;--mw:78px;margin:2px 0 14px}
+.rdfala .mscfala{flex:1;padding:13px 16px;border-radius:20px;transform-origin:0 50%}.rdfala .mscfala p{margin:0;font:500 16px/1.35 'Fredoka',sans-serif;color:#FFF3DE;text-wrap:balance}
+.rdcarta .rdmsc{--mw:84px;gap:16px}.rdmsc .rdtema{margin:0}
+#panel .rdfolha{max-width:none;margin:14px 0 4px}.rdfolha .rdgrito{display:block;font-size:25px;line-height:1.12;text-shadow:none;white-space:normal;color:#12784A}.rdfolha.r .rdgrito{color:#B5173C}.rdfolha b[style]{color:inherit!important;text-shadow:none!important}
+/* botões com borda embaixo, que afundam */
+.rdfb .ficha,.rdtb .rdtema{transition:transform .16s cubic-bezier(.3,1.9,.5,1)}
+.rdfb:active:not(:disabled) .ficha,.rdtb:active:not(:disabled) .rdtema{transform:translateY(7%) scale(.93);transition-duration:.04s}
+body.tabjogo #panel .pialt{box-shadow:0 5px 0 rgba(0,0,0,.42);transition:transform .14s cubic-bezier(.3,1.8,.5,1)}
+body.tabjogo #panel .pialt:active:not(:disabled){transform:translateY(5px);box-shadow:none;transition-duration:.04s}
+body.tabjogo #panel .pialt.sel{box-shadow:0 5px 0 #8A6410}body.tabjogo #panel .pialt.certa{box-shadow:0 5px 0 #17824F}
+body.tabjogo #panel .pialt.errada{background:#C42347;border-color:#C42347;box-shadow:0 5px 0 #7A0F28}body.tabjogo #panel .pialt.errada :is(small,.bico){color:#FFE3E9}body.tabjogo #panel .pialt.errada .pil{background:#5E0A1E;color:#fff}
+body.tabjogo #panel :is(.piconfirma,.rdprox button,.opts button,.respbox button,.votos button,.rdaj){transition:transform .14s cubic-bezier(.3,1.8,.5,1)}
+body.tabjogo #panel .opts button{box-shadow:inset 0 -5px 0 rgba(0,0,0,.24)}
+body.tabjogo #panel button.rdaj{--es:inset 0 0 0 2px rgba(255,243,222,.2),0 4px 0 rgba(0,0,0,.38)}
+#panel .rdprox button:not(.primary){box-shadow:inset 0 0 0 2px rgba(255,243,222,.2),0 5px 0 rgba(0,0,0,.38)}
+body.tabjogo #panel :is(.piconfirma,.rdprox button,.opts button,.respbox button,.votos button,.rdaj):active:not(:disabled){transform:translateY(4px);transition-duration:.04s}
+#panel .rdprox button:active,#panel .rdprox button.primary:active{box-shadow:none}
+.trpeca,.trcam{will-change:transform}.trcam{transform-origin:0 50%}.pdbloco{transform-origin:50% 100%}
+@media(max-width:760px){
+  .rdcab.cp{min-height:60px;padding-left:66px;align-items:flex-start}.rdcab.cp>:is(.rdav,.ficha){display:none}
+  .rdcab.cp .ficha.mini{--s:22px;display:inline-grid;vertical-align:middle;margin:-4px 7px 0 0;text-shadow:none}
+  .rdcab.cp+.rdle{margin:-8px 0 14px 66px}
+  .svpalco>.rdsign .rdplaca{left:auto;right:12px;transform:translateY(-50%);max-width:calc(100% - 82px)}
+  body.tabjogo #panel .pialt,body.tabjogo #panel .pialt:is(.sel,.certa,.errada){box-shadow:0 4px 0 var(--lb,rgba(0,0,0,.42))}
+  body.tabjogo #panel .pialt.sel{--lb:#8A6410}body.tabjogo #panel .pialt.certa{--lb:#17824F}body.tabjogo #panel .pialt.errada{--lb:#7A0F28}
+  body.tabjogo #panel .pialts{gap:10px}#panel .rdfolha{padding:8px 14px 9px;font-size:15px}.rdfolha .rdgrito{font-size:22px}
+}
+@media(max-width:760px) and (max-height:740px){
+  .rdcab.cp{min-height:50px;padding-left:54px}.rdcab.cp+.rdle{margin-left:54px}body.tabjogo #panel .pialts{gap:7px}
+  .rdfala{--mw:58px;gap:18px;margin-bottom:10px}.rdfala .mscfala{padding:9px 13px}.rdfala .mscfala p{font-size:14.5px}.rdcarta .rdmsc{--mw:62px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .rdtempo .timer.low{animation:svpulsa 1s ease-out infinite}
+  .rdmesa.vez>.rdav{animation:svacende .45s cubic-bezier(.25,1.7,.45,1)}
+  .rdmesa.acertou>.rdav{animation:svsalta .62s cubic-bezier(.4,0,.5,1) .1s 2}.rdmesa.errou{animation:vtreme .45s linear .1s}
+  .rdpts i.agora{animation:rdgasta .7s cubic-bezier(.4,0,.6,1) .3s backwards}
+  .trcam{animation:rdcresce .6s cubic-bezier(.3,1.2,.5,1) .3s backwards}
+  .rdtaca{animation:inisino 5.2s ease-in-out infinite 1s}
+  html.parado :is(#center,#panel) :is(.vapaga,.vfum),html.parado body.tabjogo #panel .pialt,html.parado .trcam{animation-play-state:running!important}
+}
+@keyframes rdgasta{0%{transform:none;background:var(--c)}35%{transform:scale(1.7);background:var(--c)}100%{transform:scale(.2);background:var(--c);opacity:0}}
+@keyframes rdcresce{from{transform:scaleX(0)}}
 </style>
 </head>
 <body>
@@ -3911,7 +3958,7 @@ function renderBoard(){
   }else if(!Q){c+='<div class="turninfo dots" style="margin-top:3cqw">Carregando perguntas</div>'}
   const legT=G.phase==='setup'?G.selThemes:activeThemes();
   if(!jogando&&!espera)c+='<div class="leg">'+legT.map(k=>`<span>${bolaTema(k)} ${T[k].n}</span>`).join('')+'</div>';
-  if(c!==CENTER_H){CENTER_H=c;document.getElementById('center').innerHTML=c}
+  if(c!==CENTER_H){CENTER_H=c;rdTroca(document.getElementById('center'),c)}
   const rc=rodaCasasHtml();if(rc!==RD_CASAS_H){RD_CASAS_H=rc;document.getElementById('rdcasas').innerHTML=rc}
   updatePawns();
 }
@@ -3953,18 +4000,20 @@ function updatePawns(){
     el.classList.toggle('cur',vez&&k===G.cur);
     if(PAWN_ANIM[k])return;
     const from=PAWN_POS[k];
-    if(from!=null&&p.pos>from&&p.pos-from<=8&&!REDUZ){animatePawn(k,from,p.pos);return}
+    if(from!=null&&p.pos!==from&&Math.abs(p.pos-from)<=12&&!REDUZ){animatePawn(k,from,p.pos);return}
     PAWN_POS[k]=p.pos;placePw(el,spots[k]);
   });
 }
 function animatePawn(k,from,to){
-  let i=from;const passo=230;
+  let i=from;const d=to>from?1:-1,passo=Math.abs(to-from)>6?180:230;
   const fim=()=>{PAWN_ANIM[k]=0;PAWN_POS[k]=to;const q=SQ[to];if(q&&q.el)anim(q.el,[{transform:TC},{transform:TC+' scale(1.35)',offset:.3},{transform:TC}],{duration:550,easing:'ease-out'});if(to===FINAL)SFX.final();updatePawns()};
   const anda=()=>{
-    i++;const el=PAWN_EL[k],s=pawnSpot(i,k);
+    i+=d;const el=PAWN_EL[k],s=pawnSpot(i,k),casa=SQ[i]&&SQ[i].el;
     if(!el||!s){fim();return}
-    placePw(el,s);anim(el,[{transform:TC},{transform:TC+' translateY(-2.2cqw) scale(1.2)',offset:.5},{transform:TC}],{duration:260,easing:'ease-out'});SFX.step(i-from);
-    PAWN_ANIM[k]=setTimeout(i<to?anda:fim,passo);
+    placePw(el,s);SFX.step(Math.abs(i-from));
+    anim(el,[{transform:TC},{transform:TC+' translateY(-2.8cqw) scale(1.14,1.26)',offset:.45},{transform:TC+' translateY(.3cqw) scale(1.2,.84)',offset:.82},{transform:TC}],{duration:passo,easing:'ease-out'}); // pula de casa em casa e amassa na chegada
+    if(i!==to)anim(casa,[{transform:TC},{transform:TC+' scale(1.2)',offset:.4},{transform:TC}],{duration:300,delay:passo*.5,easing:'ease-out'});
+    PAWN_ANIM[k]=setTimeout(i!==to?anda:fim,passo);
   };
   PAWN_ANIM[k]=setTimeout(anda,G.phase==='result'?560:150);
 }
@@ -4039,28 +4088,38 @@ function rdPlaca(){ // tema e dificuldade, presos na borda da pergunta
   return `<div class="rdplaca" style="--t:${t.c}">${ic(G.theme)}<b>${t.n}</b>${extra.map(x=>`<i>${esc(x)}</i>`).join('')}</div>`;
 }
 function rdTempo(){ // o relógio: na sala ele já vem correndo; num aparelho só, quem lê a pergunta liga
-  if(G.phase==='result'){const ok=rdAcertou();return `<div class="rdtempo"><span class="rdselo ${ok?'certo':'errado'}" role="img" aria-label="${ok?'Acertou':'Errou'}">${piscaRosto(ok)}</span></div>`}
   if(online()){if(G.resp||G.chosen!==null||!G.tEnd)return '<div class="rdtempo"></div>';const r=restante();return `<div class="rdtempo"><span id="timer" class="timer${r===0?' done':r<=5?' low':''}" role="timer">${r}</span></div>`}
   if(G.revealed||G.chosen!==null)return '<div class="rdtempo"></div>';
   const n=G.timerLeft;
   return `<div class="rdtempo"><button type="button" class="eb rdrel" onclick="startTimer()" title="${n==null?'Contar 10 segundos':'Contar de novo'}" aria-label="${n==null?'Contar 10 segundos':'Contar os 10 segundos de novo'}">${n==null?`${ICO.relogio||ICI('relogio')}<span>10 s</span>`:`<span id="timer" class="timer${n===0?' done':n<=3?' low':''}">${n}</span>`}</button></div>`;
 }
 function rdAcertou(){return String(G.msg||'').includes('Acertou!')}
+// ----- Tabuleiro animado (25/12/2026): o Pisca apresenta a partida, no meio da roda (computador e TV) ou em cima do letreiro (celular) -----
+function rdPouco(){return G.phase==='question'&&(timerAtivo()?G.tEnd-agora()<=5000:!online()&&G.timerLeft!=null&&G.timerLeft<=3)}
+function rdCara(){return G.phase==='result'?(rdAcertou()?'feliz':'erra'):rdPouco()?'pressa':'pensa'}
+function rdPisca(o){ // sorrindo enquanto se escolhe; na pergunta, o que pensa, comemora ou apaga. o: 'b' olha para baixo, '' para quem joga
+  const e=rdEtapa();return e==='pergunta'||e==='resultado'?`<span class="mscv" data-rig="v" data-h="${rdCara()}" data-o="${o}" aria-hidden="true">${PISCA.vivo}</span>`:`<span class="mscot" data-rig="i" data-o="${o}" aria-hidden="true">${PISCA.inicio}</span>`;
+}
+function rdGrito(){ // a palavra grande ao lado dele
+  if(G.phase==='result'){const ok=rdAcertou();return `<b class="rdgrito ${ok?'certo':'errado'}">${ok?'Acertou!':String(G.msg).startsWith('⏰')?'Acabou o tempo!':'Errou!'}</b>`}
+  return online()?(G.resp?'<b class="rdgrito">Vale?</b>':rdTempo()):G.revealed?'<b class="rdgrito">Acertou?</b>':rdTempo();
+}
+function rdConta(){return String(G.msg||'').replace(/^⏰ Tempo esgotado\. /,'').replace(/(Acertou|Errou)! /,'')} // a mensagem do resultado sem a palavra que já está grande
 function rdPergunta(cls){const q=String(G.q&&G.q[0]||''),n=q.length;return `<div class="qtext ${cls}${n>120?' enorme':n>85?' longa':n>55?' media':''}">${esc(q)}${VOZ_OK?'<button type="button" class="eb falabtn" title="Ler a pergunta em voz alta" aria-label="Ler a pergunta em voz alta" onclick="falaPergunta()">'+ICI('som')+'</button>':''}</div>`}
 function rodaCentro(){
   const p=G.players[G.cur],e=rdEtapa(),t=T[e==='sorteio'?G.sortTema:e==='exhausted'?G.exTheme:G.theme]||{n:'',c:'#5B6472'};
-  const disco=(k,c)=>`<span class="rdtema" style="--t:${c}">${ic(k)}</span>`;
+  const disco=(k,c)=>`<span class="rdtema" style="--t:${c}">${ic(k)}</span>`,topo=(x,o='b',cls='')=>`<div class="rdmsc${cls}">${rdPisca(o)}${x}</div>`;
   if(e==='won')return `<div class="rdmeio rdfim">${fimPodio(p)}</div>`;
-  if(e==='sorteio')return `<div class="rdmeio">${disco(G.sortTema,t.c)}<h2>${t.n}</h2><p class="dots">Sorteando uma pergunta</p></div>`;
-  if(e==='exhausted')return `<div class="rdmeio">${disco(G.exTheme,t.c)}<h2>${t.n}</h2><p>As perguntas desse tema acabaram</p></div>`;
+  if(e==='sorteio')return `<div class="rdmeio">${topo(disco(G.sortTema,t.c))}<h2>${t.n}</h2><p class="dots">Sorteando uma pergunta</p></div>`;
+  if(e==='exhausted')return `<div class="rdmeio">${topo(disco(G.exTheme,t.c))}<h2>${t.n}</h2><p>As perguntas desse tema acabaram</p></div>`;
   if(e==='theme'){
-    if(votandoTema())return `<div class="rdmeio"><span class="rdtema" style="--t:#B88A00">${ICO.ranking}</span><h2>Última casa!</h2><p>Os outros votam no tema da pergunta final</p></div>`;
+    if(votandoTema())return `<div class="rdmeio">${topo(`<span class="rdtema" style="--t:#B88A00">${ICO.ranking}</span>`)}<h2>Última casa!</h2><p>Os outros votam no tema da pergunta final</p></div>`;
     const o=G.themeOptions||[],pode=canTheme();
-    return `<div class="rdmeio"><h2 class="${o.length>4?'menor':''}">${pode?'Escolha o tema':'Qual vai ser o tema?'}</h2><div class="rdtemas${o.length>4?' muitos':''}" style="--n:${o.length>8?4:o.length>4?Math.ceil(o.length/2):o.length}">${o.map(k=>`<button type="button" class="rdtb" ${pode?'':'disabled'} onclick="pickTheme('${k}')"><span class="rdtema" style="--t:${T[k].c}">${ic(k)}</span><b>${T[k].n}</b></button>`).join('')}</div></div>`;
+    return `<div class="rdmeio">${topo(`<h2 class="${o.length>4?'menor':''}">${pode?'Escolha o tema':'Qual vai ser o tema?'}</h2>`,'b',o.length>4?' mini':'')}<div class="rdtemas${o.length>4?' muitos':''}" style="--n:${o.length>8?4:o.length>4?Math.ceil(o.length/2):o.length}">${o.map(k=>`<button type="button" class="rdtb" ${pode?'':'disabled'} onclick="pickTheme('${k}')"><span class="rdtema" style="--t:${T[k].c}">${ic(k)}</span><b>${T[k].n}</b></button>`).join('')}</div></div>`;
   }
-  if(e==='ficha')return `<div class="rdmeio">${disco(G.theme,t.c)}<h2>${t.n}</h2><p>${rdDicaFicha()}</p>${rdFichas()}</div>`;
+  if(e==='ficha')return `<div class="rdmeio">${topo(disco(G.theme,t.c))}<h2>${t.n}</h2><p>${rdDicaFicha()}</p>${rdFichas()}</div>`;
   const silh=silhuetaHtml(respostaTxt()!=null&&(G.phase==='result'||!!G.revealed));
-  return `<div class="rdmeio rdperg${silh?' comsilh':''}">${rdTempo()}${rdPlaca()}${rdPergunta('rdq')}${silh}<div class="rdvai${G.phase==='result'?' msg':''}">${G.phase==='result'?`<span>${G.msg}</span>`:rdFrase()}</div></div>`;
+  return `<div class="rdmeio rdperg${silh?' comsilh':''}">${topo(rdGrito(),G.resp?'b':'')}${rdPlaca()}${rdPergunta('rdq')}${silh}<div class="rdvai${G.phase==='result'?' msg':''}">${G.phase==='result'?`<span>${rdConta()}</span>`:rdFrase()}</div></div>`;
 }
 function rdDicaFicha(){
   if(!can('cur'))return `${rdNome(G.players[G.cur])} está escolhendo a ficha`;
@@ -4069,11 +4128,12 @@ function rdDicaFicha(){
 function rdCab(p){ // quem está na vez, com uma linha dizendo o que está acontecendo
   const e=rdEtapa(),cel=!rodaMeio(),lendo=!online()&&e==='pergunta';let sub='';
   if(e==='ficha')sub=can('cur')?(cel?'Escolha a ficha':'Escolha a ficha na roda')+'. A pergunta vem depois.':'Escolhendo a ficha…';
-  else if(e==='pergunta'&&cel){const f=p.pos+rodaPassos(G.token||0);sub=p.pos===FINAL?'Acertando, vence a partida':`Acertando, vai para a ${rdCasa(f)}${G.dobro?`. Errando, volta ${Math.min(p.pos,G.token)}`:''}`}
+  else if(e==='pergunta'&&cel){const f=p.pos+rodaPassos(G.token||0);sub=p.pos===FINAL?'Se acertar, vence a partida':`Se acertar, ${rdCasa(f)}${G.dobro?`. Se errar, volta ${Math.min(p.pos,G.token)}`:''}`}
   else if(lendo)sub=`${nmVez(G.players[(G.cur+1)%G.players.length])} lê a pergunta e confere`;
   else if(e==='pergunta'&&!can('cur'))sub=G.resp?'A turma está vendo se a resposta vale':'Respondendo…';
   const ficha=cel&&e==='pergunta'&&G.token;
-  return `<div class="rdcab">${ficha?rdFicha(G.token,p.color):rdAv(p)}<div class="rdtit"><h2>${turnTitle(p,true)}</h2>${sub?`<p>${sub}</p>`:''}</div>${cel&&(e==='pergunta'||e==='resultado')?rdTempo():''}${TV?`<div class="row">${headBtns()}</div>`:''}</div>${lendo&&cel?`<p class="rdle">${nmVez(G.players[(G.cur+1)%G.players.length])} lê a pergunta e confere</p>`:''}`;
+  if(ficha)sub=rdFicha(G.token,p.color,'mini')+sub; // no celular o Pisca fica no canto, e a ficha vai na frase
+  return `<div class="rdcab${cel&&(e==='pergunta'||e==='resultado')?' cp':''}">${ficha?rdFicha(G.token,p.color):rdAv(p)}<div class="rdtit"><h2>${turnTitle(p,true)}</h2>${sub?`<p>${sub}</p>`:''}</div>${cel&&e==='pergunta'?rdTempo():''}${TV?`<div class="row">${headBtns()}</div>`:''}</div>${lendo&&cel?`<p class="rdle">${nmVez(G.players[(G.cur+1)%G.players.length])} lê a pergunta e confere</p>`:''}`;
 }
 function rdLetreiro(){return `<div class="svsign rdsign" id="rdsign" style="--tc:${(T[G.theme]||{c:'#555'}).c}">${SV_LAMP.map((p,i)=>`<i class="svlamp${i%2?' par':''} on" style="${p}"></i>`).join('')}${rdPlaca()}${rdPergunta('')}</div>`}
 function rodaLampDepois(){setTimeout(rodaLamp,0)} // depois de o painel desenhar o letreiro
@@ -4084,6 +4144,7 @@ function rodaLamp(){ // acende e apaga as lâmpadas do tempo (as de dentro da ro
     else if(!online()&&G.timerLeft!=null){f=G.timerLeft/10;pouco=G.timerLeft<=3}
   }
   f=Math.max(0,Math.min(1,f));const res=tabJogo()&&G.phase==='result';
+  if(tabJogo()&&G.phase==='question')document.querySelectorAll('#center .mscv,#panel .mscv').forEach(m=>{const h=pouco?'pressa':'pensa';if(m.dataset.h!==h)m.dataset.h=h});
   [['rdlamps','rdl'],['rdsign','svlamp']].forEach(([id,c])=>{
     const s=document.getElementById(id);if(!s)return;
     s.classList.toggle('pouco',pouco);s.classList.toggle('certo',res&&rdAcertou());s.classList.toggle('errado',res&&!rdAcertou());
@@ -4096,7 +4157,7 @@ function rdMesas(){ // cada um na sua bancada: foto, casa e as fichas que ainda 
   return `<div class="rdmesas${n>4?' cheia':''}" style="--cols:${cols};--colsc:${n<=4?n:n<=6?3:4}">${P.map((p,k)=>{
     const l=online()&&!Array.isArray(p.membros)?LOBBY[p.dev]:null,off=online()&&(Array.isArray(p.membros)?!devsDe(p).some(ligado):!l||l.on===false),eu=online()&&devsDe(p).includes(MYDEV),f=online()?fotoUrl(fotoDe(p.dev)):null;
     const fichas=fichasArr().filter(v=>!p.used.includes(v));
-    return `<div class="rdmesa${k===G.cur&&G.phase!=='won'?' vez':''}${eu?' eu':''}${off?' off':''}" style="--c:${p.color}"><span class="rdav${corClara(p.color)?' escuro':''}"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(inicialDe(p))}${online()?coroaFoto(TITULOS[p.dev]):''}</span>${l&&l.on!==false&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="rdtampo"><b title="${esc(p.name)}">${esc(p.name)}</b>${online()?tituloChip(TITULOS[p.dev]):''}<small>${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${off?', offline':''}</small>${p.estrelas?`<span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${p.forced&&T[p.forced]?`<small class="rdrep">repete ${T[p.forced].n}</small>`:''}<div class="rdpts" role="img" aria-label="Fichas na mão: ${fichas.join(', ')}">${fichasArr().map(v=>`<i class="${p.used.includes(v)?'foi':''}${corClara(p.color)?' escuro':''}">${v}</i>`).join('')}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(', ')}</div>`:''}${expulsarBtn(p)}</div></div>`}).join('')}</div>`;
+    return `<div class="rdmesa${k===G.cur&&G.phase!=='won'?' vez':''}${k===G.cur&&G.phase==='result'?(rdAcertou()?' acertou':' errou'):''}${eu?' eu':''}${off?' off':''}" style="--c:${p.color}"><span class="rdav${corClara(p.color)?' escuro':''}"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(inicialDe(p))}${online()?coroaFoto(TITULOS[p.dev]):''}</span>${l&&l.on!==false&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="rdtampo"><b title="${esc(p.name)}">${esc(p.name)}</b>${online()?tituloChip(TITULOS[p.dev]):''}<small>${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${off?', offline':''}</small>${p.estrelas?`<span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${p.forced&&T[p.forced]?`<small class="rdrep">repete ${T[p.forced].n}</small>`:''}<div class="rdpts" role="img" aria-label="Fichas na mão: ${fichas.join(', ')}">${fichasArr().map(v=>`<i class="${p.used.includes(v)?'foi':''}${k===G.cur&&G.phase==='result'&&v===G.lastTok?' agora':''}${corClara(p.color)?' escuro':''}">${v}</i>`).join('')}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(', ')}</div>`:''}${expulsarBtn(p)}</div></div>`}).join('')}</div>`;
 }
 function renderPanel(){
   if(TN&&TN.on){tnCorpo();return}
@@ -4122,7 +4183,8 @@ function renderPanel(){
   }
   const p=G.players[G.cur];
   const reader=G.players[(G.cur+1)%G.players.length];
-  const meio=rodaMeio(),head=`${partidaTab()&&!meio?ptopoHtml()+trilhaHtml():''}${rdCab(p)}${desfazerHtml()}${expulsarHtml()}${entradaHtml()}`;
+  const meio=rodaMeio(),et=rdEtapa(),palco=!meio&&(et==='pergunta'||et==='resultado')?svPalco(rdLetreiro(),rdCara(),G.resp||et==='resultado'?'e':''):''; // celular: o Pisca em pé no letreiro
+  const head=`${partidaTab()&&!meio?ptopoHtml()+trilhaHtml():''}${rdCab(p)}${palco}${desfazerHtml()}${expulsarHtml()}${entradaHtml()}`;
   if(G.phase==='sorteio'){const t=G.sortTema;el.innerHTML=head+`<p class="msg"><span class="dots">🎲 Sorteando uma pergunta de <b style="color:${T[t]?T[t].c:'#fff'}">${T[t]?T[t].n:''}</b></span></p>${!SORTEANDO&&(can('cur')||canTheme())?`<button class="small" onclick="pickTheme('${t}',true)">Tentar de novo</button>`:''}`;return}
   if(G.phase==='exhausted'){
     const t=G.exTheme,outros=activeThemes().some(k=>k!==t&&!themeDone(k));
@@ -4133,7 +4195,7 @@ function renderPanel(){
   if(G.phase==='theme'&&votandoTema()){el.innerHTML=head+vtHtml();return}
   if(G.phase==='theme'&&meio){el.innerHTML=head+(canTheme()?`<p class="msg">${G.themeLabel}</p>`:waitThemeHtml());return}
   if(G.phase==='theme'){
-    el.innerHTML=head+`<p class="msg">${G.themeLabel}</p><div class="opts${G.themeOptions.length>4?' optsgrade':''}">${G.themeOptions.map(k=>`<button style="background:${T[k].c}" ${canTheme()?'':'disabled'} onclick="pickTheme('${k}')"><span class="tic">${ic(k)}</span> ${T[k].n}</button>`).join('')}</div>${canTheme()?'':waitThemeHtml()}`;
+    el.innerHTML=head+`<div class="rdfala">${rdPisca('b')}<div class="mscfala"><p>${canTheme()?G.themeLabel:`${rdNome(p)} está escolhendo o tema`}</p></div></div><div class="opts${G.themeOptions.length>4?' optsgrade':''}">${G.themeOptions.map(k=>`<button style="background:${T[k].c}" ${canTheme()?'':'disabled'} onclick="pickTheme('${k}')"><span class="tic">${ic(k)}</span> ${T[k].n}</button>`).join('')}</div>`;
     return;
   }
   if(G.phase==='won'){
@@ -4145,18 +4207,18 @@ function renderPanel(){
   let h=head;
   const canAnswer=isFinal||G.token||G.phase==='result';
   if(!canAnswer){ // hora da ficha: no computador ela é escolhida no meio da roda
-    if(!meio)h+=`<div class="rdcarta"><span class="rdtema" style="--t:${T[G.theme].c}">${ic(G.theme)}</span><h2>${T[G.theme].n}</h2><p>${rdDicaFicha()}</p>${rdFichas(true)}</div>`;
+    if(!meio)h+=`<div class="rdcarta"><div class="rdmsc">${rdPisca('b')}<span class="rdtema" style="--t:${T[G.theme].c}">${ic(G.theme)}</span></div><h2>${T[G.theme].n}</h2><p>${rdDicaFicha()}</p>${rdFichas(true)}</div>`;
     el.innerHTML=h;return;
   }
   if(G.resetNote&&G.phase==='question')h+=`<div class="note2">${G.resetNote}</div>`;
   if(G.lvNote&&G.phase==='question')h+=`<div class="note2">${G.lvNote}</div>`;
-  if(!meio)h+=rdLetreiro()+silhuetaHtml(respostaTxt()!=null&&(G.phase==='result'||!!G.revealed));
+  if(!meio)h+=silhuetaHtml(respostaTxt()!=null&&(G.phase==='result'||!!G.revealed));
   if(online()&&((G.phase==='question'&&!G.resp)||G.phase==='result'))h+=abaTxt(G.phase==='question');
   if(G.phase==='result'){
     if(isV)h+=optsHtml(true);
     else h+=(G.resp?respBox():'')+`<div class="answer"><div class="muted">${G.resp?'Resposta oficial':'Resposta'}</div>${esc(respostaTxt()??'carregando…')}</div>`;
     h+=palpitesHtml();
-    h+=`${meio?'':`<p class="msg rdmsg">${G.msg}</p>`}${resultBtns()}`+notaHtml()+reportHtml();
+    h+=`${meio?'':`<div class="svfolha rdfolha${rdAcertou()?'':' r'}" role="status">${rdGrito()}<span>${rdConta()}</span></div>`}${resultBtns()}`+notaHtml()+reportHtml();
   }else{
     h+=dobroHtml();
     const aj=!G.revealed&&G.chosen===null&&!G.resp&&can('cur')?ajudasHtml():'';
@@ -5339,19 +5401,21 @@ function svPatch(p,v){
 }
 function svFilhos(a,b){const p=[...a.childNodes],q=[...b.childNodes];q.forEach((n,i)=>p[i]?svMorfa(p[i],n):a.appendChild(n));p.slice(q.length).forEach(n=>n.remove())}
 function svMorfa(a,b){
+  const ent=a.__entra>Date.now(); // no meio da entrada: não corta a animação
   if(a.nodeType===1&&a.classList.contains('mscab')&&b.classList&&b.classList.contains('mscab'))return; // a marca do início cuida de si (iniDiz, iniOlha)
-  if(a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeName!==b.nodeName||a.dataset&&b.dataset&&a.dataset.rig!==b.dataset.rig){a.replaceWith(b);return}
   if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
   if(a.isEqualNode(b))return;
-  [...a.attributes].forEach(x=>{if(!b.hasAttribute(x.name))a.removeAttribute(x.name)});
-  [...b.attributes].forEach(x=>{if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value)});
+  [...a.attributes].forEach(x=>{if(!b.hasAttribute(x.name)&&!(ent&&x.name==='style'))a.removeAttribute(x.name)});
+  [...b.attributes].forEach(x=>{const v=ent&&x.name==='class'?x.value+' entra':x.value;if(a.getAttribute(x.name)!==v)a.setAttribute(x.name,v)});
   svFilhos(a,b);
 }
 function svEntra(p){ // pergunta nova: o letreiro desce, o Pisca aparece e as alternativas sobem, assim que o "Valendo!" sai da frente
   if(REDUZ||p.id!=='panel'||!p.querySelector('#svsign:not(.qsp)'))return;
   const so=G.so,at=!(TN&&TN.on)&&so&&so.ini?Math.max(0,Math.min(1500,so.ini+750-agora())):0;
-  p.querySelectorAll('.svpalco,.pialts').forEach(e=>{e.style.setProperty('--at',at+'ms');e.classList.add('entra')});
+  p.querySelectorAll('.svpalco,.pialts').forEach(e=>{e.style.setProperty('--at',at+'ms');svPoeEntra(e,at)});
 }
+function svPoeEntra(e,at=0){e.classList.add('entra');e.__entra=Date.now()+at+850}
 function svHtml(){
   if(G.so.pi)return piHtml();
   if(G.so.tj)return tjHtml();
@@ -6422,7 +6486,7 @@ function trilhaHtml(){ // o caminho até o fim em linha reta, com quem está ond
   for(let v=0;v<20;v++){let m=false;for(let k=1;k<l.length;k++){const f=(l.length>6?5.5:8)-(l[k].x-l[k-1].x);if(f>.1){l[k-1].x-=f/2;l[k].x+=f/2;m=true}}l.forEach(o=>{o.x=Math.max(0,Math.min(l.length>6?98:96,o.x))});if(!m)break}
   const lista=G.players.map(p=>p.name+': '+(p.pos?(p.pos===FINAL?'última casa':'casa '+p.pos):'Início')).join(', ');
   let marcas='';for(let n=5;n<F;n+=5)marcas+=`<i style="left:${x(n)}%"></i>`;
-  return `<button type="button" class="eb trilha" onclick="verTab(true)" aria-label="Ver tabuleiro. ${esc(lista)}. São ${FINAL} casas."><span class="trfaixa">${marcas}${alvo>0?`<span class="trcam" style="left:${x(cur.pos)}%;width:${x(alvo)-x(cur.pos)}%"></span>`:''}</span>${l.map(({i,p,x})=>{const f=online()?fotoUrl(fotoDe(respDe(p))):null;return `<span class="trpeca${i===G.cur?' vez':''}${corClara(p.color)?' escuro':''}" style="left:calc(14px + (100% - 28px)*${(x/100).toFixed(3)});--c:${p.color}${f?`;background:var(--c) url(${f}) center/cover`:''}">${f?'':esc(inicialDe(p))}</span>`}).join('')}<span class="trfim">${ICO.ranking}</span></button>`;
+  return `<button type="button" class="eb trilha" onclick="verTab(true)" aria-label="Ver tabuleiro. ${esc(lista)}. São ${FINAL} casas."><span class="trfaixa">${marcas}${alvo>0?`<span class="trcam" style="left:${x(cur.pos)}%;width:${x(alvo)-x(cur.pos)}%"></span>`:''}</span>${l.map(({i,p,x})=>{const f=online()?fotoUrl(fotoDe(respDe(p))):null;return `<span class="trpeca${i===G.cur?' vez':''}${corClara(p.color)?' escuro':''}" data-k="${i}" data-p="${p.pos||0}" style="left:calc(14px + (100% - 28px)*${(x/100).toFixed(3)});--c:${p.color}${f?`;background:var(--c) url(${f}) center/cover`:''}">${f?'':esc(inicialDe(p))}</span>`}).join('')}<span class="trfim">${ICO.ranking}</span></button>`;
 }
 // ----- telas vazias e carregando (design/REVISAO-GERAL.md, passo 8; tela Vazios) -----
 // Vazio: desenho de traço, uma frase do que está acontecendo e no máximo um botão. Carregando: linhas no formato do que vai chegar.
@@ -9469,12 +9533,89 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 (()=>{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
   ['panel','scores'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
     Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(this)},set(v){if(this.__h===v)return;this.__h=v;
+      if(rdPainel(this,v,()=>d.get.call(this),x=>d.set.call(this,x)))return;
       if(qePatch(this,v)||svPatch(this,v)||iniPatch(this,v))return;const ini=!!d.get.call(this).includes('class="hm');
       const a=document.activeElement,id=a&&a.id&&this.contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')?a.id:null,val=id?a.value:null,s0=id?a.selectionStart:0,s1=id?a.selectionEnd:0;
       d.set.call(this,v);svEntra(this);if(!ini)iniEntra(this);
       if(id){const n=document.getElementById(id);if(n){n.value=val;try{n.focus({preventScroll:true});n.setSelectionRange(s0,s1)}catch(e){}}}
     }})});
 })();
+// ----- Tabuleiro: na mesma etapa troca só o que mudou; numa etapa nova o Pisca pula para o lugar novo, a ficha voa e o resto entra em ordem -----
+function rdChave(){if(!tabJogo())return '';const e=rdEtapa();return [e==='pergunta'||e==='resultado'?'q|'+G.qid:e,G.cur,G.round,e].join('|')} // a última parte é a etapa; o começo diz se é a mesma pergunta
+function rdMesma(a,b){return !!a&&!!b&&a.slice(0,a.lastIndexOf('|'))===b.slice(0,b.lastIndexOf('|'))}
+function rdVe(l){return [...l].find(e=>e.offsetWidth>0)}
+function rdAntes(p){ // onde estavam o Pisca, a ficha apostada, o tema escolhido e os peões da trilha
+  const r=e=>e&&e.offsetWidth?e.getBoundingClientRect():null,t=G.sortTema&&G.phase==='sorteio'?G.sortTema:G.theme,o={tr:{}};
+  o.pisca=r(p.querySelector('.mscv,.mscot'));
+  if(G.token){const v=fichasArr().indexOf(G.token);o.ficha=r((p.querySelectorAll('.rdfb')[v]||p).querySelector('.rdfb .ficha'))}
+  if(t){const b=[...p.querySelectorAll('.rdtb,.opts button')].find(b=>(b.getAttribute('onclick')||'').includes(`'${t}'`));o.tema=b&&r(b.querySelector('.rdtema,.tic'))}
+  p.querySelectorAll('.trpeca').forEach(e=>{o.tr[e.dataset.k]={x:e.getBoundingClientRect().left,p:+e.dataset.p}});
+  return o;
+}
+function rdDe(e,r){ // de onde ele estava (r) até onde está: deslocamento e tamanho, já sem o zoom da tela
+  const b=e.getBoundingClientRect(),z=b.width/(e.offsetWidth||b.width)||1;
+  return {x:(r.left+r.width/2-b.left-b.width/2)/z,y:(r.top+r.height/2-b.top-b.height/2)/z,s:r.width/(b.width||1)};
+}
+function rdVoa(e,r,gira){if(!e||!r)return;const d=rdDe(e,r); // a ficha e o tema voam do botão tocado até o lugar novo
+  anim(e,[{transform:`translate(${d.x}px,${d.y}px) scale(${d.s})`},{transform:`translate(${d.x*.5}px,${d.y*.5-46}px) scale(${(d.s+1)/2*1.15}) rotate(${gira?-200:0}deg)`,offset:.5},{transform:`translate(0,3px) scale(1.08,.9) rotate(${gira?-360:0}deg)`,offset:.86},{transform:`rotate(${gira?-360:0}deg)`}],{duration:560,easing:'ease-in-out'})}
+function rdPula(m,r,arco){ // o Pisca: pulo com arco para o lugar novo, ou só desliza se a pergunta é a mesma
+  if(!m)return;
+  if(!r){anim(m,[{opacity:0,transform:'translateY(46%) scale(.5)'},{opacity:1,offset:.35},{transform:'translateY(-9%) scale(.97,1.05)',offset:.62},{transform:'translateY(1%) scale(1.05,.94)',offset:.82},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.3,.9,.4,1)'});return}
+  const d=rdDe(m,r);if(!arco&&Math.hypot(d.x,d.y)<2)return;
+  const de=`translate(${d.x}px,${d.y}px)`;
+  anim(m,arco?[{transform:de+' scale(1.08,.86)'},{transform:`translate(${d.x*.5}px,${d.y*.5-30}px) scale(.95,1.08)`,offset:.5},{transform:'translate(0,2px) scale(1.08,.9)',offset:.84},{transform:'none'}]:[{transform:de},{transform:'none'}],{duration:arco?460:240,easing:arco?'ease-in-out':'ease-out'});
+}
+function rdSobe(e,t,k){anim(e,[{opacity:0,transform:k||'translateY(18px) scale(.95)'},{opacity:1,transform:'none'}],{duration:380,delay:t,easing:'cubic-bezier(.25,1.4,.45,1)',fill:'backwards'})}
+function rdBotoes(p){p.querySelectorAll('.rdtb').forEach((b,i)=>rdSobe(b,120+i*32,'scale(.4)'));p.querySelectorAll('.rdfb').forEach((b,i)=>rdSobe(b,170+i*70,'translateY(-34px) rotate(-120deg) scale(.7)'));p.querySelectorAll('.opts>button').forEach((b,i)=>rdSobe(b,120+i*32))}
+function rdTroca(el,c){ // o meio da roda
+  const k=rodaMeio()?rdChave():'',a=el.__k||'';
+  if(!k||!a||k.startsWith('won')){el.__k=k;el.innerHTML=c;if(k)rdEntraMeio(el,{});return}
+  const o=REDUZ?{}:rdAntes(el),n=document.createElement('div');n.innerHTML=c;el.__k=k;svFilhos(el,n);
+  if(k===a)rdPula(el.querySelector('.mscv,.mscot'),o.pisca,false);else rdEntraMeio(el,o,rdMesma(k,a));
+}
+function rdEntraMeio(el,o,mesma){
+  const m=el.querySelector('.rdmeio');if(!m||REDUZ)return;
+  if(m.classList.contains('rdfim')){rdPodio(m);return}
+  rdPula(m.querySelector('.mscv,.mscot'),o.pisca,!mesma);rdSobe(m.querySelector('.rdgrito'),60,'scale(.3)');
+  if(mesma){rdSobe(m.querySelector('.rdvai'),140);return}
+  const f=o.ficha&&m.querySelector('.rdvai .ficha');
+  [...m.children].filter(e=>!e.matches('.rdmsc,.rdtemas,.rdfichas')).forEach((e,i)=>rdSobe(f&&e.matches('.rdvai')?e.lastElementChild:e,60+i*60));
+  rdSobe(m.querySelector('.rdmsc h2'),60);rdBotoes(m);rdVoa(m.querySelector('.rdmsc .rdtema'),o.tema);rdVoa(f,o.ficha,true);
+  setTimeout(()=>document.querySelectorAll('#rdcasas .ficha').forEach((e,i)=>anim(e,[{opacity:0,transform:TC+' scale(.2)'},{opacity:1,transform:TC}],{duration:320,delay:260+i*70,easing:'cubic-bezier(.25,1.8,.45,1)',fill:'backwards'})),0);
+}
+function rdPodio(m){ // o pódio sobe na ordem: 3º, 2º e o campeão por último
+  m.querySelectorAll('.pdcol').forEach(c=>{const t=c.matches('.p3')?120:c.matches('.p2')?420:760;[...c.children].forEach(e=>e.matches('.pdbloco')?anim(e,[{transform:'scaleY(0)'},{transform:'scaleY(1.06)',offset:.7},{transform:'none'}],{duration:480,delay:t,easing:'ease-out',fill:'backwards'}):rdSobe(e,t+190,'translateY(56px) scale(.6)'))});
+}
+function rdPainel(p,v,le,poe){ // o painel e as bancadas; devolve false quando não é o Tabuleiro
+  const k=p.id==='scores'?(tabJogo()&&v.includes('"rdmesas')?'mesas|'+G.players.length:''):rdChave(),a=p.__k||'';p.__k=k;
+  if(!k)return false;
+  if(p.id==='scores'){if(k!==a)return false;const n=document.createElement('div');n.innerHTML=v;svFilhos(p,n);return true}
+  const e=document.activeElement,id=e&&e.id&&p.contains(e)&&/^(INPUT|TEXTAREA)$/.test(e.tagName)?e.id:null,val=id&&e.value,i0=id&&e.selectionStart,i1=id&&e.selectionEnd;
+  const o=REDUZ?{tr:{}}:rdAntes(p),mesma=rdMesma(k,a);
+  if(k===a||mesma){const n=document.createElement('div');n.innerHTML=v;svFilhos(p,n)}else poe(v);
+  if(id){const n=document.getElementById(id);if(n&&n!==e){n.value=val;try{n.focus({preventScroll:true});n.setSelectionRange(i0,i1)}catch(x){}}}
+  if(!REDUZ){rdTrilhaAnda(p,o.tr);if(k!==a)rdEntraPainel(p,o,mesma)}
+  return true;
+}
+function rdEntraPainel(p,o,mesma){
+  if(rdEtapa()==='won'){rdPodio(p);p.querySelectorAll('.prcard').forEach((e,i)=>rdSobe(e,500+i*90));return}
+  rdSobe(p.querySelector('.rdfolha'),120,'scale(.6)');
+  if(mesma){p.querySelectorAll('.resp,.answer,.rdprox').forEach((e,i)=>rdSobe(e,i*80));return}
+  const palco=p.querySelector('.svpalco'),m=p.querySelector(':is(.rdfala,.rdmsc) .mscot');
+  if(palco)svPoeEntra(palco);p.querySelectorAll('.pialts').forEach(e=>svPoeEntra(e));
+  if(m)rdPula(m,o.pisca,true);
+  [...p.children].filter(e=>!e.matches('.ptopo,.trilha,.svpalco,.pialts,.rdcab,.opts,.rdfala')).slice(0,8).forEach((e,i)=>rdSobe(e,120+i*60));
+  rdSobe(p.querySelector('.rdfala .mscfala'),160,'scale(.6)');rdSobe(p.querySelector('.rdcab'),0);rdBotoes(p);
+  rdVoa(p.querySelector('.rdcarta .rdtema'),o.tema);rdVoa(rdVe(p.querySelectorAll('.rdcab .ficha')),o.ficha,true);
+}
+function rdTrilhaAnda(p,tr){ // no celular, o peão anda na trilha aos pulos, uma casa por pulo
+  p.querySelectorAll('.trpeca').forEach(e=>{
+    const a=tr[e.dataset.k];if(!a||a.p===+e.dataset.p)return;
+    const b=e.getBoundingClientRect(),x=(a.x-b.left)/(b.width/(e.offsetWidth||b.width)||1),n=Math.min(12,Math.abs(+e.dataset.p-a.p)),kf=[];
+    for(let i=0;i<=n;i++){kf.push({transform:`translate(${x*(1-i/n)}px,0) scale(${i?'1.14,.86':'1'})`,offset:i/n});if(i<n)kf.push({transform:`translate(${x*(1-(i+.5)/n)}px,-13px) scale(.94,1.1)`,offset:(i+.5)/n})}
+    kf[kf.length-1].transform='none';anim(e,kf,{duration:n*(n>6?180:230),delay:G.phase==='result'?560:150,easing:'linear',fill:'backwards'});
+  });
+}
 function forcePanel(){const el=document.getElementById('panel');if(el)el.__h=null}
 // efeitos a partir das mudanças de estado (funciona igual no aparelho de quem jogou e nos outros da sala)
 let PREV=null;
@@ -9488,20 +9629,18 @@ function fx(){
   if(!a||!Q)return;
   const panel=document.getElementById('panel');
   const nova=s.mode!==a.mode||s.phase!==a.phase||s.qid!==a.qid||s.cur!==a.cur||s.pl!==a.pl;
-  if(nova&&!panel.querySelector('.svpalco,.hm'))pinAnim(panel); // com o Pisca na tela, a entrada é a do svEntra ou do iniEntra
+  if(nova&&!tabJogo()&&!panel.querySelector('.svpalco,.hm'))pinAnim(panel); // com o Pisca na tela, a entrada é a do svEntra, do iniEntra ou do rdPainel
   if(s.mode!==a.mode){falaPara();return}
   if(!G.players||s.phase==='setup')return;
   if(svFase()){svFx();return}
   const p=G.players[G.cur];
   if(a.phase==='setup'){largada();return}
-  if(s.cur!==a.cur&&s.phase!=='won'){turnPop();if(online()&&myIdx()===G.cur){SFX.myturn();vib(150)}else SFX.turn()}
+  if(s.cur!==a.cur&&s.phase!=='won'){if(online()&&myIdx()===G.cur){SFX.myturn();vib(150)}else SFX.turn()}
   if(s.phase==='theme'&&a.phase!=='theme'&&s.cur===a.cur)SFX.pop();
   if(s.tok&&!a.tok){SFX.chip();vib(15)}
   if(s.phase==='question'&&s.vis&&(!a.vis||s.qid!==a.qid)){
     setTimeout(SFX.whoosh,s.tok&&!a.tok?120:0);
-    const q=document.querySelector('#center .rdq,#panel .qtext');if(q)q.classList.add('reveal');
     if(PREF.voz&&SFX.on)setTimeout(falaPergunta,s.tok&&!a.tok?450:250);
-    const op=panel.querySelector('.opts');if(op&&!nova)op.classList.add('reveal');
   }
   if(a.phase==='question'&&s.phase!=='question')falaPara();
   if(s.rev&&!a.rev&&s.phase==='question'){SFX.flip();const an=panel.querySelector('.answer');if(an)an.classList.add('reveal')}
@@ -9512,13 +9651,12 @@ function fx(){
   if(s.resp&&s.resp!==a.resp&&s.phase==='question'){SFX.flip();const r=panel.querySelector('.resp');if(r)r.classList.add('reveal');if(myIdx()>=0&&myIdx()!==G.cur)vib(40)}
   if(s.phase==='result'&&a.phase!=='result'){
     const ok=s.msg.includes('Acertou!'); // antes procurava o ✔, que saiu da mensagem no passo 4 da revisão (bb67ab2): o acerto tremia e soava como erro
-    piscaEntra();
     if(ok){
       SFX.correct();flash(true);vib([30,40,60]);
       const cores=[p.color,'#ffd23f','#ffffff',T[G.theme]?T[G.theme].c:'#55e08a'];requestAnimationFrame(()=>{const [x,y]=centro(rodaMeio()?document.getElementById('center'):panel);CONF.burst(70,x,y,cores)});
       const m=s.msg.match(/anda (\d+)/);setTimeout(()=>floatAt(G.cur,m?'+'+m[1]:'✔',p.color),80);
       if(+G.qd>=4&&regra('bonus')){SFX.impossivel();setTimeout(()=>floatAt(G.cur,'IMPOSSÍVEL!','#ffd23f'),500);const c2=['#ffd23f','#ff9f43','#ffffff',p.color];[250,600].forEach((t,i)=>setTimeout(()=>CONF.burst(90,innerWidth*(i?.7:.3),innerHeight*.3,c2,1.2),t))}
-    }else{SFX.wrong();flash(false);vib(160);floatAt(G.cur,'✘','#ff6b6b')}
+    }else{SFX.wrong();flash(false);vib(160);floatAt(G.cur,'✘','#ff6b6b');if(!PAWN_ANIM[G.cur])anim(PAWN_EL[G.cur],[0,-14,12,-9,6,0].map(g=>({transform:`${TC} rotate(${g}deg)`})),{duration:560,delay:120})}
   }
   if(s.phase==='won'&&a.phase!=='won'){
     SFX.win();vib([60,60,60,60,200]);
@@ -9546,7 +9684,7 @@ function largada(){ // quando a partida do Tabuleiro começa
   const p=G.players&&G.players[G.cur],nj=(G.players||[]).length,times=!!(p&&Array.isArray(p.membros));
   const quem=p?`<i class="lgav" style="background:${p.color}">${esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}</i>${esc(p.name)} começa`:'';
   const el=lgAbre(lgSub(online()?'Sala '+ROOM:'Neste aparelho',quem,`Tabuleiro · ${nj} ${times?'times':'jogadores'}`),750);
-  const vale=()=>{lgPasso(el,'vale');SFX.start();turnPop();vib([60,40,60]);CONF.burst(120,innerWidth/2,innerHeight*.44,[...(G.players||[]).map(x=>x.color),'#ffd23f','#ffffff'],1.3)};
+  const vale=()=>{lgPasso(el,'vale');SFX.start();rdAbre();vib([60,40,60]);CONF.burst(120,innerWidth/2,innerHeight*.44,[...(G.players||[]).map(x=>x.color),'#ffd23f','#ffffff'],1.3)};
   if(REDUZ){vale();setTimeout(()=>lgFecha(),600);return} // com menos movimento, só o Valendo!
   // o tabuleiro acabou de ser montado: o 3 só entra depois que ele foi desenhado (atrás desta tela), senão a contagem já começa travada
   const T0=750;let foi=false;
@@ -9556,7 +9694,7 @@ function largada(){ // quando a partida do Tabuleiro começa
     setTimeout(()=>lgFecha(),3*T0+900)};
   requestAnimationFrame(()=>requestAnimationFrame(conta));setTimeout(conta,150);
 }
-function turnPop(){anim(document.querySelector('#center .turn,#center .rdmeio'),[{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:550,easing:'cubic-bezier(.2,.9,.3,1.4)'})}
+function rdAbre(){if(!tabJogo()||REDUZ)return;if(rodaMeio())rdEntraMeio(document.getElementById('center'),{});rdEntraPainel(document.getElementById('panel'),{})} // a entrada da primeira vez, quando o "Valendo!" sai da frente
 // som de toque e liberação do áudio (o navegador só deixa tocar depois do primeiro toque)
 document.addEventListener('pointerdown',e=>{SFX.unlock();const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)SFX.tap()},true);
 (()=>{const b=document.getElementById('snd');if(b)b.innerHTML=(SFX.on?ICO.som:ICO.mudo)+TBN_SOM})();
