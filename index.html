@@ -2452,7 +2452,7 @@ button.tnentra{--eb:rgba(0,0,0,.28);--es:inset 0 0 0 1px rgba(255,243,222,.07);-
 .solocar{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px;box-sizing:border-box;border-radius:20px;text-align:left}
 button.solocar{--eb:#3A2A96;--es:0 5px 0 #1E1258;--ec:#fff}button.solocar:active{transform:translateY(5px);--es:0 0 0 #1E1258}button.solocar:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 .solocar i{flex:none;width:52px}.solocar i svg{display:block;width:100%}.solocar span{flex:1;min-width:0}.solocar b{display:block;font:700 18px 'Fredoka',sans-serif}.solocar small{font:500 14px 'Fredoka',sans-serif;color:#D5C8F5}
-.solocar u{display:flex;gap:5px;margin-top:8px;text-decoration:none}.solocar s{width:9px;height:9px;border-radius:50%;background:#1E1258}.solocar s.on{background:#FFC21A}.solocar>svg.traco{width:20px;height:20px;color:#D5C8F5}
+.solocar u{display:flex;gap:5px;margin-top:8px;text-decoration:none}.solocar s{width:9px;height:9px;border-radius:50%;background:#1E1258}.solocar s.on{background:#FFC21A}.solocar>svg.traco{width:20px;height:20px;color:#D5C8F5}.solodia{display:inline-block;margin-top:9px;padding:4px 11px;border-radius:10px;background:#FFC21A;color:#4A1230;font:600 14px/1.25 'Fredoka',sans-serif}.solodia.ok{background:#1E1258;color:#7FE0A8}
 @media(prefers-reduced-motion:no-preference){.soloolho{transform-box:fill-box;transform-origin:50% 50%;animation:solopisca 4.6s linear infinite}}@keyframes solopisca{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 .tnentra span{flex:1}.tnentra b{display:block;font:700 17px 'Fredoka',sans-serif}.tnentra small{font:500 14px 'Fredoka',sans-serif;color:#F2B8C2}.tnentra>svg.traco{width:20px;height:20px;color:#F2B8C2}
 body.treino #scores,body.treino #sbarra{display:none!important}
@@ -4021,7 +4021,7 @@ function targetPos(){
   return Math.min(FINAL,p.pos+rodaPassos(G.token));
 }
 let BOARD_KEY='',SQ=[],SZ=8.4,CENTER_H='',PAWN_KEY='',PAWN_EL=[],PAWN_POS=[],PAWN_ANIM=[];
-let SOLO_AP=null; // modo solo, só no app: {feitas, abre}, posto pelo app-nativo.js quando o app tem o modo
+let SOLO_AP=null; // modo solo, só no app: {est, nc, dia, seq, fez, abre, junta}, posto pelo app-nativo.js quando o app tem o modo
 const NOAPP=/ArriscaAiApp/.test(navigator.userAgent); // no app nada se copia (app-trava.js): os botões de copiar dão lugar ao Compartilhar
 const REDUZ=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function anim(el,kf,o){try{return el&&el.animate&&!REDUZ?el.animate(kf,o):null}catch(e){return null}}
@@ -4697,7 +4697,7 @@ function dsfProxima(){
 }
 function dsfTermina(quieto){
   const st=DSF.st;st.fim=true;dsfSalva();
-  if(!st.arq){const h=dsfHist();h[st.dia]=dsfAcertos(st);dsfHistSalva(h);dsfEnvia()}
+  if(!st.arq){const h=dsfHist();h[st.dia]=dsfAcertos(st);dsfHistSalva(h);dsfEnvia();if(SOLO_AP)setTimeout(()=>SOLO_AP.junta(),4000)}
   DSF.festa=!quieto&&!REDUZ;desafioRender();DSF.festa=false;
   if(!quieto){
     const ac=dsfAcertos(st),n=document.querySelector('#desafiocorpo .dsfn'),fim=()=>{if(ac>=8&&DSF.st===st){SFX.win&&SFX.win();const el=document.querySelector('#desafiocorpo .dsfnota');if(el){const [x,y]=centro(el);CONF.burst(ac===10?160:90,x,y)}}};
@@ -6995,8 +6995,10 @@ async function campManda(){
 }
 // cartão do modo solo (só no app, onde ele entra no lugar do Treino sozinho): o pote com alguém espiando lá de dentro
 function soloCartaoHtml(){
-  const n=SOLO_AP.feitas,t=n>=10?'Capítulo 1 vencido':n?`Capítulo 1, fase ${n+1} de 10`:'As histórias do Pisca, fase por fase';
-  return `<button type="button" class="eb solocar" onclick="SOLO_AP.abre()"><i aria-hidden="true"><svg viewBox="0 0 80 94"><path d="M15 17h50v7q10 5 10 18v36q0 14-14 14H19Q5 92 5 78V42q0-13 10-18z" fill="#8FB8FF"/><path d="M19 27h42q9 5 9 16v34q0 10-10 10H20q-10 0-10-10V43q0-11 9-16z" fill="#4B38B4"/><g class="soloolho"><ellipse cx="30" cy="54" rx="9" ry="11" fill="#fff"/><ellipse cx="50" cy="54" rx="9" ry="11" fill="#fff"/><circle cx="32" cy="55" r="5" fill="#2E0F5E"/><circle cx="52" cy="55" r="5" fill="#2E0F5E"/></g><path d="M14.500 42v22" stroke="#DCEBFF" stroke-width="5" stroke-linecap="round"/><rect x="12" y="3" width="56" height="18" rx="7" fill="#FF4B6E"/><path d="M12 13h56v1q0 7-7 7H19q-7 0-7-7z" fill="#D9305A"/></svg></i><span><b>Jogar sozinho</b><small>${t}</small><u aria-hidden="true">${Array.from({length:10},(_,i)=>`<s${i<n?' class="on"':''}></s>`).join('')}</u></span>${ICO.seta}</button>`}
+  const est=SOLO_AP.est,caps=SOLO_AP.nc,feitas=c=>est.slice(c*10,c*10+10).filter(Boolean).length;let c=0;while(c<caps-1&&feitas(c)>=10)c++;
+  const n=feitas(c),t=n>=10?`Capítulo ${c+1} vencido`:n||c?`Capítulo ${c+1}, fase ${n+1} de 10`:'As histórias do Pisca, fase por fase';
+  const {seq,fez,hj}=SOLO_AP,dia=SOLO_AP.dia?`<em class="solodia${fez?' ok':''}">${seq>1&&(fez||!hj)?`${seq} dias seguidos${fez?'':', falta hoje'}`:`Fase do dia ${fez?'feita':'esperando'}`}</em>`:'';
+  return `<button type="button" class="eb solocar" onclick="SOLO_AP.abre()"><i aria-hidden="true"><svg viewBox="0 0 80 94"><path d="M15 17h50v7q10 5 10 18v36q0 14-14 14H19Q5 92 5 78V42q0-13 10-18z" fill="#8FB8FF"/><path d="M19 27h42q9 5 9 16v34q0 10-10 10H20q-10 0-10-10V43q0-11 9-16z" fill="#4B38B4"/><g class="soloolho"><ellipse cx="30" cy="54" rx="9" ry="11" fill="#fff"/><ellipse cx="50" cy="54" rx="9" ry="11" fill="#fff"/><circle cx="32" cy="55" r="5" fill="#2E0F5E"/><circle cx="52" cy="55" r="5" fill="#2E0F5E"/></g><path d="M14.500 42v22" stroke="#DCEBFF" stroke-width="5" stroke-linecap="round"/><rect x="12" y="3" width="56" height="18" rx="7" fill="#FF4B6E"/><path d="M12 13h56v1q0 7-7 7H19q-7 0-7-7z" fill="#D9305A"/></svg></i><span><b>Jogar sozinho</b><small>${t}</small><u aria-hidden="true">${Array.from({length:10},(_,i)=>`<s${i<n?' class="on"':''}></s>`).join('')}</u>${dia}</span>${ICO.seta}</button>`}
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
   if(HM_PCL.matches){setTimeout(homeSalasCarrega,0);return homePcHtml(ok,cor,dsf)}
@@ -7319,7 +7321,7 @@ function contaInicia(){
     if(u){
       try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin}
       catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
-      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre);dsfConta().catch(e=>console.warn(e));
+      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>{if(SOLO_AP)SOLO_AP.junta()});
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }

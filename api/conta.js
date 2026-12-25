@@ -8,6 +8,7 @@
 //   GET  ?acao=baralho / POST {acao:'baralho', op:'salva'|'apaga', ...} → perguntas da turma (tema "Turma", sem ranking)
 //   POST {acao:'apagar'}                 → apaga os dados da conta guardados no banco
 //   GET  ?acao=desafio / POST {acao:'desafio', dia, resp, fim, hist} → desafio do dia guardado na conta
+//   POST {acao:'solo', solo}            → junta o progresso do modo solo do app com o da conta e devolve (_solo.js)
 //   GET  ?acao=painel                    → (só o dono) bugs, perguntas reportadas e perguntas com mais 👎
 //   POST {acao:'resolver', lista, id, resolvido} → (só o dono) marca um aviso como resolvido
 //   POST {acao:'castigo', id, tipo:'chat'|'nome'|'fora', desfaz} → (só o dono) pune quem foi reportado (_pessoas.js)
@@ -464,6 +465,7 @@ module.exports = async (req, res) => {
     else if (acao === 'baralho') r = await baralho(u, body, get);
     else if (acao === 'usadas') r = await usadas(u, body, get);
     else if (acao === 'desafio') r = await desafio(u, body, get);
+    else if (!get && acao === 'solo') r = await require('./_solo').sincroniza(u.uid, body);
     else if (!get && acao === 'apagar') { await apagar(u); r = { ok: true } }
     else if (!get && acao === 'revisao') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await require('./_revisao').revisa(); try { r.backup = await require('./_backup').copia() } catch (e) { r.backup = { erro: e.message } } }
     else if (!get && acao === 'resolver') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await resolver(body) }
