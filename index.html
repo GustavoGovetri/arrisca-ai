@@ -1900,16 +1900,11 @@ body.svsolo #panel .qs5 .pialt,body.svsolo #panel .qs5 .pialt.sel{padding-left:1
 .pitopo{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pitopo>b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:23px;letter-spacing:.4px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
 .piav{width:32px;height:32px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;color:#22040C;font:700 15px 'Fredoka',sans-serif;line-height:1}
-.picab{display:flex;align-items:center;gap:12px;margin-top:12px}
 .pinivel{width:62px;height:62px;flex:none;border-radius:18px;background:rgba(0,0,0,.35);border:2px solid #FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.pinivel small,.pilvbox small,.piantes small,.pidepois small{font-size:11px;color:var(--suave)}
+.pinivel small,.pilvbox small{font-size:11px;color:var(--suave)}
 .pinivel b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:30px;color:#FFC93C}
 .pifalta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.2}
 .pifalta b{font-size:16px}.pifalta span{font-size:13px;color:#F2DFA8}
-.pirel{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
-.pirel span{font-size:11.5px;color:#F2DFA8}
-.pitempo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:28px;color:#FFC93C}
-.pitempo.low{color:#FF9A9A}
 .pitrilha{margin-top:14px;display:grid;gap:3px;align-items:end}
 .pitrilha i{display:block;border-radius:3px;background:rgba(255,243,222,.14)}
 .pitrilha i.cp{outline:2px solid #FFC93C;outline-offset:1px}
@@ -1920,7 +1915,6 @@ body.svsolo #panel .qs5 .pialt,body.svsolo #panel .qs5 .pialt.sel{padding-left:1
 .pichips span svg{width:16px;height:16px}
 .pichips span.fx{background:rgba(255,201,60,.16);color:#FFC93C}
 .pichips span.nvl{color:#FFF3DE}
-.piqcard{margin-top:10px;padding:20px;border-radius:22px;background:#FFF3DE;color:#2A0510;box-shadow:0 12px 34px rgba(0,0,0,.35);font-size:22px;font-weight:600;line-height:1.3;overflow-wrap:break-word}
 .pimesmo{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;color:#F2DFA8}
 .piavs{display:flex;flex:none}
 .piavs .piav{width:24px;height:24px;font-size:11px;border:2px solid #22040C}
@@ -1948,7 +1942,7 @@ body.svsolo #panel .qs5 .pialt,body.svsolo #panel .qs5 .pialt.sel{padding-left:1
 .pipct{flex:none;width:54px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .pipct b{font:700 15px/1 'Fredoka',sans-serif;color:#FFC93C}
 .pipct i{display:block;width:100%;height:6px;border-radius:3px;background:rgba(255,243,222,.14);overflow:hidden}
-.pipct i::before{content:'';display:block;height:100%;width:var(--p);border-radius:3px;background:#FFC93C}
+.pipct i>i{border-radius:3px;height:100%;background:#FFC93C;transform-origin:0 50%}
 
 :is(#panel,#desafiobox,#duelobox) .pialt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:16px;border:2px solid rgba(255,243,222,.14);background:rgba(0,0,0,.3);color:#FFF3DE;font:600 17px/1.25 'Fredoka',sans-serif;cursor:pointer;overflow-wrap:anywhere}
 :is(#panel,#desafiobox,#duelobox) .pialt:hover:not(:disabled){background:rgba(255,243,222,.08)}
@@ -1971,43 +1965,12 @@ body.svsolo #panel .qs5 .pialt,body.svsolo #panel .qs5 .pialt.sel{padding-left:1
 :is(#panel,#desafiobox,#duelobox) .piconfirma{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;height:58px;padding:0 16px;border-radius:18px;background:linear-gradient(180deg,#FFD866,#FFB81F);color:#3A0612;box-shadow:0 5px 0 #B9780A;font:700 18px/58px 'Fredoka',sans-serif;text-align:center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :is(#panel,#desafiobox,#duelobox) .piconfirma:disabled{opacity:.5;cursor:default}
 :is(#panel,#desafiobox,#duelobox) .piconfirma:focus-visible{outline:3px solid #FFF3DE;outline-offset:3px}
-.pires{text-align:center;padding:14px 4px 0}
-.pirodada{font-size:15px;font-weight:600;color:var(--suave)}
-.pitit{margin-top:6px;font-family:'Lilita One',sans-serif;font-size:52px;line-height:1;color:#FFC93C;text-shadow:0 4px 0 rgba(0,0,0,.35)}
-.pires.desce .pitit{color:#FF9A9A}
-.pimuda{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px}
-.piantes{width:58px;height:58px;border-radius:16px;background:rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.piantes b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;color:#FFF3DE;opacity:.8}
-.pidepois{width:72px;height:72px;border-radius:18px;background:#FFC93C;box-shadow:0 0 0 4px rgba(255,201,60,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.pidepois small{color:#6B2A12;font-weight:600}
-.pidepois b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:36px;color:#3A0612}
-.piseta{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.piseta.sobe{stroke:#2FD07F}.piseta.desce{stroke:#FF6B6B}
-span.piseta.segura{display:inline-flex;align-items:center;justify-content:center;color:#FFC93C}
-span.piseta.segura svg{width:30px;height:30px}
-.piaviso{margin:14px auto 0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,201,60,.16);color:#FFC93C;font-weight:700;font-size:14.5px}
-.piaviso svg{width:16px;height:16px;flex:none}
-.picerta{margin-top:10px;font-size:14px;line-height:1.45;color:#D8EFCB}
-.piturma{margin-top:18px;padding:14px;border-radius:18px;background:rgba(0,0,0,.3)}
-.piturma h3{margin:0 0 8px;font:700 15px 'Fredoka',sans-serif;color:#FFF3DE}
-.pitj{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px;border-radius:12px;background:rgba(255,243,222,.05)}
-.pitj+.pitj{margin-top:6px}
-.pitj.eu{background:rgba(255,201,60,.12)}
-.pitj b{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pilvn{width:34px;flex:none;text-align:right;font-family:'Lilita One',sans-serif;font-size:22px;color:#FFC93C}
 .pimov{flex:none;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(255,243,222,.08);color:var(--suave);white-space:nowrap}
 .pimov.sobe,.pimov.feito{background:rgba(47,208,127,.18);color:#7BE8B0}
 .pimov.desce{background:rgba(255,107,107,.18);color:#FF9A9A}
 .pimov.segura{background:rgba(255,201,60,.16);color:#FFC93C}
 .pimov.novo{background:rgba(90,184,255,.16);color:#A8D8FF}
-.piprox{margin:18px 0 4px;text-align:center}
-.piprox span{display:block;font-size:14px;color:var(--suave)}
-.piprox b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:34px;color:#FFF3DE}
 .pinota{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(90,184,255,.14);color:#D4ECFF;font-weight:600}
-.piagora{margin-top:12px;padding:16px 18px;border-radius:20px;background:rgba(26,3,10,.6);border:1px solid rgba(255,201,60,.18)}
-.piagt{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.piagt>b{font-size:18px}
-.piagora p{margin:10px 0 4px;font-size:15px;line-height:1.45;color:#F7DCE1}
 .piqs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .piq{padding:12px 14px;border-radius:16px;background:rgba(255,243,222,.05)}
 .piq .pichips{margin-top:0}
@@ -2051,9 +2014,6 @@ body:not(.tv) .pptopo{padding-left:56px} /* o botão de reportar fica no canto *
 .ppdg svg{width:18px;height:18px;flex:none;color:#FFC93C}
 .ppdg em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#FFC93C;color:#3A0612}
 .ppdg em.campeao{background:#FFF3DE}
-.pppe{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center}
-.pppe .piav{width:34px;height:34px;border:3px solid #FFF3DE;box-shadow:0 3px 10px rgba(0,0,0,.5);font-size:15px}
-.pppe .piav+.piav{margin-left:-8px}
 .ppleg{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--suave)}
 .ppleg span{display:flex;align-items:center;gap:6px}
 .ppleg i{width:14px;height:14px;border-radius:4px}
@@ -2071,7 +2031,6 @@ body:not(.tv) .pptopo{padding-left:56px} /* o botão de reportar fica no canto *
   body.pir-sobe{background:radial-gradient(110% 55% at 50% -5%,#1E7A4C 0%,#123B2B 35%,#22040C 85%) fixed}
   body.pir-desce{background:radial-gradient(110% 55% at 50% -5%,#8E1530 0%,#4A0817 35%,#22040C 85%) fixed}
   body.pir-segura{background:radial-gradient(110% 55% at 50% -5%,#8A6A00 0%,#3E2A05 35%,#22040C 85%) fixed}
-  body.pivendo #scores{display:none!important}
 }
 /* Sala de espera com a prévia do modo (design/SALA-PREVIA.md): Sobrevivência e Pirâmide mostram o modo no lugar do tabuleiro */
 #previa{display:none}
@@ -3004,7 +2963,7 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
 .mscdisco{position:relative;display:inline-block;flex:none;width:var(--md,60px);height:var(--md,60px);border-radius:50%;background:radial-gradient(circle at 50% 30%,#a8ffcb,#2fd07f 60%,#1fa862)}
 .mscdisco.errado{background:radial-gradient(circle at 50% 30%,#f0607a,#d02a4a 60%,#a81a38)}
 .dsfmsg.commsc{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}html[data-estilo="natal"] .dsfmsg.commsc{margin-top:26px!important}
-.pires .mscdisco{--md:92px;margin:10px 0 4px}html[data-estilo="natal"] .pires .mscdisco{margin-top:30px}html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="natal"] .tnsem{padding-bottom:22px}html[data-estilo="natal"] .tnpos{margin-bottom:22px}
+html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="natal"] .tnsem{padding-bottom:22px}html[data-estilo="natal"] .tnpos{margin-bottom:22px}
 @media(min-width:981px){
   body.inicio .homelogo.mscab{gap:30px;--mw:clamp(140px,12.8vw,184px)}
   .mscfala{padding:22px 34px 24px;border-radius:30px}.mscnome{font-size:clamp(50px,4.9vw,68px)}
@@ -3252,6 +3211,151 @@ body.tabjogo #panel :is(.piconfirma,.rdprox button,.opts button,.respbox button,
 }
 @keyframes rdgasta{0%{transform:none;background:var(--c)}35%{transform:scale(1.7);background:var(--c)}100%{transform:scale(.2);background:var(--c);opacity:0}}
 @keyframes rdcresce{from{transform:scaleX(0)}}
+/* Pirâmide animada (25/12/2026): o Pisca em pé no letreiro com a pergunta, a trilha com quem está jogando, dicas no rodapé e o resultado no lugar delas */
+body.pijogo #panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible}
+.pient:empty,.piuvg:empty,.piqs:empty{display:none}
+.pij{--mw:66px;position:relative}
+.pitop{display:flex;align-items:center;gap:14px;padding:10px 14px 9px 10px;border-radius:22px;background:color-mix(in srgb,var(--k) 70%,transparent)}
+.pinum{display:grid;place-items:center}.pinum>b{grid-area:1/1}
+.pitri{flex:1;min-width:0}
+.pitrilha{position:relative;margin:0;padding-top:21px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.pitrilha i{border-radius:4px}.pitrilha i.cp{outline-offset:0}.pitrilha i.eu{box-shadow:0 0 0 2px #FFF3DE}
+.pimarca{position:absolute;margin-left:-11px;transform-origin:50% 100%}.pimarca .piav{width:22px;height:22px;font-size:12px;border:2px solid #FFF3DE}
+.pitrilhal{margin-top:5px;font-size:11.5px;line-height:1.1;white-space:nowrap}
+.pilin{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:calc(var(--mw)*1.333 - 6px);margin-top:8px;padding:0 82px 18px calc(var(--mw) + 14px);box-sizing:border-box}
+.piq.so .pichips span:not(.nvl){display:none}.piq.so .piqc{font-size:20px}body.tv .piq.so .piqc{font-size:24px;line-height:1.3}
+html[data-estilo=praia] :is(.pilin,.pisair){text-shadow:0 1px 3px rgba(4,38,64,.75),0 0 9px rgba(4,38,64,.55)}
+.pilin .pifalta{flex:none}.pilin .pifalta b{font-size:18px}.pilin .pifalta span{font-size:14px}
+.pirod{position:absolute;right:16px;top:3px;font-size:12.5px;line-height:1.1;color:#F2DFA8}.pirod b{color:#FFC93C}
+.pimesmo{margin:0;gap:7px;min-height:30px;font-size:12.5px;line-height:1.2}.piavs .piav{width:22px;height:22px}
+#panel .pij .svpalco{--mw:inherit}.pij .svpalco{display:block;position:relative}
+.pij .svpalco>.mscv{position:absolute;left:4px;bottom:calc(100% - 8px);z-index:3;--ox:1.6%;--oy:3%}
+.pij .svpalco .mscv:is([data-o="0"],[data-o="1"],[data-o="2"],[data-o="3"],[data-o=e]){--ox:.4%;--oy:3.4%}
+.pij .svsign{padding:18px;border-radius:26px}.pij .svpalco>.svsign::before{display:none}
+.pij .svlamp{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;transform:none}
+.pij .svdisc{left:auto;right:16px;width:62px;height:62px;font-size:31px;transform:translateY(-52%)}
+.pij .rdplaca{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);gap:7px;padding:7px 13px;max-width:calc(100% - var(--mw) - 92px);font-size:14px}.pij .rdplaca.pinomao{left:calc(50% + (var(--mw) - 66px)/2);max-width:calc(100% - var(--mw) - 62px);gap:5px;padding-left:9px;padding-right:9px}.pij .rdplaca.pinomao i{padding-left:5px}
+.pij .rdplaca b{overflow:hidden;text-overflow:ellipsis}.pij .rdplaca i{padding-left:8px}.pij .rdplaca svg.tsvg{width:17px;height:17px}
+#panel .pij .svsign .qtext{position:relative;margin:0;min-height:96px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-size:25px;line-height:1.22;padding:24px 16px 16px;border-radius:14px;box-shadow:inset 0 -4px 0 rgba(120,70,20,.14);text-wrap:balance}
+#panel .pij.media .svsign .qtext{font-size:22px}#panel .pij.longa .svsign .qtext{font-size:19.5px}#panel .pij.enorme .svsign .qtext{font-size:17px;padding:22px 12px 12px}
+.pij .pialts{gap:9px;margin-top:14px}
+body.pijogo #panel .pialt{min-height:54px;font-size:18px;border-color:rgba(255,243,222,.24);background:color-mix(in srgb,var(--k) 78%,transparent);box-shadow:0 5px 0 rgba(0,0,0,.42);transition:transform .14s cubic-bezier(.3,1.8,.5,1)}
+body.pijogo #panel .pialt:active:not(:disabled){transform:translateY(5px);transition-duration:.04s}
+body.pijogo #panel .pialt.sel{border-color:#FFC93C;background:color-mix(in srgb,#FFC93C 18%,var(--k));box-shadow:0 5px 0 #8A6410}
+body.pijogo #panel .pialt.certa{background:#2FD07F;border-color:#A8FFCB;color:#06301B;box-shadow:0 5px 0 #17824F}body.pijogo #panel .pialt.certa .pil{background:#06301B;color:#A8FFCB}body.pijogo #panel .pialt.certa :is(small,.bico){color:#0B4A2A}
+body.pijogo #panel .pialt.errada{background:#C42347;border-color:#C42347;box-shadow:0 5px 0 #7A0F28}body.pijogo #panel .pialt.errada :is(small,.bico){color:#FFE3E9}body.pijogo #panel .pialt.errada .pil{background:#5E0A1E;color:#fff}
+body.pijogo #panel .pij[data-f=q] .pialt.apaga{opacity:.32;box-shadow:none;border-style:dashed}.pij[data-f=q] .pialt.apaga .pitx{text-decoration:line-through}
+.pij .piconfirma{margin:0!important;transition:transform .14s cubic-bezier(.3,1.8,.5,1)}.pij .piconfirma:active:not(:disabled){transform:translateY(4px);transition-duration:.04s}
+.pipe{margin-top:15px}.pij .svacao{margin-top:12px;min-height:63px}.pij .svmsg{margin:0;font-size:16px}
+/* dicas */
+.pidicas{margin:0;min-height:56px}.pidicas.arma{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+p.pidicas.topo{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#FFC93C}
+#panel .pidica{min-height:52px;margin-bottom:4px;background:color-mix(in srgb,var(--k) 78%,transparent);box-shadow:0 4px 0 rgba(0,0,0,.42);transition:transform .14s cubic-bezier(.3,1.8,.5,1)}
+#panel .pidica:active:not(:disabled){transform:translateY(4px);transition-duration:.04s}
+#panel .pidica.arma{box-shadow:0 4px 0 #B9780A}#panel .pidica.usada{box-shadow:none}.pidica.usada .traco{display:none!important}
+#panel .pidicav{all:unset;box-sizing:border-box;align-self:center;font:500 13.5px/1.25 'Fredoka',sans-serif;color:#F2DFA8;cursor:pointer}#panel .pidicav b{color:#FFC93C}#panel .pidicav:focus-visible{outline:3px solid #FFC93C;outline-offset:3px;border-radius:8px}
+.piuniv{margin-top:12px;padding:7px 6px 0;background:color-mix(in srgb,var(--k) 70%,transparent)}.piub svg{width:34px;height:42px}.pibal{height:24px;line-height:24px}
+.pisai{position:absolute;inset:0;z-index:4;pointer-events:none}.pisai .svsign{background:none;box-shadow:none}.pisai .svsign>:not(.qtext){display:none}
+/* resultado */
+.pifolha{display:flex;align-items:center;gap:16px;max-width:none;min-height:104px;padding:12px 18px;text-align:left}
+.pifolha>div{min-width:0}.pifolha>div>span{display:block}
+.pifn{flex:none;width:70px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;background:#1FA862;color:#fff;line-height:1}
+.pifn small{font-size:12px;font-weight:600}.pifn b{font:400 38px/1.05 'Lilita One',sans-serif}
+.pifolha.r .pifn{background:#D02A4A}.pifolha.s .pifn{background:#FFC93C;color:#3A0612}
+.pifolha .pinovo{display:flex;align-items:center;gap:5px;color:#7A5200;font-weight:700}.pinovo svg{width:16px;height:16px;flex:none}
+.piprox{margin-top:2px;font-size:14px;color:#7A5560}
+#panel .pij.varias .svsign .qtext{min-height:66px;font-size:21px;padding:20px 14px 12px}.pilin #svprox{color:#FFC93C}.pitopo{justify-content:flex-end}
+.piq{background:color-mix(in srgb,var(--k) 70%,transparent)}
+/* a pirâmide grande */
+body:not(.tv) .pptopo{padding-left:0}
+.ppcx{position:relative;--ph:min(calc(100vh / var(--z,1) - 190px),780px);--pa:clamp(24px,calc(var(--ph) / var(--n) * 1.02),46px)}
+.ppir{height:var(--ph)}.ppdg{font-size:clamp(11px,calc(var(--ph) / var(--n) * .34),16px)}
+.ppd.cp .ppdg{border:3px dashed rgba(255,201,60,.75)}.ppd.cp:not(.feito) .ppdg em{background:rgba(0,0,0,.28);color:#FFC93C}.ppd.cp.feito .ppdg{border:3px solid #FFC93C}
+.ppluz{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.2),#FFF7CF 50%,rgba(255,255,255,.2));opacity:0;pointer-events:none}
+.ppgente{position:absolute;inset:0;pointer-events:none}
+.ppav{position:absolute;transform-origin:50% 100%}
+.ppav .piav{width:100%;height:100%;border:3px solid #FFF3DE;box-shadow:0 3px 8px rgba(0,0,0,.45);font-size:calc(var(--pa)*.44);transform-origin:50% 100%}
+.ppcx .ppav{--gp:min(calc(var(--pa)*.78),calc((50% - 92px - var(--pa))/max(var(--m),1)));width:var(--pa);height:var(--pa);margin-top:calc(var(--pa)/-2);left:calc(min(50% + var(--w) + 10px,100% - var(--pa) - var(--m)*var(--gp)) + var(--i)*var(--gp))}
+.ppcx .ppav.eu{z-index:2}.ppav.eu .piav{border-color:#FFC93C}
+.ppcx .ppav.rei{--pa:52px;left:calc(50% - 26px);top:-46px;margin:0;z-index:3}.ppav.rei .piav{border-color:#FFC93C}
+.piesc{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;align-items:end;height:116px;margin:0 0 14px;--pa:26px}
+.piesc>i{border-radius:4px}.piesc>i.cp{outline:2px solid #FFC93C}
+.piesc .ppav{width:var(--pa);height:var(--pa);margin-left:calc(var(--pa)/-2)}.piesc .ppav .piav{border-width:2px}.piesc .ppav.rei{--pa:36px;margin-left:-22px}
+@media(min-width:981px){
+  .piesc{display:none}
+  body.piram .wrap{grid-template-columns:minmax(0,1fr) clamp(430px,37%,500px)}
+}
+@media(min-width:981px) and (max-height:800px){ /* notebook baixo: do nível ao Confirmar sem rolar */
+  body.pijogo .wrap{padding-top:10px}
+  .pij{--mw:58px}.pitop{padding:7px 14px 7px 8px}.pinivel{width:56px;height:56px;border-radius:16px}.pinivel b{font-size:27px}
+  .pilin{margin-top:6px}.pij .svsign{padding:15px}.pij .svdisc{width:56px;height:56px;font-size:28px}
+  #panel .pij .svsign .qtext{min-height:80px;font-size:23px;padding:20px 14px 12px}#panel .pij.media .svsign .qtext{font-size:20px}#panel .pij.longa .svsign .qtext{font-size:18px}#panel .pij.enorme .svsign .qtext{font-size:16px}
+  .pij .pialts{gap:8px;margin-top:11px}body.pijogo #panel .pialt{min-height:46px;font-size:17px;padding-top:4px;padding-bottom:4px;border-radius:14px}
+  .pipe{margin-top:12px}.pidicas{min-height:48px}#panel .pidica{min-height:44px;padding:4px 6px;font-size:13px;gap:1px}#panel .pidica .traco{width:19px;height:19px}
+  .pij .svacao{margin-top:8px;min-height:55px}.pij #panel .piconfirma,#panel .pij .piconfirma{height:50px;line-height:50px}
+}
+@media(min-width:981px) and (max-height:820px){
+  .pij:has(.piuniv) .pialts{gap:6px;margin-top:8px}body.pijogo #panel .pij:has(.piuniv) .pialt{min-height:42px;padding-top:3px;padding-bottom:3px}.pij:has(.piuniv) .pipe{margin-top:8px}
+}
+@media(max-width:760px){
+  body.pijogo .wrap{padding-top:4px}.pij{--mw:56px}.pij .svlamp{width:8px;height:8px;margin:-4px 0 0 -4px}
+  .pimm,.pij .rdplaca.pinomao svg{display:none}
+  .pilin{padding-right:80px}.pilin .pifalta b{font-size:17px}.pilin .pifalta span{font-size:13px}
+  #panel .pij .svsign .qtext{font-size:22px;min-height:96px}#panel .pij.media .svsign .qtext{font-size:20px}#panel .pij.longa .svsign .qtext{font-size:18px}#panel .pij.enorme .svsign .qtext{font-size:16px}
+  .pij .pialts{gap:9px;margin-top:12px}body.pijogo #panel .pialt{min-height:50px;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.42)}
+  .piuniv{margin-top:9px;padding-top:5px}.piub svg{width:28px;height:35px}.pibal{height:21px;line-height:21px;font-size:13.5px}.pij:has(.piuniv) .pialts{gap:7px;margin-top:9px}body.pijogo #panel .pij:has(.piuniv) .pialt{min-height:43px;padding-top:3px;padding-bottom:3px}
+  body.pijogo #panel .pialt.sel{box-shadow:0 4px 0 #8A6410}body.pijogo #panel .pialt.certa{box-shadow:0 4px 0 #17824F}body.pijogo #panel .pialt.errada{box-shadow:0 4px 0 #7A0F28}
+  .pipe{margin-top:13px}.pifolha{padding:10px 14px;gap:13px;font-size:15px}
+}
+@media(max-width:760px) and (max-height:740px){
+  .pij{--mw:46px}.pitop{padding:6px 12px 6px 7px;border-radius:18px}.pinivel{width:50px;height:50px;border-radius:14px}.pinivel b{font-size:24px}.pinivel small{font-size:10px}
+  .pitrilha{padding-top:18px}.pimarca{margin-left:-9px}.pimarca .piav{width:18px;height:18px;font-size:10px}.pitrilhal{margin-top:4px;font-size:10.5px}
+  .pilin{margin-top:5px;padding-right:72px;padding-bottom:15px}.pilin .pifalta b{font-size:15.5px}.pilin .pifalta{gap:1px}.pimesmo{font-size:11.5px;min-height:19px}.pimesmo .piavs .piav{width:19px;height:19px}
+  .pij .svsign{padding:15px;border-radius:22px}.pij .svdisc{width:52px;height:52px;font-size:26px}.pij .rdplaca{padding:6px 11px;font-size:13px;max-width:calc(100% - var(--mw) - 66px)}.pij .rdplaca.pinomao{font-size:12px;gap:4px;left:calc(50% + (var(--mw) - 58px)/2);max-width:calc(100% - var(--mw) - 32px)}.pij .rdplaca.pinomao svg.tsvg{width:14px;height:14px}
+  #panel .pij .svsign .qtext{min-height:72px;font-size:19px;padding:18px 10px 10px}#panel .pij.media .svsign .qtext{font-size:17.5px}#panel .pij.longa .svsign .qtext{font-size:16px}#panel .pij.enorme .svsign .qtext{font-size:14.5px}
+  .pij .pialts{gap:7px;margin-top:9px}body.pijogo #panel .pialt{min-height:43px;padding-top:3px;padding-bottom:3px;font-size:16px;border-radius:14px}.pij .pil{width:28px;height:28px}
+  .pipe{margin-top:6px}.pidicas{min-height:44px}#panel .pidica{min-height:40px;padding:3px 4px;font-size:12px;gap:1px}#panel .pidica .traco{width:17px;height:17px}#panel .pidicav{font-size:12px}
+  .pij .svacao{margin-top:7px;min-height:50px}#panel .pij .piconfirma{height:46px;line-height:46px;font-size:17px}
+  .pifolha{min-height:92px;padding:8px 12px}.pifn{width:58px;height:62px}.pifn b{font-size:31px}
+}
+@media(min-width:761px) and (max-width:980px) and (max-height:480px){ /* celular deitado: pergunta de um lado, alternativas do outro */
+  .pij:not(.vendo){--mw:42px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 16px;align-items:start}
+  .pij:not(.vendo)>:is(.pitop,.pilin,.svpalco,.piuvg){grid-column:1}.pij:not(.vendo)>.pialts{grid-column:2;grid-row:1/4;margin:0}.pij:not(.vendo)>.piuvg{grid-row:4}.pij:not(.vendo) .pipe{display:contents}.pij .pipe>.pidicas{grid-column:1;grid-row:5;margin-top:10px}.pij .pipe>:is(.svacao,.pifolha){grid-column:2;grid-row:4/6;margin-top:10px}
+  .pitop{padding:5px 12px 5px 6px}.pinivel{width:46px;height:46px;border-radius:13px}.pinivel b{font-size:22px}.pinivel small{font-size:9.5px}.pitrilha{padding-top:14px}.pimarca{margin-left:-8px}.pimarca .piav{width:16px;height:16px;font-size:9px}.pitrilhal{margin-top:3px;font-size:10px}
+  .pilin{margin-top:4px;gap:2px;padding:0 66px 13px 54px}.pilin .pifalta{gap:0}.pilin .pifalta b{font-size:15px}.pilin .pifalta span,.pimesmo{font-size:11.5px}.pimesmo .piavs .piav{width:17px;height:17px;font-size:9px}
+  .pij .svsign{padding:13px;border-radius:20px}.pij .svdisc{width:46px;height:46px;font-size:23px}.pij .rdplaca{padding:5px 10px;font-size:12.5px;max-width:calc(100% - var(--mw) - 60px)}
+  #panel .pij .svsign .qtext{min-height:64px;font-size:18px;padding:16px 10px 9px}#panel .pij.media .svsign .qtext{font-size:16.5px}#panel .pij.longa .svsign .qtext{font-size:15px}#panel .pij.enorme .svsign .qtext{font-size:13.5px}
+  .pij .pialts{gap:7px}body.pijogo #panel .pialt{min-height:40px;padding-top:2px;padding-bottom:2px;font-size:15.5px;border-radius:13px}.pij .pil{width:27px;height:27px;border-radius:9px}
+  .pidicas{min-height:42px}#panel .pidica{min-height:38px;padding:3px 4px;font-size:12px;gap:0}#panel .pidica .traco{width:16px;height:16px}#panel .pidicav{font-size:11.5px}
+  .pij .svacao{min-height:46px}#panel .pij .piconfirma{height:42px;line-height:42px;font-size:16px}.pifolha{min-height:90px;padding:7px 12px}.pifn{width:54px;height:58px}.pifn b{font-size:29px}
+}
+@media(min-width:981px){ /* a TV mostra a pirâmide, as perguntas da rodada e os jogadores sem rolar */
+  body.tv .ppcx{--ph:calc(100vh / var(--z,1) - 130px);--pa:clamp(24px,calc(var(--ph) / var(--n) * 1.02),54px)}body.tv.pijogo .pij{--mw:84px}
+  body.tv.pijogo .pij .rdplaca{font-size:15px;padding:8px 12px;max-width:calc(100% - var(--mw) - 62px);left:calc(50% + (var(--mw) - 80px)/2)}body.tv .pij .rdplaca.pinomao svg{display:none}body.tv.pijogo .pij .rdplaca.pinomao{font-size:13px;gap:4px;padding:8px 9px;left:calc(50% + (var(--mw) - 80px)/2);max-width:calc(100% - var(--mw) - 40px)}body.tv.pijogo .pij .pilin .pifalta b{font-size:22px}body.tv.pijogo .pij .pilin .pifalta span{font-size:16px}
+  body.tv #panel .pij:not(.varias) .svsign .qtext{font-size:29px;min-height:120px}body.tv #panel .pij.media .svsign .qtext{font-size:26px}body.tv #panel .pij.longa .svsign .qtext{font-size:23px}body.tv #panel .pij.enorme .svsign .qtext{font-size:19px}
+}
+@media(min-width:1500px){
+  body.tv.pijogo .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr)}
+  body.tv.pijogo #view-jogo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:20px;align-items:start}body.tv.pijogo #scores{margin:0}
+  body.tv .piqs{gap:6px}body.tv .piq{padding:8px 12px}body.tv .piqt{margin-top:5px;font-size:15.5px;line-height:1.25}body.tv .piqc{margin-top:3px}
+  body.tv .piqs.muitas .piq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center}body.tv .piqs.muitas .pichips span:not(.nvl){display:none}body.tv .piqs.muitas .piqt{margin:0}body.tv .piqs.muitas .piqc{grid-column:2;margin:0}body.tv .piqs.muitas .piqt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}body.tv .pij[data-f=r] .piqs.muitas .piqt{-webkit-line-clamp:1}
+  body.tv .piqs.cheia{gap:4px}body.tv .piqs.cheia .piq{padding:4px 12px}body.tv .piqs.cheia .piqt{font-size:14px;line-height:1.2;-webkit-line-clamp:2}body.tv .pij[data-f=r] .piqs.cheia .piqc{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:761px) and (max-width:980px) and (min-height:481px){.pij{--mw:78px}.pij .pialts{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(min-width:981px) and (max-height:790px){body:not(.tv) .pij .pialts{display:grid;grid-template-columns:1fr 1fr;gap:10px}} /* notebook: duas a duas, para o Confirmar caber */
+@media(prefers-reduced-motion:no-preference){
+  .pij .pialts .pialt.sel{animation:dsfquica .3s cubic-bezier(.3,1.6,.5,1)}
+  .pimov:is(.feito,.sobe,.desce,.segura){animation:dsfzum .38s cubic-bezier(.25,1.7,.45,1) both}
+  .pijl.sobe>.piav{animation:svsalta .62s cubic-bezier(.4,0,.5,1) .3s 2}.pijl.desce>.piav{animation:vtreme .45s linear .3s}.pijl.segura>.piav{animation:vtreme .45s linear .3s}
+  .ppav.ganhou .piav{animation:pifesta .8s cubic-bezier(.4,0,.5,1) 2.1s infinite}
+  html.parado .ppav.ganhou .piav{animation:none}
+  html.parado #scores :is(.pimov,.pijl>.piav){animation-play-state:running!important}
+}
+@keyframes pifesta{0%,100%{transform:rotate(.03deg)}14%{transform:rotate(.03deg) scale(1.08,.9)}50%{transform:rotate(.03deg) translateY(-22%) scale(.97,1.05)}}
+/* fim da Pirâmide animada */
+
+
+
 /* Quem sou eu? animado (25/12/2026): o Pisca na frente da cortina, que balança, espia quando chega pista e abre para os lados; pistas e pontos que se mexem */
 .qspal{position:relative;display:grid;min-width:0;--mw:112px;--px:16px;--pe:88px}
 .qspal>:is(.mscv,.mscot){position:absolute;left:var(--px);bottom:12px;z-index:3;pointer-events:none}.qspal>.mscot .mscluz{opacity:.5}
@@ -5384,10 +5488,9 @@ function svPasso(){
   svContagem(t);
   if(so.pi&&G.phase==='svq'&&t>=(so.ini||0))piDicaRecupera();
   if(G.phase==='svq'){
-    const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg'),bar=document.getElementById('svbarra');
+    const r=Math.max(0,Math.ceil((so.ate-t)/1000)),el=document.getElementById('svseg');
     const vale=so.tj&&document.getElementById('tjvale');if(vale)vale.textContent='+'+tjVale();
-    if(el){if(so.pi){el.textContent=piRelogio(Math.min(so.T||20,r));el.classList.toggle('low',r<=5)}else{el.textContent=Math.min(svSeg(),r);svLampadas(r)}}
-    if(bar){bar.style.width=Math.max(0,Math.min(100,(so.ate-t)/((so.T||20)*10)))+'%';bar.className=r<=5?'low':r<=10?'meio':''}
+    if(el){el.textContent=Math.min(svSeg(),r);svLampadas(r)}
     if(r!==SV_ULT){if(SV_ULT!==null&&r>0&&r<=5&&svVivo(eu)&&SV_MEU[so.qid]===undefined)SFX.hurry();SV_ULT=r}
   }else if(G.phase==='svr'){const el=document.getElementById('svprox');if(el)el.textContent=Math.max(0,Math.ceil((so.prox-t)/1000))}
   let quando=null;
@@ -5438,7 +5541,7 @@ const SV_LAMP=(()=>{
   const pos=(v,canto)=>v===0?'13px':v===1?'calc(100% - 13px)':`calc(${canto}px + (100% - ${canto*2}px)*${v.toFixed(4)})`;
   return [...t.slice(a/2+1),...r,...d,...l,...t.slice(0,a/2-1)].map(([x,y])=>`left:${pos(x,20)};top:${pos(y,20)}`); // sem as duas que ficam atrás do relógio
 })();
-function svSeg(){return G.so.tj||G.so.qe?G.so.T:svCfg().T} // segundos para responder nesta partida
+function svSeg(){return G.so.tj||G.so.qe||G.so.pi?G.so.T:svCfg().T} // segundos para responder nesta partida
 function svAcesas(t=SV_LAMP.length){return Math.ceil(Math.max(0,Math.min(1,(G.so.ate-agora())/(svSeg()*1000)))*t)}
 function svLampadas(r,n){
   const s=document.getElementById('svsign');if(!s)return;
@@ -5810,7 +5913,6 @@ function piFaixa(n,N){return Math.min(4,Math.floor((n-1)*4/N)+1)} // 1 fácil �
 function piCor(n,N){return n>=N?PI_TOPO:PI_COR[piFaixa(n,N)]}
 function piLista(a){a=a.map(String);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
 function piCpsTxt(c){return c.length?(c.length===1?'No nível ':'Nos níveis ')+piLista(c):'Sem checkpoints'}
-function piRelogio(r){return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
 function piJoga(p){return !!p&&!(+p.desde>(G.so?G.so.n:0))}
 function piPerg(lv){return ((G.so&&G.so.qs)||[]).find(x=>x.k===lv)||null}
 function piPergDo(p,lv){const so=G.so;return (so&&so.tr&&p&&so.tr[p.dev])||piPerg(lv===undefined?p&&p.lv:lv)} // quem pulou responde a pergunta nova (so.tr)
@@ -5863,13 +5965,13 @@ function piDicaDe(x){ // o que a dica deu para esta pergunta (o 50/50 e os unive
   return {fora:d.m&&d.m.q===q?d.m.v:[],votos:d.u&&d.u.q===q?d.u.v:null};
 }
 function piDicaGuarda(rid,t,r){if(!r||!r.q||t==='p')return;const d=PI_DICA[rid]=PI_DICA[rid]||{};d[t]={q:r.q,v:(Array.isArray(r.v)?r.v:[]).map(k=>sInt(k,0,3,0)).slice(0,5)}}
-function piDicasHtml(eu,trava){
+function piDicasHtml(eu,trava){ // tocada uma vez, a dica vai para o começo da fila com a explicação ao lado, no mesmo espaço: nada sai do lugar
   const so=G.so;if(!so||!so.di)return '';
-  if(eu.lv>=so.N)return '<p class="pidicav">Na pergunta do topo não vale dica.</p>';
-  const di=eu.di||{},arma=PI_DICAS.find(d=>d.k===PI_ARMA&&!di[d.k]);
-  return `<div class="pidicas" role="group" aria-label="Dicas">${PI_DICAS.map(d=>{const usou=!!di[d.k];
-    return `<button type="button" class="pidica${usou?' usada':''}${arma===d?' arma':''}" ${usou||trava||PI_DENV?'disabled':''} aria-pressed="${arma===d}" ${usou?`aria-label="${d.n}, já usada"`:''} onclick="piDica('${d.k}')">${PI_DENV===d.k?'<span class="pidgira" aria-hidden="true"></span>':TRACO(d.ic)}<span>${d.n}</span>${usou?'<small>usada</small>':''}</button>`}).join('')}</div>
-  ${arma&&!trava?`<p class="pidicav">Toque de novo em <b>${arma.n}</b> para usar. ${arma.k==='p'?'Vem outra pergunta do mesmo nível, com o tempo que sobrou.':arma.k==='m'?'Saem duas alternativas erradas.':'Cinco universitários dão palpite.'} Só uma vez por partida.</p>`:''}`;
+  if(eu.lv>=so.N)return '<p class="pidicas topo">Na pergunta do topo não vale dica.</p>';
+  const di=eu.di||{},arma=trava?null:PI_DICAS.find(d=>d.k===PI_ARMA&&!di[d.k]);
+  const diz=arma&&(arma.k==='p'?'Vem outra do mesmo nível, com o tempo que sobrou.':arma.k==='m'?'Saem duas alternativas erradas.':'Cinco universitários dão palpite.');
+  return `<div class="pidicas${arma?' arma':''}" role="group" aria-label="Dicas">${(arma?[arma]:PI_DICAS).map(d=>{const usou=!!di[d.k];
+    return `<button type="button" class="pidica${usou?' usada':''}${arma?' arma':''}" data-rig="${d.k}" ${usou||trava||PI_DENV?'disabled':''} aria-pressed="${!!arma}" ${usou?`aria-label="${d.n}, já usada"`:''} onclick="piDica('${d.k}')">${PI_DENV===d.k?'<span class="pidgira" aria-hidden="true"></span>':TRACO(d.ic)}<span>${d.n}</span>${usou?'<small>usada</small>':''}</button>`}).join('')}${arma?`<button type="button" class="pidicav" data-rig="txt" title="Voltar" onclick="piDicaSolta()"><b>Toque de novo para usar.</b> ${diz} Só uma vez por partida.</button>`:''}</div>`;
 }
 async function piDica(t){
   const so=G.so,eu=svEu();
@@ -5898,87 +6000,76 @@ function piUnivHtml(v){
   const L='ABCD',cont=[0,1,2,3].map(k=>v.filter(x=>x===k).length).map((n,k)=>n?`${n} em ${L[k]}`:'').filter(Boolean).join(', ');
   return `<div class="piuniv" role="img" aria-label="Universitários: ${cont}">${v.map((k,i)=>`<span class="piub"><b class="pibal">${L[k]}</b>${piBoneco(PI_UCOR[i%5])}</span>`).join('')}</div>`;
 }
-function piPctHtml(v,k,fora){if(fora.includes(k))return '';const p=Math.round(v.filter(x=>x===k).length*100/v.length);return `<span class="pipct"><b>${p}%</b><i style="--p:${p}%"></i></span>`}
+function piPctHtml(v,k,fora){if(fora.includes(k))return '';const p=Math.round(v.filter(x=>x===k).length*100/v.length);return `<span class="pipct"><b>${p}%</b><i><i style="width:${p}%"></i></i></span>`}
 function piCorpo(){ // o fundo da tela pega a cor do nível (na pergunta) ou do resultado (subiu, desceu, segurou)
   const b=document.body.classList,on=svOn()&&!!G.so&&!!G.so.pi&&!ENTRANDO;let k='';
-  b.toggle('piram',on);
+  b.toggle('piram',on);b.toggle('pijogo',on&&G.phase!=='svfim');
   if(on&&G.phase!=='svfim'&&!TV){const x=piMinha(),eu=svEu();if(x&&eu){if(G.phase==='svq')k=eu.lv>=G.so.N?'pif5':'pif'+piFaixa(eu.lv,G.so.N);else{const m=piMov(eu);k=m?'pir-'+m.c:''}}}
   ['pif1','pif2','pif3','pif4','pif5','pir-sobe','pir-desce','pir-segura'].forEach(c=>b.toggle(c,c===k));
-  b.toggle('pivendo',on&&G.phase==='svr'&&k.startsWith('pir-'));
 }
+// data-k diz o que está na tela ("prep", "q" a pergunta deste aparelho, "v" quem assiste), data-r a rodada e data-f se é pergunta ou resultado:
+// com eles o piPatch sabe se troca só um pedaço ou se é pergunta nova
 function piHtml(){
-  const so=G.so,x=piMinha(),conta=G.phase==='svq'&&agora()<(so.ini||0);
-  let h=`<div class="pitopo"><b>Pirâmide</b><div class="row">${headBtns()}</div></div>${entradaHtml()}`;
+  const so=G.so,x=piMinha(),eu=svEu(),conta=G.phase==='svq'&&agora()<(so.ini||0),f=G.phase==='svq'?'q':'r';
+  const h=(TV?`<div class="pitopo">${headBtns()}</div>`:'')+`<div class="pient">${entradaHtml()}</div>`;
   if(G.phase==='svfim')return h+piFimHtml();
-  if(!x)return h+piAssisteHtml(conta);
-  if(conta)return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">Todo mundo começa no nível 1. A pergunta aparece depois do Valendo.</span></div>`;
-  return h+(G.phase==='svq'?piPerguntaHtml(x):piResultadoHtml(x));
+  if(conta)return h+`<div class="pij${x?'':' vendo'}" data-k="prep" data-r="${so.qid}" data-f="p">${x?piCabHtml(eu):''}${piLinha('Todo mundo começa no nível 1','A pergunta aparece depois do Valendo.')}${svPalco(svLetreiro('Prepare-se!',`<div class="svdisc">${svSeg()}</div>`,'',SV_LAMP.length,'x'),'pensa')}</div>`;
+  if(x)return h+`<div class="pij${piTam(x.q)}" data-k="q|${x.qid}" data-r="${so.qid}" data-f="${f}">${piPerguntaHtml(x)}</div>`;
+  return h+`<div class="pij vendo${so.qs.length===1&&!Object.keys(so.tr||{}).length?piTam(so.qs[0].q):' varias'}" data-k="v|${so.qid}" data-r="${so.qid}" data-f="${f}">${piAssisteHtml()}</div>`;
 }
-function piPerguntaHtml(x){
-  const so=G.so,eu=svEu(),N=so.N,cps=so.cps||[],lv=eu.lv,prox=cps.find(c=>c>lv),tm=T[x.t]||{n:'',c:'#555'};
-  const meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid],r=Math.min(so.T||20,Math.max(0,Math.ceil((so.ate-agora())/1000)));
-  const sub=prox?`Próximo checkpoint no nível ${prox}`:eu.piso>1?`Checkpoint garantido: ${eu.piso}`:'Sem checkpoints nesta partida';
-  let tri='';for(let n=1;n<=N;n++)tri+=`<i class="${n===lv?'eu':''}${cps.includes(n)?' cp':''}" style="height:${10+Math.round(n*30/N)}px${n<=lv?';background:'+piCor(n,N):''}"></i>`;
+function piDisco(r){return `<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${r}</div>`}
+function piMesmos(l,txt){return l.length?`<div class="pimesmo"><span class="piavs">${l.slice(0,3).map(piAv).join('')}</span><span>${txt}</span></div>`:''}
+function piPerguntaHtml(x){ // a pergunta e o resultado são a mesma tela: letreiro e alternativas ficam no lugar, só o rodapé troca
+  const so=G.so,eu=svEu(),res=G.phase==='svr',[falta,cp]=piFalta(eu),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid];
+  if(res){
+    const ok=svAcertei(),J=(G.players||[]).filter(p=>p.dev!==MYDEV&&so.ant&&p.dev in so.ant&&(piPergDo(p,so.ant[p.dev])||{}).qid===x.qid),foi=J.filter(p=>so.esc[p.dev]===x.c),um=J.length===1;
+    const quem=piMesmos(J,um?`${esc(J[0].name)} ${foi.length===(ok?1:0)?'também ':''}${foi.length?'acertou':'errou'}`:`No seu nível: ${foi.length?foi.length+' de '+J.length:'ninguém'} ${foi.length>1?'acertaram':'acertou'}`);
+    return piCabHtml(eu)+piLinha(falta,cp,quem)+svPalco(svLetreiro(x.q,piPlaca(x)+`<div class="svdisc">${piCheck(ok)}</div>`,ok?' certo':' errado',SV_LAMP.length,x.t),ok?'feliz':'erra','e')+`<div class="piuvg"></div>`
+      +altsHtml(x.o,{certa:x.c,minha:so.esc?so.esc[MYDEV]:-1,fn:'piEscolhe',quem:k=>rostos(J.filter(p=>so.esc[p.dev]===k))})+`<div class="pipe">${piFolha()}</div>`;
+  }
+  const r=Math.min(svSeg(),Math.max(0,Math.ceil((so.ate-agora())/1000))),trava=meu!==undefined||r===0,lv=eu.lv;
   const tr=so.tr||{},mesmos=tr[MYDEV]?[]:(G.players||[]).filter(p=>p.dev!==MYDEV&&p.lv===lv&&piJoga(p)&&!tr[p.dev]),nm=mesmos.map(p=>esc(p.name));
-  const dk=piDicaDe(x),fora=dk.fora,votos=dk.votos;
-  const quem=!mesmos.length?'':`<div class="pimesmo"><span class="piavs">${mesmos.slice(0,4).map(piAv).join('')}</span><span>${mesmos.length===1?nm[0]+' também está':(mesmos.length<=3?piLista(nm):nm.slice(0,2).join(', ')+' e mais '+(mesmos.length-2))+' também estão'} no nível ${lv} e ${mesmos.length===1?'responde':'respondem'} esta mesma pergunta</span></div>`;
-  return `<div class="picab"><div class="pinivel"><small>nível</small><b>${lv}</b></div><div class="pifalta"><b>${lv<N?`Faltam ${N-lv} para o topo`:'Acerte esta e você vence!'}</b><span>${sub}</span></div><div class="pirel"><b id="svseg" class="pitempo${r<=5?' low':''}">${piRelogio(r)}</b><span>Rodada ${so.n}</span></div></div>
-  <div class="pitrilha" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="Sua posição: nível ${lv} de ${N}">${tri}</div>
-  <div class="pitrilhal"><span>1</span><span>${cps.length?'checkpoints em '+piLista(cps):'sem checkpoints'}</span><span>${N}</span></div>
-  <div class="pichips"><span style="background:${tm.c}">${ic(x.t)} ${esc(tm.n)}</span><span class="fx">${LEVELS[x.nv]}</span></div>
-  <div class="piqcard${tr[MYDEV]?' nova':''}">${esc(x.q)}</div>${quem}${piDicasHtml(eu,meu!==undefined||r===0)}${votos?piUnivHtml(votos):''}
-  ${altsHtml(x.o,{sel:fora.includes(sel)?undefined:sel,fn:'piEscolhe',trava:meu!==undefined||r===0,elim:fora,quem:votos?k=>piPctHtml(votos,k,fora):null})}
-  ${meu===undefined?confirmaHtml(x.o,sel,'piConfirma',SV_ENV||r===0):`<p class="msg svmsg">Resposta enviada. ${piCont()}.</p>`}`;
+  const {fora,votos}=piDicaDe(x);
+  const quem=piMesmos(mesmos,`No seu nível: ${mesmos.length<3?piLista(nm):nm[0]+' e mais '+(mesmos.length-1)}<span class="pimm"> (mesma pergunta)</span>`);
+  return piCabHtml(eu)+piLinha(falta,cp,quem)+svPalco(svLetreiro(x.q,piPlaca(x)+piDisco(r),r<=5?' pouco':'',svAcesas(),x.t),!trava&&r<=5?'pressa':'pensa',trava?'e':sel)+`<div class="piuvg">${votos?piUnivHtml(votos):''}</div>`
+    +altsHtml(x.o,{sel:fora.includes(sel)?undefined:sel,fn:'piEscolhe',trava,elim:fora,quem:votos?k=>piPctHtml(votos,k,fora):null})
+    +`<div class="pipe">${piDicasHtml(eu,trava)}<div class="svacao">${meu===undefined?confirmaHtml(x.o,fora.includes(sel)?undefined:sel,'piConfirma',SV_ENV||r===0):`<p class="msg svmsg">Resposta enviada. ${piCont()}.</p>`}</div></div>`;
 }
-function piSeta(c){return c==='sobe'?'<svg class="piseta sobe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>':c==='segura'?`<span class="piseta segura" aria-hidden="true">${ICO.bandeira}</span>`:'<svg class="piseta desce" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'}
-function piResultadoHtml(x){
-  const so=G.so,eu=svEu(),a=so.ant[MYDEV],o=so.esc?so.esc[MYDEV]:-1,ok=svAcertei(),lv=eu.lv,cps=so.cps||[],m=piMov(eu)||{c:'desce'};
-  const aviso=ok&&cps.includes(lv)?`Checkpoint novo: daqui não cai mais abaixo do ${lv}`:m.c==='segura'?`O checkpoint segurou você no nível ${a}`:'';
-  const certa=x.c!=null&&x.o[x.c]!=null?`Resposta certa: ${esc(x.o[x.c])}${o>=0&&o!==x.c&&x.o[o]!=null?`<br><span class="muted">Você marcou ${esc(x.o[o])}</span>`:''}`:'';
-  return `<div class="pires ${m.c}"><div class="pirodada">Rodada ${so.n}</div>${piscaDisco(ok)}<div class="pitit">${ok?'Acertou!':o<0?'Não respondeu':'Errou'}</div>
-  <div class="pimuda"><span class="piantes"><small>antes</small><b>${a}</b></span>${piSeta(m.c)}<span class="pidepois"><small>nível</small><b>${lv}</b></span></div>
-  ${aviso?`<div class="piaviso">${ICO.bandeira}${aviso}</div>`:''}${certa?`<div class="picerta">${certa}</div>`:''}</div>
-  ${piTurmaHtml()}<div class="piprox"><span>Próxima rodada em</span><b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b></div>`;
-}
-function piTurmaHtml(){
-  const P=(G.players||[]).slice().sort(piOrdem);
-  return `<div class="piturma"><h3>Como ficou a turma</h3>${P.map(p=>{const m=piMov(p);return `<div class="pitj${p.dev===MYDEV?' eu':''}">${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' (você)':''}</b>${m?`<span class="pimov ${m.c}">${m.t}</span>`:''}<span class="pilvn">${p.lv}</span></div>`}).join('')}</div>`;
-}
-function piAssisteHtml(conta){ // quem assiste (e a TV, e quem entrou no meio esperando a próxima rodada)
-  const so=G.so,eu=svEu(),nq=so.qs.length,N=so.N;
-  let h=eu&&!piJoga(eu)?`<p class="pinota">Você entra na próxima rodada, no nível 1.</p>`:'';
-  if(conta)return h+`<div class="svprepara"><b>Prepare-se!</b><span class="muted">Todo mundo começa no nível 1.</span></div>`;
-  if(G.phase==='svq'){
-    const r=Math.min(so.T||20,Math.max(0,Math.ceil((so.ate-agora())/1000))),dur=(so.T||20)*1000;
-    h+=`<div class="piagora"><div class="piagt"><b>Respondendo agora</b><span id="svseg" class="pitempo${r<=5?' low':''}">${piRelogio(r)}</span></div><div class="tempobar"><i id="svbarra" class="${r<=5?'low':r<=10?'meio':''}" style="width:${Math.max(0,Math.min(100,(so.ate-agora())/dur*100))}%"></i></div>
-    <p>${nq===1?'Todo mundo está no mesmo nível e responde a mesma pergunta':`${nq} perguntas nesta rodada, uma para cada nível ocupado. Quem está no mesmo nível responde a mesma`}. ${piCont()}.</p><small class="muted">Rodada ${so.n}</small></div>`;
-  }else h+=`<div class="piagora"><div class="piagt"><b>Rodada ${so.n}</b><span class="muted">Próxima em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span></div></div>`;
-  const lq=so.qs.slice().reverse().concat(Object.keys(so.tr||{}).map(d=>Object.assign({quem:d},so.tr[d])));
-  return h+`<div class="piqs">${lq.map(q=>{const tm=T[q.t]||{n:'',c:'#555'},ok=G.phase==='svr'&&q.c!=null?(G.players||[]).filter(p=>so.ant&&p.dev in so.ant&&(piPergDo(p,so.ant[p.dev])||{}).qid===q.qid&&so.esc&&so.esc[p.dev]===q.c):[];
-    return `<div class="piq"><div class="pichips"><span class="nvl" style="background:${piCor(q.k,N)}">Nível ${q.k}</span><span style="background:${tm.c}">${ic(q.t)} ${esc(tm.n)}</span><span class="fx">${q.quem?esc(svNome(q.quem))+' pulou':LEVELS[q.nv]}</span></div><div class="piqt">${esc(q.q)}</div>${q.c!=null&&q.o[q.c]!=null?`<div class="piqc">${esc(q.o[q.c])}${ok.length?` <span class="muted">· ${ok.map(p=>esc(p.name)).join(', ')} ${ok.length===1?'acertou':'acertaram'}</span>`:''}</div>`:''}</div>`}).join('')}</div>`;
+function piAssisteHtml(){ // quem assiste (e a TV, e quem entrou no meio esperando a próxima rodada)
+  const so=G.so,eu=svEu(),qs=so.qs,uma=qs.length===1&&!Object.keys(so.tr||{}).length,N=so.N,res=G.phase==='svr',P=(G.players||[]).filter(p=>so.ant&&p.dev in so.ant);
+  const certo=q=>P.filter(p=>(piPergDo(p,so.ant[p.dev])||{}).qid===q.qid&&so.esc&&so.esc[p.dev]===q.c),lq=qs.slice().reverse().concat(Object.keys(so.tr||{}).map(d=>Object.assign({quem:d},so.tr[d])));
+  const ac=res?lq.reduce((s,q)=>s+certo(q).length,0):0,r=Math.min(svSeg(),Math.max(0,Math.ceil((so.ate-agora())/1000)));
+  const placa=uma?piPlaca(qs[0]):`<div class="rdplaca" style="--t:#8E1530"><b>${lq.length} perguntas</b></div>`,txt=uma?qs[0].q:'Cada nível tem a sua pergunta',t=uma?qs[0].t:'x';
+  const conta=res?`Próxima rodada em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s`:piCont(),linha=eu&&!piJoga(eu)?piLinha('Você entra na próxima rodada, no nível 1',conta):piLinha(res?`${ac?ac+' de '+P.length:'Ninguém'} ${ac>1?'acertaram':'acertou'}`:'Respondendo agora',conta);
+  return linha+svPalco(res?svLetreiro(txt,placa+`<div class="svdisc">${piCheck(ac)}</div>`,ac?' certo':' errado',SV_LAMP.length,t):svLetreiro(txt,placa+piDisco(r),r<=5?' pouco':'',svAcesas(),t),res?(ac?'feliz':'erra'):'pensa','e')
+    +`<div class="piqs${(lq.length>5?' muitas':'')+(lq.length>7?' cheia':'')}">${uma&&!res?'':lq.map(q=>{const tm=T[q.t]||{n:'',c:'#555'},ok=res&&q.c!=null?certo(q):[];
+    return `<div class="piq${uma?' so':''}"><div class="pichips"><span class="nvl" style="background:${piCor(q.k,N)}">Nível ${q.k}</span><span style="background:${tm.c}">${ic(q.t)} ${esc(tm.n)}</span><span class="fx">${q.quem?esc(svNome(q.quem))+' pulou':LEVELS[q.nv]}</span></div>${uma?'':`<div class="piqt">${esc(q.q)}</div>`}${q.c!=null&&q.o[q.c]!=null?`<div class="piqc">${esc(q.o[q.c])}${ok.length?` <span class="muted">· ${ok.map(p=>esc(p.name)).join(', ')} ${ok.length===1?'acertou':'acertaram'}</span>`:''}</div>`:''}</div>`}).join('')}</div>`;
 }
 function piPlacarHtml(){ // painel "Jogadores": nível em número grande, checkpoint garantido e a última mudança
   const so=G.so,P=(G.players||[]).slice().sort(piOrdem);
   return `<h2 style="margin:0">Jogadores</h2><div class="pijog">${P.map(p=>{
-    let st='';
+    let st='',mc='';
     if(!piJoga(p))st='<span class="pimov novo">Entra agora</span>';
     else if(G.phase==='svq')st=svRespondeu(p.dev)?'<span class="pimov feito">Respondeu</span>':'<span class="pimov">Pensando…</span>';
-    else{const m=piMov(p);if(m)st=`<span class="pimov ${m.c}">${m.t}</span>`}
+    else{const m=piMov(p);if(m){st=`<span class="pimov ${m.c}">${m.t}</span>`;mc=' '+m.c}}
     const sub=!piJoga(p)?'Começa no nível 1':p.piso>1?`Checkpoint garantido: ${p.piso}`:`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
-    return `<div class="pijl">${piAv(p)}<span class="pijn"><b>${esc(p.name)}${coroaNome(TITULOS[p.dev])}${tituloChip(TITULOS[p.dev])}${plTag(p)}</b><small>${sub}</small></span>${st}<span class="pilvbox"><small>nível</small><b>${p.lv}</b></span></div>`}).join('')}</div>
+    return `<div class="pijl${mc}" data-rig="${esc(p.dev)}">${piAv(p)}<span class="pijn"><b>${esc(p.name)}${coroaNome(TITULOS[p.dev])}${tituloChip(TITULOS[p.dev])}${plTag(p)}</b><small>${sub}</small></span>${st}<span class="pilvbox"><small>nível</small><span class="pinum"><b>${p.lv}</b></span></span></div>`}).join('')}</div>
   <p class="picomo"><b>Como funciona:</b> acertou, sobe 1 nível. Errou ou não respondeu, desce 1${(so.cps||[]).length?', mas nunca abaixo do último checkpoint que já passou':''}. Quem acertar a pergunta do nível ${so.N} vence.</p>`;
 }
 function piPalco(){ // a pirâmide grande, no PC e na TV (no celular fica escondida)
   const el=document.getElementById('pirpalco');if(!el)return;
   if(!svOn()||!G.so||!G.so.pi||ENTRANDO){if(el.__h){el.__h='';el.innerHTML=''}return}
-  const so=G.so,N=so.N,cps=so.cps||[],P=G.players||[],eu=svEu();
-  let h=`<div class="pptopo"><b>Pirâmide</b><span>Rodada ${so.n}</span><span class="ppsala">Sala <b>${esc(ROOM||'')}</b></span></div><ol class="ppir" style="--n:${N}" aria-label="Pirâmide de ${N} níveis">`;
+  const so=G.so,N=so.N,cps=so.cps||[],P=G.players||[],eu=svEu(),rei=piRei(),W=G.phase==='svfim'?so.fim||[]:[],base=P.filter(p=>p.dev!==rei);
+  let h=`<div class="pptopo"><b>Pirâmide</b><span>Rodada ${so.n}</span><span class="ppsala">Sala <b>${esc(ROOM||'')}</b></span></div><div class="ppcx" style="--n:${N}"><ol class="ppir" aria-label="Pirâmide de ${N} níveis">`;
   for(let L=N;L>=1;L--){
-    const w=Math.round(30+50*(N-L)/(N-1)),aqui=P.filter(p=>p.lv===L),cp=cps.includes(L),topo=L===N;
-    h+=`<li class="ppd${topo?' topo':''}${cp?' cp':''}${eu&&eu.lv===L?' meu':''}"><span class="ppdg" style="width:${w}%;--c:${piCor(L,N)}">${cp?ICO.bandeira:''}<span>Nível ${L}</span>${cp?'<em>Checkpoint</em>':''}${topo?'<em class="campeao">Campeão</em>':''}</span>${aqui.length?`<span class="pppe" style="left:calc(50% + ${w/2}% + 10px)" aria-label="${aqui.map(p=>esc(p.name)).join(', ')}">${aqui.map(piAv).join('')}</span>`:''}</li>`;
+    const aqui=P.filter(p=>p.lv===L).map(p=>esc(p.name)),cp=cps.includes(L),topo=L===N;
+    h+=`<li class="ppd${topo?' topo':''}${cp?' cp':''}${cp&&P.some(p=>p.piso>=L)?' feito':''}${eu&&eu.lv===L?' meu':''}"${aqui.length?` aria-label="Nível ${L}${cp?', checkpoint':''}: ${aqui.join(', ')}"`:''}><span class="ppdg" style="width:${piLargura(L,N)}%;--c:${piCor(L,N)}">${cp?ICO.bandeira:''}<span>Nível ${L}</span>${cp?'<em>Checkpoint</em>':''}${topo?'<em class="campeao">Campeão</em>':''}<i class="ppluz"></i></span></li>`;
   }
-  h+=`</ol><div class="ppleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div>`;
-  if(el.__h!==h){el.__h=h;el.innerHTML=h}
+  // cada jogador é uma peça só, sempre na mesma ordem: --i e --m são o lugar dele e o último lugar do grupo naquele degrau
+  h+=`</ol><div class="ppgente" aria-hidden="true">${P.map(p=>{const g=base.filter(q=>q.lv===p.lv),i=g.indexOf(p),r=p.dev===rei;
+    return `<span class="ppav${p.dev===MYDEV?' eu':''}${r?' rei':''}${W.includes(p.dev)?' ganhou':''}" data-rig="${esc(p.dev)}" data-l="${p.lv}" style="${r?'':`--i:${i};--m:${g.length-1};--w:${piLargura(p.lv,N)/2}%;top:calc((100% + 4px)*${((N-p.lv+.5)/N).toFixed(4)} - 2px)`}">${piAv(p)}${r?coroaFoto({k:1}):''}</span>`}).join('')}</div></div>
+  <div class="ppleg">${[1,2,3,4].map(f=>`<span><i style="background:${PI_COR[f]}"></i>${LEVELS[f]}</span>`).join('')}</div>`;
+  if(el.__h!==h){el.__h=h;piPalcoTroca(el,h)}
 }
 function opSeg(nome,vals,atual,campo,fmt){return `<div class="piseg" role="radiogroup" aria-label="${nome}">${vals.map(v=>`<button role="radio" aria-checked="${v===atual}" class="${v===atual?'on':''}" onclick="G.${campo}=${v};render()">${fmt(v)}</button>`).join('')}</div>`}
 function piSalaHtml(){ // opções de quem criou a sala (tela PirSala)
@@ -5999,8 +6090,8 @@ function piFimHtml(){
   const ord=(so.cls||[]).map(d=>P.find(p=>p.dev===d)).filter(Boolean);P.slice().sort(piOrdem).forEach(p=>{if(!ord.includes(p))ord.push(p)});
   let lugar=0,ant=null;
   const lista=ord.map((p,i)=>{const k=topo.includes(p.dev)?'t'+i:p.lv+'|'+(p.ac||0)+'|'+(p.tm||0);if(k!==ant){lugar=i+1;ant=k}
-    return `<div class="svfimpl${W.includes(p.dev)?' ouro':''}"><span class="svlugar">${lugar}º</span>${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">nível ${p.lv} · ${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`}).join('');
-  return `<div class="fimbox">${piscaFim(tit,sub)}${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
+    return `<div class="svfimpl${W.includes(p.dev)?' ouro':''}" style="--i:${ord.length-1-i}"><span class="svlugar">${lugar}º</span>${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">nível ${p.lv} · ${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`}).join('');
+  return `<div class="fimbox svfm pifim">${piscaFim(tit,sub)}${piEscadaHtml()}${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
 // ----- prévia do modo na sala de espera (design/SALA-PREVIA.md): na Sobrevivência e na Pirâmide ninguém anda no tabuleiro,
 // então o lado grande da sala mostra o modo escolhido com as opções atuais. No PC fica em #previa (à esquerda); no celular e no
@@ -9603,12 +9694,165 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
   ['panel','scores'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
     Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(this)},set(v){if(this.__h===v)return;this.__h=v;
       if(rdPainel(this,v,()=>d.get.call(this),x=>d.set.call(this,x)))return;
-      if(qePatch(this,v)||svPatch(this,v)||iniPatch(this,v))return;const ini=!!d.get.call(this).includes('class="hm');
+      if(piPatch(this,v)||qePatch(this,v)||svPatch(this,v)||iniPatch(this,v))return;const ini=!!d.get.call(this).includes('class="hm');
       const a=document.activeElement,id=a&&a.id&&this.contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')?a.id:null,val=id?a.value:null,s0=id?a.selectionStart:0,s1=id?a.selectionEnd:0;
       d.set.call(this,v);svEntra(this);if(!ini)iniEntra(this);
       if(id){const n=document.getElementById(id);if(n){n.value=val;try{n.focus({preventScroll:true});n.setSelectionRange(s0,s1)}catch(e){}}}
     }})});
 })();
+// ----- Pirâmide animada (25/12/2026): o Pisca faz a pergunta no letreiro. Na mesma rodada só o rodapé troca (Confirmar vira a folha do resultado),
+// cada um pula de degrau na pirâmide grande (na trilha, no celular) e o número do nível rola -----
+function piAltura(n,N){return 8+Math.round(n*22/N)} // barrinha da trilha, em px
+function piLargura(n,N){return Math.round(30+50*(N-n)/(N-1))} // degrau da pirâmide, em %
+function piRei(){const so=G.so;return G.phase==='svfim'&&(so.topo||[]).length?(so.fim||[])[0]:null} // quem venceu acertando a do topo sobe na pirâmide
+function piCheck(b){return b?BICO_OK:BICO_X}
+function piPlaca(q){const t=T[q.t]||{n:'',c:'#555'};return `<div class="rdplaca${t.n.length>11?' pinomao':''}" style="--t:${t.c}">${ic(q.t)}<b>${esc(t.n)}</b><i>${LEVELS[q.nv]}</i></div>`}
+function piCabHtml(eu){ // o nível em número grande e a trilha até o topo
+  const so=G.so,N=so.N,cps=so.cps||[],lv=eu.lv;let tri='';
+  for(let n=1;n<=N;n++)tri+=`<i class="${n===lv?'eu':''}${cps.includes(n)?' cp':''}" style="height:${piAltura(n,N)}px${n<=lv?';background:'+piCor(n,N):''}"></i>`;
+  return `<div class="pitop"><div class="pinivel"><small>nível</small><span class="pinum"><b>${lv}</b></span></div>
+  <div class="pitri"><div class="pitrilha" style="--n:${N}" role="img" aria-label="Sua posição: nível ${lv} de ${N}">${tri}<span class="pimarca" style="left:calc((100% + 3px)*${((lv-.5)/N).toFixed(4)} - 1.5px);bottom:${piAltura(lv,N)+3}px">${piAv(eu)}</span></div>
+  <div class="pitrilhal"><span>1</span><span>${!cps.length?'sem checkpoints':cps.length>4?'checkpoints a cada '+cps[0]:'checkpoints em '+piLista(cps)}</span><span>${N}</span></div></div></div>`;
+}
+function piLinha(b,s,quem){return `<div class="pilin"><div class="pifalta"><b>${b}</b><span>${s}</span></div><span class="pirod">Rodada <b>${G.so.n}</b></span>${quem||''}</div>`} // ao lado do Pisca
+function piFalta(eu){
+  const so=G.so,N=so.N,lv=eu.lv,cps=so.cps||[],prox=cps.find(c=>c>lv);
+  return [lv<N?`${N-lv===1?'Falta 1':'Faltam '+(N-lv)} para o topo`:G.phase==='svq'?'Acerte esta e você vence!':'Você chegou ao último nível',prox?`Próximo checkpoint no nível ${prox}`:eu.piso>1?`Checkpoint garantido: ${eu.piso}`:'Sem checkpoints nesta partida'];
+}
+function piTam(q){const n=String(q).length;return n>130?' enorme':n>85?' longa':n>50?' media':''}
+function piFolha(){ // o resultado da rodada para este aparelho, num cartão claro
+  const so=G.so,eu=svEu(),a=so.ant[MYDEV],lv=eu.lv,m=piMov(eu)||{c:'desce'},ok=svAcertei();
+  const diz=m.c==='sobe'?`Subiu do nível ${a} para o ${lv}.`:m.c==='segura'?`O checkpoint segurou no nível ${lv}.`:lv<a?`Desceu do nível ${a} para o ${lv}.`:'Continua no nível 1.';
+  return `<div class="svfolha pifolha${ok?'':' r'}${m.c==='segura'?' s':''}" role="status"><span class="pifn"><small>nível</small><span class="pinum"><b data-de="${a}">${lv}</b></span></span><div><b class="svft">${ok?'Acertou!':so.esc&&so.esc[MYDEV]>=0?'Errou!':'Acabou o tempo!'}</b><span>${diz}</span>${ok&&(so.cps||[]).includes(lv)?`<span class="pinovo">${ICO.bandeira}Checkpoint garantido!</span>`:''}<span class="piprox">Próxima rodada em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span></div></div>`;
+}
+function piDicaSolta(){PI_ARMA='';forcePanel();renderPanel()}
+function piEscadaHtml(){ // fim, no celular: a trilha inteira com todo mundo (no computador é a pirâmide grande)
+  const so=G.so,N=so.N,P=G.players||[],rei=piRei(),W=so.fim||[],alt=n=>16+Math.round(n*54/N);let b='';
+  for(let n=1;n<=N;n++)b+=`<i class="${(so.cps||[]).includes(n)?'cp':''}" style="height:${alt(n)}px;background:${piCor(n,N)}"></i>`;
+  return `<div class="piesc" style="--n:${N}" aria-hidden="true">${b}${P.map((p,i)=>{const j=P.slice(0,i).filter(x=>x.lv===p.lv).length;return `<span class="ppav${p.dev===rei?' rei':''}${W.includes(p.dev)?' ganhou':''}" data-rig="${esc(p.dev)}" data-l="${p.lv}" style="left:calc((100% + 3px)*${((p.lv-.5)/N).toFixed(4)} - 1.5px);bottom:${alt(p.lv)+2+j*9}px;z-index:${20-j}">${piAv(p)}${p.dev===rei?coroaFoto({k:1}):''}</span>`}).join('')}</div>`;
+}
+// ----- trocar só o que mudou -----
+function piVe(e){return !!e&&e.offsetWidth>0}
+function piPatch(p,v){ // chamado antes de o painel e o placar serem desenhados; devolve false quando não é a Pirâmide
+  if(!/class="(pijog"|pij[" ]|fimbox svfm pifim)/.test(v))return false;
+  const n=document.createElement('div');n.innerHTML=v;
+  if(p.id==='scores')return piPatchPlacar(p,n);
+  const a=p.querySelector(':scope>.pij'),b=n.querySelector(':scope>.pij'),fim=n.querySelector('.pifim');
+  if(fim){if(p.querySelector('.pifim'))svFilhos(p,n);else{p.replaceChildren(...n.childNodes);piFesta(p)}return true}
+  if(!a||a.dataset.k[0]!==b.dataset.k[0]){p.replaceChildren(...n.childNodes);svEntra(p);piEntra(p);return true} // chegou agora, ou acabou o "Prepare-se!"
+  const o=REDUZ?null:piAntes(a),mesma=a.dataset.k===b.dataset.k,pulou=!mesma&&a.dataset.r===b.dataset.r;
+  let sai=a.querySelector('.pisai');if(o&&pulou)sai=piSai(a);if(sai)sai.remove();
+  svFilhos(p,n);if(sai)a.append(sai);
+  if(o)piDepois(a,o,mesma,pulou);
+  return true;
+}
+function piAntes(j){ // onde estava cada coisa, para mexer só o que andou
+  const r=s=>{const e=j.querySelector(s);return piVe(e)?e.getBoundingClientRect():null},o={f:j.dataset.f,marca:r('.pimarca'),nv:(j.querySelector('.pinivel b')||{}).textContent,dic:{}};
+  ['.svpalco','.pialts','.pipe'].forEach(s=>{o[s]=r(':scope>'+s)});
+  o.fora=[...j.querySelectorAll(':scope>.pialts>.pialt')].map(e=>e.classList.contains('apaga'));o.univ=!!j.querySelector('.piuniv');o.arma=!!j.querySelector('.pidicas.arma');
+  j.querySelectorAll('.pidica').forEach(e=>{o.dic[e.dataset.rig]=e.getBoundingClientRect()});
+  return o;
+}
+function piDepois(j,o,mesma,pulou){
+  const res=o.f==='q'&&j.dataset.f==='r',anda=l=>l.forEach(s=>{const e=j.querySelector(':scope>'+s);if(o[s]&&piVe(e)){const d=rdDe(e,o[s]);if(Math.abs(d.y)>2)anim(e,[{transform:`translateY(${d.y}px)`},{transform:'none'}],{duration:280,easing:'cubic-bezier(.3,1.1,.5,1)'})}});
+  if(!mesma){anda(['.svpalco','.pipe']);if(pulou)rdSobe(j.querySelector('.svsign .qtext'),130,'translateX(26px) scale(.94)');piEntraAlts(j,pulou?190:120,pulou);[...j.querySelectorAll('.piq')].forEach((e,i)=>rdSobe(e,120+i*60));if(pulou)rdSobe(j.querySelector('.rdplaca'),150,'translate(-50%,-50%) scale(.5)','translate(-50%,-50%)');return}
+  anda(res?['.svpalco','.pialts']:['.svpalco','.pialts','.pipe']);
+  // dicas: a tocada vai para o começo da fila e a explicação abre ao lado; as duas erradas caem; os universitários chegam
+  const arma=!!j.querySelector('.pidicas.arma');
+  if(arma!==o.arma)j.querySelectorAll('.pidica,.pidicav').forEach(e=>{const r=o.dic[e.dataset.rig];if(r)anim(e,[{transform:`translateX(${rdDe(e,r).x}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.3,1.2,.5,1)'});else rdSobe(e,40,'translateX(18px) scale(.94)')});
+  if(!res&&j.dataset.f==='q')j.querySelectorAll(':scope>.pialts>.pialt').forEach((e,k)=>{if(e.classList.contains('apaga')&&!o.fora[k])piCai(e,k)});
+  if(!o.univ&&j.querySelector('.piuniv'))piUnivEntra(j);
+  if(!res)return;
+  const m=j.querySelector('.pimarca'),n=j.querySelector('.pinivel b'),cai=j.querySelector('.svfolha.r');
+  if(o.marca&&piVe(m)&&n&&n.textContent!==o.nv)piPulo(m,o.marca,380);else if(piVe(m)&&cai)piSegura(m,380);
+  if(n&&n.textContent!==o.nv)piRola(n,o.nv,420);
+  const f=j.querySelector('.pifn b');if(f&&f.dataset.de!==f.textContent)piRola(f,f.dataset.de,560);else if(f)piSegura(j.querySelector('.pifn'),560);
+  if(j.querySelector('.pinovo')){const c=j.querySelectorAll('.pitrilha i')[+n.textContent-1];piAcende(j.querySelector('.pinovo'),820);piAcende(c,820)}
+  j.querySelectorAll('.piqc').forEach((e,i)=>rdSobe(e,200+i*110,'scale(.8)'));
+}
+function piEntra(j){ // a primeira pergunta e quem chega no meio: a faixa de cima e as dicas sobem com o letreiro (svEntra)
+  if(REDUZ)return;const so=G.so,at=so&&so.ini?Math.max(0,Math.min(1500,so.ini+750-agora())):0;
+  [...j.querySelectorAll('.pitop,.pilin,.pidicas>*,.svacao,.piq')].forEach((e,i)=>rdSobe(e,at+80+i*45));
+}
+function piEntraAlts(j,at,lado){j.querySelectorAll(':scope>.pialts>.pialt').forEach((e,i)=>rdSobe(e,at+i*60,lado?'translateX(26px) scale(.96)':''))}
+function piSai(j){ // "Pular": a pergunta antiga vai embora enquanto a outra entra
+  const c=document.createElement('div'),q=j.getBoundingClientRect(),z=q.width/(j.offsetWidth||q.width)||1;c.className='pisai';c.inert=true;
+  j.querySelectorAll('.svsign,.pialts').forEach(e=>{const r=e.getBoundingClientRect(),g=e.cloneNode(true);g.removeAttribute('id');g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));g.classList.remove('entra');
+    g.style.cssText+=`;position:absolute;margin:0;left:${(r.left-q.left)/z}px;top:${(r.top-q.top)/z}px;width:${r.width/z}px;height:${r.height/z}px`;c.append(g);
+    anim(g,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-60px) rotate(-3deg) scale(.96)'}],{duration:280,easing:'ease-in',fill:'forwards'})});
+  setTimeout(()=>c.remove(),290);return c;
+}
+function piCai(e,k){ // 50/50: a errada balança, cai e fica só o lugar dela, apagado
+  anim(e,[{transform:'none',opacity:1},{transform:`rotate(${k%2?3:-3}deg)`,opacity:1,offset:.18},{transform:`rotate(${k%2?-2:2}deg)`,opacity:1,offset:.32},{transform:`translateY(70px) rotate(${k%2?9:-9}deg)`,opacity:0,offset:.72},{transform:'none',opacity:0,offset:.73},{transform:'none',opacity:.32}],{duration:820,delay:k*70,easing:'ease-in',fill:'backwards'});
+}
+function piUnivEntra(j){ // os universitários pulam para dentro, levantam a placa e as porcentagens crescem
+  j.querySelectorAll('.piub').forEach((e,i)=>{rdSobe(e.querySelector('svg'),i*90,'translateY(100%)');rdSobe(e.querySelector('.pibal'),260+i*90,'translateY(10px) scale(0)')});
+  j.querySelectorAll('.pipct').forEach((e,i)=>{const b=e.querySelector('b'),t0=performance.now()+650,p=parseInt(b.textContent)||0;
+    anim(e.querySelector('i>i'),[{transform:'scaleX(0)'},{transform:'none'}],{duration:620,delay:650,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'});
+    const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/620));b.textContent=Math.round(p*(1-(1-k)*(1-k)))+'%';if(k<1&&b.isConnected&&j.dataset.f==='q')requestAnimationFrame(f);else b.textContent=p+'%'};f(performance.now())});
+}
+function piRola(b,de,at){ // o número do nível: o antigo sai e o novo entra, no sentido de quem subiu ou desceu
+  const s=+b.textContent>+de?1:-1,g=b.cloneNode();g.textContent=de;g.className='velho';g.setAttribute('aria-hidden','true');b.after(g);
+  const x=anim(g,[{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-80*s}%) scale(.6)`}],{duration:240,delay:at,easing:'ease-in',fill:'both'});if(x)x.onfinish=()=>g.remove();else g.remove();
+  anim(b,[{opacity:0,transform:`translateY(${90*s}%) scale(.5)`},{opacity:1,transform:`translateY(${-7*s}%) scale(1.25)`,offset:.6},{opacity:1,transform:'none'}],{duration:460,delay:at+140,easing:'ease-out',fill:'backwards'});
+}
+function piPulo(e,r,at){ // de um degrau para o outro: agacha, pula em arco e amassa ao cair. Devolve quando chega (ms)
+  const d=rdDe(e,r),sobe=d.y>0,alto=Math.min(44,12+Math.abs(d.y)*.3),t=sobe?640:580,l=(x,y,s,g)=>`translate(${x}px,${y}px) scale(${s}) rotate(${g||0}deg)`;
+  anim(e,sobe?[{transform:l(d.x,d.y,1)},{transform:l(d.x,d.y+4,'1.18,.78'),offset:.18},{transform:l(d.x*.4,-alto,'.9,1.14',8),offset:.62,easing:'ease-in'},{transform:l(0,3,'1.2,.76'),offset:.82},{transform:l(0,-4,'.97,1.05'),offset:.92},{transform:'none'}]
+    :[{transform:l(d.x,d.y,1)},{transform:l(d.x*.85,d.y-alto*.7,'.95,1.08',-10),offset:.26,easing:'ease-in'},{transform:l(0,4,'1.22,.74'),offset:.74},{transform:l(0,-4,'.97,1.05'),offset:.88},{transform:'none'}],{duration:t,delay:at,easing:'ease-out',fill:'backwards'});
+  return at+t*.78;
+}
+function piSegura(e,at){anim(e,[0,-5,5,-4,4,-2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:460,delay:at})} // o checkpoint segurou (ou já estava no 1): balança e fica
+function piAcende(e,at){anim(e,[{transform:'scale(.7)',opacity:.3},{transform:'scale(1.22)',opacity:1,offset:.5},{transform:'none',opacity:1}],{duration:520,delay:at,easing:'ease-out',fill:'backwards'})}
+function piPatchPlacar(p,n){ // cada linha é de um jogador: a chegada de um voto mexe só na etiqueta dele; na rodada nova as linhas trocam de lugar andando
+  const a=p.querySelector('.pijog'),b=n.querySelector('.pijog');if(!a||!b)return false;
+  const eu=e=>e.dataset.rig,acha=k=>[...a.children].find(e=>eu(e)===k),o={};
+  [...a.children].forEach(e=>{o[eu(e)]={r:e.getBoundingClientRect(),n:e.querySelector('.pilvbox b').textContent}});
+  if([...a.children].some((e,i)=>!b.children[i]||eu(e)!==eu(b.children[i])))[...b.children].forEach(x=>{const e=acha(eu(x));if(e)a.append(e)});
+  svFilhos(p,n);if(REDUZ||!piVe(a))return true;
+  [...a.children].forEach(e=>{const x=o[eu(e)];if(!x){rdSobe(e,60);return}
+    const d=rdDe(e,x.r),l=e.querySelector('.pilvbox b');if(Math.abs(d.y)>2)anim(e,[{transform:`translateY(${d.y}px)`},{transform:'none'}],{duration:420,delay:720,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'});
+    if(l.textContent!==x.n)piRola(l,x.n,300)});
+  return true;
+}
+// a pirâmide grande: os degraus ficam, e cada jogador é uma peça só, que pula do lugar antigo para o novo
+function piPalcoTroca(el,h){
+  const so=G.so,tem=el.querySelector('.ppgente'),n=document.createElement('div');n.innerHTML=h;
+  if(!tem||el.__s!==ROOM+G.jogo){el.__s=ROOM+G.jogo;el.__f=G.phase;el.replaceChildren(...n.childNodes);return}
+  const o={},f0=el.__f,feito=[...el.querySelectorAll('.ppd')].map(e=>e.classList.contains('feito'));el.__f=G.phase;
+  el.querySelectorAll('.ppav').forEach(e=>{o[e.dataset.rig]={r:e.getBoundingClientRect(),l:e.dataset.l,rei:e.classList.contains('rei')}});
+  svFilhos(el,n);if(REDUZ||!piVe(el))return;
+  const res=f0==='svq'&&G.phase!=='svq',luz={},ds=el.querySelectorAll('.ppd');let i=0;
+  el.querySelectorAll('.ppav').forEach(e=>{
+    const x=o[e.dataset.rig],L=+e.dataset.l,p=(G.players||[]).find(p=>p.dev===e.dataset.rig),rei=e.classList.contains('rei');
+    if(!x){rdSobe(e,80,'translateY(-30px) scale(.4)');return}
+    if(rei&&!x.rei){piCoroa(e,x.r,900);return}
+    if(x.l!==e.dataset.l){const t=piPulo(e,x.r,300+70*i++);luz[L]=Math.min(luz[L]||9e9,t);return}
+    const d=rdDe(e,x.r);if(Math.hypot(d.x,d.y)>2)anim(e,[{transform:`translate(${d.x}px,${d.y}px)`},{transform:'none'}],{duration:320,delay:res?300:0,easing:'ease-in-out',fill:'backwards'});
+    else if(res&&so.ant&&p&&p.dev in so.ant&&so.esc&&(piPergDo(p,L)||{}).c!==so.esc[p.dev]){piSegura(e,340);const c=ds[so.N-L];if(c&&c.classList.contains('cp'))piAcende(c.querySelector('svg'),340)} // errou e ficou: o checkpoint segurou
+  });
+  Object.keys(luz).forEach(L=>{const c=ds[so.N-L];if(!c)return;
+    anim(c.querySelector('.ppluz'),[{opacity:0},{opacity:.85,offset:.2},{opacity:0}],{duration:720,delay:luz[L],easing:'ease-out'});
+    if(c.classList.contains('feito')&&!feito[so.N-L])c.querySelectorAll('svg,em').forEach(e=>piAcende(e,luz[L]))});
+}
+function piCoroa(e,r,at){ // acertou a pergunta do topo: um pulo grande até a ponta, a coroa cai e solta confete
+  const d=rdDe(e,r),l=(x,y,s,g)=>`translate(${x}px,${y}px) scale(${s}) rotate(${g}deg)`;
+  anim(e,[{transform:l(d.x,d.y,d.s,0)},{transform:l(d.x,d.y+6,`${d.s*1.2},${d.s*.74}`,0),offset:.16},{transform:l(d.x*.45,-60,1.05,-200),offset:.55,easing:'ease-in'},{transform:l(0,5,'1.22,.76',-360),offset:.78},{transform:l(0,-6,'.96,1.06',-360),offset:.9},{transform:l(0,0,1,-360)}],{duration:980,delay:at,easing:'ease-out',fill:'backwards'});
+  rdSobe(e.querySelector('.cmcoroa'),at+840,'rotate(20deg) translateY(-34px) scale(.4)','rotate(20deg)');
+  const t=document.querySelector('#pirpalco .ppd.topo .ppluz');if(piVe(t))anim(t,[{opacity:0},{opacity:.9,offset:.2},{opacity:0}],{duration:900,delay:at+760});
+  setTimeout(()=>{if(!e.isConnected||!piVe(e))return;const q=e.getBoundingClientRect();CONF.burst(110,q.left+q.width/2,q.top,[getComputedStyle(e.querySelector('.piav')).backgroundColor,'#ffd23f','#ffffff','#ff9f43'],1.2)},at+780);
+}
+function piFesta(p){ // a tela do fim: na escada do celular cada um dá o último pulo e quem venceu sobe por último
+  if(REDUZ)return;const so=G.so,N=so.N,esc=p.querySelector('.piesc');if(!piVe(esc))return;
+  const w=esc.offsetWidth/N,z=esc.getBoundingClientRect().width/esc.offsetWidth||1;let i=0;
+  esc.querySelectorAll('.ppav').forEach(e=>{const L=+e.dataset.l,a=(so.ant||{})[e.dataset.rig],r=e.getBoundingClientRect(),de=(x,y)=>({left:r.left+x*z,top:r.top+y*z,width:r.width,height:r.height});
+    if(e.classList.contains('rei'))piCoroa(e,de(-w,22),700);
+    else if(a&&a!==L)piPulo(e,de((a-L)*w,(L-a)*54/N),350+70*i++)});
+}
+// ----- fim da Pirâmide animada -----
+
+
+
 // ----- Quem sou eu? animado (25/12/2026): na mesma rodada troca só o que mudou (o campo onde se escreve nunca é recriado); depois qeMexe anima a novidade -----
 var QE_HM={qid:'',h:'',g:'',ate:0},QE_MX=null,QE_JA={}; // a reação do Pisca, que dura um instante; o que mexer depois de desenhar; quantos já descobriram (TV e quem assiste)
 var QE_BR=[[17,20,0],[84,14,.6],[79,58,1.2]].map(([x,y,d])=>`<i class="qsbr" style="--x:${x}%;--y:${y}%;--d:${d}s"></i>`).join('');
@@ -9723,7 +9967,7 @@ function rdPula(m,r,arco){ // o Pisca: pulo com arco para o lugar novo, ou só d
   const de=`translate(${d.x}px,${d.y}px)`;
   anim(m,arco?[{transform:de+' scale(1.08,.86)'},{transform:`translate(${d.x*.5}px,${d.y*.5-30}px) scale(.95,1.08)`,offset:.5},{transform:'translate(0,2px) scale(1.08,.9)',offset:.84},{transform:'none'}]:[{transform:de},{transform:'none'}],{duration:arco?460:240,easing:arco?'ease-in-out':'ease-out'});
 }
-function rdSobe(e,t,k){anim(e,[{opacity:0,transform:k||'translateY(18px) scale(.95)'},{opacity:1,transform:'none'}],{duration:380,delay:t,easing:'cubic-bezier(.25,1.4,.45,1)',fill:'backwards'})}
+function rdSobe(e,t,k,fim){anim(e,[{opacity:0,transform:k||'translateY(18px) scale(.95)'},{opacity:1,transform:fim||'none'}],{duration:380,delay:t,easing:'cubic-bezier(.25,1.4,.45,1)',fill:'backwards'})}
 function rdBotoes(p){p.querySelectorAll('.rdtb').forEach((b,i)=>rdSobe(b,120+i*32,'scale(.4)'));p.querySelectorAll('.rdfb').forEach((b,i)=>rdSobe(b,170+i*70,'translateY(-34px) rotate(-120deg) scale(.7)'));p.querySelectorAll('.opts>button').forEach((b,i)=>rdSobe(b,120+i*32))}
 function rdTroca(el,c){ // o meio da roda
   const k=rodaMeio()?rdChave():'',a=el.__k||'';
