@@ -7004,6 +7004,7 @@ function homeHtml(){
   if(HM_PCL.matches){setTimeout(homeSalasCarrega,0);return homePcHtml(ok,cor,dsf)}
   const tv=`<button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>`;
   setTimeout(homeSalasCarrega,0);
+  const solo=SOLO_AP?soloCartaoHtml():'',semNet=solo&&!navigator.onLine; // sem internet, no app: o que funciona vem primeiro
   return `<div class="hm">
   <section class="hm-palco" aria-label="Jogar">
     ${piscaMarca(true)}
@@ -7013,12 +7014,12 @@ function homeHtml(){
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
     ${natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12 dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:''}
-    ${campFaixaHtml()}
+    ${semNet?`<p class="muted" role="status" style="margin:12px 0 0">Sem internet. Jogar sozinho funciona assim mesmo.</p>${solo}`:campFaixaHtml()}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>${SOLO_AP?soloCartaoHtml():''}${pc?'':dsf}
+    </div>${semNet?'':solo}${pc?'':dsf}
     ${SOLO_AP?'':`<button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>`}
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}

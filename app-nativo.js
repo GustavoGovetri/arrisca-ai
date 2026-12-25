@@ -109,6 +109,7 @@
       if(ok.ok)pinta(novo);else if(vez<2&&!ok.aberto)return faz(vez+1);
     }
     nativo('Solo','estado').then(r=>{pinta(lido(r.progresso));junta()}).catch(()=>{});
+    for(const e of ['online','offline'])addEventListener(e,()=>{if(!MODE)render()}); // sem internet, o cartão do modo solo sobe
     C.addListener('Solo','fechou',junta); // voltou da fase: o cartão anda e a conta guarda
   }
 

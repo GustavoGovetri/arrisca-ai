@@ -2,7 +2,7 @@
 // e mostra as notificações (convite para sala e pedido de amizade).
 // A página sempre vem da internet primeiro, para a atualização automática continuar funcionando.
 const CACHE = 'arrisca-v4'; // v4: ícones com o Pisca novo (trocados com o mesmo nome)
-const FIXOS = ['/', '/index.html', '/config.js', '/net-firebase.js', '/pisca.js',
+const FIXOS = ['/', '/index.html', '/config.js', '/net-firebase.js', '/pisca.js', '/app-nativo.js', '/app-trava.js',
   '/fonts/fredoka.woff2', '/fonts/lilita-one.woff2', '/icones/icone-192.png', '/icones/badge-96.png'];
 
 self.addEventListener('install', e => {
