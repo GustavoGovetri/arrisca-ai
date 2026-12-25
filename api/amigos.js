@@ -65,16 +65,20 @@ async function uidDaSala(u, body) {
   if (typeof alvo !== 'string' || !UID_RE.test(alvo)) throw falha(404, 'Essa pessoa está jogando sem conta.');
   return alvo;
 }
-// o que os amigos veem de uma conta (nunca o e-mail)
-async function publico(uid, comVisto) {
+// o que os amigos veem de uma conta (nunca o e-mail). naMinha: a sala em que quem pergunta também está com a conta
+// A pessoa pode esconder o "online" e o "visto por último" (perfil/esconde, aba Privacidade da conta). Quem esconde aparece "Offline".
+const diaBR = ts => Math.floor((ts - 3 * 3600e3) / 864e5);
+async function publico(uid, comVisto, naMinha) {
   const [p, st, visto, coroas] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler('usuarios/' + uid + '/stats'), comVisto ? ler('usuarios/' + uid + '/visto') : null, CAMP.coroas()]);
   if (!p) return null;
   const t = p.titulo ? ST.titulo(p.titulo, st, uid) : null;
   const o = { id: ID_RE.test(p.id || '') ? p.id : null, nome: semPalavrao(String(p.nome || 'Jogador').slice(0, 16)), cor: corOk(p.cor), f: fotoMini(p.mini), t: t ? { x: t.x, n: t.n } : null, k: coroas.has(uid) };
   if (comVisto) {
-    const ts = visto && +visto.ts || 0, on = Date.now() - ts < ONLINE;
-    o.on = on; o.visto = ts || null;
-    o.sala = on && visto && SALA_RE.test(visto.sala || '') ? visto.sala : null;
+    const agora = Date.now(), ts = visto && +visto.ts || 0, on = agora - ts < ONLINE, sala = on && visto && SALA_RE.test(visto.sala || '') ? visto.sala : null;
+    const e = p.esconde || {}, junto = !!sala && sala === naMinha; // na mesma sala não há o que esconder: a pessoa está ali na lista
+    o.on = on && (!e.on || junto); o.sala = e.on && !junto ? null : sala;
+    o.visto = ts && !e.visto && !e.on ? ts : null;
+    if (ts && e.on && !e.visto) o.dia = Math.max(0, diaBR(agora) - diaBR(ts)); // com o online escondido, os minutos entregariam: vai só o dia
   }
   return o;
 }
@@ -99,7 +103,7 @@ async function lista(u, q) {
   Object.keys(convites || {}).forEach(k => { if (!conv.some(([c]) => c === k)) mapa[base + '/convites/' + k] = null }); // convites vencidos
   await gravaVarios(mapa);
   const [la, lp, le, lc, lb] = await Promise.all([
-    Promise.all(chaves(amigos).map(x => publico(x, true))),
+    Promise.all(chaves(amigos).map(x => publico(x, true, naSala && sala))),
     Promise.all(chaves(pedidos).map(x => publico(x).then(o => o && Object.assign(o, { quando: (pedidos[x] || {}).quando || null })))),
     Promise.all(chaves(enviados).map(x => publico(x))),
     Promise.all(conv.map(([x, v]) => publico(x).then(o => o && Object.assign(o, { sala: v.sala, quando: +v.quando || 0 }, typeof v.senha === 'string' && /^[A-Za-z0-9]{4,20}$/.test(v.senha) ? { senha: v.senha } : {})))),

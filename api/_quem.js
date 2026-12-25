@@ -1,7 +1,7 @@
 // Modo Quem sou eu? (sala online): alguém está atrás da cortina e dá 5 pistas, da mais difícil para a mais fácil.
 // Regras e telas: design/QUEM-SOU-EU.md (repo das perguntas, que também guarda as respostas e as pistas: quem/*.txt).
 // - Quem descobre na 1ª pista ganha 100 pontos; depois 80, 60, 40 e 20. Não descobriu: 0.
-// - Um palpite por pista, escolhido numa lista de nomes; na 5ª aparecem 4 alternativas.
+// - Um palpite por pista, escolhido numa lista de nomes; na 5ª aparecem 4 alternativas. Dá para passar a pista com "Não sei" (não conta como erro).
 // - A pista seguinte vem quando o tempo acaba ou quando todo mundo já deu o palpite; a rodada fecha quando todos acertam ou na 5ª.
 // - Quem cria a sala escolhe as rodadas (5, 8 ou 12), o tempo de cada pista (10, 15 ou 20 s) e quem aparece.
 // - Vence quem tem mais pontos; empate: quem descobriu mais, depois quem demorou menos.
@@ -104,7 +104,7 @@ function fecha(g, resp, seg, agora) {
     const k = ok[p.dev], rs = (resp && resp[p.dev]) || {};
     esc[p.dev] = k ? 0 : -1; ant[p.dev] = antes[p.dev]; reg[p.dev] = k ? 1 : 0; niv[p.dev] = k ? NIVEL[k - 1] : 1;
     gan[p.dev] = k ? VALE[k - 1] : 0;
-    for (let i = 1; i <= PISTAS; i++) { const r = rs['p' + i]; if (r && !r.ok) { p.er = (+p.er || 0) + 1; ch.push([p.dev, String(r.p || '')]) } }
+    for (let i = 1; i <= PISTAS; i++) { const r = rs['p' + i]; if (r && !r.ok && !r.ns) { p.er = (+p.er || 0) + 1; ch.push([p.dev, String(r.p || '')]) } }
     p.pt = (+p.pt || 0) + gan[p.dev];
     p.tm = (+p.tm || 0) + Math.max(0, Math.round((k ? +rs['p' + k].ts || agora : agora) - so.t0));
     if (!k) return;

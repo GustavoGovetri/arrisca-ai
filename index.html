@@ -132,7 +132,6 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .pawn.cur{animation:pulse .8s infinite alternate}
 @keyframes pulse{to{transform:translateY(-.5cqw) scale(1.15)}}
 .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58cqw;text-align:center}
-.logo{font-size:10cqw;font-weight:900;letter-spacing:.5cqw;line-height:1;background:linear-gradient(180deg,#ffe07a,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .4cqw .8cqw rgba(0,0,0,.6))}
 .sub{font-size:1.8cqw;letter-spacing:.8cqw;color:#9aa0ad;text-transform:uppercase;margin-top:.6cqw}
 .turn{margin-top:3cqw;font-size:3cqw;font-weight:800}
 .turn .pawn{display:inline-block;width:3cqw;height:3cqw;vertical-align:middle;margin-right:1cqw}
@@ -246,7 +245,6 @@ button.big.primary small{color:#3b2a08}
 .swatch.taken{opacity:.2;cursor:not-allowed}
 .swatch.vazio{border-style:dashed}
 button.small.on{background:#8a6a10}
-.logo{font-size:6.6cqw!important;letter-spacing:.3cqw!important}
 
 html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{transition:transform .08s,background .15s}
@@ -629,12 +627,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amarelo);outline
   background:radial-gradient(circle at 28% 55%,var(--k) 0 16%,#fff 17% 34%,transparent 35%),radial-gradient(circle at 72% 55%,var(--k) 0 16%,#fff 17% 34%,transparent 35%);
   animation:pisca2 4.5s infinite}
 @keyframes pisca2{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.center .logo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:9.6cqw!important;letter-spacing:.25cqw!important;line-height:1;
-  background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--amarelo);filter:none;
-  text-shadow:0 .7cqw 0 var(--k),.35cqw 0 0 var(--k),-.35cqw 0 0 var(--k),0 -.35cqw 0 var(--k),.35cqw .35cqw 0 var(--k),-.35cqw .35cqw 0 var(--k),.35cqw -.35cqw 0 var(--k),-.35cqw -.35cqw 0 var(--k),0 1.6cqw 2.4cqw rgba(20,0,8,.5)}
-.logo .lt{display:inline-block;animation:onda 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.08s)}
-.logo .lt.esp{width:2.2cqw}
-@keyframes onda{0%,30%,100%{transform:none}10%{transform:translateY(-1.4cqw) rotate(-4deg) scale(1.08)}20%{transform:translateY(.2cqw)}}
 .center .sub{font-family:'Fredoka',sans-serif;font-weight:700;color:#fff;letter-spacing:.9cqw;text-shadow:0 .25cqw 0 var(--k);margin-top:1.2cqw}
 .turn{font-family:'Lilita One',sans-serif;font-weight:400;font-size:3.6cqw;text-shadow:0 .35cqw 0 var(--k)}
 .turn .pawn{border:.35cqw solid #fff;box-shadow:0 0 0 .25cqw var(--k)}
@@ -654,11 +646,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amarelo);outline
 
 /* tela inicial no celular: menu primeiro, tabuleiro depois */
 .homelogo{display:none;text-align:center;margin:2px 0 16px}
-.homelogo .logo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,13vw,58px)!important;letter-spacing:1px!important;line-height:1;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--amarelo);filter:none;
-  text-shadow:0 5px 0 var(--k),3px 0 0 var(--k),-3px 0 0 var(--k),0 -3px 0 var(--k),3px 3px 0 var(--k),-3px 3px 0 var(--k),3px -3px 0 var(--k),-3px -3px 0 var(--k),0 10px 18px rgba(20,0,8,.5)}
-.homelogo .lt.esp{width:.3em}
-.homelogo .lt{animation-name:ondaPx}
-@keyframes ondaPx{0%,30%,100%{transform:none}10%{transform:translateY(-8px) rotate(-4deg) scale(1.08)}20%{transform:translateY(1px)}}
 .homesub{font-weight:700;letter-spacing:5px;text-transform:uppercase;font-size:12px;margin-top:8px;text-shadow:0 2px 0 var(--k)}
 @media(max-width:980px){body.inicio .wrap>.ringwrap{order:2}body.inicio .homelogo{display:block}}
 .joinrow input{min-width:0}
@@ -689,19 +676,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amarelo);outline
 .ring svg.lampadas.k2{animation-delay:-.34s}
 .lampadas .lamp{fill:none;stroke:#fff3c2;stroke-width:1.05;stroke-linecap:round;stroke-dasharray:0 7.8}
 @keyframes luz{0%{opacity:1}33.34%,100%{opacity:.32}}
-.letreiro{display:inline-block;padding:1.3cqw 2.8cqw 1.6cqw;border-radius:3cqw;background:radial-gradient(120% 140% at 50% 0%,var(--painel2),#2a0410);border:.85cqw dotted #fff3c2;
-  box-shadow:0 0 0 .55cqw var(--k),0 .9cqw 0 .55cqw var(--k),0 0 3.5cqw rgba(255,190,60,.55),inset 0 0 2.4cqw rgba(0,0,0,.55);}
-.letreiro{position:relative}
-.letreiro::after{content:'';position:absolute;inset:-.85cqw;border:.85cqw dotted #ffb300;border-radius:inherit;pointer-events:none;opacity:0;will-change:opacity;animation:luzb 1.02s steps(1,end) infinite -.68s}
-.homelogo .letreiro::after{inset:-6px;border-width:6px}
-@keyframes luzb{0%{opacity:1}33.34%,100%{opacity:0}}
-.center .letreiro .logo{font-size:8.4cqw!important;white-space:nowrap}
-.homelogo .letreiro{padding:10px 20px 12px;border-radius:22px;border-width:6px;box-shadow:0 0 0 4px var(--k),0 6px 0 4px var(--k),0 0 26px rgba(255,190,60,.55),inset 0 0 18px rgba(0,0,0,.55)}
-.homelogo .letreiro .logo{font-size:clamp(28px,9.2vw,52px)!important;white-space:nowrap}
 .sp.start{background:radial-gradient(circle at 35% 30%,var(--btn-h),var(--ladrilho))}
 
 /* o que pisca fica em camada própria, para não redesenhar o tabuleiro inteiro */
-.ring svg.track,.letreiro{will-change:transform}
+.ring svg.track{will-change:transform}
 .center .sub{margin-top:2.2cqw}
 .homesub{margin-top:12px}
 
@@ -823,6 +801,7 @@ button.olho,button.olho:hover:not(:disabled),button.olho:active:not(:disabled){t
 .ctquem b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:22px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctquem small{display:block;opacity:.85;font-size:12.5px;word-break:break-all}
 .ctabas{margin-bottom:14px}
+@media(max-width:560px){.chatbox .ctabas{flex-wrap:wrap}.chatbox .ctabas>button.small,.chatbox .ctabas>button.small:not(.on){flex:1 1 30%}} /* cinco abas: em duas linhas, nenhuma fora da tela */
 .ctstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ctstats div{background:rgba(0,0,0,.22);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .ctstats span{font-size:18px}
@@ -1094,10 +1073,10 @@ html.leve #fundo .brilho{display:none}
 html.leve #fundo .bambinela{filter:none}
 html.leve .ring::after{animation:none;will-change:auto}
 html.leve .sp{will-change:auto}
-html.leve .logo .lt,html.leve .avatar.grande,html.leve .avatar::before,html.leve .pw::before,html.leve .avisoico,html.leve .sp.final::before{animation:none}
+html.leve .avatar.grande,html.leve .avatar::before,html.leve .pw::before,html.leve .avisoico,html.leve .sp.final::before{animation:none}
 html.leve .primary::after,html.leve .pilula.amarela::after{display:none}
 html.leve .card,html.leve .hbtns .pilula{animation:none}
-html.leve .ring svg.lampadas,html.leve .letreiro::after,html.leve #fundo .ficha,html.leve #fundo .raios{animation:none;will-change:auto}
+html.leve .ring svg.lampadas,html.leve #fundo .ficha,html.leve #fundo .raios{animation:none;will-change:auto}
 
 /* ===== tudo centralizado dentro dos botões e círculos ===== */
 .snd,.seta,.ponto,.chathead button.small,.comoico,.avatar.grande i{display:inline-flex;align-items:center;justify-content:center;line-height:1}
@@ -1273,14 +1252,11 @@ html[data-estilo="natal"] #fundo .neve{display:block;position:absolute;inset:0}
 html.leve #fundo .neve i{animation:none;will-change:auto;top:var(--y)}
 @media(prefers-reduced-motion:reduce){#fundo .neve i{animation:none;will-change:auto;top:var(--y)}}
 html.parado #fundo .neve i{will-change:auto}
-/* luzes de Natal: o anel do tabuleiro e o letreiro piscam em vermelho, verde e dourado */
+/* luzes de Natal: o anel do tabuleiro pisca em vermelho, verde e dourado */
 html[data-estilo="natal"] .ring svg.lampadas.k0 .lamp{stroke:#ff4d5e}
 html[data-estilo="natal"] .ring svg.lampadas.k1 .lamp{stroke:#4be38f}
 html[data-estilo="natal"] .ring svg.lampadas.k2 .lamp{stroke:#ffd23f}
-html[data-estilo="natal"] .letreiro{border-color:#ff5b6b}
-html[data-estilo="natal"] .letreiro::after{border-color:#4be38f}
-html[data-estilo="natal"] .homelogo .letreiro::before{content:'';position:absolute;left:-22px;top:-30px;width:60px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='60' viewBox='0 0 64 60'%3E%3Cpath d='M8 44 Q16 12 40 8 Q56 6 60 26 Q52 18 46 20 Q42 32 52 42Z' fill='%23d6202f'/%3E%3Cpath d='M40 8 Q56 6 60 26 Q52 18 46 20Z' fill='%23a3121f'/%3E%3Crect x='3' y='38' width='54' height='14' rx='7' fill='%23fff' transform='rotate(-6 30 45)'/%3E%3Ccircle cx='59' cy='28' r='6.5' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;transform:rotate(-18deg);filter:drop-shadow(0 3px 0 var(--k));pointer-events:none;z-index:2}
-@media(max-width:520px){html[data-estilo="natal"] .homelogo .letreiro::before{left:-16px;top:-24px;width:46px;height:43px}html[data-estilo="natal"] #fundo .deco::before{height:30px;background-size:82px 30px;opacity:.85}}
+@media(max-width:520px){html[data-estilo="natal"] #fundo .deco::before{height:30px;background-size:82px 30px;opacity:.85}}
 /* ===== reportar problema: botão separado, no canto esquerdo ===== */
 .bugflut{position:absolute;z-index:5;top:calc(18px * var(--z,1));left:calc(18px * var(--z,1));height:calc(46px * var(--z,1));min-width:calc(46px * var(--z,1));padding:0;display:inline-flex;align-items:center;gap:0;border-radius:999px;
   background:linear-gradient(180deg,#ffe36e,#ffc21a);color:#2a0410;border:3px solid var(--k);box-shadow:0 4px 0 var(--k);cursor:pointer;overflow:hidden;transition:transform .12s}
@@ -1427,7 +1403,6 @@ html.parado .dsfponto{animation:none}
 @media(min-width:900px){
   .hm{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:start;padding-top:10px}
   .hm-lema{display:block;margin:0 0 4px;font-size:19px;line-height:1.45;opacity:.92;text-align:center}
-  .hm-palco .homelogo .letreiro .logo{font-size:clamp(52px,5.4vw,76px)!important}
   .hm-como[open]{padding-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.hm-jogar::after,.hm-aovivo i::after{animation:none}}
@@ -1859,6 +1834,8 @@ body.svsolo .tjfim .fimcab{text-align:center}
 #panel .qsnm:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
 .qsdica{font:500 17px 'Fredoka',sans-serif;color:#f7dce1}
 .qsa .svacao{grid-column:1/-1;margin-top:0}
+/* "Não sei" ao lado do Confirmar */
+.qsbts{display:flex;justify-content:center;align-items:stretch;gap:12px;width:100%}.qsbts .qsns{flex:none;height:auto;padding:0 26px;font-size:18px}@media(max-width:480px){.qsbts{gap:9px}.qsbts .qsns{padding:0 18px;font-size:16.5px}.qscn{display:none}}
 .qsch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:12px 0 0;font:500 16px 'Fredoka',sans-serif;color:#f7dce1}.qsch b{color:#fff3de;font-weight:600}
 .qsmsg{margin:0;padding:24px 0 14px;text-align:center;text-wrap:balance;font:500 18px/1.4 'Fredoka',sans-serif;color:#fff3de}
 body.svsolo .qs5 .pialts{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -3001,9 +2978,70 @@ body.tabjogo #scores:not(:has(.rdmesas)){background:color-mix(in srgb,var(--k) 7
 }
 html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:nth-child(3n){fill:#FF7A86;stroke:rgba(255,77,94,.4)}
 html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:nth-child(3n+1){fill:#7DF0AE;stroke:rgba(75,227,143,.4)}
+/* ===================== Pisca, o mascote (design/mascote/): só transform e opacity se mexem ===================== */
+.mscot{position:relative;display:block;flex:none;width:var(--mw,170px);aspect-ratio:3/4}
+.mscot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+button.eb.mscot,button.eb.mscot:hover:not(:disabled){padding:0;margin:0;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mscot:focus-visible{outline:3px solid #FFF3DE;outline-offset:4px;border-radius:24px}
+.mscluz{position:absolute;left:50%;top:47%;width:104%;aspect-ratio:1;margin:-52% 0 0 -52%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,201,60,.5) 40%,rgba(255,201,60,0));pointer-events:none}
+.msccor{position:absolute;inset:0;transform-origin:50% 95%}
+.mscbra{transform-origin:68% 65%}
+.mscc,.mscd,.mscfel{opacity:0}
+.mscot.feliz .mscfel{opacity:1}.mscot.feliz .msccor{visibility:hidden}
+.mscgorro{display:none}html[data-estilo="natal"] .mscgorro{display:inline}
+.mscfala{position:relative;min-width:0;padding:16px 24px 18px;border-radius:24px;background:color-mix(in srgb,var(--painel2) 70%,#000);border:2px solid color-mix(in srgb,var(--amarelo) 42%,var(--painel2));text-align:left}
+.mscfala::before{content:'';position:absolute;left:-11px;top:50%;width:18px;height:18px;margin-top:-10px;background:inherit;border:inherit;border-width:0 0 2px 2px;border-radius:0 0 0 5px;transform:rotate(45deg)}
+.mscnome{font:400 clamp(32px,9.4vw,60px)/1.05 'Lilita One',sans-serif;color:var(--amarelo);white-space:nowrap}
+body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:center;gap:18px;--mw:clamp(100px,28vw,150px)}
+@media(max-width:980px){body.inicio .homelogo.mscab{align-items:flex-end;margin:0 0 -6px}.mscab .mscfala{margin-bottom:10px;padding:13px 16px 15px;border-radius:20px}.mscab .homesub{font-size:clamp(12px,3.4vw,15px)!important;white-space:nowrap}}
+.mscab .homesub{margin-top:6px!important;text-shadow:none;color:var(--suave)}
+@media(max-width:350px){.mscab .homesub{white-space:normal}}
+#center .mscab{display:flex;align-items:center;justify-content:center;gap:2.6cqw;--mw:16cqw}#center .mscfala{padding:2cqw 2.8cqw 2.2cqw;border-radius:3cqw}#center .mscnome{font-size:5.6cqw}#center .homesub{font-size:max(11px,1.9cqw)!important;text-transform:none;letter-spacing:.2px;font-weight:600;white-space:nowrap}
+.mscfim{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 18px;--mw:120px}
+#panel .mscfim .fimtit{margin:0;font:400 32px/1.05 'Lilita One',sans-serif;color:#FFC93C;text-shadow:none;overflow-wrap:anywhere;text-wrap:balance}.mscfim .fimsub{margin-top:6px}
+.mscr{position:absolute;inset:0}.mscr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mscr .mscon,.mscfum{opacity:0}
+.msci{position:absolute;right:-7%;bottom:-7%;width:36%;height:36%;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:2px solid #1a0e14;background:#2FD07F;color:#06301B}
+.msci.errado{background:#D02A4A;color:#fff}.msci .bico{width:66%!important;height:66%!important;stroke-width:4.4!important}
+.rdselo{position:relative}.rdmeio:not(.comsilh) .rdselo{width:11cqw;height:11cqw}
+.mscdisco{position:relative;display:inline-block;flex:none;width:var(--md,60px);height:var(--md,60px);border-radius:50%;background:radial-gradient(circle at 50% 30%,#a8ffcb,#2fd07f 60%,#1fa862)}
+.mscdisco.errado{background:radial-gradient(circle at 50% 30%,#f0607a,#d02a4a 60%,#a81a38)}
+.dsfmsg.commsc{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}html[data-estilo="natal"] .dsfmsg.commsc{margin-top:26px!important}
+.pires .mscdisco{--md:92px;margin:10px 0 4px}html[data-estilo="natal"] .pires .mscdisco{margin-top:30px}html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="natal"] .tnsem{padding-bottom:22px}html[data-estilo="natal"] .tnpos{margin-bottom:22px}
+@media(min-width:981px){
+  body.inicio .homelogo.mscab{gap:30px;--mw:clamp(140px,12.8vw,184px)}
+  .mscfala{padding:22px 34px 24px;border-radius:30px}.mscnome{font-size:clamp(50px,4.9vw,68px)}
+  .mscfim{gap:26px;--mw:150px}#panel .mscfim .fimtit{font-size:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .mscot :is(.msccor,.mscbra,.msca,.mscb,.mscc,.mscd,.mscsom,.mscpula,.mscluz){will-change:transform,opacity}
+  .msccor{animation:mscresp 1.8s ease-in-out infinite}.mscbra{animation:mscaceno 7.2s ease-in-out infinite}
+  .msca{animation:mscolho 7.2s steps(1,end) infinite}.mscc{animation:mscfecha 7.2s steps(1,end) infinite}
+  .mscb{animation:mscolhod 7.2s steps(1,end) infinite}.mscd{animation:mscpisca 7.2s steps(1,end) infinite}
+  .mscab .mscluz{animation:mscbrilho 7.2s ease-in-out infinite}
+  .mscot.feliz .mscfel,.mscpula{animation:mscpulo .75s cubic-bezier(.4,0,.5,1) infinite}.mscot.feliz .mscsom,.mscfim .mscsom{transform-origin:50% 95%;animation:mscsombra .75s cubic-bezier(.4,0,.5,1) infinite}
+  body.mscentra .mscok{animation:mscacende .7s cubic-bezier(.3,1.5,.5,1) both}
+  body.mscentra .mscr .mscon{animation:mscfalha 1s steps(1,end) both}
+  body.mscentra .mscfum{animation:mscfumo 1s ease-out .6s both}
+  html.parado .mscot *{animation-play-state:paused}
+  html.parado body.mscentra .mscr *{animation-play-state:running!important} /* a entrada roda até na TV e na janela sem foco: parada no começo, a bolinha ficava vazia */
+}
+@keyframes mscresp{50%{transform:scale(1.022,.972)}}
+@keyframes mscaceno{0%,54%,82%,100%{transform:none}58%,70%{transform:rotate(-4deg)}64%,76%{transform:rotate(19deg)}}
+@keyframes mscolho{0%,24%,26.5%,100%{opacity:1}25%{opacity:0}}
+@keyframes mscfecha{0%,26.5%,100%{opacity:0}25%{opacity:1}}
+@keyframes mscolhod{0%{opacity:1}25%{opacity:0}26.5%{opacity:1}56%{opacity:0}78%,100%{opacity:1}}
+@keyframes mscpisca{0%{opacity:0}25%{opacity:1}26.5%{opacity:0}56%{opacity:1}78%,100%{opacity:0}}
+@keyframes mscbrilho{0%,50%,86%,100%{opacity:.75;transform:none}58%,74%{opacity:1;transform:scale(1.1)}}
+@keyframes mscpulo{0%,100%{transform:none}12%{transform:translateY(2%) scale(1.04,.95)}50%{transform:translateY(-13%) scale(.98,1.03)}}
+@keyframes mscsombra{0%,100%{transform:none;opacity:1}50%{transform:scale(.72);opacity:.55}}
+@keyframes mscacende{0%{opacity:0;transform:translateY(34%) scale(.5)}100%{opacity:1;transform:none}}
+@keyframes mscfalha{0%{opacity:1}24%{opacity:0}30%{opacity:1}44%{opacity:0}50%{opacity:1}62%,100%{opacity:0}}
+@keyframes mscfumo{0%{opacity:0;transform:translateY(16%) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-18%) scale(1.1)}}
 </style>
 </head>
 <body>
+<svg id="mscdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="mscon" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#FFF7CF"/><stop offset=".5" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFA51C"/></radialGradient><radialGradient id="mscoff" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#B7A3AC"/><stop offset=".5" stop-color="#8B7480"/><stop offset="1" stop-color="#665059"/></radialGradient><clipPath id="mscrec"><path d="M-50-80H350V158H250A100 100 0 0 1 50 158H-50Z"/></clipPath></defs></svg>
 <div id="fundo" aria-hidden="true"></div>
 <button id="bugbtn" class="bugflut" title="Reportar um problema no site" aria-label="Reportar um problema no site" onclick="bugAbre()"><span>!</span><em>Reportar problema</em></button>
 <div class="wrap">
@@ -3054,7 +3092,7 @@ html[data-estilo="natal"] .rdlamps:not(.pouco):not(.certo):not(.errado) .rdl.on:
       <h4 class="regsub">Quem sou eu?</h4>
       <ul>
         <li>Só online. Alguém está atrás da cortina: uma pessoa, um personagem, um lugar, um filme ou um programa de TV. São cinco pistas, da mais difícil para a mais fácil.</li>
-        <li>Descobriu na primeira pista, ganha 100 pontos; depois, 80, 60, 40 e 20. Quem erra não perde nada, mas só tenta de novo na pista seguinte.</li>
+        <li>Descobriu na primeira pista, ganha 100 pontos; depois, 80, 60, 40 e 20. Quem erra ou toca em Não sei não perde nada, mas só tenta de novo na pista seguinte.</li>
         <li>Escreva duas letras e escolha o nome na lista. Na quinta pista aparecem quatro alternativas.</li>
         <li>Vence quem tiver mais pontos. Quem cria a sala escolhe quantas rodadas (5, 8 ou 12), o tempo de cada pista e quem pode aparecer. Quem chegar no meio pode entrar, começando com 0.</li>
       </ul>
@@ -3221,7 +3259,52 @@ function icoBarra(){
 }
 icoBarra();
 setTimeout(janelasIco,0);
-const LOGO_HTML='<div class="letreiro"><div class="logo" aria-label="Arrisca Aí">'+[...'ARRISCA AÍ'].map((ch,i)=>ch===' '?'<span class="lt esp"></span>':`<span class="lt" style="--i:${i}">${ch}</span>`).join('')+'</div></div>';
+// ----- Pisca, o mascote (design/mascote/): a lâmpada que fugiu do letreiro -----
+// Cada parte que mexe é um <svg> separado, para animar só com transform e opacity (nada é redesenhado). Os degradês ficam no <svg id="mscdefs">.
+const PISCA=(()=>{
+  const V='#3A0612',L='#F0A21E',D='#94868B',F='#5E0A1E';
+  const li=(d,l,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const membro=(d,c=L)=>li(d,24,V)+li(d,11,c);
+  const mao=(x,y,c=L,d='')=>(d?li(d,20,V):'')+`<circle cx="${x}" cy="${y}" r="15.5" fill="${c}" stroke="${V}" stroke-width="6"/>`+(d?li(d,8.5,c):'');
+  const aberta=(x,y)=>`M${x-9} ${y-6}L${x-17} ${y-20}M${x} ${y-8}L${x} ${y-27}M${x+9} ${y-6}L${x+16} ${y-20}`;
+  const pe=(x,y,e,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${e} 1)"><path d="M-14 9V-9Q0-17 9-5Q27-4 27 9Z" fill="#E8335A" stroke="${V}" stroke-width="7" stroke-linejoin="round"/><path d="M-13 9H26" stroke="#FFF3DE" stroke-width="5" stroke-linecap="round"/><path d="M1-5L8 1" stroke="#FFF3DE" stroke-width="3.4" stroke-linecap="round"/></g>`;
+  const olho=(x,y,px,py,r,rx=21,ry=25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${V}" stroke-width="5.5"/><circle cx="${x+px}" cy="${y+py}" r="${r}" fill="${V}"/><circle cx="${x+px+r*.36}" cy="${y+py-r*.4}" r="${r*.34}" fill="#fff"/>`;
+  const palp=x=>`<path d="M${x-23} 146A23 27 0 0 1 ${x+23} 146Z" fill="#8B7480" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/>`;
+  const duv='<g transform="translate(108.6 43.5) scale(.69)"><path d="M45.5 45a14.5 14.5 0 1 1 21 13c-4.2 2.2-6.5 4.6-6.5 9.5" fill="none" stroke="'+F+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="84" r="7.4" fill="'+F+'"/></g>';
+  const exc=`<path d="M150 62V88" stroke="${F}" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="103" r="5.4" fill="${F}"/>`;
+  const corpo=off=>`<path d="M124 270H176L168 286H132Z" fill="${V}" stroke="${V}" stroke-width="7" stroke-linejoin="round"/>`
+    +[[108,230,84],[111,245,78],[116,260,68]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="17" rx="8.5" fill="${off?'#97888D':'#E39A1B'}" stroke="${V}" stroke-width="5.5"/><path d="M${x+11} ${y+6.5}H${x+w*.5}" stroke="${off?'#C4B7BC':'#FFE08A'}" stroke-width="4" stroke-linecap="round"/>`).join('')
+    +`<path d="M114 236C114 224 100 217 82 196A88 88 0 1 1 218 196C200 217 186 224 186 236Z" fill="url(#${off?'mscoff':'mscon'})" stroke="${V}" stroke-width="7" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="${off?.35:.85}"><path d="M80 122Q86 86 114 70M76.5 141v.01"/></g>`
+    +(off?'':'<g fill="#FF5A6E" opacity=".45"><ellipse cx="95" cy="177" rx="13" ry="8.5"/><ellipse cx="206" cy="177" rx="12" ry="8.5"/></g>');
+  const sorriso=`<path d="M119 178Q150 189 186 170Q186 211 153 211Q124 210 119 178Z" fill="${F}" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/><path d="M124 181.5Q152 190 182 175L181 184Q152 197 126 189Z" fill="#fff"/><path d="M136 205Q153 192 172 203Q164 209 153 209Q143 209 136 205Z" fill="#FF6B86"/>`;
+  const grito=`<path d="M112 174Q150 184 188 174Q190 220 150 220Q110 220 112 174Z" fill="${F}" stroke="${V}" stroke-width="5.5" stroke-linejoin="round"/><path d="M116 177.5Q150 186 184 177.5L183 186Q150 195 117 186Z" fill="#fff"/><path d="M128 211Q150 194 172 211Q163 217.5 150 217.5Q137 217.5 128 211Z" fill="#FF6B86"/>`;
+  const gorro=`<g class="mscgorro"><path d="M84 56Q104-18 178-14Q236-10 244 44Q214 18 206 58Q150 34 84 56Z" fill="#E3263F" stroke="${V}" stroke-width="6" stroke-linejoin="round"/>${li('M82 60Q150 32 212 60',27,V)+li('M82 60Q150 32 212 60',16,'#fff')}<circle cx="244" cy="50" r="15" fill="#fff" stroke="${V}" stroke-width="6"/></g>`;
+  const quadril='M96 210C58 214 46 244 72 256Q84 261 104 256';
+  const feliz=membro('M96 208C52 200 38 166 40 134')+membro('M204 208C248 200 262 166 260 134')+corpo()+exc+li('M97 150Q118 122 139 150',9.5,V)+li('M161 150Q182 122 203 150',9.5,V)+grito+gorro+mao(40,124,L,aberta(40,124))+mao(260,124,L,aberta(260,124));
+  const pulando=membro('M134 274Q122 292 112 296')+membro('M166 274Q178 292 188 296')+pe(104,306,-1,14)+pe(196,306,1,-14);
+  const susto=corpo()+duv+olho(118,140,0,1,6.5,23,27)+olho(182,140,0,1,6.5,23,27)+li('M96 104Q110 94 128 104',8.5,V)+li('M204 104Q190 94 172 104',8.5,V)+li('M138 196Q150 186 162 196',8,V)+gorro;
+  const apagado=corpo(1)+`<g transform="rotate(38 150 84)">${duv}</g>`+olho(118,146,-3,9,10)+olho(182,146,-3,9,10)+palp(118)+palp(182)+li('M94 116Q108 100 128 102',8.5,V)+li('M206 116Q192 100 172 102',8.5,V)+li('M124 200Q132 188 141 196T159 196T177 198',7,V)+gorro;
+  const fumaca=`<g fill="#D9C8CF" stroke="${V}" stroke-width="5"><circle cx="150" cy="44" r="10"/><circle cx="166" cy="24" r="14"/><circle cx="190" cy="4" r="18"/></g>`;
+  const inteiro=(c,d)=>`<svg class="${c}" viewBox="0 -50 300 400" aria-hidden="true">${d}</svg>`,rosto=(c,d)=>`<svg class="${c}" viewBox="50 58 200 200" aria-hidden="true"><g clip-path="url(#mscrec)">${d}</g></svg>`;
+  const som='<ellipse cx="150" cy="332" rx="62" ry="8" fill="#000" opacity=".3"/>';
+  return{
+    inicio:'<i class="mscluz"></i>'+inteiro('mscsom',som)
+      +`<span class="msccor">${inteiro('mscbra',membro('M204 210C240 214 254 196 254 172')+mao(254,160,L,'M257 154L261 127'))}${inteiro('',membro('M134 274V308')+membro('M166 274V308')+pe(130,318,-1)+pe(170,318,1)+membro(quadril)+corpo()+duv+sorriso+mao(104,256))}`
+      +inteiro('msca',olho(118,142,4,1,11.5)+li('M96 107Q114 94 134 103',8.5,V))+inteiro('mscb',olho(182,142,4,1,11.5)+li('M166 103Q186 94 204 107',8.5,V))
+      +inteiro('mscc',li('M98 146Q118 160 138 146',8.5,V)+li('M97 113Q114 104 133 110',8.5,V))+inteiro('mscd',li('M160 146Q180 128 201 143',8.5,V)+li('M168 116Q184 110 199 119',8.5,V))+inteiro('mscg',gorro)+'</span>'
+      +inteiro('mscfel',pulando+feliz),
+    festa:'<i class="mscluz"></i>'+inteiro('mscsom',som)+inteiro('mscpula',pulando+feliz),
+    certo:rosto('mscok',feliz),
+    errado:rosto('mscoff',apagado)+rosto('mscon',susto)+`<svg class="mscfum" viewBox="50 58 200 200" aria-hidden="true">${fumaca}</svg>`
+  };
+})();
+function piscaRosto(ok){return `<span class="mscr">${ok?PISCA.certo:PISCA.errado}<i class="msci ${ok?'certo':'errado'}">${ok?BICO_OK:BICO_X}</i></span>`} // no lugar do ✔/✘ do círculo
+function piscaDisco(ok){return `<span class="mscdisco ${ok?'certo':'errado'}">${piscaRosto(ok)}</span>`} // onde não há círculo (Desafio, Pirâmide, duelo)
+function piscaMarca(){return `<div class="homelogo mscab"><button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button><div class="mscfala"><div class="mscnome">Arrisca Aí</div><div class="homesub">o jogo de perguntas da turma</div></div></div>`}
+function piscaFim(tit,sub,h='h2'){return `<div class="mscfim"><span class="mscot" aria-hidden="true">${PISCA.festa}</span><div class="mscfala"><${h} class="fimtit">${tit}</${h}>${sub?`<p class="fimsub">${sub}</p>`:''}</div></div>`}
+let PISCA_T=null;
+function piscaEntra(){const c=document.body.classList;c.add('mscentra');clearTimeout(PISCA_T);PISCA_T=setTimeout(()=>c.remove('mscentra'),1700)} // acende ou apaga uma vez, no resultado
+function piscaToca(b){if(b.classList.contains('feliz'))return;b.classList.add('feliz');SFX.ok&&SFX.ok();setTimeout(()=>b.classList.remove('feliz'),1500)}
 setTimeout(()=>{fetch('/api/perguntas?acao=aquece',{cache:'no-store'}).catch(()=>{})},1200);
 (function montaFundo(){ // palco: cortinas, bambinela, holofotes passando e brilhos
   const f=document.getElementById('fundo');if(!f)return;
@@ -3570,6 +3653,7 @@ function targetPos(){
   return Math.min(FINAL,p.pos+rodaPassos(G.token));
 }
 let BOARD_KEY='',SQ=[],SZ=8.4,CENTER_H='',PAWN_KEY='',PAWN_EL=[],PAWN_POS=[],PAWN_ANIM=[];
+const NOAPP=/ArriscaAiApp/.test(navigator.userAgent); // no app nada se copia (app-trava.js): os botões de copiar dão lugar ao Compartilhar
 const REDUZ=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 function anim(el,kf,o){try{return el&&el.animate&&!REDUZ?el.animate(kf,o):null}catch(e){return null}}
 const TC='translate(-50%,-50%)';
@@ -3595,7 +3679,7 @@ function renderBoard(){
   SQ.forEach((q,i)=>{q.el.classList.toggle('target',i===tgt);q.el.classList.toggle('here',i===curPos);q.el.classList.toggle('cam',i>curPos&&i<tgt)});
   const jogando=!!(G.players&&G.phase!=='setup');
   const espera=!jogando&&!!MODE&&G.phase==='setup'&&!TV; // sala de espera e "Neste aparelho": resumo e quem está (a TV continua com o letreiro e a legenda)
-  let c=jogando?'':espera?meioSalaHtml():LOGO_HTML+'<div class="sub">jogo de perguntas</div>'; // na partida, o meio da roda é de quem está na vez (o letreiro já está na tela inicial)
+  let c=jogando?'':espera?meioSalaHtml():piscaMarca(); // na partida, o meio da roda é de quem está na vez (o letreiro já está na tela inicial)
   if(rodaMeio())c=rodaCentro();
   else if(jogando){
     const p=G.players[G.cur],qp=(G.phase==='question'||G.phase==='result')&&G.theme;
@@ -3731,7 +3815,7 @@ function rdPlaca(){ // tema e dificuldade, presos na borda da pergunta
   return `<div class="rdplaca" style="--t:${t.c}">${ic(G.theme)}<b>${t.n}</b>${extra.map(x=>`<i>${esc(x)}</i>`).join('')}</div>`;
 }
 function rdTempo(){ // o relógio: na sala ele já vem correndo; num aparelho só, quem lê a pergunta liga
-  if(G.phase==='result'){const ok=rdAcertou();return `<div class="rdtempo"><span class="rdselo ${ok?'certo':'errado'}" role="img" aria-label="${ok?'Acertou':'Errou'}">${ok?BICO_OK:BICO_X}</span></div>`}
+  if(G.phase==='result'){const ok=rdAcertou();return `<div class="rdtempo"><span class="rdselo ${ok?'certo':'errado'}" role="img" aria-label="${ok?'Acertou':'Errou'}">${piscaRosto(ok)}</span></div>`}
   if(online()){if(G.resp||G.chosen!==null||!G.tEnd)return '<div class="rdtempo"></div>';const r=restante();return `<div class="rdtempo"><span id="timer" class="timer${r===0?' done':r<=5?' low':''}" role="timer">${r}</span></div>`}
   if(G.revealed||G.chosen!==null)return '<div class="rdtempo"></div>';
   const n=G.timerLeft;
@@ -4193,7 +4277,7 @@ async function dsfEscolhe(k,denovo){ // denovo: já tinha confirmado a tempo e a
   try{
     const r=await api('desafioResp',{dia:st.dia,i,o:k});
     st.resp[i]={o:k,c:+r.c};dsfSalva();if(!st.arq)dsfEnvia();
-    if(k===+r.c){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
+    piscaEntra();if(k===+r.c){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
   }catch(e){DSF.falhou={dia:st.dia,i,k};desafioRender();return} // a resposta fica travada (o tempo parou nela) até conseguir mandar
   DSF.esperando=false;desafioRender();
 }
@@ -4386,7 +4470,7 @@ function desafioHtml(){
   <div class="dsfcard">${esc(x.q)}</div>
   ${r?altsHtml(x.o,{certa:r.c,minha:r.o,fn:'dsfMarca'}):dsfAltsHtml(st,x)}`;
   if(DSF.falhou)h+='<p class="msg dsfmsg">Não consegui conferir a resposta. Veja a internet e tente de novo.</p><button type="button" class="piconfirma" onclick="dsfDeNovo()">Tentar de novo</button>';
-  if(r)h+=`<p class="msg dsfmsg">${r.o===r.c?'<b>Acertou!</b>':(r.o===4?'Acabou o tempo. Era <b>':'Não foi dessa vez. Era <b>')+esc(x.o[r.c])+'</b>.'}</p><button type="button" class="piconfirma" onclick="dsfProxima()">${DSF.ver+1<st.itens.length?'Próxima pergunta':'Ver resultado'}</button>`;
+  if(r)h+=`<p class="msg dsfmsg commsc">${piscaDisco(r.o===r.c)}<span>${r.o===r.c?'<b>Acertou!</b>':(r.o===4?'Acabou o tempo. Era <b>':'Não foi dessa vez. Era <b>')+esc(x.o[r.c])+'</b>.'}</span></p><button type="button" class="piconfirma" onclick="dsfProxima()">${DSF.ver+1<st.itens.length?'Próxima pergunta':'Ver resultado'}</button>`;
   return h;
 }
 function dsfFrase(ac,tot){const f=ac/tot;return ac===tot?'Perfeito!':f>=.8?'Quase perfeito.':f>=.5?'Mandou bem.':f>=.2?'Dia difícil.':'Amanhã tem outro.'}
@@ -4968,7 +5052,7 @@ function svHtml(){
     return cab+svLetreiro('Prepare-se!',`<div class="svdisc">${svCfg().T}</div>`,'',n)+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
   if(G.phase==='svr'){
     const minha=so.esc?so.esc[MYDEV]:undefined,certo=minha===undefined||minha===so.c; // quem só assiste vê a letra certa
-    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':certo?BICO_OK:BICO_X}</div>`,certo?' certo':' errado',n)
+    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':piscaRosto(certo)}</div>`,certo?' certo':' errado',n)
       +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao">${msg}</div>`;
   }
   const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid];
@@ -4990,7 +5074,7 @@ function svFimHtml(){
   const so=G.so,certa=so.c!=null&&so.o&&so.o[so.c]!=null?so.o[so.c]:null,minha=so.esc?so.esc[MYDEV]:undefined;
   const ult=certa==null?'':`<div class="answer svultima"><div class="muted">Última pergunta: ${esc(so.q)}</div>${'ABCD'[so.c]}) ${esc(certa)}${minha!=null&&minha>=0&&minha!==so.c&&so.o[minha]!=null?`<div class="muted svmarcou">Você marcou ${'ABCD'[minha]}) ${esc(so.o[minha])}</div>`:''}</div>`;
   const lista=svColocacao().map(({p,lugar})=>`<div class="svfimpl${lugar===1?' ouro':''}"><span class="svlugar">${lugar}º</span>${bolinha(fotoDe(p.dev),p.color,'pawn','span')}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`).join('');
-  return `<div class="fimbox"><div class="win">${W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo'}</div><p class="msg" style="text-align:center">${W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`}</p>${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
+  return `<div class="fimbox">${piscaFim(W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo',W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`)}${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
 function svFimAcoes(){return `<div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div>`}
 function svPlacarHtml(){
@@ -5003,7 +5087,7 @@ function svBancada(p){
   const so=G.so,l=LOBBY[p.dev],off=!l||l.on===false,f=fotoUrl(fotoDe(p.dev)),eu=p.dev===MYDEV,ac=`${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}`;
   const nesta=G.phase==='svr'&&so.esc&&p.dev in so.esc,certo=nesta&&so.esc[p.dev]===so.c,saiu=!so.tj&&!so.qe&&!(p.vidas>0)&&!nesta; // quem caiu agora só apaga na próxima pergunta
   let c='',v='<span class="svpts"><i></i><i></i><i></i></span>',diz='pensando';
-  if(so.qe&&tjJoga(p)&&G.phase==='svq'&&svRespondeu(p.dev)){const v2=VOTES[p.dev+'_s']||{},k=(so.ok||{})[p.dev]||(v2.r===1?v2.q:0);c=k?' t-certo':' t-errado';v=k?'+'+(QE_VALE[k-1]||0):BICO_X;diz=k?`descobriu, mais ${QE_VALE[k-1]} pontos`:'errou nesta pista'}
+  if(so.qe&&tjJoga(p)&&G.phase==='svq'&&svRespondeu(p.dev)){const v2=VOTES[p.dev+'_s']||{},k=(so.ok||{})[p.dev]||(v2.r===1?v2.q:0);c=k?' t-certo':' t-errado';v=k?'+'+(QE_VALE[k-1]||0):BICO_X;diz=k?`descobriu, mais ${QE_VALE[k-1]} pontos`:'errou nesta pista';if(!k&&v2.ns){c=' t-txt';v='não sei';diz='não sabe nesta pista'}}
   else if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':so.tj?'errou':'perdeu uma vida')}
   else if((so.tj||so.qe)&&!tjJoga(p)){c=' t-txt';v='entra já';diz=so.qe?'entra na próxima rodada':'entra na próxima pergunta'}
   else if(saiu){c=' t-txt';v='saiu';diz='saiu do jogo'}
@@ -5018,7 +5102,7 @@ function svFx(){ // sons e efeitos quando a rodada muda
   const panel=document.getElementById('panel');
   if(G.phase==='svq'){SFX.whoosh();const q=panel&&panel.querySelector('.qtext,.piqcard,.qsl li.ja');if(q)q.classList.add('reveal');return}
   const eu=svEu(),part=so.esc||{};
-  if(eu&&MYDEV in part&&!((so.tj||so.qe)&&G.phase==='svfim')){if(svAcertei()){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}}
+  if(eu&&MYDEV in part&&!((so.tj||so.qe)&&G.phase==='svfim')){piscaEntra();if(svAcertei()){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}}
   if(G.phase==='svfim'){
     setTimeout(()=>{SFX.win();vib([60,60,60,60,200])},500);
     const cores=['#ffd23f','#ff9f43','#ffffff','#55e08a','#3da5ff',...(so.fim||[]).map(d=>((G.players||[]).find(p=>p.dev===d)||{}).color||'#ffd23f')];
@@ -5085,7 +5169,7 @@ function tjFimHtml(){
   const sub=!W.length?'Ninguém marcou ponto desta vez.':W.length>1?'Terminaram iguais em tudo.':lider.length===1?`Passou ${esc(lider[0].name)} ${nult}.`:lider.length?`Tomou a ponta ${nult}.`:vice&&vice.pt===v.pt?`Empatou em pontos com ${esc(vice.name)} e levou no desempate.`:vice?`Terminou ${tjNum(v.pt-vice.pt)} pontos na frente de ${esc(vice.name)}.`:'';
   const col=i=>{const x=ord[i],l=W.includes(x)?1:i+1;return `<div class="pdcol p${l===1&&W.length?1:i+1}">${W.includes(x)?`<span class="pdcoroa">${ICO.coroa}</span>`:''}${fimAv(x,W.includes(x))}<b class="pdnome">${esc(x.name)}</b><span class="pdcasa">${pts(x)}</span><div class="pdbloco"><span>${l}º</span></div></div>`};
   const pr=so.qe?qePremios(ord):tjPremios(ord),resto=ord.slice(3);
-  return `<div class="fimbox fimpod tjfim"><div class="fimcab"><small class="fimmeta">Fim de jogo · ${so.N} ${so.qe?'rodadas':'perguntas'}</small><h2 class="fimtit">${W.length>1?'Empate: '+esc(piLista(W.map(p=>p.name))):v?esc(v.name)+' venceu!':'Fim de jogo'}</h2><p class="fimsub">${sub}</p></div>
+  return `<div class="fimbox fimpod tjfim"><div class="fimcab"><small class="fimmeta">Fim de jogo · ${so.N} ${so.qe?'rodadas':'perguntas'}</small>${piscaFim(W.length>1?'Empate: '+esc(piLista(W.map(p=>p.name))):v?esc(v.name)+' venceu!':'Fim de jogo',sub)}</div>
   <div class="tjf2"><div class="podio">${(ord.length>2?[1,0,2]:[1,0]).map(col).join('')}</div><div>${resto.length?`<ol class="pdresto" start="4">${resto.map((x,i)=>`<li><span class="pdpos">${i+4}º</span>${fimAv(x)}<b>${esc(x.name)}</b><span>${pts(x)}</span></li>`).join('')}</ol>`:''}
   ${pr.length?`<h3 class="fimh3">Prêmios da partida</h3><div class="tjpr">${pr.map(([q,t,d])=>`<div>${fimAv(q[0])}<span><b>${t}</b><small>${esc(piLista(q.map(p=>p.name)))}, ${d}</small></span></div>`).join('')}</div>`:''}</div></div>${svFimAcoes()}</div>`;
 }
@@ -5100,7 +5184,7 @@ function tjHtml(){
   if(G.phase==='svr'){
     const minha=so.esc?so.esc[MYDEV]:undefined,certo=minha===undefined||minha===so.c,g=(so.gan||{})[MYDEV],base=so.d?200:100;
     const meu=g===undefined?`<p class="msg svmsg">${Object.values(so.esc||{}).filter(o=>o===so.c).length?'':'Ninguém acertou essa.'}</p>`:g?`<span class="tjmais">+${g}</span><p class="msg svmsg">${g>base?`${base} pela certa e ${g-base} pela rapidez`:'Acertou!'}</p>`:`<p class="msg svmsg"><b class="sverr">${minha<0?'Não respondeu a tempo.':'Errou.'}</b> Sem pontos nesta.</p>`;
-    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':certo?BICO_OK:BICO_X}</div>`,certo?' certo':' errado',n)
+    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':piscaRosto(certo)}</div>`,certo?' certo':' errado',n)
       +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao tjres">${meu}</div>`;
   }
   const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid],vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'respondeu':'responderam'}.`;
@@ -5159,22 +5243,22 @@ function qeTecla(e){
   if(e.key==='Enter'){e.preventDefault();if(QE_SEL)qeConfirma();else if(l.length)qeEscolhe(0)}
   else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&l.length){e.preventDefault();qeEscolhe(e.key==='ArrowDown'?(i+1)%l.length:(i<1?l.length:i)-1)}
 }
-function qeMeu(){ // o que este aparelho já fez nesta pista: {certo: em qual pista} ou {errou: nome}; null = ainda pode palpitar
+function qeMeu(){ // o que este aparelho já fez nesta pista: {certo: em qual pista}, {errou: nome} ou {passou: true} (Não sei); null = ainda pode palpitar
   const so=G.so,v=VOTES[MYDEV+'_s'],m=QE_MEU[so.qid]||{},dele=!!v&&v.k==='s:'+so.qid,k=(so.ok||{})[MYDEV]||m.certo||(dele&&v.r===1?v.q:0);
-  return k?{certo:k}:m.k===so.k?{errou:m.p}:dele&&v.q===so.k?{errou:''}:null;
+  return k?{certo:k}:m.k===so.k?(m.ns?{passou:true}:{errou:m.p}):dele&&v.q===so.k?(v.ns?{passou:true}:{errou:''}):null;
 }
-async function qeConfirma(){
+async function qeConfirma(ns){ // ns: tocou em "Não sei" e passa esta pista
   const so=G.so;if(!svOn()||!so.qe||G.phase!=='svq'||QE_ENV||!tjJoga(svEu())||qeMeu())return;
-  const {qid,k}=so,p=so.o?so.o[PI_SEL[qid]]:QE_SEL;if(!p)return;
-  QE_ENV=true;const a=document.activeElement;if(a&&a.id==='qein')a.blur();
+  const {qid,k}=so,p=ns?'':so.o?so.o[PI_SEL[qid]]:QE_SEL;if(!p&&!ns)return;
+  QE_ENV=ns?'ns':true;const a=document.activeElement;if(a&&a.id==='qein')a.blur();if(ns){SFX.tap&&SFX.tap();vib(15)}
   forcePanel();render();
   try{
-    const r=await svChama('palpite',{qid,k,p});
-    if(r.certo)QE_MEU[qid]={certo:k};else if(!(QE_MEU[qid]||{}).certo)QE_MEU[qid]={k,p:r.p};
+    const r=await svChama('palpite',ns?{qid,k,ns:1}:{qid,k,p});
+    if(r.certo)QE_MEU[qid]={certo:k};else if(!(QE_MEU[qid]||{}).certo)QE_MEU[qid]={k,p:r.p,ns:!!r.ns};
     if(r.marca){VOTES[MYDEV+'_s']=r.marca;if(NET&&NET.espelhaVoto)NET.espelhaVoto(ROOM,MYDEV+'_s',r.marca)}
-    QE_TXT='';QE_SEL=null;delete PI_SEL[qid];QE_ULT=r.certo?null:{qid,p:r.p};
-    if(G.phase==='svq'&&G.so&&G.so.qid===qid){if(r.certo){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}} // se a cortina já abriu, o som é o dela
-  }catch(e){toast('⚠️ Palpite não enviado: '+e.message)}
+    QE_TXT='';QE_SEL=null;delete PI_SEL[qid];QE_ULT=r.certo||r.ns?null:{qid,p:r.p};
+    if(!r.ns&&G.phase==='svq'&&G.so&&G.so.qid===qid){if(r.certo){SFX.correct();flash(true);vib([30,40,60])}else{SFX.wrong();flash(false);vib(160)}} // se a cortina já abriu, o som é o dela
+  }catch(e){toast((ns?'⚠️ Não deu para passar: ':'⚠️ Palpite não enviado: ')+e.message)}
   finally{QE_ENV=false;forcePanel();render()}
 }
 function qePatch(p,v){ // com o palpite sendo escrito, troca só os pedaços que mudaram: recriar o campo fecharia o teclado do celular
@@ -5222,6 +5306,10 @@ function qeListaHtml(k,fim){ // as cinco pistas e quanto cada uma vale; no fim, 
     return `<li class="${cl}"><b>${v}<small>pontos</small></b><span>${fim||p<=k?esc(so.ps[i]||''):p+'ª pista'}</span>${q.length?`<span class="qsr" role="img" aria-label="Descobriram aqui: ${esc(piLista(q.map(x=>x.name)))}">${q.slice(0,5).map(x=>fimAv(x)).join('')}${q.length>5?`<i>+${q.length-5}</i>`:''}</span>`:''}</li>`}).join('')}</ol>`;
 }
 function qePistas(k){return k+(k===1?' pista':' pistas')}
+function qeBotoesHtml(n,vazio){ // Não sei e Confirmar (no celular, sem o nome: ele já está marcado em cima)
+  const b='type="button" onmousedown="event.preventDefault()"';
+  return `<div class="qsbts"><button ${b} class="eb tnb2 qsns" ${QE_ENV?'disabled':''} onclick="qeConfirma(true)">Não sei</button><button ${b} class="piconfirma" ${n&&!QE_ENV?'':'disabled'} onclick="qeConfirma()"${n?` aria-label="Confirmar ${esc(n)}"`:''}>${QE_ENV===true?'Enviando…':n?`Confirmar<span class="qscn"> ${esc(n)}</span>`:vazio}</button></div>`;
+}
 function qeHtml(){
   const so=G.so,eu=svEu(),joga=tjJoga(eu);
   if(G.phase==='svfim')return (TV?`<div class="row" style="justify-content:flex-end">${headBtns()}</div>`:'')+tjFimHtml();
@@ -5231,23 +5319,23 @@ function qeHtml(){
   if(G.phase==='svr'){
     const k=so.ok[MYDEV],g=(so.gan||{})[MYDEV],alguem=Object.keys(so.ok).length>0,ch=so.ch.filter((x,i)=>x[1]&&so.ch.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===i);
     const meu=g?`<span class="tjmais">+${g}</span><p class="msg svmsg">Você descobriu com ${qePistas(k)}</p>`:`<p class="msg svmsg">${!alguem?'Ninguém descobriu desta vez.':g===0?'<b class="sverr">Não foi desta vez.</b> Sem pontos nesta.':''}</p>`;
-    return cab+`<div class="qsg">${qePalcoHtml('',g===0?' errado':' certo',so.nome||'?',true)}${qeListaHtml(5,true)}</div><div class="svacao tjres">${meu}</div>`
+    return cab+`<div class="qsg">${qePalcoHtml('',g===0?' errado':' certo',so.nome||'?',true)}${qeListaHtml(5,true)}</div><div class="svacao tjres">${g===undefined?'':piscaDisco(!!g)}${meu}</div>`
       +(ch.length?`<p class="qsch"><span>Palpites que não eram:</span>${ch.slice(0,10).map(([d,p])=>`<span><b>${esc(svNome(d))}</b>: ${esc(p)}</span>`).join('')}${ch.length>10?`<span>e mais ${ch.length-10}</span>`:''}</p>`:'');
   }
   if(agora()<(so.ini||0))return cab+`<div class="qsg">${qePalcoHtml(`<div class="svdisc">${so.T}</div>`,'','',true)}${qeListaHtml(0)}</div><div class="svacao"><p class="msg svmsg">A primeira pista aparece depois do Valendo.</p></div>`;
   const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),m=joga?qeMeu():null;
   const palco=`<div class="qsg">${qePalcoHtml(`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para a próxima pista">${Math.min(so.T,r)}</div>`,r<=5?' pouco':'')}${qeListaHtml(so.k)}</div>`;
   if(!joga||m||(so.o&&TV)){
-    const vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'palpitou':'palpitaram'} nesta pista.`;
-    const txt=!m?`${eu?'Você entra na próxima rodada. ':TV?'':'Você está assistindo. '}${cont}`:m.certo?`<b class="svok">Você descobriu com ${qePistas(m.certo)}: +${QE_VALE[m.certo-1]}.</b> Espere a cortina abrir.`:`<b class="sverr">${m.errou?esc(m.errou)+' não.':'Não era.'}</b> ${so.k<5?'Você tenta de novo na próxima pista.':'Espere a cortina abrir.'}`;
+    const vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'respondeu':'responderam'} nesta pista.`;
+    const txt=!m?`${eu?'Você entra na próxima rodada. ':TV?'':'Você está assistindo. '}${cont}`:m.certo?`<b class="svok">Você descobriu com ${qePistas(m.certo)}: +${QE_VALE[m.certo-1]}.</b> Espere a cortina abrir.`:`${m.passou?'<b>Você passou esta pista.</b>':`<b class="sverr">${m.errou?esc(m.errou)+' não.':'Não era.'}</b>`} ${so.k<5?(m.passou?'A próxima vem quando todos responderem.':'Você tenta de novo na próxima pista.'):'Espere a cortina abrir.'}`;
     return cab+palco+(so.o&&!joga?`<div class="qs5">${altsHtml(so.o,{fn:'piEscolhe',trava:true})}</div>`:'')+`<p class="qsmsg" role="status">${txt}</p>`;
   }
-  if(so.o)return cab+palco+`<div class="qs5">${altsHtml(so.o,{sel:PI_SEL[so.qid],fn:'piEscolhe',trava:QE_ENV})}</div><div class="svacao">${confirmaHtml(so.o,PI_SEL[so.qid],'qeConfirma',QE_ENV)}</div>`;
+  if(so.o)return cab+palco+`<div class="qs5">${altsHtml(so.o,{sel:PI_SEL[so.qid],fn:'piEscolhe',trava:QE_ENV})}</div><div class="svacao">${qeBotoesHtml(so.o[PI_SEL[so.qid]],'Escolha uma')}</div>`;
   const l=qeAcha(QE_TXT),q=qeNorm(QE_TXT),marca=n=>{const i=q?n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().indexOf(q):-1;return i<0||n.normalize('NFC').length!==n.length?esc(n):`${esc(n.slice(0,i))}<u>${esc(n.slice(i,i+q.length))}</u>${esc(n.slice(i+q.length))}`};
   const sug=l.length?l.map((n,i)=>`<button type="button" role="option" aria-selected="${n===QE_SEL}" class="qsnm${n===QE_SEL?' on':''}" onmousedown="event.preventDefault()" onclick="qeEscolhe(${i})"><span>${marca(n)}</span></button>`).join(''):`<span class="qsdica">${q.length<2?'Escreva duas letras e escolha na lista.':QE_NOMES?'Nenhum nome assim na lista. Tente outro jeito.':'Carregando os nomes…'}</span>`;
   return cab+palco+`<div class="qsa"><input id="qein" class="qsin" maxlength="60" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Seu palpite" aria-controls="qesug" oninput="qeDigita(this.value)" onkeydown="qeTecla(event)" onfocus="setTimeout(qeRola,0)" onblur="setTimeout(qeRola,120)">
   <div class="qss" id="qesug" role="listbox" aria-label="Nomes" data-qp="nomes">${sug}</div>
-  <div class="svacao" data-qp="acao"><button type="button" class="piconfirma" ${QE_SEL&&!QE_ENV?'':'disabled'} onmousedown="event.preventDefault()" onclick="qeConfirma()">${QE_ENV?'Enviando…':QE_SEL?'Confirmar '+esc(QE_SEL):'Escolha na lista'}</button></div></div>`;
+  <div class="svacao" data-qp="acao">${qeBotoesHtml(QE_SEL,'Escolha na lista')}</div></div>`;
 }
 function qePremios(ord){ // até três prêmios, para quem mais se destacou em cada coisa
   const l=[],max=(f,min)=>{const x=Math.max(...ord.map(f));return x>=min?ord.filter(p=>f(p)===x):[]};
@@ -5260,7 +5348,7 @@ function qePremios(ord){ // até três prêmios, para quem mais se destacou em c
 }
 function qeOpcoesHtml(pode){
   const c=qeCfg(),op=(n,d,seg,v)=>pode?`<div class="piop"><span class="piopt"><b>${n}</b><small>${d}</small></span>${seg}</div>`:opLinha('',n,d,v);
-  return op('Rodadas','Alguém diferente em cada uma',opSeg('Rodadas',[5,8,12],c.N,'qeN',v=>v),c.N)+op('Tempo de cada pista','Se todo mundo palpitar, passa antes',opSeg('Tempo de cada pista',[10,15,20],c.T,'qeT',v=>v+' s'),c.T+' s')
+  return op('Rodadas','Alguém diferente em cada uma',opSeg('Rodadas',[5,8,12],c.N,'qeN',v=>v),c.N)+op('Tempo de cada pista','Se todo mundo responder, passa antes',opSeg('Tempo de cada pista',[10,15,20],c.T,'qeT',v=>v+' s'),c.T+' s')
     +(pode?`<div class="piop qeop"><span class="piopt"><b>Quem aparece</b><small>Toque para ligar ou desligar</small></span><div class="piseg" role="group" aria-label="Quem aparece">${Object.keys(QE_CATS).map(k=>`<button aria-pressed="${c.C.includes(k)}" class="${c.C.includes(k)?'on':''}" onclick="qeTroca('${k}')">${QE_CATS[k]}</button>`).join('')}</div></div>`:opLinha('','Quem aparece','',qeQuem()));
 }
 function qePreviaHtml(ps){ // o exemplo não está entre as respostas do jogo
@@ -5269,7 +5357,7 @@ function qePreviaHtml(ps){ // o exemplo não está entre as respostas do jogo
   <p class="pvtxt">Alguém está atrás da cortina e dá cinco pistas, da mais difícil para a mais fácil. Quem descobre antes ganha mais pontos.</p>
   <ol class="qsl qspv" aria-label="Exemplo de pistas">${QE_VALE.map((v,i)=>`<li class="${i===1?'ja':i?'falta':'foi'}"><b>${v}<small>pontos</small></b><span>${ex[i]||i+1+'ª pista'}</span></li>`).join('')}</ol>
   <div class="pvgente">${ps.length?`<span class="pvavs">${ps.map(pvAv).join('')}</span>`:''}<span>Vence quem fizer mais pontos</span></div>
-  <p class="pvregra">É um palpite por pista: errou, espera a próxima. Na quinta aparecem quatro alternativas. Quem chegar no meio pode entrar, começando com 0.</p></section>`;
+  <p class="pvregra">É um palpite por pista: errou ou tocou em Não sei, espera a próxima. Na quinta aparecem quatro alternativas. Quem chegar no meio pode entrar, começando com 0.</p></section>`;
 }
 // ----- Pirâmide (só online): o servidor conduz como na Sobrevivência (mesma ação "sv", mesmas fases), numa sala com G.pi.
 // Regras e telas: design/PIRAMIDE.md (repo das perguntas). Cada jogador tem um nível (lv), o chão do último checkpoint que
@@ -5411,7 +5499,7 @@ function piResultadoHtml(x){
   const so=G.so,eu=svEu(),a=so.ant[MYDEV],o=so.esc?so.esc[MYDEV]:-1,ok=svAcertei(),lv=eu.lv,cps=so.cps||[],m=piMov(eu)||{c:'desce'};
   const aviso=ok&&cps.includes(lv)?`Checkpoint novo: daqui não cai mais abaixo do ${lv}`:m.c==='segura'?`O checkpoint segurou você no nível ${a}`:'';
   const certa=x.c!=null&&x.o[x.c]!=null?`Resposta certa: ${esc(x.o[x.c])}${o>=0&&o!==x.c&&x.o[o]!=null?`<br><span class="muted">Você marcou ${esc(x.o[o])}</span>`:''}`:'';
-  return `<div class="pires ${m.c}"><div class="pirodada">Rodada ${so.n}</div><div class="pitit">${ok?'Acertou!':o<0?'Não respondeu':'Errou'}</div>
+  return `<div class="pires ${m.c}"><div class="pirodada">Rodada ${so.n}</div>${piscaDisco(ok)}<div class="pitit">${ok?'Acertou!':o<0?'Não respondeu':'Errou'}</div>
   <div class="pimuda"><span class="piantes"><small>antes</small><b>${a}</b></span>${piSeta(m.c)}<span class="pidepois"><small>nível</small><b>${lv}</b></span></div>
   ${aviso?`<div class="piaviso">${ICO.bandeira}${aviso}</div>`:''}${certa?`<div class="picerta">${certa}</div>`:''}</div>
   ${piTurmaHtml()}<div class="piprox"><span>Próxima rodada em</span><b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b></div>`;
@@ -5476,7 +5564,7 @@ function piFimHtml(){
   let lugar=0,ant=null;
   const lista=ord.map((p,i)=>{const k=topo.includes(p.dev)?'t'+i:p.lv+'|'+(p.ac||0)+'|'+(p.tm||0);if(k!==ant){lugar=i+1;ant=k}
     return `<div class="svfimpl${W.includes(p.dev)?' ouro':''}"><span class="svlugar">${lugar}º</span>${piAv(p)}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">nível ${p.lv} · ${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`}).join('');
-  return `<div class="fimbox"><div class="win">${tit}</div><p class="msg" style="text-align:center">${sub}</p>${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
+  return `<div class="fimbox">${piscaFim(tit,sub)}${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
 // ----- prévia do modo na sala de espera (design/SALA-PREVIA.md): na Sobrevivência e na Pirâmide ninguém anda no tabuleiro,
 // então o lado grande da sala mostra o modo escolhido com as opções atuais. No PC fica em #previa (à esquerda); no celular e no
@@ -6040,7 +6128,8 @@ function fimPodio(venc){ // no computador e na TV o pódio fica no meio da roda;
   const lug=ord.length>=3?[1,0,2]:ord.length===2?[1,0]:[0];
   const podio=lug.map(i=>{const x=ord[i];return `<div class="pdcol p${i+1}">${i===0?`<span class="pdcoroa">${ICO.coroa}</span>`:''}${fimAv(x,i===0)}<b class="pdnome">${esc(x.name)}</b><span class="pdcasa">${fimCasa(x)}</span><div class="pdbloco"><span>${i+1}º</span></div></div>`}).join('');
   const meta=`<span class="fimfj">Fim de jogo · </span>${d.rodadas} rodada${d.rodadas>1?'s':''}${d.min?` · ${d.min} min`:''}${d.tot?` · ${d.ac} de ${d.tot} certas`:''}`;
-  return `<div class="fimcab"><small class="fimmeta">${meta}</small><h2 class="fimtit">${esc(venc.name)} venceu!</h2><p class="fimsub">Chegou na casa ${FINAL} e acertou a pergunta final.</p></div><div class="podio">${podio}</div>`;
+  const sub=`Chegou na casa ${FINAL} e acertou a pergunta final.`;
+  return `<div class="fimcab"><small class="fimmeta">${meta}</small>${rodaMeio()?`<h2 class="fimtit">${esc(venc.name)} venceu!</h2><p class="fimsub">${sub}</p>`:piscaFim(esc(venc.name)+' venceu!',sub)}</div><div class="podio">${podio}</div>`;
 }
 function fimHtml(venc){
   const d=resumoDados(venc),pr=premiosDados(venc),ord=pr.map(x=>x.p);
@@ -6051,7 +6140,7 @@ function fimHtml(venc){
   const band=!podeRep?'':isReported()?`<span class="fimrep feito" title="Pergunta reportada">${ICO.bandeira}</span>`:`<button type="button" class="eb fimrep" aria-label="Reportar esta pergunta" aria-expanded="${!!G.reportOpen}" onclick="G.reportOpen=!G.reportOpen;render()">${ICO.bandeira}</button>`;
   const ult=G.q?`<div class="fimult"><small>Última pergunta</small><div class="fimultl"><div><p class="fimq">${esc(G.q[0])}</p>${resp?`<b class="fimr">${esc(resp)}</b>`:''}</div>${band}</div>${silhuetaHtml(true)}${podeRep&&(G.reportOpen||isReported())?reportHtml():''}</div>`:'';
   const meio=rodaMeio();
-  return `<div class="fimbox fimpod">${fimTab()&&!meio?ptopoHtml():''}${meio?'':fimPodio(venc)}${meio&&premios?premios:''}${resto}<div class="fimextra">${reiHtml()}${palpiteiroHtml()}</div>${meio?'':premios}${ult}${fimAcoes()}</div>`;
+  return `<div class="fimbox fimpod">${fimTab()&&!meio?ptopoHtml():''}${meio?piscaFim('Arriscou e levou!',`Boa, ${esc(venc.name)}.`,'b'):fimPodio(venc)}${meio&&premios?premios:''}${resto}<div class="fimextra">${reiHtml()}${palpiteiroHtml()}</div>${meio?'':premios}${ult}${fimAcoes()}</div>`;
 }
 function fimAcoes(){
   const comp=`<button type="button" class="eb fimsec" onclick="fimCompartilha()">${ICO.compartilhar}Compartilhar</button>`;
@@ -6185,7 +6274,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   const at=(ico,t,l,f,dis)=>`<button type="button" class="eb hm-at" ${dis?'disabled':''} onclick="${f}"><span class="hm-atico">${ico}</span><span class="hm-attx"><b>${t}</b><small>${l}</small></span>${ICO.seta}</button>`;
   return `<div class="hm hmpc">
   <section class="hm-palco" aria-label="Jogar">
-    <div class="hm-marca"><div class="homelogo">${LOGO_HTML}<div class="homesub">o jogo de perguntas da turma</div></div></div>
+    <div class="hm-marca">${piscaMarca()}</div>
     <div class="perfil hm-perfil">
       <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
@@ -6292,7 +6381,7 @@ async function tnResponde(o){
     TN.r=Object.assign({o},r);TN.fase='resposta';TN.ac=r.ac;TN.er=r.er;TN.quadro=r.quadro||null;
     if(!r.ok)TN.erradas.push({q:q.q,o:o<0||r.tempo?null:q.o[o],c:q.o[r.c]});
     if(!TN.conta&&r.ac>tnMelAqui(TN.tema))tnSalva(g=>{g.mel=Object.assign({},g.mel,{[TN.tema]:r.ac})});
-    if(r.ok){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
+    piscaEntra();if(r.ok){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
     render();
     if(r.ok&&r.prox)setTimeout(()=>{if(k===TN.k)tnMostra(Object.assign(r.prox,{resta:Math.min(20000,r.prox.resta)}))},Math.max(700,r.prox.espera));
   }catch(e){if(k!==TN.k)return;TN.fase='falhou';TN.erro=e.message;render()}
@@ -6347,7 +6436,7 @@ function tnHtml(){
   const cab=`<div class="tncab">${sai}<h2>${TN.tema==='TODOS'?`<span class="tnpc">${tnNome('TODOS')}</span><span class="tncel">${esc(tq.n)}</span>`:tnNome(TN.tema)}</h2>${TN.tema==='TODOS'?`<span class="badge svtema" style="background:${tq.c}">${ic(q.t)}<span>${esc(tq.n)}</span></span>`:''}<span class="tndeit">${tnCertas(TN.ac)}${TN.rec?` <small>recorde: ${TN.rec.p}</small>`:''}</span><span class="badge" style="background:${LVCOLOR[q.nv]}">${LEVELS[q.nv]}</span>${tnVidas()}</div>${tnLinha()}`;
   if(r){
     const pe=r.ok?`<p class="msg svmsg">Acertou!</p>`:`<button type="button" class="piconfirma" ${TN.fase==='busca'?'disabled':''} onclick="tnProxima()">${r.fim?'Ver como foi':'Próxima pergunta'}</button>`;
-    return cab+svLetreiro(q.q,`<div class="svdisc">${r.ok?BICO_OK:BICO_X}</div>`,r.ok?' certo':' errado',SV_LAMP.length,q.t)+altsHtml(q.o,{certa:r.c,minha:r.tempo?-1:r.o,fn:'tnEscolhe'})
+    return cab+svLetreiro(q.q,`<div class="svdisc">${piscaRosto(r.ok)}</div>`,r.ok?' certo':' errado',SV_LAMP.length,q.t)+altsHtml(q.o,{certa:r.c,minha:r.tempo?-1:r.o,fn:'tnEscolhe'})
       +`<div class="svacao">${r.tempo?'<p class="msg svmsg"><b class="sverr">O tempo acabou.</b></p>':''}${pe}</div>`;
   }
   const s=Math.min(20,Math.ceil(tnResta()/1000)),env=TN.fase!=='pergunta',sel=env?(TN.enviou<0?null:TN.enviou):TN.sel;
@@ -6437,7 +6526,7 @@ function homeHtml(){
   setTimeout(homeSalasCarrega,0);
   return `<div class="hm">
   <section class="hm-palco" aria-label="Jogar">
-    <div class="homelogo">${LOGO_HTML}<div class="homesub">o jogo de perguntas da turma</div></div>
+    ${piscaMarca()}
     <div class="perfil">
       <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>
@@ -6836,11 +6925,12 @@ function contaHtml(){
   const p=CONTA.perfil||{},d=CONTA.dados;
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
   const google=u.provedor==='google.com';
-  const topo=`<div class="ctbanner" style="--c:${p.cor||cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${p.cor||cor}${fotoUrl(p.foto)?`;background:${p.cor||cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b><small>${esc(u.email)} · ${google?'Google':'e-mail e senha'}</small>${p.id?`<small class="ctid">ID ${fmtId(p.id)} <button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','📋 ID copiado')">copiar</button> · <button type="button" class="linkbtn" onclick="amigosAbre()">👥 amigos</button></small>`:''}</div></div>
-    <div class="abas ctabas">${[['perfil','Perfil'],['conq','Conquistas'],['hist','Histórico'],['perg','Perguntas']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
+  const topo=`<div class="ctbanner" style="--c:${p.cor||cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${p.cor||cor}${fotoUrl(p.foto)?`;background:${p.cor||cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b><small>${esc(u.email)} · ${google?'Google':'e-mail e senha'}</small>${p.id?`<small class="ctid">ID ${fmtId(p.id)} ${NOAPP?'':`<button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','📋 ID copiado')">copiar</button> `}· <button type="button" class="linkbtn" onclick="amigosAbre()">👥 amigos</button></small>`:''}</div></div>
+    <div class="abas ctabas">${[['perfil','Perfil'],['conq','Conquistas'],['hist','Histórico'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
   if(CONTA_UI.tab==='conq')return topo+conquistasHtml(d);
   if(CONTA_UI.tab==='hist')return topo+historicoHtml(d);
   if(CONTA_UI.tab==='perg')return topo+baralhoHtml();
+  if(CONTA_UI.tab==='priv')return topo+privacidadeHtml(p);
   const nome=CONTA_UI.pnome!=null?CONTA_UI.pnome:(p.nome||'');
   return topo+`${!google&&!u.verificado?`<div class="contaerro">📩 Confirme seu e-mail: mandamos um link para <b>${esc(u.email)}</b>. Enquanto não confirmar, suas partidas não contam no ranking. Não chegou? Olhe o spam. <button class="linkbtn" ${dis} onclick="contaReenvia()">Mandar de novo</button><button class="linkbtn" ${dis} onclick="contaJaConfirmei()">Já confirmei</button></div>`:''}
     ${statsHtml(d)}
@@ -6854,6 +6944,20 @@ function contaHtml(){
     </form>${contaMsgs()}
     ${CONTA.admin?`<button class="ctpainel" onclick="painelAbre()">🛠 Painel do dono: pessoas, bugs e perguntas reportadas</button>`:''}
     <div class="contapes"><button ${dis} onclick="contaSair()">Sair da conta</button><button class="perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Clique de novo para apagar':'Apagar conta'}</button></div>${PRIV_LINK}`;
+}
+// aba Privacidade: o que os amigos veem. Quem esconde é o servidor (api/amigos.js); aqui só guarda a escolha na conta
+function privacidadeHtml(p){
+  const e=p.esconde||{},como=e.on?(e.visto?'sempre <b>Offline</b>, mesmo jogando':'<b>Visto hoje</b>, mesmo jogando. Os minutos não aparecem'):`<b>Online agora</b> e, depois que você sai, ${e.visto?'<b>Offline</b>':'<b>Visto há 5 min</b>'}`;
+  return `<h4 class="ctsub">O que seus amigos veem</h4>`+chaveHtml(!e.on,'Quando estou online','Inclui a sala em que você está',"privTroca('on')",'pv-on')+chaveHtml(!e.visto,'Quando fui visto por último','Há quanto tempo você saiu do jogo',"privTroca('visto')",'pv-visto')
+    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>`;
+}
+async function privTroca(k){ // muda na hora; se não der para guardar, volta como estava
+  const p=CONTA.perfil;if(!p||CONTA_UI.priv)return;
+  const antes=p.esconde||{};p.esconde=Object.assign({},antes,{[k]:!antes[k]});CONTA_UI.priv=true;CONTA_UI.erro='';CONTA_UI.ok='';
+  const pinta=()=>{contaRender();const b=document.querySelector(`#contacorpo [data-f="pv-${k}"]`);if(b)b.focus({preventScroll:true})};pinta();
+  try{const j=await contaApi('POST',{acao:'privacidade',[k]:!!p.esconde[k]});if(j&&j.perfil)CONTA.perfil=j.perfil}
+  catch(e){p.esconde=antes;CONTA_UI.erro='Não deu para guardar: '+contaErroTxt(e)}
+  CONTA_UI.priv=false;if(CONTA_UI.tab==='priv')pinta();
 }
 const NIVEIS=[null,['Fácil','#00d65c'],['Médio','#ffd000'],['Difícil','#ff7a00'],['Impossível','#ff1f4b']];
 function statsHtml(d,outro){
@@ -7020,9 +7124,10 @@ function chamarHtml(){
 function amigosRender(){const el=document.getElementById('amigoscorpo');if(!el)return;const fa=el.contains(document.activeElement)&&document.activeElement.dataset.f;el.innerHTML=amigosHtml();if(fa){const b=el.querySelector(`[data-f="${fa}"]`);if(b)b.focus()}const t=document.getElementById('amigostit');if(t)t.textContent=(AMIGOS.ver?'Perfil do amigo':AMIGOS.modo==='chamar'&&online()&&ROOM?'Chamar amigos':'Amigos')}
 function amigosMsgs(){return (AMIGOS.erro?`<div class="contaerro">${esc(AMIGOS.erro)}</div>`:'')+(AMIGOS.ok?`<div class="contaok">${esc(AMIGOS.ok)}</div>`:'')}
 function vistoTxt(ts){if(!ts)return 'Offline';const m=Math.round((Date.now()-ts)/60000);if(m<60)return 'Visto há '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'Visto há '+h+' h';const d=Math.round(h/24);return 'Visto há '+d+(d===1?' dia':' dias')}
+function vistoDia(d){return d<1?'Visto hoje':d===1?'Visto ontem':'Visto há '+d+' dias'} // quem esconde o online mostra só o dia
 function amigoStatus(a){
   if(a.sala)return a.sala===ROOM?'<span class="amgst jogo">Na sua sala</span>':`<span class="amgst jogo">Numa sala · ${esc(sSala(a.sala))}</span>`;
-  return a.on?'<span class="amgst on">Online agora</span>':`<span class="amgst">${vistoTxt(a.visto)}</span>`;
+  return a.on?'<span class="amgst on">Online agora</span>':`<span class="amgst">${Number.isInteger(a.dia)?vistoDia(a.dia):vistoTxt(a.visto)}</span>`;
 }
 function amigoBotoes(a,dis){
   const id=idAm(a.id);
@@ -7036,7 +7141,7 @@ function amigosHtml(){
   if(AMIGOS.ver)return amigoPerfilHtml();
   if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
   const d=AMIGOS.dados,dis=AMIGOS.ocupado?'disabled':'',id=meuIdAmigo();
-  let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row"><button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">Copiar link</button>${navigator.share?'<button class="small" onclick="mandaAmigo()">Compartilhar</button>':''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
+  let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row">${NOAPP?'':`<button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">Copiar link</button>`}${NOAPP||navigator.share?`<button class="small${NOAPP?' primary':''}" onclick="mandaAmigo()">Compartilhar</button>`:''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml();
   if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
   h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
@@ -7045,7 +7150,7 @@ function amigosHtml(){
   const a=AMIGOS.achado;
   h+=`<h4 class="ctsub">Adicionar amigo</h4>
   <form class="amgadd" onsubmit="event.preventDefault();amigoProcura()"><input id="amgid" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-label="ID do amigo" value="${fmtId(AMIGOS.busca)}" oninput="AMIGOS.busca=this.value.replace(/\\D/g,'').slice(0,8);this.value=fmtId(AMIGOS.busca);AMIGOS.achado=null"><button class="small primary" type="submit" ${dis}>Procurar</button></form>
-  <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e copia com o botão <b>Copiar ID</b>. Se ele te mandar o link de amigo, é só abrir.</p>`;
+  <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e ${NOAPP?'manda com o botão <b>Compartilhar</b>':'copia com o botão <b>Copiar ID</b>'}. Se ele te mandar o link de amigo, é só abrir.</p>`;
   if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.bloqueado?'<small>Bloqueado por você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
   h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
@@ -7166,7 +7271,7 @@ async function dueloResponde(k){
   dueloPara();DUELO.esperando=k;dueloRender();
   try{
     const r=await amigosApi('POST',{acao:'duelo-responde',duelo:DUELO.id,i:q.i,o:k});DUELO.r=Object.assign({o:k},r);DUELO.marcas[q.i]=r.ok;
-    if(r.ok){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
+    piscaEntra();if(r.ok){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
   }catch(e){DUELO.erro='Não consegui conferir: '+e.message}
   DUELO.esperando=false;dueloRender();
 }
@@ -7236,7 +7341,7 @@ function dueloJogoHtml(msg){
   h+=`<div class="dsfq"><div class="dsfbadges"><span class="badge" style="background:${tema.c}">${ic(q.t)} ${esc(tema.n)}</span>${LEVELS[q.nv]?` <span class="badge" style="background:${LVCOLOR[q.nv]}">${LEVELS[q.nv]}</span>`:''}</div>`;
   if(!r)h+=`<div class="dltempo" role="timer"><div class="dlbar"><i style="animation-duration:${Math.round(resta)}ms"></i></div><b id="dlseg">${Math.ceil(resta/1000)}</b></div>`;
   h+=`<div class="qtext">${esc(q.q)}</div>${r?altsHtml(q.o,{certa:r.c,minha:r.o,fn:'dueloMarca'}):dueloAltsHtml(q)}`;
-  if(r)h+=`<p class="msg dsfmsg">${r.ok?'<b>Acertou!</b>':r.tempo||r.o<0?'Acabou o tempo. Era <b>'+esc(q.o[r.c])+'</b>.':'Não foi dessa vez. Era <b>'+esc(q.o[r.c])+'</b>.'}</p><div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloProxima()">${r.fim?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
+  if(r)h+=`<p class="msg dsfmsg commsc">${piscaDisco(r.ok)}<span>${r.ok?'<b>Acertou!</b>':r.tempo||r.o<0?'Acabou o tempo. Era <b>'+esc(q.o[r.c])+'</b>.':'Não foi dessa vez. Era <b>'+esc(q.o[r.c])+'</b>.'}</span></p><div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloProxima()">${r.fim?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
   if(msg)h+=msg+'<div class="row" style="justify-content:center"><button class="small" onclick="dueloPergunta()">↻ Tentar de novo</button></div>';
   return h+'</div>';
 }
@@ -7964,7 +8069,7 @@ function lobbyHtml(){
   const usadas=ord.filter(d=>d!==MYDEV).map(d=>LOBBY[d].cor).filter(Boolean);
   let h=`<div class="salagrid${G.sv?'':' semprevia'}"><div class="sg-cod">${!G.publica&&senhaDe(ROOM)?`<p class="lobsenha">Senha da sala: <b>${esc(senhaDe(ROOM))}</b></p>`:''}
   <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
-  ${amHost()?`<button type="button" class="oplin tvdica" onclick="infoAbre('tv')" aria-haspopup="dialog">${ICO.tv}<span><b>Tem TV?</b><small>Veja como mostrar o jogo nela</small></span>${ICO.seta}</button>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button><button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button><button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
+  ${amHost()?`<button type="button" class="oplin tvdica" onclick="infoAbre('tv')" aria-haspopup="dialog">${ICO.tv}<span><b>Tem TV?</b><small>Veja como mostrar o jogo nela</small></span>${ICO.seta}</button>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button>${NOAPP?'':`<button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button>`}<button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
   </div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="sg-gente"><h2 style="margin-top:16px">Você</h2>
   <div class="setup-row"><button class="swatch${me.cor?'':' vazio'}" style="background:${me.cor||'#3a4054'}" title="Escolher a cor" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()"></button><input id="meunome" aria-label="Seu nome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Seu nome" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></div>
   ${G.pickColor==='me'||(!me.cor&&(me.nome||'').trim())?`<div class="pal-wrap"><span class="muted">Escolha sua cor:</span><div class="palette">${PALETA.map(([c,n])=>{const tomada=usadas.includes(c);return `<button class="swatch${c===me.cor?' on':''}${tomada?' taken':''}" style="background:${c}" title="${n}${tomada?' (já escolhida)':''}" ${tomada?'disabled':''} onclick="setMyColor('${c}')"></button>`}).join('')}</div></div>`:''}
@@ -9090,6 +9195,7 @@ function fx(){
   if(s.resp&&s.resp!==a.resp&&s.phase==='question'){SFX.flip();const r=panel.querySelector('.resp');if(r)r.classList.add('reveal');if(myIdx()>=0&&myIdx()!==G.cur)vib(40)}
   if(s.phase==='result'&&a.phase!=='result'){
     const ok=s.msg.includes('Acertou!'); // antes procurava o ✔, que saiu da mensagem no passo 4 da revisão (bb67ab2): o acerto tremia e soava como erro
+    piscaEntra();
     if(ok){
       SFX.correct();flash(true);vib([30,40,60]);
       const cores=[p.color,'#ffd23f','#ffffff',T[G.theme]?T[G.theme].c:'#55e08a'];requestAnimationFrame(()=>{const [x,y]=centro(rodaMeio()?document.getElementById('center'):panel);CONF.burst(70,x,y,cores)});
@@ -9164,6 +9270,6 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
 </script>
 <script src="config.js"></script>
 <script type="module" src="net-firebase.js"></script>
-<script>if(/ArriscaAiApp/.test(navigator.userAgent)){const s=document.createElement('script');s.src='/app-nativo.js';document.body.appendChild(s)}</script>
+<script>if(NOAPP)for(const f of ['/app-trava.js','/app-nativo.js']){const s=document.createElement('script');s.src=f;document.body.appendChild(s)}</script>
 </body>
 </html>
