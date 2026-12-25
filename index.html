@@ -1662,7 +1662,7 @@ body.svsolo .sverr{color:#ffb3b3} /* a mensagem fica direto no fundo do visual, 
   .svpods{gap:10px}.svpods.cheia{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,160px));gap:20px 8px}
   .svpult{padding-left:10px;padding-right:10px}.svpult .svvidas svg{width:14px;height:14px}.svpod .svvoce{display:none}
 }
-@media(min-width:761px) and (max-height:760px){ /* notebook baixo e celular deitado: tudo menor para caber sem rolar */
+@media(min-width:761px) and (max-height:850px){ /* notebook baixo e celular deitado: tudo menor para caber sem rolar */
   .svcab{margin-bottom:8px}
   .svsign{padding:18px}.svlamp{transform:scale(.85)}
   body.svsolo #panel .svsign .qtext{min-height:70px;font-size:26px;padding:26px 40px 14px}
@@ -3025,15 +3025,16 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
   html.parado .mscot *{animation-play-state:paused}
   html.parado body.mscentra .mscr *{animation-play-state:running!important} /* a entrada roda até na TV e na janela sem foco: parada no começo, a bolinha ficava vazia */
 }
-@keyframes mscresp{50%{transform:scale(1.022,.972)}}
+/* o giro de .03deg não se vê: sem ele o Firefox arredonda cada peça para o pixel inteiro e o Pisca treme */
+@keyframes mscresp{0%,100%{transform:rotate(.03deg)}50%{transform:rotate(.03deg) scale(1.022,.972)}}
 @keyframes mscaceno{0%,54%,82%,100%{transform:none}58%,70%{transform:rotate(-4deg)}64%,76%{transform:rotate(19deg)}}
 @keyframes mscolho{0%,24%,26.5%,100%{opacity:1}25%{opacity:0}}
 @keyframes mscfecha{0%,26.5%,100%{opacity:0}25%{opacity:1}}
 @keyframes mscolhod{0%{opacity:1}25%{opacity:0}26.5%{opacity:1}56%{opacity:0}78%,100%{opacity:1}}
 @keyframes mscpisca{0%{opacity:0}25%{opacity:1}26.5%{opacity:0}56%{opacity:1}78%,100%{opacity:0}}
-@keyframes mscbrilho{0%,50%,86%,100%{opacity:.75;transform:none}58%,74%{opacity:1;transform:scale(1.1)}}
-@keyframes mscpulo{0%,100%{transform:none}12%{transform:translateY(2%) scale(1.04,.95)}50%{transform:translateY(-13%) scale(.98,1.03)}}
-@keyframes mscsombra{0%,100%{transform:none;opacity:1}50%{transform:scale(.72);opacity:.55}}
+@keyframes mscbrilho{0%,50%,86%,100%{opacity:.75;transform:rotate(.03deg)}58%,74%{opacity:1;transform:rotate(.03deg) scale(1.1)}}
+@keyframes mscpulo{0%,100%{transform:rotate(.03deg)}12%{transform:rotate(.03deg) translateY(2%) scale(1.04,.95)}50%{transform:rotate(.03deg) translateY(-13%) scale(.98,1.03)}}
+@keyframes mscsombra{0%,100%{transform:rotate(.03deg);opacity:1}50%{transform:rotate(.03deg) scale(.72);opacity:.55}}
 @keyframes mscacende{0%{opacity:0;transform:translateY(34%) scale(.5)}100%{opacity:1;transform:none}}
 @keyframes mscfalha{0%{opacity:1}24%{opacity:0}30%{opacity:1}44%{opacity:0}50%{opacity:1}62%,100%{opacity:0}}
 @keyframes mscfumo{0%{opacity:0;transform:translateY(16%) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-18%) scale(1.1)}}
@@ -3109,6 +3110,55 @@ body.inicio .homelogo.mscab{display:flex;align-items:center;justify-content:cent
 @keyframes dsfabre{0%{transform:scale(0);animation-timing-function:cubic-bezier(.5,0,.3,1)}36%,72%{transform:scale(4.4);opacity:1}100%{transform:scale(4.4);opacity:0}}
 @keyframes dsfvale{0%,20%{opacity:0;transform:scale(.3)}42%{opacity:1;transform:scale(1.1)}52%,74%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(1.25)}}
 @keyframes dsfacende{0%{opacity:0;transform:scale(.3)}25%{opacity:1}35%{opacity:.2}50%{opacity:1;transform:scale(1.45)}100%{opacity:1;transform:none}}
+/* Sobrevivência animada (25/12/2026; vale também no Todos juntos): o Pisca ao lado do letreiro, botões que afundam, bancadas que reagem */
+.svpalco{display:flex;align-items:center;gap:24px;--mw:138px}
+.svpalco>.svsign{flex:1;min-width:0}
+.svpalco>.svsign::before{content:'';position:absolute;left:-9px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:0 0 0 6px;transform:rotate(45deg);background:color-mix(in srgb,var(--tc) 45%,#0f0919)}
+.svpalco .mscv{--ox:3%;--oy:-.4%}.svpalco .mscv[data-o="0"],.svpalco .mscv[data-o="2"]{--ox:1%;--oy:3%}.svpalco .mscv[data-o="1"],.svpalco .mscv[data-o="3"]{--ox:3%;--oy:2.6%}.svpalco .mscv[data-o=e]{--ox:.6%;--oy:3.2%}
+body.svsolo #panel .pialt{box-shadow:0 5px 0 rgba(0,0,0,.42);transition:transform .14s cubic-bezier(.3,1.8,.5,1)}
+body.svsolo #panel .pialt:active:not(:disabled){transform:translateY(5px);transition-duration:.04s}
+body.svsolo #panel .pialt.sel{box-shadow:0 5px 0 #8A6410}
+body.svsolo #panel .pialt.certa{box-shadow:0 5px 0 #17824F}
+body.svsolo #panel .pialt.errada{background:#C42347;border-color:#C42347;box-shadow:0 5px 0 #7A0F28}body.svsolo #panel .pialt.errada :is(small,.bico){color:#FFE3E9}body.svsolo #panel .pialt.errada .pil{background:#5E0A1E;color:#fff}
+body.svsolo #panel .piconfirma{transition:transform .14s cubic-bezier(.3,1.8,.5,1)}body.svsolo #panel .piconfirma:active:not(:disabled){transform:translateY(4px);transition-duration:.04s}
+.svfolha{box-sizing:border-box;width:100%;max-width:560px;padding:9px 18px 10px;border-radius:20px;background:#FFF3DE;color:#2A0510;text-align:center;font-size:16px;line-height:1.3;text-wrap:balance}
+.svfolha .svft{display:block;font:400 25px/1.12 'Lilita One',sans-serif;color:#12784A}.svfolha.r .svft{color:#B5173C}.svfolha.n{padding:14px 18px}
+.svvidas svg{overflow:visible}.svvidas .cai{fill:#ff4d6d;stroke:#ff4d6d;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+@media(max-width:1000px){.svpalco{--mw:104px;gap:20px}}
+@media(min-width:761px) and (max-height:850px){.svpalco{--mw:96px;gap:20px}}
+@media(min-width:761px) and (max-height:480px){.svpalco{--mw:66px;gap:18px}body.svsolo #panel :is(.pialt,.pialt.sel,.pialt.certa,.pialt.errada){box-shadow:none}.svfolha{padding:5px 16px;font-size:14.5px}.svfolha .svft{font-size:20px}}
+@media(max-width:760px){
+  .svpalco{display:block;position:relative;--mw:56px}.svpalco>.mscv{position:absolute;left:4px;bottom:calc(100% - 8px);z-index:3}.svpalco>.svsign::before{display:none}
+  .svcab.cp{min-height:60px;padding-left:66px;align-items:flex-start}.svcab.cp h2{line-height:30px}
+  .svcab.cp.dob h2 .muted,.svcab.cp.dob .badge:last-of-type{display:none}
+  .svpalco .mscv{--ox:1.6%;--oy:3%}.svpalco .mscv[data-o]:is([data-o="0"],[data-o="1"],[data-o="2"],[data-o="3"],[data-o=e]){--ox:.4%;--oy:3.4%}
+  body.svsolo #panel .pialt{box-shadow:0 4px 0 rgba(0,0,0,.42)}body.svsolo .pialts{gap:10px}
+  .svfolha{padding:7px 14px 8px;font-size:15px}.svfolha .svft{font-size:22px}
+}
+@media(max-width:760px) and (max-height:740px){.svpalco{--mw:46px}.svcab.cp{min-height:52px;padding-left:54px;margin-bottom:8px}.svcab.cp h2{font-size:19px;line-height:26px}.svcab.cp .badge{padding:4px 9px}body.svsolo .pialts{gap:8px}.svfolha{padding:5px 10px 6px;font-size:13.5px}.svfolha .svft{font-size:20px}}
+@media(min-width:981px){body.tv .svpalco{--mw:176px}}
+@media(prefers-reduced-motion:no-preference){
+  .svpalco.entra .mscv{animation:dsfzum .5s cubic-bezier(.25,1.5,.45,1) calc(var(--at,0ms) + .1s) both}.svpalco.entra .svsign{animation:svdesce .5s cubic-bezier(.25,1.3,.45,1) var(--at,0ms) both}
+  #panel .pialts.entra .pialt{animation:dsfentra .42s cubic-bezier(.25,1.4,.45,1) calc(var(--at,0ms) + .18s) both}#panel .pialts.entra .pialt:nth-child(2){animation-delay:calc(var(--at,0ms) + .25s)}#panel .pialts.entra .pialt:nth-child(3){animation-delay:calc(var(--at,0ms) + .32s)}#panel .pialts.entra .pialt:nth-child(4){animation-delay:calc(var(--at,0ms) + .39s)}
+  .svpalco~.pialts .pialt.sel,body.treino .pialts .pialt.sel{animation:dsfquica .3s cubic-bezier(.3,1.6,.5,1)}.svpalco~.pialts .pialt.certa,body.treino .pialts .pialt.certa{animation:dsfquica .45s cubic-bezier(.3,1.8,.5,1)}.svpalco~.pialts .pialt.errada,body.treino .pialts .pialt.errada{animation:vtreme .42s linear}
+  .svpalco~.pialts .altav i{animation:dsfzum .35s cubic-bezier(.25,1.7,.45,1) .3s both}.svpalco~.pialts .altav i:nth-child(2){animation-delay:.38s}.svpalco~.pialts .altav i:nth-child(3){animation-delay:.46s}.svpalco~.pialts .altav i:nth-child(n+4){animation-delay:.54s}
+  .svpalco .svsign.pouco .svdisc{animation:svpulsa 1s ease-out infinite}.svpalco .svdisc .bico{animation:dsfzum .45s cubic-bezier(.25,1.8,.45,1) both}
+  .svfolha,.svpalco~.tjres .tjmais{animation:dsfzum .42s cubic-bezier(.25,1.5,.45,1) .2s both}
+  .svpts i{animation:svponto 1.2s ease-in-out infinite}.svpts i:nth-child(2){animation-delay:.15s}.svpts i:nth-child(3){animation-delay:.3s}html.leve .svpts i{animation:none}
+  .svtela:is(.t-foi,.t-certo,.t-errado)>*{animation:dsfzum .35s cubic-bezier(.25,1.8,.45,1)}.svpod.eu .svtela.t-foi,.svtela:is(.t-foi,.t-certo,.t-errado){animation:svacende .4s cubic-bezier(.25,1.7,.45,1)}
+  .svpod.acertou .svfoto{animation:svsalta .62s cubic-bezier(.4,0,.5,1) .1s 2}.svpod.errou{animation:vtreme .45s linear .1s}.svpod.caiu{transform-origin:50% 100%;animation:svcaiu 1s cubic-bezier(.4,0,.4,1) .35s forwards}
+  .svvidas .cai{animation:svcai 1s cubic-bezier(.4,0,.8,.5) .25s both}
+  .svfm .mscfim .mscot{animation:dsfzum .5s cubic-bezier(.25,1.6,.45,1) both}
+  .svfm .svfimpl{animation:dsfentra .45s cubic-bezier(.25,1.4,.45,1) calc(.25s + var(--i,0)*.13s) both}
+  html.parado #panel :is(.svpalco.entra .mscv,.svpalco.entra .svsign,.pialts .pialt,.altav i,.svdisc .bico,.svfolha,.tjmais,.vapaga,.vfum,.svfm .mscot,.svfimpl),html.parado #scores :is(.svtela,.svtela>*,.svpod,.cai){animation-play-state:running!important} /* entradas de uma vez só: paradas no começo, sumiriam */
+}
+@keyframes svdesce{from{opacity:0;transform:translateY(-34px) scale(.95)}}
+@keyframes svpulsa{0%{scale:1.14}45%,100%{scale:1}}
+@keyframes svponto{0%,60%,100%{transform:none;opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+@keyframes svacende{0%{transform:scale(.8)}50%{transform:scale(1.08)}}
+@keyframes svsalta{0%,100%{transform:none}45%{transform:translateY(-15px) scale(1.04)}}
+@keyframes svcaiu{30%{transform:rotate(3deg)}60%{transform:rotate(-7deg) translateY(4px)}100%{transform:rotate(-5deg) translateY(9px) scale(.94);opacity:.5}}
+@keyframes svcai{0%{opacity:1;transform:none}25%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:translateY(170%) rotate(38deg) scale(.8)}}
 </style>
 </head>
 <body>
@@ -5128,7 +5178,7 @@ function svPasso(){
   svChama('avanca').catch(e=>{if(Date.now()-AVISO_ERRO>8000&&e.status!==409){AVISO_ERRO=Date.now();toast('Sem conexão com a sala: '+e.message)}});
 }
 var SV_CORACAO='<path d="M12 20.5s-7.6-4.6-9.8-9.2C.6 7.9 2.6 4 6.3 4c2.2 0 3.7 1.3 4.6 2.7L12 8.3l1.1-1.6C14 5.3 15.5 4 17.7 4c3.7 0 5.7 3.9 4.1 7.3-2.2 4.6-9.8 9.2-9.8 9.2z"/>';
-function svVidas(p,foi){return `<span class="svvidas" title="${p.vidas} ${p.vidas===1?'vida':'vidas'}" aria-label="${p.vidas} ${p.vidas===1?'vida':'vidas'}">${Array.from({length:Math.max(svCfg().V,+p.vidas||0)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<p.vidas?'on':foi&&i===p.vidas?'foi':''}" aria-hidden="true">${SV_CORACAO}</svg>`).join('')}</span>`}
+function svVidas(p,foi){return `<span class="svvidas" title="${p.vidas} ${p.vidas===1?'vida':'vidas'}" aria-label="${p.vidas} ${p.vidas===1?'vida':'vidas'}">${Array.from({length:Math.max(svCfg().V,+p.vidas||0)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<p.vidas?'on':foi&&i===p.vidas?'foi':''}" aria-hidden="true">${SV_CORACAO}${foi&&i===p.vidas?`<g class="cai">${SV_CORACAO}</g>`:''}</svg>`).join('')}</span>`}
 // opções da Sobrevivência que quem cria a sala escolhe, com as mesmas regras do servidor (api/_sobrev.js, config)
 function svCfg(){return {V:[1,3,5].includes(+G.svV)?+G.svV:3,T:[10,15,20,30].includes(+G.svT)?+G.svT:15}}
 function svNome(d){const p=(G.players||[]).find(x=>x.dev===d);return p?p.name:'Alguém'}
@@ -5141,12 +5191,22 @@ function svMsg(){
     if(SV_MEU[so.qid]===undefined)return 'Escolha uma alternativa antes de o tempo acabar.';
     return `Resposta enviada. ${cont}.`;
   }
-  const part=so.esc||{},caiu=(G.players||[]).filter(p=>p.dev in part&&p.vidas===0).map(p=>p.name),ninguem=!Object.values(part).some(o=>o===so.c);
-  let h='';
-  if(eu&&MYDEV in part){const o=part[MYDEV];h=o===so.c?'<b class="svok">Acertou!</b>':eu.vidas===0?'<b class="sverr">Você saiu do jogo.</b>':o<0?'<b class="sverr">Não respondeu a tempo: perdeu uma vida.</b>':'<b class="sverr">Errou: perdeu uma vida.</b>'}
-  if(ninguem&&!caiu.length)h+=(h?' ':'')+'Ninguém acertou essa.';
-  if(caiu.length)h+=(h?' ':'')+(caiu.length===1?esc(caiu[0])+' saiu do jogo.':caiu.map(esc).join(', ')+' saíram do jogo.');
-  return h+`<br><span class="muted">Próxima pergunta em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s</span>`;
+  return '';
+}
+var SV_ANTES={k:'',v:{}}; // vidas de cada um antes da resposta
+function svPerdeu(p){return SV_ANTES.k!==G.so.qid||SV_ANTES.v[p.dev]===undefined||SV_ANTES.v[p.dev]>p.vidas}
+function svFolha(){ // o resultado da rodada para este aparelho, na mesma folha clara do Desafio do dia
+  const so=G.so,eu=svEu(),part=so.esc||{},o=eu?part[MYDEV]:undefined,caiu=(G.players||[]).filter(p=>p.dev in part&&p.vidas===0&&p.dev!==MYDEV).map(p=>p.name),x=[];
+  let tit='';
+  if(o!==undefined){
+    if(o===so.c)tit=DSF_BOAS[so.n%DSF_BOAS.length];
+    else if(eu.vidas===0){tit='Você saiu do jogo';x.push(caiu.length?'':'Dá para continuar assistindo.')}
+    else{tit=o<0?'Acabou o tempo!':DSF_MAS[so.n%DSF_MAS.length];x.push(svPerdeu(eu)?'Perdeu uma vida.':'')}
+  }
+  if(!caiu.length&&!Object.values(part).some(v=>v===so.c))x.push(eu&&o!==undefined&&!svPerdeu(eu)?'Todo mundo errou, então ninguém sai.':'Ninguém acertou.');
+  if(caiu.length)x.push(esc(piLista(caiu))+(caiu.length===1?' saiu do jogo.':' saíram do jogo.'));
+  x.push(`Próxima em <b id="svprox">${Math.max(0,Math.ceil((so.prox-agora())/1000))}</b> s`);
+  return `<div class="svfolha${o===undefined?' n':o===so.c?'':' r'}" role="status">${tit?`<b class="svft">${tit}</b>`:''}<span>${x.filter(Boolean).join(' ')}</span></div>`;
 }
 // a pergunta fica num letreiro: as lâmpadas são o tempo e apagam no sentido do relógio, começando no meio de cima
 const SV_LAMP=(()=>{
@@ -5160,6 +5220,7 @@ function svSeg(){return G.so.tj||G.so.qe?G.so.T:svCfg().T} // segundos para resp
 function svAcesas(t=SV_LAMP.length){return Math.ceil(Math.max(0,Math.min(1,(G.so.ate-agora())/(svSeg()*1000)))*t)}
 function svLampadas(r,n){
   const s=document.getElementById('svsign');if(!s)return;
+  const m=s.previousElementSibling;if(m&&m.dataset.o!=='e'&&m.classList.contains('mscv')){const h=r<=5?'pressa':'pensa';if(m.dataset.h!==h)m.dataset.h=h}
   const l=[...s.getElementsByClassName('svlamp')];if(n===undefined)n=svAcesas(l.length);
   s.classList.toggle('pouco',r<=5);
   if(+s.dataset.n===n)return;
@@ -5168,24 +5229,53 @@ function svLampadas(r,n){
 function svLetreiro(txt,disco,cls,n,t){
   return `<div id="svsign" class="svsign${cls}" data-n="${n}" style="--tc:${(T[t||G.so.t]||{c:'#555'}).c}">${SV_LAMP.map((p,i)=>`<i class="svlamp${i%2?' par':''}${i>=SV_LAMP.length-n?' on':''}" style="${p}"></i>`).join('')}${disco}<div class="qtext${txt.length>85?' longa':''}">${esc(txt)}</div></div>`;
 }
+// o Pisca vivo ao lado do letreiro (no celular, em pé em cima dele). h: a cara dele; o: para onde olha (a alternativa marcada ou 'e', os jogadores)
+function svPalco(sign,h,o){return `<div class="svpalco"><span class="mscv" data-h="${h}" data-o="${o==null?'':o}" aria-hidden="true">${PISCA.vivo}</span>${sign}</div>`}
+// na mesma pergunta (ou nas mesmas bancadas) troca só o que mudou: recriar tudo faria cada animação começar de novo a cada resposta que chega
+function svChave(e){const q=e.querySelector('#svsign:not(.qsp) .qtext'),b=e.querySelector('.svpods');return q?'q|'+q.textContent:b?'b|'+b.children.length:e.querySelector('.svfm')?'fim':''}
+function svPatch(p,v){
+  if(!/svsign|svpods|svfm/.test(v))return false;
+  const n=document.createElement('div');n.innerHTML=v;const k=svChave(n);
+  if(!k||k!==svChave(p))return false;
+  svFilhos(p,n);return true;
+}
+function svFilhos(a,b){const p=[...a.childNodes],q=[...b.childNodes];q.forEach((n,i)=>p[i]?svMorfa(p[i],n):a.appendChild(n));p.slice(q.length).forEach(n=>n.remove())}
+function svMorfa(a,b){
+  if(a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
+  if(a.isEqualNode(b))return;
+  [...a.attributes].forEach(x=>{if(!b.hasAttribute(x.name))a.removeAttribute(x.name)});
+  [...b.attributes].forEach(x=>{if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value)});
+  svFilhos(a,b);
+}
+function svEntra(p){ // pergunta nova: o letreiro desce, o Pisca aparece e as alternativas sobem, assim que o "Valendo!" sai da frente
+  if(REDUZ||p.id!=='panel'||!p.querySelector('#svsign:not(.qsp)'))return;
+  const so=G.so,at=!(TN&&TN.on)&&so&&so.ini?Math.max(0,Math.min(1500,so.ini+750-agora())):0;
+  p.querySelectorAll('.svpalco,.pialts').forEach(e=>{e.style.setProperty('--at',at+'ms');e.classList.add('entra')});
+}
 function svHtml(){
   if(G.so.pi)return piHtml();
   if(G.so.tj)return tjHtml();
   if(G.so.qe)return qeHtml();
   const so=G.so,eu=svEu(),vivo=!!eu&&eu.vidas>0,tm=T[so.t]||{n:'',c:'#555'},n=SV_LAMP.length;
   if(G.phase==='svfim')return `<div class="row" style="align-items:center;justify-content:space-between"><h2 style="margin:0">Sobrevivência <span class="muted">· rodada ${so.n}</span></h2><div class="row">${headBtns()}</div></div>`+svFimHtml();
-  const cab=`<div class="svcab"><h2>Rodada ${so.n}</h2><div><span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
-  const msg=`<p class="msg svmsg">${svMsg()}</p>`;
+  const cab=`<div class="svcab cp"><h2>Rodada ${so.n}</h2><div><span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
   if(G.phase==='svq'&&agora()<(so.ini||0)) // contagem antes da pergunta: só o tema e o nível, a pergunta vem depois do Valendo!
-    return cab+svLetreiro('Prepare-se!',`<div class="svdisc">${svCfg().T}</div>`,'',n)+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
+    return cab+svPalco(svLetreiro('Prepare-se!',`<div class="svdisc">${svCfg().T}</div>`,'',n),'pensa')+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
   if(G.phase==='svr'){
     const minha=so.esc?so.esc[MYDEV]:undefined,certo=minha===undefined||minha===so.c; // quem só assiste vê a letra certa
-    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':piscaRosto(certo)}</div>`,certo?' certo':' errado',n)
-      +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao">${msg}</div>`;
+    return cab+svPalcoRes(minha,certo,n)
+      +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao">${svFolha()}</div>`;
   }
+  SV_ANTES={k:so.qid,v:Object.fromEntries((G.players||[]).map(p=>[p.dev,p.vidas]))};
   const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid];
-  return cab+svLetreiro(so.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${r}</div>`,r<=5?' pouco':'',svAcesas())
-    +altsHtml(so.o,{sel,fn:'piEscolhe',trava:!vivo||meu!==undefined})+`<div class="svacao">${vivo&&meu===undefined?confirmaHtml(so.o,sel,'piConfirma',SV_ENV):msg}</div>`;
+  return cab+svPalcoPerg(r,vivo&&meu===undefined,sel)
+    +altsHtml(so.o,{sel,fn:'piEscolhe',trava:!vivo||meu!==undefined})+`<div class="svacao">${vivo&&meu===undefined?confirmaHtml(so.o,sel,'piConfirma',SV_ENV):`<p class="msg svmsg">${svMsg()}</p>`}</div>`;
+}
+function svPalcoPerg(r,livre,sel){return svPalco(svLetreiro(G.so.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${Math.min(svSeg(),r)}</div>`,r<=5?' pouco':'',svAcesas()),livre&&r<=5?'pressa':'pensa',livre?sel:'e')}
+function svPalcoRes(minha,certo,n){ // quem só assiste vê a letra certa, e o Pisca comemora se alguém acertou
+  const so=G.so,bom=minha===undefined?Object.values(so.esc||{}).some(o=>o===so.c):certo;
+  return svPalco(svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':certo?BICO_OK:BICO_X}</div>`,certo?' certo':' errado',n),bom?'feliz':'erra');
 }
 function svColocacao(){ // vencedores, depois quem ficou até o fim (por vidas e acertos), depois quem saiu (o último a sair primeiro)
   const so=G.so,P=G.players||[],W=so.fim||[],out=[],ja=new Set();
@@ -5201,8 +5291,8 @@ function svFimHtml(){
   // a última pergunta e a certa (antes o fim aparecia direto e não dava para saber qual era a resposta)
   const so=G.so,certa=so.c!=null&&so.o&&so.o[so.c]!=null?so.o[so.c]:null,minha=so.esc?so.esc[MYDEV]:undefined;
   const ult=certa==null?'':`<div class="answer svultima"><div class="muted">Última pergunta: ${esc(so.q)}</div>${'ABCD'[so.c]}) ${esc(certa)}${minha!=null&&minha>=0&&minha!==so.c&&so.o[minha]!=null?`<div class="muted svmarcou">Você marcou ${'ABCD'[minha]}) ${esc(so.o[minha])}</div>`:''}</div>`;
-  const lista=svColocacao().map(({p,lugar})=>`<div class="svfimpl${lugar===1?' ouro':''}"><span class="svlugar">${lugar}º</span>${bolinha(fotoDe(p.dev),p.color,'pawn','span')}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`).join('');
-  return `<div class="fimbox">${piscaFim(W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo',W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`)}${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
+  const lista=svColocacao().map(({p,lugar},i,a)=>`<div class="svfimpl${lugar===1?' ouro':''}" style="--i:${a.length-1-i}"><span class="svlugar">${lugar}º</span>${bolinha(fotoDe(p.dev),p.color,'pawn','span')}<b>${esc(p.name)}${p.dev===MYDEV?' <span class="you">você</span>':''}</b><span class="muted">${p.ac||0} ${(p.ac||0)===1?'acerto':'acertos'}</span></div>`).join('');
+  return `<div class="fimbox svfm">${piscaFim(W.length===1?nomes[0]+' venceu!':W.length?'Empate: '+nomes.join(' e '):'Fim de jogo',W.length===1?`Sobreviveu a ${G.so.n} ${G.so.n===1?'rodada':'rodadas'}.`:`Empate depois de ${G.so.n} rodadas.`)}${ult}<div class="svfim">${lista}</div>${svFimAcoes()}</div>`;
 }
 function svFimAcoes(){return `<div class="fimacoes">${amHost()?`<button class="primary" ${SV_COMECANDO?'disabled':''} onclick="svComeca()">${SV_COMECANDO?'Começando…':'Jogar de novo'}</button><button onclick="newGame()">Voltar para a sala</button>`:'<p class="wait" style="text-align:center">Quem criou a sala decide se vocês jogam de novo.</p>'}</div>`}
 function svPlacarHtml(){
@@ -5216,12 +5306,12 @@ function svBancada(p){
   const nesta=G.phase==='svr'&&so.esc&&p.dev in so.esc,certo=nesta&&so.esc[p.dev]===so.c,saiu=!so.tj&&!so.qe&&!(p.vidas>0)&&!nesta; // quem caiu agora só apaga na próxima pergunta
   let c='',v='<span class="svpts"><i></i><i></i><i></i></span>',diz='pensando';
   if(so.qe&&tjJoga(p)&&G.phase==='svq'&&svRespondeu(p.dev)){const v2=VOTES[p.dev+'_s']||{},k=(so.ok||{})[p.dev]||(v2.r===1?v2.q:0);c=k?' t-certo':' t-errado';v=k?'+'+(QE_VALE[k-1]||0):BICO_X;diz=k?`descobriu, mais ${QE_VALE[k-1]} pontos`:'errou nesta pista';if(!k&&v2.ns){c=' t-txt';v='não sei';diz='não sabe nesta pista'}}
-  else if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':so.tj?'errou':'perdeu uma vida')}
+  else if(nesta){c=certo?' t-certo':' t-errado';v='ABCD'[so.esc[p.dev]]||'–';diz=(so.esc[p.dev]>=0?'marcou '+v+', ':'não respondeu, ')+(certo?'acertou':so.tj||!svPerdeu(p)?'errou':'perdeu uma vida')}
   else if((so.tj||so.qe)&&!tjJoga(p)){c=' t-txt';v='entra já';diz=so.qe?'entra na próxima rodada':'entra na próxima pergunta'}
   else if(saiu){c=' t-txt';v='saiu';diz='saiu do jogo'}
   else if(G.phase==='svq'&&svRespondeu(p.dev)){c=' t-foi';v=BICO_OK;diz='respondeu'}
   else if(off){c=' t-txt';v='offline';diz='sem conexão'}
-  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}${coroaFoto(TITULOS[p.dev])}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${so.tj||so.qe?`<span class="tjpt" title="pontos">${tjNum(p.pt)}</span>`:svVidas(p,nesta&&!certo)}</div></div>`;
+  return `<div class="svpod${eu?' eu':''}${saiu?' saiu':''}${nesta?certo?' acertou':!so.tj&&!so.qe&&p.vidas===0?' caiu':' errou':''}" style="--c:${p.color}" title="${esc(p.name)}: ${ac}"><span class="svfoto"${f?` style="background-image:url(${f})"`:''}>${f?'':esc(([...String(p.name||'?').trim()][0]||'?').toUpperCase())}${coroaFoto(TITULOS[p.dev])}</span>${!off&&l.fora?`<span class="svolho" title="Está em outra aba" role="img" aria-label="Está em outra aba">${SV_OLHO}</span>`:''}<div class="svpult"><b>${esc(p.name)}${eu?'<span class="svvoce"> (você)</span>':''}</b>${tituloChip(TITULOS[p.dev])}<span class="svtela${c}" role="img" aria-label="${diz}">${v}</span>${so.tj||so.qe?`<span class="tjpt" title="pontos">${tjNum(p.pt)}</span>`:svVidas(p,nesta&&!certo&&svPerdeu(p))}</div></div>`;
 }
 function svFx(){ // sons e efeitos quando a rodada muda
   const so=G.so;if(!so)return;
@@ -5306,18 +5396,18 @@ function tjHtml(){
   if(G.phase==='svfim')return tv+tjFimHtml();
   const topo=entradaHtml();
   if(tjPlacarJa())return topo+tv+tjPlacarHtml();
-  const cab=topo+`<div class="svcab"><h2>Pergunta ${so.n} <span class="muted">de ${so.N}</span></h2><div>${so.d?'<span class="badge" style="background:#ffc93c;color:#3a0612">Vale o dobro</span>':''}<span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
+  const cab=topo+`<div class="svcab cp${so.d?' dob':''}"><h2>Pergunta ${so.n} <span class="muted">de ${so.N}</span></h2><div>${so.d?'<span class="badge" style="background:#ffc93c;color:#3a0612">Vale o dobro</span>':''}<span class="badge svtema" style="background:${tm.c}">${ic(so.t)}<span>${esc(tm.n)}</span></span><span class="badge" style="background:${LVCOLOR[so.nv]}">${LEVELS[so.nv]}</span>${TV?headBtns():''}</div></div>`;
   if(G.phase==='svq'&&agora()<(so.ini||0))
-    return cab+svLetreiro('Prepare-se!',`<div class="svdisc">${so.T}</div>`,'',n)+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
+    return cab+svPalco(svLetreiro('Prepare-se!',`<div class="svdisc">${so.T}</div>`,'',n),'pensa')+`<div class="svacao"><p class="msg svmsg">A pergunta aparece depois do Valendo.</p></div>`;
   if(G.phase==='svr'){
     const minha=so.esc?so.esc[MYDEV]:undefined,certo=minha===undefined||minha===so.c,g=(so.gan||{})[MYDEV],base=so.d?200:100;
     const meu=g===undefined?`<p class="msg svmsg">${Object.values(so.esc||{}).filter(o=>o===so.c).length?'':'Ninguém acertou essa.'}</p>`:g?`<span class="tjmais">+${g}</span><p class="msg svmsg">${g>base?`${base} pela certa e ${g-base} pela rapidez`:'Acertou!'}</p>`:`<p class="msg svmsg"><b class="sverr">${minha<0?'Não respondeu a tempo.':'Errou.'}</b> Sem pontos nesta.</p>`;
-    return cab+svLetreiro(so.q,`<div class="svdisc">${minha===undefined?'ABCD'[so.c]||'':piscaRosto(certo)}</div>`,certo?' certo':' errado',n)
+    return cab+svPalcoRes(minha,certo,n)
       +altsHtml(so.o,{certa:so.c,minha,fn:'piEscolhe',quem:k=>rostos((G.players||[]).filter(p=>so.esc&&so.esc[p.dev]===k))})+`<div class="svacao tjres">${meu}</div>`;
   }
   const r=Math.max(0,Math.ceil((so.ate-agora())/1000)),meu=SV_MEU[so.qid],sel=meu!==undefined?meu:PI_SEL[so.qid],vo=(G.players||[]).filter(tjJoga),f=vo.filter(p=>svRespondeu(p.dev)).length,cont=`${f} de ${vo.length} já ${f===1?'respondeu':'responderam'}.`;
   const pe=joga&&meu===undefined?confirmaHtml(so.o,sel,'piConfirma',SV_ENV)+`<p class="tjvale">Acertando agora: <b id="tjvale">+${tjVale()}</b></p>`:`<p class="msg svmsg">${joga?'Resposta enviada. ':eu?'Você entra na próxima pergunta. ':TV?'':'Você está assistindo. '}${cont}</p>`;
-  return cab+svLetreiro(so.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${Math.min(so.T,r)}</div>`,r<=5?' pouco':'',svAcesas())+altsHtml(so.o,{sel,fn:'piEscolhe',trava:!joga||meu!==undefined})+`<div class="svacao">${pe}</div>`;
+  return cab+svPalcoPerg(r,joga&&meu===undefined,sel)+altsHtml(so.o,{sel,fn:'piEscolhe',trava:!joga||meu!==undefined})+`<div class="svacao">${pe}</div>`;
 }
 // ----- Quem sou eu? (só online): alguém está atrás da cortina e dá 5 pistas, da mais difícil para a mais fácil. O servidor conduz como
 // no Todos juntos (mesma ação "sv", mesmas fases), numa sala com G.qe. Regras: api/_quem.js; telas: design/QUEM-SOU-EU.md (repo das perguntas).
@@ -9280,9 +9370,9 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 (()=>{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
   ['panel','scores'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
     Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(this)},set(v){if(this.__h===v)return;this.__h=v;
-      if(qePatch(this,v))return;
+      if(qePatch(this,v)||svPatch(this,v))return;
       const a=document.activeElement,id=a&&a.id&&this.contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')?a.id:null,val=id?a.value:null,s0=id?a.selectionStart:0,s1=id?a.selectionEnd:0;
-      d.set.call(this,v);
+      d.set.call(this,v);svEntra(this);
       if(id){const n=document.getElementById(id);if(n){n.value=val;try{n.focus({preventScroll:true});n.setSelectionRange(s0,s1)}catch(e){}}}
     }})});
 })();
@@ -9299,7 +9389,7 @@ function fx(){
   if(!a||!Q)return;
   const panel=document.getElementById('panel');
   const nova=s.mode!==a.mode||s.phase!==a.phase||s.qid!==a.qid||s.cur!==a.cur||s.pl!==a.pl;
-  if(nova)pinAnim(panel);
+  if(nova&&!panel.querySelector('.svpalco'))pinAnim(panel); // com o Pisca na tela, a entrada é a do svEntra
   if(s.mode!==a.mode){falaPara();return}
   if(!G.players||s.phase==='setup')return;
   if(svFase()){svFx();return}
