@@ -9,6 +9,7 @@
 // Quem não se conhece só vê o nome e a cor do outro: nem foto, nem ID, nem perfil, e não há como conversar.
 const crypto = require('crypto');
 const { ler, gravaVarios, lerEtag, gravaSe } = require('./_store');
+const MIS = require('./_missoes');
 
 const N = 10, NIVEIS = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4];
 const TEMPO = 15000, FOLGA = 2500, PRAZO = 3 * 86400e3, GUARDA = 10 * 86400e3, MAX_ABERTOS = 20;
@@ -158,7 +159,7 @@ async function pergunta(u, body, aux) {
   if (agora > (+d.ate || 0)) throw falha(410, 'Esse duelo expirou.');
   if (eu.ini && agora - eu.ini > TEMPO + FOLGA) { eu.r.push({ o: -1, ok: false, ms: TEMPO }); eu.ini = 0 } // saiu no meio: a pergunta perdida conta como erro
   const i = eu.r.length;
-  if (i >= N) { eu.fim = agora; await gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: { r: eu.r, fim: eu.fim } }); await termina(u, id, d, eu, aux); return { fim: true } }
+  if (i >= N) { eu.fim = agora; await gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: { r: eu.r, fim: eu.fim } }); await termina(u, id, d, eu, aux); return { fim: true, mis: await MIS.conta(u.uid, { jogo: true }) } }
   if (!eu.ini) eu.ini = agora;
   await gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: { r: eu.r, ini: eu.ini } });
   const x = d.itens[i];
@@ -173,9 +174,9 @@ async function responde(u, body, aux) {
   const ok = noTempo && o === x.c;
   eu.r.push({ o: noTempo ? o : -1, ok, ms: Math.min(ms, TEMPO) }); eu.ini = 0;
   if (eu.r.length >= N) eu.fim = agora;
-  await gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: Object.assign({ r: eu.r }, eu.fim ? { fim: eu.fim } : {}) });
+  const [mis] = await Promise.all([MIS.conta(u.uid, { r: [{ ok, t: x.t, nv: x.nv }], jogo: !!eu.fim }), gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: Object.assign({ r: eu.r }, eu.fim ? { fim: eu.fim } : {}) })]);
   if (eu.fim) await termina(u, id, d, eu, aux);
-  return { c: x.c, ok, tempo: !noTempo, ms: Math.min(ms, TEMPO), fim: !!eu.fim };
+  return { c: x.c, ok, tempo: !noTempo, ms: Math.min(ms, TEMPO), fim: !!eu.fim, mis };
 }
 
 // tudo o que a pessoa pode ver do duelo agora

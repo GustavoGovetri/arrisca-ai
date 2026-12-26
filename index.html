@@ -2500,7 +2500,7 @@ body.inicel .salascod{display:flex;margin:0 18px 12px}
 }
 @media(max-height:500px){
   .hmcel .hm-palco{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;justify-items:center;gap:12px 28px}
-  .hmcel .hm-palco>:is(.homelogo,.celbts){grid-column:1}.hmcel .hm-palco>.celbts{grid-row:2/span 3}.hmcel .hm-palco>.perfil{grid-column:2;grid-row:1/span 2;width:100%;align-items:center}.hmcel .hm-palco>:is(.homenatal,.homepal,.cmfaixa,.muted){grid-column:2}
+  .hmcel .hm-palco>:is(.homelogo,.celbts){grid-column:1}.hmcel .hm-palco>.celbts{grid-row:2/span 3}.hmcel .hm-palco>.perfil{grid-column:2;grid-row:1/span 2;width:100%;align-items:center}.hmcel .hm-palco>:is(.homenatal,.homepal,.cmfaixa,.muted,.misl){grid-column:2}
   .sopl .mscfala::before,.celbts em{display:none}
   .hmcel .hm-palco{min-height:calc(100vh / var(--z,1) - 150px)}
 }
@@ -2523,6 +2523,28 @@ input,textarea,select,#painelbox{-webkit-user-select:text;user-select:text}
 .cmav.cam{box-shadow:0 0 0 3px var(--ac)}
 .cmfotos{display:flex;flex:none}.cmfotos .cmav+.cmav{margin-left:calc(var(--t)*-.22)}
 .cmtx{flex:1;min-width:0}
+/* ----- missões do dia: a faixa com as três lâmpadas e a janela ----- */
+.mislp{display:block;overflow:visible}.mislp .b{fill:var(--misoff,rgb(var(--fio)/.2))}.mislp .r{fill:rgb(var(--fio)/.34)}.mislp.on .b{fill:#FFC93C}.mislp.on .r{fill:#C97A00}.mislp .c{fill:none;stroke:#7A4300;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
+button.misl{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:24px;--eb:var(--cx);--es:none;--ec:var(--tx);text-align:left}
+button.misl:hover:not(:disabled){--eb:rgb(var(--fio)/.13)}button.misl:focus-visible,.misgo:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mislz{display:flex;gap:5px;flex:none}.mislz .mislp{width:24px;height:30px}
+.mistx{flex:1;min-width:0}.mistx b{display:block;font:700 17px/1.2 'Rubik',sans-serif}.mistx small{display:block;margin-top:2px;font:500 14px/1.3 'Rubik',sans-serif;color:var(--tx2)}
+.misl em{flex:none;font:600 14.500px 'Rubik',sans-serif;color:var(--act)}
+.hmcel button.misl{width:min(100%,340px);margin:0 auto;min-height:52px;padding:8px 18px;gap:12px;border-radius:26px}.hmcel .mislz{gap:3px}.hmcel .mislz .mislp{width:19px;height:24px}.hmcel .mistx small{display:none}.hmcel .mistx b{font-size:16px}
+.dsffim button.misl{margin-top:12px;--eb:rgb(var(--fio)/.09)}.dsffim .mislz{gap:3px}.dsffim .mislz .mislp{width:19px;height:24px}
+.escjan.misjan .esccab h2{font:400 30px/1.1 'Rubik Preta',sans-serif}
+.mislista{display:grid;gap:8px}
+.mislin{display:flex;align-items:center;gap:14px;min-height:76px;box-sizing:border-box;padding:12px 14px;border-radius:22px;background:rgb(var(--fio)/.07)}.mislin>.mislp{flex:none;width:36px;height:45px}
+.mismeio{flex:1;min-width:0}.mismeio b{display:block;font:600 17px/1.25 'Rubik',sans-serif;text-wrap:balance}.mismeio small{display:block;margin-top:4px;font:500 14px 'Rubik',sans-serif;color:var(--tx2)}
+.misbar{height:9px;margin-top:8px;border-radius:5px;background:rgb(var(--fio)/.16);overflow:hidden}.misbar i{display:block;height:100%;border-radius:5px;background:#FFC93C}
+button.misgo{flex:none;min-height:46px;padding:0 17px;border-radius:16px;--eb:var(--ac);--ec:var(--acs);--es:none;font:700 15.500px 'Rubik',sans-serif}
+.mispr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.mispr>div{display:flex;align-items:center;gap:11px;min-width:0}.mispr svg{flex:none;width:38px;height:38px}.mispr b{display:block;font:600 15.500px/1.25 'Rubik',sans-serif}.mispr small{display:block;margin-top:2px;font:500 13.500px/1.3 'Rubik',sans-serif;color:var(--tx2)}
+.mispe{margin:18px 0 10px;font:500 14px/1.45 'Rubik',sans-serif;color:var(--tx2)}.mispe b{color:var(--tx);font-weight:600;white-space:nowrap}
+.misconta{width:100%;margin-top:12px}
+.mispk{--mw:108px;margin:0 auto 12px}
+@media(max-width:640px){.escjan.misjan .esccab h2{font-size:28px}.mispr{grid-template-columns:1fr;gap:14px}.mislin{padding:12px;gap:12px}}
+@media(prefers-reduced-motion:no-preference){.misfesta .mislp{animation:misacende .55s cubic-bezier(.3,1.700,.5,1) both}.misfesta .mislin:nth-child(1) .mislp{animation-delay:.25s}.misfesta .mislin:nth-child(2) .mislp{animation-delay:.5s}.misfesta .mislin:nth-child(3) .mislp{animation-delay:.75s}}
+@keyframes misacende{0%{transform:scale(.3) rotate(-18deg);opacity:0}100%{transform:none;opacity:1}}
 /* ----- Treino sozinho (design/TREINO-SOZINHO.md): escolha do tema, a linha até o recorde e o fim. A pergunta usa o letreiro da Sobrevivência ----- */
 .escjan.tnjan{width:min(860px,100%)}
 .escjan.tnjan .esccab h2{font:400 30px/1.1 'Rubik Preta',sans-serif}.tnjan .esccab p{font-size:15.5px;color:var(--tx2)}
@@ -5107,7 +5129,7 @@ function dsfFimHtml(){
   <div class="dsfsecs"><button type="button" class="dsfsec${DSF.rev?' on':''}" aria-expanded="${!!DSF.rev}" onclick="DSF.rev=!DSF.rev;desafioRender()">${DSF.rev?'Esconder respostas':'Ver respostas'}</button>${st.arq?`<button type="button" class="dsfsec" onclick="dsfHoje()">Voltar para hoje</button>`:dias}</div>`;
   const pe=st.arq?'':`<p class="dsfprox">${DSF_ICO.relogio}Próximo desafio em <b id="dsfconta">${faltaTxt()}</b></p>${CONTA.user?'':'<p class="muted dsfvolta">Sem conta, a sequência fica só neste aparelho. <button type="button" class="small" onclick="desafioFecha();contaAbre()">Entrar</button></p>'}`;
   const prev=`<div class="dsfprev"><small>Vai assim para o grupo</small><img id="dsfprevimg" alt="Imagem do resultado para mandar no grupo" width="164" height="205"></div>`;
-  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
+  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${st.arq?'':misFaixaHtml()}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
 }
 
 function reportHtml(){
@@ -6963,7 +6985,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
     </div>
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
   </section>
-  <aside class="hm-lado">${dsf}
+  <aside class="hm-lado">${dsf}${misFaixaHtml()}
     <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
   </aside>
   </div>
@@ -6981,9 +7003,9 @@ function tvInfoHtml(){
 }
 function infoRender(){
   let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
-  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():comoHtml();
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():INFO==='missoes'?misHtml():comoHtml();
   if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
-  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan',missoes:' misjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho',missoes:misVale()&&misFeitas(MIS.d)===3?'Missões feitas!':'Missões do dia'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
   const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
 }
 // ----- Treino sozinho (design/TREINO-SOZINHO.md): escolhe um tema e joga até errar 3, atrás do recorde -----
@@ -7002,6 +7024,7 @@ async function tnApi(acao,corpo,comConta){
   let r;try{r=await vai()}catch(e){await new Promise(x=>setTimeout(x,900));r=await vai()} // a rede piscou: tenta mais uma vez (o servidor devolve a mesma resposta)
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok)throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{status:r.status});
+  if(j&&j.mis)misVeio(j.mis);
   return j;
 }
 function tnAbre(){ // a janela para escolher o tema, com o recorde de cada um
@@ -7147,6 +7170,71 @@ async function tnManda(){
   let b=null;try{b=await imgBlob(await tnImagem())}catch(e){}
   imgEnvia(b,'arrisca-ai-treino.png',t);
 }
+// ----- missões do dia (api/_missoes.js): três por dia, uma lâmpada para cada. No início fica só a faixa; a janela mostra quanto falta e leva para o jogo certo -----
+var MIS={d:null,t:0,uid:'',erro:false,festa:false,nova:false};
+const MIS_LAMP=on=>`<svg class="mislp${on?' on':''}" viewBox="0 0 24 30" aria-hidden="true"><path class="b" d="M12 1.5a9.5 9.5 0 0 0-5.6 17.200c.9.7 1.4 1.600 1.4 2.600h8.400c0-1 .5-1.900 1.4-2.600A9.500 9.500 0 0 0 12 1.500z"/><rect class="r" x="7.800" y="22.800" width="8.400" height="5.700" rx="2.200"/>${on?'<path class="c" d="M7.800 11.200l3 3 5.400-6"/>':''}</svg>`;
+const MIS_MOEDA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E89A00"/><circle cx="12" cy="11" r="10" fill="#FFC93C"/><path d="M13.500 4.500L7.500 12h3.700l-1 5.500 6.300-7.700h-3.800z" fill="#C97A00"/></svg>';
+// o texto, o resumo para o aviso, o botão e para onde ele leva
+function misTx(m){
+  const n=m.alvo;
+  return m.id==='desafio'?['Termine o Desafio do dia','Desafio do dia','Jogar',desafioAbre]
+    :m.id==='tema'?[`Acerte ${n} perguntas de ${tnNome(m.t)}`,`${n} certas de ${tnNome(m.t)}`,'Treinar',()=>tnComeca(m.t)]
+    :m.id==='ac'?[`Acerte ${n} perguntas ao todo`,`${n} certas no dia`,'Jogar',jogarRapido]
+    :m.id==='jogo'?['Jogue um duelo ou uma partida online','duelo ou partida online','Jogar',jogarRapido]
+    :m.id==='seq'?[`Acerte ${n} seguidas`,`${n} certas seguidas`,'Treinar',tnAbre]
+    :m.id==='temas'?[`Acerte perguntas de ${n} temas diferentes`,`${n} temas diferentes`,'Jogar',jogarRapido]
+    :[`Acerte ${n} perguntas difíceis`,`${n} difíceis`,'Treinar',tnAbre];
+}
+const misFeitas=d=>d.l.filter(m=>m.n>=m.alvo).length;
+// aparece para quem tem conta e para quem já jogou algum Desafio: na primeira visita, o início fica como é
+const misMostra=()=>!!CONTA.user||Object.keys(dsfHist()).length>0;
+function misVale(){const d=MIS.d;return d&&d.dia===diaBrasilia()&&MIS.uid===(CONTA.user?CONTA.user.uid:'')?d:null}
+async function misCarrega(forca){
+  const uid=CONTA.user?CONTA.user.uid:'';if(!misMostra()||document.hidden||!forca&&misVale()&&Date.now()-MIS.t<180e3)return;
+  if(MIS.indo===uid)return;MIS.indo=uid;MIS.t=Date.now();
+  try{const d=await tnApi('missoes',null,true);if((CONTA.user?CONTA.user.uid:'')===uid){MIS.d=d;MIS.uid=uid;MIS.erro=false}}catch(e){MIS.erro=true}
+  MIS.indo=null;misPinta();
+}
+// chega junto com a resposta de cada pergunta, quando ela mexe nas missões
+function misVeio(m){
+  if(!CONTA.user||!Array.isArray(m.l))return;
+  const antes=MIS.uid===CONTA.user.uid&&MIS.d&&MIS.d.dia===m.dia?MIS.d:null;
+  if(antes)m.l.forEach((x,i)=>{x.n=Math.max(x.n,antes.l[i]?antes.l[i].n:0)}); // duas respostas podem chegar fora de ordem
+  MIS.d=Object.assign({},antes,m);MIS.uid=CONTA.user.uid;MIS.erro=false;
+  if(m.tudo){MIS.festa=true;if(SOLO_AP)SOLO_AP.junta();setTimeout(misFesta,900)}
+  if(m.novas&&m.novas.length&&!(m.tudo&&misLivre())){const t=m.tudo?'As três missões de hoje estão feitas!':`Missão feita: ${misTx(m.l.find(y=>y.id===m.novas[0]))[1]}. ${misFeitas(m)} de 3.`;setTimeout(()=>toast(t),MODE?2600:0)} // na partida, o aviso dos pontos aparece antes
+  misPinta();
+}
+const misLivre=()=>!MODE&&!ENTRANDO&&!TN.on&&!INFO&&!document.hidden&&!MODAIS.some(m=>document.getElementById(m).style.display!=='none');
+function misFesta(){ // fechou as três: comemora assim que a pessoa volta para o início
+  if(!MIS.festa||!misVale()||!misLivre())return;
+  MIS.festa=false;MIS.nova=true;infoAbre('missoes');MIS.nova=false;SFX.win&&SFX.win();vib([30,40,30,40,60]);
+  const el=document.querySelector('#infobox .mispk');if(el){const [x,y]=centro(el);CONF.burst(110,x,y)}
+}
+function misFaixaHtml(){ // a faixa do início e do fim do Desafio
+  const d=misVale();if(!misMostra()||!d&&(MIS.erro||!navigator.onLine))return '<span class="misl" hidden></span>';
+  const n=d?misFeitas(d):0,falta=d&&d.l.find(m=>m.n<m.alvo);
+  return `<button type="button" class="eb misl${n===3?' tudo':''}" onclick="misAbre()" aria-haspopup="dialog" aria-label="Missões do dia, ${n} de 3 feitas"><span class="mislz" aria-hidden="true">${[0,1,2].map(i=>MIS_LAMP(d&&i<n)).join('')}</span><span class="mistx"><b>${n===3?'Missões feitas':'Missões do dia'}</b><small>${!d?'':n===3?'Três novas à meia-noite':misTx(falta)[0]}</small></span><em>${d?n+' de 3':''}</em></button>`;
+}
+function misPinta(){
+  document.querySelectorAll('.misl').forEach(e=>{e.outerHTML=misFaixaHtml()});
+  if(INFO==='missoes'&&!document.querySelector('#infobox .misfesta'))infoRender();
+}
+function misAbre(){if(document.getElementById('desafiobox').style.display!=='none')desafioFecha();infoAbre('missoes');misCarrega(!misVale())}
+function misVai(i){const d=misVale(),m=d&&d.l[i];infoFecha();if(m)misTx(m)[3]()}
+function misHtml(){
+  const d=misVale();if(!d)return MIS.erro?'<p class="tnaviso">Não consegui trazer as missões agora. Confira a internet e abra de novo.</p>':carregandoHtml(3);
+  const n=misFeitas(d),livre=!MODE&&!ENTRANDO;
+  const linha=(m,i)=>{
+    const [tx,,bt]=misTx(m),ok=m.n>=m.alvo;
+    return `<div class="mislin${ok?' ok':''}">${MIS_LAMP(ok)}<div class="mismeio"><b>${esc(tx)}</b>${ok?'<small>Feita</small>':m.alvo>1&&d.conta?`<div class="misbar"><i style="width:${m.n/m.alvo*100}%"></i></div><small>${m.n} de ${m.alvo}</small>`:''}</div>${ok||!livre?'':`<button type="button" class="eb misgo" onclick="misVai(${i})">${bt}</button>`}</div>`};
+  const dias=d.dias||0,px=d.prox,premio=`<div class="mispr"><div>${MIS_MOEDA}<span><b>${n===3?'Você ganhou 2 moedas':'2 moedas'}</b><small>para gastar no ${SOLO_AP?'Modo solo':'modo solo do app'}</small></span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l2 6-4 2zM17 2h-4l-2 6 4 2z" fill="#E3274F"/><circle cx="12" cy="15" r="7" fill="#E89A00"/><circle cx="12" cy="14.500" r="6" fill="#FFC93C"/></svg><span><b>${px&&px[0]===1?'Título Pau pra Toda Obra':dias===1?'1 dia com as três feitas':dias+' dias com as três feitas'}</b><small>${!px?'Medalha no nível máximo':px[0]===1?'é seu quando fechar as três':`Com ${px[0]} dias, medalha de ${px[1]}`}</small></span></div></div>`;
+  return `${n===3?`<div class="mispk mscot" aria-hidden="true">${PISCA.festa}</div>`:''}<div class="mislista${MIS.nova?' misfesta':''}">${d.l.map(linha).join('')}</div>
+  <h3 class="esch3">${n===3?'O prêmio de hoje':'Fazendo as três'}</h3>${premio}
+  ${d.conta?'':'<p class="tnaviso">As missões contam para quem tem conta.</p><button type="button" class="eb escok misconta" onclick="infoFecha();contaAbre()">Entrar ou criar conta</button>'}
+  <p class="mispe">${n===3?'':'Vale o que você acerta no Desafio, nos duelos, no treino e nas partidas online. '}Missões novas em <b>${faltaTxt()}</b>.</p>`;
+}
 // ----- campeão do mês: faixa no início na primeira semana, janela do pódio e galeria no Ranking (design/CAMPEAO-DO-MES.md) -----
 const CAMP={mes:'',d:null,t:0,nada:false}; // d: o pódio do mês que fechou; nada: já perguntou e não veio
 const campNum=p=>(+p||0).toLocaleString('pt-BR'),campPts=p=>campNum(p)+(+p===1?' ponto':' pontos');
@@ -7227,14 +7315,14 @@ function homeHtml(){
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>${semNet?'':solo}${pc?'':dsf}
+    </div>${semNet?'':solo}${pc?'':dsf+misFaixaHtml()}
     ${SOLO_AP?'':`<button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>`}
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
   </section>
   <aside class="hm-lado">
-    ${pc?dsf:''}
+    ${pc?dsf+misFaixaHtml():''}
     <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
     ${pc?'':tv}
     <details class="hm-como"><summary>Como jogar</summary>${comoHtml()}</details>
@@ -7258,6 +7346,7 @@ function homeCelHtml(ok,eu){
       <button type="button" class="hm-jogar celsalas" ${ok?'':'disabled'} onclick="abreSalas()" aria-haspopup="dialog">${CEL_ICO.porta}<b>Salas</b><em id="celsalas">${celSalasTxt()}</em></button>
       ${semNet?'':solo}
     </div>
+    ${misFaixaHtml()}
     ${semNet?'<p class="muted" role="status">Sem internet. O Modo solo funciona assim mesmo.</p>':ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
   </section></div>`;
 }
@@ -7272,6 +7361,7 @@ function homeSalasHtml(){
   return `<p class="hm-aovivo"><i></i>${gente} ${gente===1?'pessoa jogando':'pessoas jogando'} agora</p>`+l.slice(0,3).map(x=>`<button class="hm-sala" onclick="entraSala('${sSala(x.sala)}')"><span class="avatar mini" style="--c:${/^#[0-9a-f]{6}$/i.test(x.cor||'')?x.cor:'#ffd23f'}"></span><span class="hm-stxt"><b>${x.privada?'🔒 ':''}Sala de ${esc(x.dono||'alguém')}</b><small>${esc(infoSala(x))}</small></span><span class="hm-sn">${+x.n||0}/${+x.max||0}</span><span class="hm-sent">Entrar</span></button>`).join('');
 }
 async function homeSalasCarrega(forca){
+  misCarrega();setTimeout(misFesta,500);
   if(MODE||ENTRANDO||document.hidden)return;
   if(!forca&&Date.now()-HOME_SALAS.t<25000){const el=document.getElementById('homesalas');if(el)el.innerHTML=homeSalasHtml();return}
   HOME_SALAS.t=Date.now();
@@ -7528,6 +7618,7 @@ async function contaApi(metodo,dados,tk){
   const r=await fetch('/api/conta'+(get?'?acao='+encodeURIComponent(dados.acao):''),{method:metodo,headers:Object.assign({authorization:'Bearer '+tk},get?{}:{'content-type':'application/json'}),body:get?undefined:JSON.stringify(dados)});
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok)throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{bloqueada:!!(j&&j.bloqueada)});
+  if(j&&j.mis)misVeio(j.mis);
   return j;
 }
 // login de mentira para os testes locais (?net=local)
@@ -7582,7 +7673,7 @@ function contaInicia(){
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }
-    CONTA.pronto=true;contaPinta();contaLinkAbre();
+    CONTA.pronto=true;contaPinta();contaLinkAbre();misCarrega();
     if(!u){notifEstado();AMIGOS.dados=null;amigosBadge();conviteEsconde();if(amigosAberto())amigosRender();amigoLinkAbre();dueloLinkAbre();respLinkAbre();if(antes&&ROOM)tituloSala()}
   });
 }
@@ -7619,7 +7710,7 @@ function modalAbre(id){
 }
 function modalFecha(id){
   const b=document.getElementById(id);if(b)b.style.display='none';
-  if(!MODAIS.some(m=>{const x=document.getElementById(m);return x&&x.style.display!=='none'})){const f=document.getElementById('modalfundo');if(f)f.style.display='none'}
+  if(!MODAIS.some(m=>{const x=document.getElementById(m);return x&&x.style.display!=='none'})){const f=document.getElementById('modalfundo');if(f)f.style.display='none';if(MIS.festa)setTimeout(misFesta,350)}
 }
 function modaisFecha(){MODAIS.forEach(modalFecha)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalfundo').style.display==='block')DA_CONTA.some(m=>document.getElementById(m).style.display!=='none')?contaVolta():modaisFecha()});
@@ -7823,6 +7914,7 @@ async function amigosApi(metodo,dados){
   const r=await fetch('/api/amigos'+(get?'?'+new URLSearchParams(dados).toString():''),{method:metodo,headers:Object.assign({authorization:'Bearer '+tk},get?{}:{'content-type':'application/json'}),body:get?undefined:JSON.stringify(dados)});
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok)throw new Error((j&&j.erro)||('Erro '+r.status));
+  if(j&&j.mis)misVeio(j.mis);
   return j;
 }
 function copia(t,msg){if(!t)return;try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}

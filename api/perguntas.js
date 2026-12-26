@@ -6,6 +6,7 @@
 //   POST /api/perguntas?acao=sortear    sorteia uma pergunta (sem a resposta)
 //   POST /api/perguntas?acao=resposta   devolve a resposta, só depois que a pessoa respondeu
 //   POST /api/perguntas?acao=dica       dica (primeira letra e tamanho, ou uma alternativa errada)
+//   GET  /api/perguntas?acao=missoes    as três missões do dia; com login, com o progresso (_missoes.js)
 //   POST /api/perguntas?acao=forma      desenho da pergunta de silhueta (contorno do país)
 const crypto = require('crypto');
 
@@ -26,7 +27,7 @@ const TEMA_N = { M: 'Mundo', H: 'História', AL: 'Artes e Literatura', MU: 'Mús
 const { cred, dbGet } = require('./_fb');
 const { freia } = require('./_limite');
 // quantos pedidos cada endereço pode fazer a cada 10 minutos (folgado para uma família na mesma rede)
-const FREIO = { sortear: 300, resposta: 300, dica: 80, forma: 300, meta: 200, aquece: 200, desafio: 100, desafioResp: 200, treino: 900, treinos: 120 };
+const FREIO = { sortear: 300, resposta: 300, dica: 80, forma: 300, meta: 200, aquece: 200, desafio: 100, desafioResp: 200, treino: 900, treinos: 120, missoes: 200 };
 const ST = require('./_store');
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 
@@ -415,7 +416,7 @@ module.exports = async (req, res) => {
     let body = req.body || {};
     if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
     freia(req, 'p-' + (FREIO[acao] ? acao : 'outra'), FREIO[acao] || 60, 600e3);
-    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : await handle(acao, body);
+    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : acao === 'missoes' ? await require('./_missoes').ver(await require('./_treino').quemE(req)) : await handle(acao, body);
     res.setHeader('Cache-Control', acao === 'meta' || acao === 'nomes' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
     res.status(200).json(out);
   } catch (e) {

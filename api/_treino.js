@@ -98,9 +98,10 @@ async function carrega(body) {
   if (!st || !st.t) throw falha(404, 'Esse treino não existe mais. Comece outro.');
   return { st, etag };
 }
-async function devolve(st) {
-  await recorde(st);
+async function devolve(st, mi) { // mi: a resposta de agora, para as missões do dia
+  const [, mis] = await Promise.all([recorde(st), mi && st.uid ? require('./_missoes').conta(st.uid, mi) : null]);
   const u = st.ult, r = { c: u.c, ok: !!u.ok, tempo: !!u.tempo, ac: st.ac, er: st.er, fim: !!st.fim };
+  if (mis) r.mis = mis;
   if (st.fim) r.quadro = await quadro(st.t, st.uid);
   else if (u.ok) r.prox = daVez(st);
   return r;
@@ -117,7 +118,7 @@ async function responde(body) {
   if (st.er >= VIDAS || (ok && !(await abre(st, agora + PAUSA)))) st.fim = agora;
   // duas respostas ao mesmo tempo (tentar as quatro alternativas juntas): só a primeira vale
   if (!(await gravaSe('srv/treino/' + body.id, st, etag))) throw falha(409, 'Essa pergunta já foi respondida.');
-  return devolve(st);
+  return devolve(st, { r: [{ ok, t: q.t, nv: q.nv }] });
 }
 async function proxima(body) { // depois de um erro, quando a pessoa toca em "Próxima pergunta"
   const { st, etag } = await carrega(body);
@@ -153,4 +154,4 @@ async function limpa() { // limpeza diária (junto da revisão): treinos começa
   return { apagados: Object.keys(mapa).length };
 }
 
-module.exports = { rota, apagaDe, limpa, nivelDa, TEMPO, FOLGA, PAUSA, VIDAS, TOP };
+module.exports = { rota, quemE, apagaDe, limpa, nivelDa, TEMPO, FOLGA, PAUSA, VIDAS, TOP };

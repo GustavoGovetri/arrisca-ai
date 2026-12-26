@@ -22,6 +22,7 @@ const ST = require('./_stats');
 const PES = require('./_pessoas');
 const IDADE = require('./_idade');
 const { freia } = require('./_limite');
+const MIS = require('./_missoes');
 const temaOk = t => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(ST.TEMAS, t) || t === 'N'); // N: Natal
 
 const LIMITE_LISTA = 300, LIMITE_DIA = 400, HIST = 40, MAX_PARTIDAS = 100;
@@ -180,7 +181,7 @@ async function resposta(u, body) {
   // marca a pergunta como contada só se ninguém marcou no meio (duas chamadas ao mesmo tempo não contam duas vezes)
   if (!(await gravaSe(regC, { u: u.uid, ok, n: nivel, w: agora }, reg.etag))) return { ja: true };
   await gravaVarios(mapaPontos(u, s, part, chave, perfil, ganhou, agora));
-  return { pts, nivel, fim, total: s.p, semana: s.sem.p, novas: ganhou.map(c => ({ id: c.id, e: c.e, n: c.n, nivel: c.nivel })) };
+  return { mi: { r: [{ ok, t: info.t, nv: nivel }], jogo: true }, pts, nivel, fim, total: s.p, semana: s.sem.p, novas: ganhou.map(c => ({ id: c.id, e: c.e, n: c.n, nivel: c.nivel })) };
 }
 // pontos de uma conta, um pedido de cada vez: cada um lê o total, soma e grava por cima, então dois juntos (a última rodada
 // e a vitória da Sobrevivência, ou dois aparelhos com a mesma conta) liam o mesmo total e um apagava o outro.
@@ -195,6 +196,12 @@ async function umDeCadaVez(uid, f) {
     await new Promise(r => setTimeout(r, 200));
   }
   throw falha(503, 'Sua conta está ocupada contando outros pontos. Tente de novo.');
+}
+// conta os pontos e depois, já fora da trava, as missões do dia (fechar as três também mexe nas estatísticas)
+async function comMissao(u, f) {
+  const { mi, ...r } = await umDeCadaVez(u.uid, f);
+  if (mi) r.mis = await MIS.conta(u.uid, mi);
+  return r;
 }
 // estatísticas, partida, ranking da semana e do mês e conquistas novas, gravados juntos
 function mapaPontos(u, s, part, chave, perfil, ganhou, agora) {
@@ -268,19 +275,20 @@ async function sobrevivencia(u, body) {
   if (!fim && s.dia.id === ST.periodo().dia && s.dia.n >= LIMITE_DIA) throw falha(429, 'Limite de respostas de hoje.');
   let part = part0 && typeof part0 === 'object' ? part0 : null;
   if (!part) { ST.novaPartida(s, agora); part = { sala, inicio: new Date(agora).toISOString(), a: 0, e: 0, p: 0, venceu: false, modo: rr.m === 'pi' ? 'piramide' : rr.m === 'tj' ? 'juntos' : rr.m === 'qe' ? 'quem' : 'sobrevivencia', nj: Math.max(2, Math.min(10, +rr.nj || 2)) } }
-  let pts, ok = null;
+  let pts, ok = null, mi = null;
   if (fim) { pts = ST.vitoria(s, agora); part.venceu = true }
   else {
     ok = rr.r[dev] === 1;
     const nivel = Math.min(4, Math.max(1, +(rr.l && rr.l[dev]) || +rr.nv || 2));
     pts = ST.aplica(s, { ok, nivel, tema: temaOk(rr.t) ? rr.t : 'V', fim: false, agora });
+    mi = { r: [{ ok, t: temaOk(rr.t) ? rr.t : 'V', nv: nivel }], jogo: true };
     if (ok) part.a++; else part.e++;
   }
   part.p += pts; part.fim = new Date(agora).toISOString();
   const ganhou = ST.novas(s, conq || {});
   if (!(await gravaSe(regC, { u: u.uid, w: agora }, reg.etag))) return { ja: true };
   await gravaVarios(mapaPontos(u, s, part, chave, perfil, ganhou, agora));
-  return { pts, ok, fim, total: s.p, semana: s.sem.p, novas: ganhou.map(c => ({ id: c.id, e: c.e, n: c.n, nivel: c.nivel })) };
+  return { mi, pts, ok, fim, total: s.p, semana: s.sem.p, novas: ganhou.map(c => ({ id: c.id, e: c.e, n: c.n, nivel: c.nivel })) };
 }
 
 // Perguntas da turma: o baralho da conta (só o dono vê as respostas aqui). Vira o tema "Turma" nas salas de quem escreveu.
@@ -357,6 +365,7 @@ async function desafio(u, body, get) {
   const hoje = ST.periodo().dia, ontem = ST.periodo(Date.now() - 864e5).dia;
   if (get) return { hist, dias, hoje };
   const mapa = {};
+  let mi = null; // para as missões do dia
   const d = body.dia;
   const plano = (d === hoje || d === ontem) && Array.isArray(body.resp) ? await ler('desafio2/' + d) : null;
   const certas = plano && Array.isArray(plano.itens) ? plano.itens.map(x => x && x.c) : [];
@@ -367,6 +376,7 @@ async function desafio(u, body, get) {
       if (r.length !== ant.length || fim !== !!(dias[d] && dias[d].fim)) {
         dias[d] = { r: r.join(''), fim };
         mapa[base + '/dias/' + d] = dias[d];
+        if (d === hoje) mi = MIS.doDesafio(plano.itens, r, fim);
       }
       if (fim) { const ac = r.filter(x => x[0] === x[1]).length; if (hist[d] !== ac) { hist[d] = ac; mapa[base + '/hist/' + d] = ac } }
     }
@@ -379,7 +389,7 @@ async function desafio(u, body, get) {
   });
   Object.keys(dias).forEach(k => { if (k < ontem) { delete dias[k]; mapa[base + '/dias/' + k] = null } }); // só hoje e ontem
   if (Object.keys(mapa).length) await gravaVarios(mapa);
-  return { hist, dias, hoje };
+  return Object.assign({ hist, dias, hoje }, mi ? { mis: await MIS.conta(u.uid, mi) } : {});
 }
 
 async function apagar(u) {
@@ -449,9 +459,9 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'resp-libera') r = { idade: await IDADE.libera(u.uid, body.codigo, body.sou) };
     else if (!get && acao === 'resp-cuida') r = { idade: await IDADE.cuida(u.uid, body.id, body) };
     else if (!get && acao === 'idade-corrige') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await IDADE.corrige(body.id) }
-    else if (!get && acao === 'resposta') r = await umDeCadaVez(u.uid, () => resposta(u, body));
+    else if (!get && acao === 'resposta') r = await comMissao(u, () => resposta(u, body));
     else if (!get && acao === 'vitoria') r = await umDeCadaVez(u.uid, () => vitoriaTime(u, body));
-    else if (!get && acao === 'sobrevivencia') r = await umDeCadaVez(u.uid, () => sobrevivencia(u, body));
+    else if (!get && acao === 'sobrevivencia') r = await comMissao(u, () => sobrevivencia(u, body));
     else if (acao === 'baralho') r = await baralho(u, body, get);
     else if (acao === 'usadas') r = await usadas(u, body, get);
     else if (acao === 'desafio') r = await desafio(u, body, get);
@@ -468,3 +478,4 @@ module.exports = async (req, res) => {
   }
 };
 module.exports.semNomeFoto = semNomeFoto;
+module.exports.umDeCadaVez = umDeCadaVez;

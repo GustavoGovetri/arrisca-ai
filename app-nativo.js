@@ -118,7 +118,7 @@
       if(u){
         const j=await contaApi('POST',{acao:'solo',solo:meu});if(!CONTA.user||CONTA.user.uid!==u.uid)return;
         if(outra&&!meu)novo={v:1,som:p.som,lamp:5};
-        Object.assign(novo,j.solo,{v:1,conta:dono,dsf:j.dsf});
+        Object.assign(novo,j.solo,{v:1,conta:dono,dsf:j.dsf,mis:j.mis||[]}); // mis: dias em que fechou as três missões (app 1.15 em diante)
         if(meu){novo.tem=[...new Set([...(j.solo.tem||[]),...Object.values(meu.tem||{})])];novo.rosto=j.solo.rosto||meu.rosto||''} // visual comprado neste celular não some, mesmo que a conta ainda não saiba das moedas dele
       }else novo=Object.assign({v:1},p,{dsf:[...new Set([...(p&&p.dsf||[]),...Object.keys(dsfHist()).filter(d=>d>=INI)])].sort()});
       const s=JSON.stringify(novo);if(s===r.progresso||(!u&&!p&&!novo.dsf.length))return;
