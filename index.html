@@ -8206,11 +8206,11 @@ async function dueloEntra(id){
   if(DUELO.tela==='fim'){amigosCarrega(true);if(d.resultado==='venceu'){SFX.win&&SFX.win();const el=document.querySelector('.dlres');if(el){const [x,y]=centro(el);CONF.burst(90,x,y)}}}
 }
 async function dueloPergunta(){
-  dueloPara();DUELO.ocupado=true;DUELO.r=null;DUELO.erro='';dueloRender();
+  dueloPara();DUELO.ocupado=true;DUELO.erro='';dueloRender(); // o resultado fica na tela até a próxima chegar
   try{
     const q=await amigosApi('POST',{acao:'duelo-pergunta',duelo:DUELO.id});DUELO.ocupado=false;
     if(q.fim){await dueloEntra(DUELO.id);return}
-    DUELO.q=q;DUELO.tela='jogo';DUELO.esperando=false;DUELO.fimT=performance.now()+q.resta;dueloRender();dueloRelogio();
+    DUELO.q=q;DUELO.r=null;DUELO.tela='jogo';DUELO.esperando=false;DUELO.fimT=performance.now()+q.resta;dueloRender();dueloRelogio();
     const c=document.getElementById('duelocorpo');if(c)c.scrollTop=0;
   }catch(e){DUELO.ocupado=false;DUELO.erro=e.message;dueloRender()}
 }
