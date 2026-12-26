@@ -27,6 +27,18 @@
   }
   C.addListener('App','backButton',()=>{try{volta()}catch(e){console.warn(e);nativo('App','minimizeApp').catch(()=>{})}});
 
+  // ----- as faixas do relógio e dos botões do Android acompanham o estilo (app 1.14 em diante) -----
+  if(C.isPluginAvailable('Barras')){
+    const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});let foi='';
+    const lida=v=>{px.fillStyle='#000';px.fillStyle=v;px.fillRect(0,0,1,1);const d=px.getImageData(0,0,1,1).data;return '#'+[d[0],d[1],d[2]].map(x=>x.toString(16).padStart(2,'0')).join('')};
+    const pinta=()=>{
+      const s=getComputedStyle(document.documentElement),v=k=>s.getPropertyValue(k).trim()||'#2a0410',cima=lida(v('--f2')),baixo=lida(document.body.classList.contains('inicio')&&innerWidth<981?v('--cx'):v('--f4')),k=cima+baixo;
+      if(k===foi)return;foi=k;const claro=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11>150};
+      nativo('Barras','cores',{cima,baixo,cimaClara:claro(cima),baixoClara:claro(baixo)}).catch(()=>{});
+    };
+    pinta();new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['data-estilo']});new MutationObserver(pinta).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }
+
   // ----- compartilhar: a janela do próprio celular, com texto e imagem -----
   const b64=f=>new Promise((ok,ruim)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ruim;r.readAsDataURL(f)});
   async function manda(d){

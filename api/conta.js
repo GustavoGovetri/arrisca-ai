@@ -107,7 +107,7 @@ async function mudaFoto(u, body) {
   if (!tira && (!foto || !mini)) throw falha(400, 'Não consegui usar essa imagem. Tente outra foto.');
   const [atual, st] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats')]);
   if (!atual) throw falha(404, 'Conta não encontrada. Entre de novo.');
-  const p = Object.assign({}, atual, { foto, mini, fr: body.fr === 2 ? 2 : body.fr === 1 ? 1 : 0 }); if (tira) { delete p.foto; delete p.mini; delete p.fr } // fr: 2 = foto nítida, 1 = antiga com a pequena refeita, 0 = antiga
+  const p = Object.assign({}, atual, { foto, mini, fr: [1, 2, 3].includes(body.fr) ? body.fr : 0 }); if (tira) { delete p.foto; delete p.mini; delete p.fr } // fr: 3 = 384 de lado, 2 = 256, 1 = antiga com a pequena refeita, 0 = antiga
   await gravaVarios(mapaPerfil(u.uid, p, st));
   return { perfil: perfilPublico(p, u) };
 }

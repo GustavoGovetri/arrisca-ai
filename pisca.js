@@ -126,7 +126,7 @@ const op=busto=>({busto,get gorro(){return html.dataset.estilo==='natal'}});
 // área desenhada: [x, y, largura, altura] nas medidas da caixa (.mscot e .mscv têm 300x400, com o chão em 332; o rosto do círculo tem 200x200)
 const CORPO=[-60,-150,420,500],ROSTO=[10,-50,280,308];
 const cara=c=>{const t=c.dataset.p,m=c.parentElement;return t==='vivo'?VIVO[m.dataset.h]||'pensa':/^(inicio|rosto)$/.test(t)?(m.classList.contains('feliz')?'feliz':'calmo'):POSE[t]||'calmo'};
-let donos=[],antes=0,vez=0,gasto=0;
+let donos=[],antes=0,vez=0,gasto=0,lento=false;
 function nasce(c,busto,t){ // a tela foi redesenhada: o Pisca que acabou de sair continua no lugar novo, sem recomeçar
   const i=donos.findIndex(e=>e.busto===busto&&!e.c.isConnected&&t-e.visto<700);
   const e=i>=0?donos.splice(i,1)[0]:{p:criaPisca(op(busto)),busto,solto:[],h:''};
@@ -143,7 +143,7 @@ function solta(e,v){
   else if(v.t==='fumaca')e.solto.push({s:1,x:x+r(-8,8),y:y+6,vx:r(-4,16),vy:-r(46,66),v:0,m:1.8,k:r(.85,1.25)});
 }
 function pinta(c,e){
-  const [x0,y0,w,h]=e.busto?ROSTO:CORPO,z=c.currentCSSZoom||parseFloat(getComputedStyle(html).getPropertyValue('--z'))||1,k=Math.min(3,c.offsetWidth*z*Math.min(2,devicePixelRatio||1)/w);if(!k)return;
+  const [x0,y0,w,h]=e.busto?ROSTO:CORPO,z=c.currentCSSZoom||parseFloat(getComputedStyle(html).getPropertyValue('--z'))||1,k=Math.min(3,c.offsetWidth*z*Math.min(lento?2:3,devicePixelRatio||1)/w);if(!k)return;
   const W=Math.round(w*k),A=Math.round(h*k);if(c.width!==W||c.height!==A){c.width=W;c.height=A}
   const g=e.x||(e.x=c.getContext('2d'));g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,A);g.setTransform(k,0,0,k,-x0*k,-y0*k);
   if(e.busto){g.beginPath();g.rect(-50,-80,400,238);g.arc(150,158,100,0,Math.PI);g.clip('nonzero');g.translate(150,323);g.scale(.957,.957)} // embaixo o círculo corta; em cima a cabeça pode sair
@@ -154,6 +154,7 @@ function pinta(c,e){
 }
 function quadro(t){
   requestAnimationFrame(quadro);
+  if(gasto>5)lento=true; // e o desenho com menos pontos
   if(gasto>7&&++vez&1)return; // aparelho lento: metade dos quadros
   const dt=Math.min(.05,(t-antes)/1000||0),ini=performance.now(),parado=html.classList.contains('parado');antes=t;let n=0;
   for(const c of document.getElementsByClassName('pk')){

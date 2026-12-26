@@ -697,7 +697,7 @@ input.chama{animation:chama .9s}
 .avatar.grande i{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#fff7f0;color:var(--acs);border:3px solid transparent;font-style:normal;font-size:13px;line-height:20px;text-align:center}
 .avatar.mini{width:26px;height:26px;border-width:2.5px;box-shadow:none}
 @keyframes boia{50%{transform:translateY(-4px)}}
-.homepal{margin:0 0 12px}
+.homepal{margin:0 0 12px}@media (min-width:600px){.homepal{display:grid;grid-template-columns:repeat(10,1fr);justify-items:center;gap:12px 0;padding:14px 10px}}
 .hbtns{display:grid;gap:10px;margin-bottom:12px}
 .pilula{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 8px;border-radius:40px;background:linear-gradient(180deg,var(--btn-h),var(--tab))}
 .pilula:hover:not(:disabled){background:#BB224B}
@@ -2477,7 +2477,9 @@ body.inicel #regrasdet,body.inicel #panel~*,.salascod,body.inicel .sabe{display:
 .hmcel .avatar.grande i{right:-2px;bottom:-2px;width:clamp(38px,6vh,48px);height:clamp(38px,6vh,48px);border:0;box-shadow:0 0 0 4px var(--tela)}.hmcel .avatar.grande i svg{width:20px;height:20px}
 .hmcel .hm-nome{width:min(100%,340px);flex:none}.hmcel .hm-nome>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hmcel .hm-nome input{min-height:58px;text-align:center;font-size:20px}
-.hmcel .homenatal{margin:0 auto}.hmcel .homepal{margin:0}
+.hmcel .homenatal{margin:0 auto}
+.hmcel .homepal{display:grid;grid-template-columns:repeat(10,1fr);justify-items:center;gap:9px 0;box-sizing:border-box;width:min(100%,340px);margin:0 auto;padding:12px 10px;border:0;border-radius:20px;background:var(--cx)}.hmcel .homepal .swatch{width:25px;height:25px;border-width:2px}.hmcel .homepal .swatch.on{outline:3px solid var(--ac);outline-offset:2px}
+.hmfoto b{font-weight:600}.hmfoto{position:relative;overflow:hidden;cursor:pointer;display:block;justify-self:stretch;flex:1 0 100%;grid-column:1/-1;box-sizing:border-box;margin-top:4px;padding:11px 16px;border-radius:15px;background:var(--s);color:var(--si,#fff);text-align:center;font:600 16px/1.25 'Rubik',sans-serif}.hmfoto input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.hmfoto small{display:block;margin-top:3px;font:500 13px/1.3 'Rubik',sans-serif;opacity:.85}.hmfoto:focus-within{outline:3px solid var(--ac);outline-offset:2px}
 .celbts{display:grid;gap:14px;width:min(100%,340px);margin:0 auto}
 .celbts .hm-jogar{min-height:clamp(60px,9.6vh,78px);margin:0}.celbts .hm-jogar b{font-size:26px}.celbts .hm-jogar>svg{position:absolute;left:22px;width:30px;height:30px}
 .celbts .celsalas{background:var(--s)!important;color:var(--si)!important}.celbts .celsalas::after{display:none}.celbts .celsalas>svg{animation:none!important}
@@ -3494,6 +3496,7 @@ html[data-estilo="arraia"]{--s:#8A3A10;--tx2:#FFDDBC;--jan:#5A2108;--jan2:#36120
 html[data-estilo="galaxia"]{--s:#343A94;--tx2:#CFD5FF;--jan:#1C2059;--jan2:#0F1238;--cx:#191C50;--cxd:#191C50;--let:#10133C;--letb:#4B52A8}
 html[data-estilo="lousa"]{--s:#3A6E53;--tx2:#D5EADD;--ac:#FFF2A8;--act:#FFF2A8;--acs:#17332A;--acr:255 242 168;--jan:#214636;--jan2:#142B21;--cx:#1D3E30;--cxd:#1D3E30;--let:#142B21;--letb:#4E8569}
 /* Noite: o roxo e as casinhas do modo solo do app */
+html:is([data-estilo="natal"],[data-estilo="galaxia"],[data-estilo="lousa"]){--tela:var(--f2)}html:is([data-estilo="neon"],[data-estilo="praia"],[data-estilo="arraia"]){--tela:var(--f3)}
 html[data-estilo="noite"]{--s:#6A55D0;--si:#FFFFFF;--tela:#2B1E78;--k:#160B45;--painel1:#35248C;--painel2:#24176A;--ladrilho:#1B1150;--ladrilho2:#5B47C4;--suave:#C9BCF3;--amarelo:#FFC93C;--btn:#6A55D0;--btn-h:#7A66DD;--tab:#4B39A8;--sel1:#6A55D0;--sel2:#4B39A8;--anel3:#120A3A;--f1:#3A2A96;--f2:#3A2A96;--f3:#3A2A96;--f4:#3A2A96;--tx2:#C9BCF3;--acs:#3A1230;--jan:#24176A;--jan2:#170D4A;--cx:#24176A;--cxd:#24176A;--let:#1B1150;--letb:#6A55D0}
 html[data-estilo="noite"] #fundo .deco::before{inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' preserveAspectRatio='xMidYMid'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23FFE9AE'/%3E%3Ccircle cx='38' cy='48' r='48' fill='%233A2A96'/%3E%3C/svg%3E") left 2.5vw top 3vh/13vmin no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240' viewBox='0 0 260 240' preserveAspectRatio='xMidYMid'%3E%3Cg fill='%238C7BEA'%3E%3Ccircle cx='30' cy='40' r='2.6'/%3E%3Ccircle cx='110' cy='110' r='2'/%3E%3Ccircle cx='200' cy='50' r='3'/%3E%3Ccircle cx='230' cy='170' r='2.2'/%3E%3Ccircle cx='70' cy='200' r='2.4'/%3E%3C/g%3E%3C/svg%3E")}
 html[data-estilo="noite"] #fundo .deco::after{left:0;right:0;bottom:0;height:34vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='170' viewBox='0 0 420 170' preserveAspectRatio='xMidYMax'%3E%3Cg fill='%2346339E'%3E%3Cpath d='M20 60h60v110H20zM90 30h50v140H90zM240 70h70v100h-70zM330 44h56v126h-56z'/%3E%3C/g%3E%3Cpath d='M12 62l38-34 38 34zM84 32l31-28 31 28zM232 72l43-36 43 36zM322 46l36-32 36 32z' fill='%23E8335A'/%3E%3Cpath d='M36 86h13v17H36zM58 86h13v17H58zM106 58h16v20h-16zM256 96h14v18h-14zM282 96h14v18h-14zM350 70h16v20h-16z' fill='%23FFC93C'/%3E%3C/svg%3E") 5% 100%/auto 12vh no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='170' viewBox='0 0 420 170' preserveAspectRatio='xMidYMax'%3E%3Cg fill='%2346339E'%3E%3Cpath d='M20 60h60v110H20zM90 30h50v140H90zM240 70h70v100h-70zM330 44h56v126h-56z'/%3E%3C/g%3E%3Cpath d='M12 62l38-34 38 34zM84 32l31-28 31 28zM232 72l43-36 43 36zM322 46l36-32 36 32z' fill='%23E8335A'/%3E%3Cpath d='M36 86h13v17H36zM58 86h13v17H58zM106 58h16v20h-16zM256 96h14v18h-14zM282 96h14v18h-14zM350 70h16v20h-16z' fill='%23FFC93C'/%3E%3C/svg%3E") 96% 100%/auto 9vh no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='400' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 120Q300 20 640 90T1200 40V400H0z' fill='%234C39B5'/%3E%3Cpath d='M0 260Q420 150 800 235T1200 200V400H0z' fill='%232A1C72'/%3E%3C/svg%3E") 0 0/100% 100%}
@@ -6594,6 +6597,7 @@ async function fotoEscolhe(inp){
   const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   RECORTE={img:c,src:c.toDataURL('image/jpeg',.9),w:c.width,h:c.height,z:1,cx:c.width/2,cy:c.height/2};
   CONTA_UI.erro='';CONTA_UI.ok='';contaRender();
+  setTimeout(()=>{const b=document.querySelector('.recbox');if(b)b.scrollIntoView({block:'center'})},60);
 }
 function recorteEscala(){const r=RECORTE;return REC_V/Math.min(r.w,r.h)*r.z}
 function recorteLimita(){const r=RECORTE,s=recorteEscala(),m=REC_V/2/s;r.cx=Math.min(r.w-m,Math.max(m,r.cx));r.cy=Math.min(r.h-m,Math.max(m,r.cy))}
@@ -6627,7 +6631,7 @@ function fotoReduz(img,x,y,lado,t,max){
   while(a>t*2)poe(Math.round(a/2));poe(t);
   for(let q=.9;;q-=.05){const u=c.toDataURL('image/jpeg',q);if(u.length<=max||q<.4)return u}
 }
-const FOTO_G=[256,58000],FOTO_P=[144,11800]; // grande (sala, TV, conta) e pequena (ranking, amigos): lado e tamanho máximo que o servidor aceita
+const FOTO_G=[384,58000],FOTO_P=[144,11800]; // grande (sala, TV, conta) e pequena (ranking, amigos): lado e tamanho máximo que o servidor aceita
 // conta com a foto do jeito antigo: a pequena tinha 56 px e ficava borrada no ranking. Refaz a partir da grande, uma vez só
 let FOTO_REFEZ=null;
 async function fotoMelhora(p){
@@ -6641,7 +6645,7 @@ async function fotoMelhora(p){
 }
 function fotoSalvaRecorte(){
   if(!RECORTE)return;const foto=recorteCorta(...FOTO_G),mini=recorteCorta(...FOTO_P);
-  return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto,mini,fr:2});RECORTE=null;CONTA.perfil=j.perfil;CONTA_UI.ok='Foto salva!';if(ROOM)tituloSala();if(!MODE)render()});
+  return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto,mini,fr:3});RECORTE=null;CONTA.perfil=j.perfil;CONTA_UI.ok='Foto salva!';if(ROOM)tituloSala();if(!MODE)render()});
 }
 function fotoTira(){return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto:null});CONTA.perfil=j.perfil;CONTA_UI.ok='Foto tirada.';if(ROOM)tituloSala();if(!MODE)render()})}
 // campeão do mês (design/CAMPEAO-DO-MES.md): coroa ao lado do nome, e em cima da foto nas bancadas
@@ -6946,7 +6950,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
       <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
     </div>
-    ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
+    ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}${homeFotoHtml()}</div>`:''}
     <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>sala aberta, duelo ou desafio</small></span></button>
     <div class="hm-linha">
       <button class="hm-btn" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">Criar sala</button>
@@ -7192,6 +7196,11 @@ function soloCartaoHtml(){
   const n=feitas(c),t=n>=10?`Capítulo ${c+1} vencido`:n||c?`Capítulo ${c+1}, fase ${n+1} de 10`:'As histórias do Pisca, fase por fase';
   const {seq,fez,hj,pr}=SOLO_AP,dia=SOLO_AP.dia?`<em class="solodia${fez&&!pr?' ok':''}">${pr?'Prêmio de hoje esperando':seq>1&&(fez||!hj)?`${seq} dias seguidos${fez?'':', falta hoje'}`:`Fase do dia ${fez?'feita':'esperando'}`}</em>`:'';
   return `<button type="button" class="eb solocar" onclick="SOLO_AP.abre()"><i aria-hidden="true"><svg viewBox="0 0 80 94"><path d="M15 17h50v7q10 5 10 18v36q0 14-14 14H19Q5 92 5 78V42q0-13 10-18z" fill="#8FB8FF"/><path d="M19 27h42q9 5 9 16v34q0 10-10 10H20q-10 0-10-10V43q0-11 9-16z" fill="#4B38B4"/><g class="soloolho"><ellipse cx="30" cy="54" rx="9" ry="11" fill="#fff"/><ellipse cx="50" cy="54" rx="9" ry="11" fill="#fff"/><circle cx="32" cy="55" r="5" fill="#2E0F5E"/><circle cx="52" cy="55" r="5" fill="#2E0F5E"/></g><path d="M14.500 42v22" stroke="#DCEBFF" stroke-width="5" stroke-linecap="round"/><rect x="12" y="3" width="56" height="18" rx="7" fill="#FF4B6E"/><path d="M12 13h56v1q0 7-7 7H19q-7 0-7-7z" fill="#D9305A"/></svg></i><span><b>Jogar sozinho</b><small>${t}</small><u aria-hidden="true">${Array.from({length:10},(_,i)=>`<s${i<n?' class="on"':''}></s>`).join('')}</u>${dia}</span>${ICO.seta}</button>`}
+// no lápis do rosto: além da cor, a foto (quem não tem conta não tem foto)
+function homeFotoHtml(){
+  if(!CONTA.user||!CONTA.perfil)return '';const f=minhaFoto();
+  return `<label class="hmfoto"><input type="file" accept="image/*" onchange="const i=this;contaAbre();fotoEscolhe(i)"><b>${f?'Trocar foto':'Escolher foto'}</b>${f&&!(CONTA.perfil.fr>2)?'<small>A de hoje foi guardada pequena. Escolha de novo para ficar nítida.</small>':''}</label>`;
+}
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
   if(HM_PCL.matches){setTimeout(homeSalasCarrega,0);return homePcHtml(ok,cor,dsf)}
@@ -7199,7 +7208,7 @@ function homeHtml(){
       <button class="avatar grande${minhaFoto()?' temfoto':homeCel()?' vivo':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()">${homeCel()&&!minhaFoto()?`<span class="mscot mscr">${PISCA.rosto}</span>`:''}<i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>
     </div>
-    ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
+    ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}${homeFotoHtml()}</div>`:''}
     ${natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas ${!homeCel()?'com conta até 31/12':CONTA.user?'até 31/12':'com conta'} dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:''}`;
   if(homeCel()){setTimeout(homeSalasCarrega,0);return homeCelHtml(ok,eu)}
   const tv=`<button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>`;
@@ -7664,7 +7673,7 @@ function contaHtml(){
     ${statsHtml(d)}
     <h4 class="ctsub">Editar perfil</h4>
     <form class="ctform" onsubmit="event.preventDefault();contaSalva()">
-      <label>Foto</label><div class="fotorow"><span class="avatar ctfoto${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><input type="file" id="ctfotoin" accept="image/*" hidden onchange="fotoEscolhe(this)"><button type="button" class="small" ${dis} onclick="document.getElementById('ctfotoin').click()">${fotoUrl(p.foto)?'Trocar foto':'Escolher foto'}</button>${fotoUrl(p.foto)?`<button type="button" class="small" ${dis} onclick="fotoTira()">Tirar</button>`:''}</div><small class="muted" style="margin:-2px 0 4px">${fotoUrl(p.foto)&&!(p.fr>1)?'Esta foto foi guardada em tamanho pequeno. Escolha de novo para ela aparecer nítida.':'Aparece junto do seu nome na sala, no chat e no ranking.'}</small>${recorteHtml()}
+      <label>Foto</label><div class="fotorow"><span class="avatar ctfoto${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><input type="file" id="ctfotoin" accept="image/*" hidden onchange="fotoEscolhe(this)"><button type="button" class="small" ${dis} onclick="document.getElementById('ctfotoin').click()">${fotoUrl(p.foto)?'Trocar foto':'Escolher foto'}</button>${fotoUrl(p.foto)?`<button type="button" class="small" ${dis} onclick="fotoTira()">Tirar</button>`:''}</div><small class="muted" style="margin:-2px 0 4px">${fotoUrl(p.foto)&&!(p.fr>2)?'Esta foto foi guardada em tamanho pequeno. Escolha de novo para ela aparecer nítida.':'Aparece junto do seu nome na sala, no chat e no ranking.'}</small>${recorteHtml()}
       <label for="ctnome2">Nome no jogo</label><div class="ctnomer"><input id="ctnome2" maxlength="16" autocomplete="nickname" value="${esc(nome)}" oninput="CONTA_UI.pnome=this.value"><button class="eb ctbt ouro" type="submit" ${dis}>Salvar</button></div>
     </form>
     <button type="button" class="eb ctlinha" aria-expanded="${!!CONTA_UI.corAb}" onclick="CONTA_UI.corAb=!CONTA_UI.corAb;contaRender()"><b>Cor</b><i class="ctcor" style="background:${cor}"></i>${ICO.seta}</button>
