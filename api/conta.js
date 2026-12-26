@@ -12,7 +12,7 @@
 //   GET  ?acao=idade / POST {acao:'idade', f} → faixa de idade, chat e responsável (_idade.js)
 //   POST {acao:'resp-pede'} / {acao:'resp-ve'|'resp-libera', codigo, sou} / {acao:'resp-cuida', id, chat|sai} → o responsável libera o chat do menor
 //   POST {acao:'idade-corrige', id}      → (só o dono) a pessoa marcou a idade errada
-//   GET  ?acao=painel                    → (só o dono) bugs, perguntas reportadas e perguntas com mais 👎
+//   GET  ?acao=painel                    → (só o dono) bugs, perguntas reportadas, pessoas reportadas e erros
 //   POST {acao:'resolver', lista, id, resolvido} → (só o dono) marca um aviso como resolvido
 //   POST {acao:'castigo', id, tipo:'chat'|'nome'|'fora', desfaz} → (só o dono) pune quem foi reportado (_pessoas.js)
 const { quemE, ehAdmin } = require('./_auth');
@@ -397,40 +397,19 @@ function lista(obj) {
 }
 async function painel() {
   const q = 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + LIMITE_LISTA;
-  const [bugs, reportes, notas, erros, pessoas] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('notas'), ler('erros'), PES.painel()]);
-  return { pessoas, bugs: lista(bugs), reportes: lista(reportes), notas: await notasPiores(notas), erros: listaErros(erros) };
+  const [bugs, reportes, erros, pessoas] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('erros'), PES.painel()]);
+  return { pessoas, bugs: lista(bugs), reportes: lista(reportes), erros: listaErros(erros) };
 }
 // erros automáticos (api/_erros.js): os mais recentes primeiro
 function listaErros(obj) {
   return Object.entries(obj || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => Object.assign({}, v, { _id: id }))
     .sort((a, b) => String(b.ultimo || '').localeCompare(String(a.ultimo || ''))).slice(0, 100);
 }
-// 👍/👎 das perguntas: as que mais levaram 👎 primeiro (só as que têm pelo menos um 👎)
-async function notasPiores(notas) {
-  const P = require('./perguntas.js'), out = [];
-  let votos = 0, bons = 0;
-  Object.entries(notas || {}).forEach(([t, porId]) => Object.entries(porId || {}).forEach(([id, vs]) => {
-    let b = 0, r = 0;
-    Object.values(vs || {}).forEach(v => { if (v === 1) b++; else if (v === -1) r++ });
-    votos += b + r; bons += b;
-    if (r) out.push({ t, id, b, r });
-  }));
-  out.sort((x, y) => (y.r - y.b) - (x.r - x.b) || y.r - x.r);
-  const top = out.slice(0, 60);
-  await Promise.all(top.map(async x => { try { Object.assign(x, await P._pergId(x.t, x.id) || { sumiu: true }) } catch (e) { x.sumiu = true } }));
-  return { votos, bons, lista: top };
-}
 async function resolver(body) {
   if (body.lista === 'pessoas') { await PES.resolve(body.id, body.resolvido); return { ok: true } }
   if (body.lista === 'erros') { // erro arrumado: apaga a linha (se voltar a acontecer, aparece de novo)
     if (!require('./_erros').idOk(body.id)) throw falha(400, 'Erro inválido.');
     await grava('PUT', 'erros/' + body.id, null);
-    return { ok: true };
-  }
-  if (body.lista === 'notas') { // pergunta arrumada: zera as notas dela
-    const [t, id] = String(body.id || '').split('|');
-    if (!/^[A-Z]{1,3}$/.test(t || '') || !/^[a-z0-9]{1,20}$/.test(id || '')) throw falha(400, 'Pergunta inválida.');
-    await grava('PUT', 'notas/' + t + '/' + id, null);
     return { ok: true };
   }
   const qual = body.lista === 'bugs' ? 'bugs' : body.lista === 'reportes' ? 'reportes' : null;
@@ -489,4 +468,3 @@ module.exports = async (req, res) => {
   }
 };
 module.exports.semNomeFoto = semNomeFoto;
-module.exports.notasPiores = notasPiores; // a cópia para revisão (_revisao.js) usa a mesma lista do painel

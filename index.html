@@ -411,10 +411,6 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 .homenatal{margin:12px auto 0;text-align:center;max-width:100%}
 @media (max-width:400px){.natetin{font-size:12.5px;padding:6px 11px 6px 9px;gap:5px}.natetin svg{width:15px;height:15px}}
 .conq.evento{--m:#3ddc84;border-color:#3ddc84}
-.notarow{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
-.notarow .muted{margin-right:2px}
-.notarow button{font-size:18px;min-width:44px}
-.notarow button.on{background:var(--amarelo,#ffd23f);color:#111}
 .qtext .falabtn{margin-left:8px;vertical-align:middle;font-size:15px;min-height:0;height:30px;padding:0 9px;line-height:1;border-radius:999px}
 .mudorow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .mudorow .cn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4351,7 +4347,7 @@ function renderPanel(){
     if(isV)h+=optsHtml(true);
     else h+=(G.resp?respBox():'')+`<div class="answer"><div class="muted">${G.resp?'Resposta oficial':'Resposta'}</div>${esc(respostaTxt()??'carregando…')}</div>`;
     h+=palpitesHtml();
-    h+=`${meio?'':`<div class="svfolha rdfolha${rdAcertou()?'':' r'}" role="status">${rdGrito()}<span>${rdConta()}</span></div>`}${resultBtns()}`+notaHtml()+reportHtml();
+    h+=`${meio?'':`<div class="svfolha rdfolha${rdAcertou()?'':' r'}" role="status">${rdGrito()}<span>${rdConta()}</span></div>`}${resultBtns()}`+reportHtml();
   }else{
     h+=dobroHtml();
     const aj=!G.revealed&&G.chosen===null&&!G.resp&&can('cur')?ajudasHtml():'';
@@ -4975,21 +4971,6 @@ function dsfFimHtml(){
   return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
 }
 
-// ----- 👍/👎 em cada pergunta (vai para o painel do dono; uma nota por aparelho) -----
-let NOTAS={};try{NOTAS=JSON.parse(localStorage.getItem('arrisca-notas')||'{}')||{}}catch(e){}
-function notasSalva(){const k=Object.keys(NOTAS);if(k.length>400)k.slice(0,k.length-400).forEach(x=>delete NOTAS[x]);try{localStorage.setItem('arrisca-notas',JSON.stringify(NOTAS))}catch(e){}}
-const NOTAS_NA_TELA=false; // 08/12/2026: ele pediu para tirar o 👍/👎 da tela (o painel do dono guarda as notas antigas); true traz de volta
-function notaHtml(){
-  if(!NOTAS_NA_TELA||!G.qid||!G.tk||G.qt==='F')return '';
-  const v=NOTAS[G.qid];
-  return `<div class="notarow"><span class="muted">${v?'Valeu pela nota!':'Gostou da pergunta?'}</span><button type="button" class="small${v===1?' on':''}" aria-label="Gostei" title="Gostei" onclick="notaDa(1)">👍</button><button type="button" class="small${v===-1?' on':''}" aria-label="Não gostei" title="Não gostei" onclick="notaDa(-1)">👎</button></div>${v===-1&&!isReported()?'<p class="muted" style="margin:2px 0 0;font-size:12.5px">Tem algo errado nela? Use o ⚑ Reportar pergunta.</p>':''}`;
-}
-async function notaDa(v){
-  const id=G.qid,t=G.qt||G.theme,tk=G.tk;if(!id||!tk)return;
-  if(NOTAS[id]===v)v=0; // tocar de novo tira a nota
-  const antes=NOTAS[id];if(v)NOTAS[id]=v;else delete NOTAS[id];notasSalva();renderPanel();
-  try{await api('nota',{id,t,tk,v:v||null,dev:MYDEV})}catch(e){if(antes)NOTAS[id]=antes;else delete NOTAS[id];notasSalva();renderPanel();toast('Não consegui mandar a nota: '+e.message)}
-}
 function reportHtml(){
   if(!G.qid||G.qt==='F')return '';
   if(isReported())return `<p class="muted" style="margin-top:8px">⚑ Pergunta reportada. Obrigado!</p>`;
@@ -8197,18 +8178,17 @@ async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();t
 async function painelRevisao(){
   const b=document.getElementById('revisaobtn');if(b){b.disabled=true;b.textContent='Enviando…'}
   try{const r=await contaApi('POST',{acao:'revisao'});
-    toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.notas} com 👎${r.erros?`, ${r.erros} erro${r.erros===1?'':'s'}`:''}${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.${r.backup?(r.backup.erro?' Cópia de segurança falhou: '+r.backup.erro:' Cópia de segurança em dia.'):''}`);
+    toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.erros} erro${r.erros===1?'':'s'}${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.${r.backup?(r.backup.erro?' Cópia de segurança falhou: '+r.backup.erro:' Cópia de segurança em dia.'):''}`);
     if(r.aplicadas)painelCarrega()}
   catch(e){toast('Não consegui mandar para revisão: '+e.message)}
   if(b){b.disabled=false;b.textContent='📤 Revisão'}
 }
 function painelHtml(){
   const d=PAINEL.dados,abertos=k=>d?(d[k]||[]).filter(x=>!x.resolvido).length:0;
-  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['notas','Notas',d&&d.notas&&d.notas.lista.length],['erros','Erros',d&&d.erros&&d.erros.length]];
+  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['erros','Erros',d&&d.erros&&d.erros.length]];
   let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px">${abas.map(([k,t,n])=>`<button class="small${PAINEL.aba===k?' on':''}" aria-pressed="${PAINEL.aba===k}" onclick="PAINEL.aba='${k}';painelRender()">${t}${Number.isFinite(n)?` (${n})`:''}</button>`).join('')}</div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
   if(PAINEL.erro)return h+`<div class="contaerro">${esc(PAINEL.erro)}</div>`;
   if(!d)return h+carregandoHtml();
-  if(PAINEL.aba==='notas')return h+notasPainelHtml(d.notas);
   if(PAINEL.aba==='erros')return h+errosPainelHtml(d.erros||[]);
   const lista=(d[PAINEL.aba]||[]).filter(x=>PAINEL.resolvidos||!x.resolvido);
   const idd=PAINEL.aba==='pessoas'?`<form class="pidade" onsubmit="event.preventDefault();idadeCorrige()"><label for="pidade">Alguém marcou a idade errada? Digite o ID da conta para mudar para 18 anos ou mais.</label><div class="row"><input id="pidade" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"><button class="small">Mudar para 18 ou mais</button></div></form>`:'';
@@ -8244,14 +8224,6 @@ function repItemHtml(x){
   <div class="ptexto pq">${esc(x.q||'')}</div><div class="ptexto">Resposta: ${esc(x.a||'')}</div>
   ${x.nivelAtual||x.nivelCerto?`<div class="ptexto">Nível: ${esc(x.nivelAtual||'?')} → ${esc(x.nivelCerto||'?')}</div>`:''}${x.nota?`<div class="ptexto">💬 ${esc(x.nota)}</div>`:''}${painelBtn('reportes',x)}</div>`;
 }
-function notasPainelHtml(n){
-  if(!n)return `<p class="pvazio">Sem notas ainda.</p>`;
-  let h=`<p class="muted" style="margin:4px 0 8px">${n.votos.toLocaleString('pt-BR')} notas no total, ${n.votos?Math.round(n.bons*100/n.votos):0}% de 👍. Aqui ficam as perguntas que levaram 👎, das piores para as melhores.</p>`;
-  if(!n.lista.length)return h+`<p class="pvazio">Nenhuma pergunta levou 👎. 🎉</p>`;
-  return h+n.lista.map(x=>{const k=String(x.t+'|'+x.id).replace(/[^A-Za-z0-9|_-]/g,'');/* só letras, números e | _ - : vai dentro do onclick */return `<div class="pitem"><div class="phead"><b>👎 ${x.r} · 👍 ${x.b}</b><span>${esc(x.tema||x.t)}</span>${x.nivel?`<span>${esc(LEVELS[x.nivel]||'')}</span>`:''}<span>id ${esc(x.id)}</span></div>
-  ${x.sumiu?'<div class="ptexto muted">Essa pergunta não está mais no banco.</div>':`<div class="ptexto pq">${esc(x.q||'')}</div><div class="ptexto">Resposta: ${esc(x.a||'')}</div>`}
-  <div class="row"><button class="small" onclick="notaZera('${k}')">✔ Já arrumei (zerar as notas)</button></div></div>`}).join('');
-}
 // erros que aconteceram sozinhos (api/_erros.js), agrupados: o mesmo erro soma em "vezes"
 function errosPainelHtml(l){
   let h=`<p class="muted" style="margin:4px 0 8px">Erros que aconteceram sozinhos na tela de alguém ou no servidor, sem precisar de aviso. O mesmo erro fica numa linha só; se voltar depois de apagado, aparece de novo.</p>`;
@@ -8265,11 +8237,6 @@ async function erroApaga(id){
   const l=PAINEL.dados&&PAINEL.dados.erros;if(!l)return;const i=l.findIndex(x=>x._id===id);if(i<0)return;
   const [x]=l.splice(i,1);painelRender();
   try{await contaApi('POST',{acao:'resolver',lista:'erros',id})}catch(e){l.splice(i,0,x);painelRender();toast('Não consegui salvar: '+e.message)}
-}
-async function notaZera(k){
-  const n=PAINEL.dados&&PAINEL.dados.notas;if(!n)return;const i=n.lista.findIndex(x=>x.t+'|'+x.id===k);if(i<0)return;
-  const [x]=n.lista.splice(i,1);painelRender();
-  try{await contaApi('POST',{acao:'resolver',lista:'notas',id:k})}catch(e){n.lista.splice(i,0,x);painelRender();toast('Não consegui salvar: '+e.message)}
 }
 async function painelResolve(lista,id,val){
   const x=PAINEL.dados&&PAINEL.dados[lista].find(i=>i._id===id);if(!x)return;

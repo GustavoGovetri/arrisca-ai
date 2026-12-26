@@ -7,7 +7,6 @@
 //   POST /api/perguntas?acao=resposta   devolve a resposta, só depois que a pessoa respondeu
 //   POST /api/perguntas?acao=dica       dica (primeira letra e tamanho, ou uma alternativa errada)
 //   POST /api/perguntas?acao=forma      desenho da pergunta de silhueta (contorno do país)
-//   POST /api/perguntas?acao=nota       👍/👎 de quem jogou a pergunta (vai para o painel do dono)
 const crypto = require('crypto');
 
 const ORDER = ['M', 'H', 'AL', 'MU', 'CS', 'S', 'CT', 'TI', 'ES', 'GG', 'V', 'N']; // N: Natal (o site só oferece em dezembro)
@@ -25,9 +24,9 @@ const destino = (t, b) => (ROTA[t] && ROTA[t][b]) || ROTA_PADRAO[t];
 const TEMA_N = { M: 'Mundo', H: 'História', AL: 'Artes e Literatura', MU: 'Música', CS: 'Cinema e Séries', S: 'Sociedade', CT: 'Ciência', TI: 'Tecnologia e Internet', ES: 'Esporte', GG: 'Games e Geek', V: 'Variedades', N: 'Natal' };
 
 const { cred, dbGet } = require('./_fb');
-const { freia, ip } = require('./_limite');
+const { freia } = require('./_limite');
 // quantos pedidos cada endereço pode fazer a cada 10 minutos (folgado para uma família na mesma rede)
-const FREIO = { sortear: 300, resposta: 300, dica: 80, forma: 300, meta: 200, aquece: 200, nota: 120, desafio: 100, desafioResp: 200, treino: 900, treinos: 120 };
+const FREIO = { sortear: 300, resposta: 300, dica: 80, forma: 300, meta: 200, aquece: 200, desafio: 100, desafioResp: 200, treino: 900, treinos: 120 };
 const ST = require('./_store');
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 
@@ -335,7 +334,6 @@ async function turma(acao, body) {
   }
   const tk = confere(body.tk);
   if (!tk || tk.i !== body.id || tk.t !== 'F' || tk.e < Date.now()) throw falhaP(403, 'Pergunta inválida');
-  if (acao === 'nota') return { ok: true }; // as perguntas da turma não vão para o painel do dono do jogo
   const x = await perguntaF(tk);
   if (!x) throw falhaP(410, 'Essa pergunta mudou. Sorteie outra.');
   if (acao === 'resposta') {
@@ -352,7 +350,7 @@ async function turma(acao, body) {
 }
 
 // ---------------------------------------------------------------- rotas
-async function handle(acao, body, rede) {
+async function handle(acao, body) {
   const B = await banco();
   if (acao === 'aquece') return { ok: true, v: B.v }; // só carrega o banco na memória
   if (acao === 'meta') {
@@ -397,13 +395,6 @@ async function handle(acao, body, rede) {
     const f = formaDe(q);
     return f ? { a: resposta(t, q), m: B.mapa[f] || null } : { a: resposta(t, q) };
   }
-  if (acao === 'nota') { // uma nota por rede (endereço) e por pergunta; tocar de novo troca ou tira
-    // antes a chave usava o id do aparelho, que quem chama escolhe: dava para votar quantas vezes quisesse
-    const v = body.v === 1 ? 1 : body.v === -1 ? -1 : null;
-    const h = b64u(crypto.createHmac('sha256', chaveTk()).update('nota|' + t + '|' + tk.i + '|' + String(rede || 'x')).digest()).slice(0, 16);
-    await ST.grava('PUT', 'notas/' + t + '/' + tk.i + '/' + h, v);
-    return { ok: true };
-  }
   if (acao === 'forma') { // o desenho da silhueta ou a bandeira (é a própria pergunta, então sai junto com ela)
     const f = formaDe(q), tipo = tipoDe(q);
     if (tipo === 'b' && B.bandeiras && B.bandeiras[f]) return { img: B.bandeiras[f] };
@@ -424,7 +415,7 @@ module.exports = async (req, res) => {
     let body = req.body || {};
     if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
     freia(req, 'p-' + (FREIO[acao] ? acao : 'outra'), FREIO[acao] || 60, 600e3);
-    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : await handle(acao, body, ip(req));
+    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : await handle(acao, body);
     res.setHeader('Cache-Control', acao === 'meta' || acao === 'nomes' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
     res.status(200).json(out);
   } catch (e) {
