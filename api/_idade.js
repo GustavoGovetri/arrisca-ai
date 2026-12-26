@@ -80,11 +80,14 @@ async function cuida(uid, id, body) {
   return estado(uid);
 }
 // a pessoa está numa sala agora: abre ou fecha já, sem esperar ela entrar de novo
+// (em todas as salas em que a conta aparece: ela pode estar aberta em mais de um aparelho)
 async function naSala(uid) {
-  const v = await ler('usuarios/' + uid + '/visto'), sala = v && SALA_RE.test(v.sala || '') ? v.sala : null;
-  if (!sala || !(await ler('salas/' + sala + '/meta'))) return;
-  const devs = Object.entries((await ler('srv/contas/' + sala)) || {}).filter(([, u]) => u === uid).map(([d]) => d), mapa = {};
-  for (const d of devs) mapa['srv/semchat/' + sala + '/' + d] = await marca(d, uid);
+  const mapa = {};
+  for (const [sala, l] of Object.entries((await ler('srv/contas')) || {})) {
+    const devs = SALA_RE.test(sala) ? Object.entries(l || {}).filter(([, u]) => u === uid).map(([d]) => d) : [];
+    if (!devs.length || !(await ler('salas/' + sala + '/meta'))) continue;
+    for (const d of devs) mapa['srv/semchat/' + sala + '/' + d] = await marca(d, uid);
+  }
   await gravaVarios(mapa);
 }
 // até quando o aparelho fica sem falar na sala, somando a idade e o castigo do dono (null: pode falar)
@@ -116,4 +119,4 @@ async function limpa(agora = Date.now()) { // limpeza diária: links vencidos
   return { links: Object.keys(mapa).length };
 }
 
-module.exports = { pode, estado, diz, pede, ve, libera, cuida, marca, corrige, apagaDe, limpa };
+module.exports = { pode, estado, diz, pede, ve, libera, cuida, marca, corrige, apagaDe, limpa, naSala };

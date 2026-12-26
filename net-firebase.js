@@ -2,7 +2,7 @@
 // A configuração fica em config.js (window.FIREBASE_CONFIG).
 const V='10.12.2';
 const cfg=window.FIREBASE_CONFIG;
-const sim=new URLSearchParams(location.search).get('net')==='local';
+const sim=new URLSearchParams(location.search).get('net')==='local'&&!/(^|\.)(arriscaai\.com\.br|vercel\.app)$/.test(location.hostname); // o modo de teste não existe no site
 if(cfg&&cfg.databaseURL&&!sim){
   try{
     const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
@@ -88,7 +88,7 @@ if(cfg&&cfg.databaseURL&&!sim){
       async marcaPedido(code,dev,obj){return op(async()=>{await ANON;await d.update(R('salas/'+code+'/jogadores/'+dev),obj)})}, // quem criou a sala responde a um pedido de entrada
       // histórico de perguntas de cada aparelho na sala: quem sorteia evita o que qualquer um ali já viu
       async setUsadas(code,dev,obj){return op(async()=>{await ANON;await d.set(R('salas/'+code+'/usadas/'+dev),comId(obj))})},
-      async getUsadas(code){return op(async()=>(await d.get(R('salas/'+code+'/usadas'))).val()||{})},
+      async getUsadas(code,dev){return op(async()=>(await d.get(R('salas/'+code+'/usadas/'+dev))).val())},
       // hora do servidor: a ordem não depende do relógio de cada aparelho. Junto vai chatult/<identidade> com a mesma hora e o nome
       // da mensagem: as regras do banco recusam mensagem a menos de meio segundo da anterior e mais de uma por carimbo.
       async chat(code,msg){return op(async()=>{await ANON;

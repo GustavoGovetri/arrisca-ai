@@ -17,6 +17,7 @@ const FREIO = { reportar: 15, ver: 200, criar: 40, entrar: 200, jogada: 3000, vo
 
 const MAX = 10;              // jogadores por partida
 const POR_REDE = 5;          // salas da mesma rede nas primeiras linhas da lista
+const VIVAS_REDE = 30;       // salas que uma rede pode ter ao mesmo tempo (operadora de celular junta muita gente no mesmo endereço)
 const VIVA = 3 * 60 * 1000;  // sem notícia do dono por 3 minutos, a sala sai da lista
 const CODIGO = /^[A-Z0-9]{4,6}$/;
 const COR = /^#[0-9a-fA-F]{6}$/;
@@ -64,7 +65,8 @@ async function leSala(code, dev, de) {
   try { g = estado && estado.g ? JSON.parse(estado.g) : null } catch (e) { g = null }
   const r = resumo(meta, g, jog, !!hs);
   // de que rede é a sala (embaralhado e só para o servidor): a lista não deixa uma rede só tomar as primeiras linhas. Quem diz é quem criou.
-  if (r) { const o = meta.host === dev ? marcaRede('lista', de) : await dbGet('publicas/' + code + '/o'); if (typeof o === 'string') r.o = o }
+  // Sem marca nenhuma, vale a rede de quem está anunciando.
+  if (r) { const o = meta.host === dev ? null : await dbGet('publicas/' + code + '/o'); r.o = typeof o === 'string' ? o : marcaRede('lista', de) }
   return r;
 }
 
@@ -143,13 +145,15 @@ async function donoAnon(body) {
   if (!body.anon) return null;
   try { return (await require('./_auth').verifica(String(body.anon).slice(0, 4000))).uid } catch (e) { return null }
 }
-async function criar(body) {
+const FECHADO = () => Date.now() + 3650 * 864e5; // sem chat até segunda ordem (srv/semchat)
+async function criar(body, de) {
   const code = codigo(body.sala), q = quem(body);
   const g = typeof body.g === 'string' && body.g.length < MAX_G_ESPERA ? estadoG({ g: body.g }) : null;
   if (!g) throw erro(400, 'Estado inválido');
   // tudo de uma vez: o banco fica longe (EUA) e cada ida e volta custa uns 170 ms
-  const [, usado, uid] = await Promise.all([PES.aparelhoEntra(q.dev), ST.ler('salas/' + code + '/meta'), donoAnon(body)]);
+  const [, usado, uid, redes] = await Promise.all([PES.aparelhoEntra(q.dev), ST.ler('salas/' + code + '/meta'), donoAnon(body), ST.ler('srv/redesala')]), minha = marcaRede('sala', de);
   if (usado) throw erro(409, 'Esse código já está em uso');
+  if (!(DEV && !process.env.ARRISCA_VARRE) && Object.values(redes || {}).filter(x => x === minha).length >= VIVAS_REDE) throw erro(429, 'Tem salas demais abertas nesta internet. Espere uns minutos e tente de novo.');
   const r = await juiz.confere({ prev: null, next: g, dev: q.dev, host: q.dev, lobby: {}, votos: {}, hist: [], sala: code, agora: Date.now(), perg: perg() });
   if (!r.ok) throw erro(403, r.motivo);
   const agora = Date.now();
@@ -158,7 +162,9 @@ async function criar(body) {
   await ST.gravaVarios(Object.assign({
     ['salas/' + code + '/meta']: { host: q.dev, criada: agora },
     ['salas/' + code + '/estado']: { v: 1, g: body.g, por: q.dev, ts: agora },
-    ['srv/chaves/' + code + '/' + q.dev]: q.h
+    ['srv/chaves/' + code + '/' + q.dev]: q.h,
+    ['srv/redesala/' + code]: minha,
+    ['srv/semchat/' + code + '/' + q.dev]: FECHADO() // o chat nasce fechado: quem abre é a ação titulo, que confere a idade e os castigos
   }, senha ? { ['srv/senhas/' + code]: hashSenha(code, senha) } : {}, membro(code, q.dev, uid)));
   return { v: 1 };
 }
@@ -179,18 +185,20 @@ async function entrar(body, de) {
   // a mesma identidade com muitos aparelhos na sala não é gente: é alguém enchendo a lista
   if (uid && Object.entries(donos || {}).filter(([d, u]) => u === uid && d !== q.dev).length >= POR_PESSOA) throw erro(429, 'Você já entrou nessa sala com muitos aparelhos.');
   if (guardada != null) await confereChave(code, q, guardada, true); // chave que não confere para aqui, antes de gravar
-  await ST.gravaVarios(Object.assign(guardada == null ? { ['srv/chaves/' + code + '/' + q.dev]: q.h } : {}, membro(code, q.dev, uid), acertou));
+  await ST.gravaVarios(Object.assign(guardada == null ? { ['srv/chaves/' + code + '/' + q.dev]: q.h, ['srv/semchat/' + code + '/' + q.dev]: FECHADO() } : {}, membro(code, q.dev, uid), acertou));
   return { host: meta.host || null };
 }
 // quem criou tira alguém: some da lista e o servidor esquece o aparelho. Numa sala com senha, só volta com a senha
 async function tirar(body) {
   const code = codigo(body.sala), q = quem(body), alvo = String(body.alvo || '');
-  const [meta, guardada, donos, membros] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/donos/' + code), ST.ler('srv/membros/' + code)]);
+  const [meta, guardada] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
   if (q.dev !== meta.host) throw erro(403, 'Só quem criou a sala tira alguém');
   if (!ID.test(alvo) || alvo === q.dev) throw erro(400, 'Jogador inválido');
-  const mapa = { ['srv/chaves/' + code + '/' + alvo]: null, ['srv/donos/' + code + '/' + alvo]: null, ['salas/' + code + '/jogadores/' + alvo]: null, ['salas/' + code + '/titulos/' + alvo]: null };
+  await ST.grava('PUT', 'srv/chaves/' + code + '/' + alvo, null); // a chave sai antes de ler o resto: um pedido dele no meio do caminho já não vale
+  const [donos, membros] = await Promise.all([ST.ler('srv/donos/' + code), ST.ler('srv/membros/' + code)]);
+  const mapa = { ['srv/donos/' + code + '/' + alvo]: null, ['salas/' + code + '/jogadores/' + alvo]: null, ['salas/' + code + '/titulos/' + alvo]: null, ['salas/' + code + '/usadas/' + alvo]: null };
   const u = (donos || {})[alvo];
   for (const [id, d] of Object.entries(membros || {})) if (d === alvo || (id === u && !Object.entries(donos).some(([x, y]) => y === u && x !== alvo))) mapa['srv/membros/' + code + '/' + id] = null;
   await ST.gravaVarios(mapa);
@@ -199,7 +207,7 @@ async function tirar(body) {
 // título da conta ao lado do nome na sala: o servidor confere a conta (token do login) e grava; ninguém grava "titulos" direto
 async function titulo(body) {
   const code = codigo(body.sala), q = quem(body);
-  const [meta, guardada] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
+  const [meta, guardada, naLista, antes] = await Promise.all([ST.ler('salas/' + code + '/meta'), ST.ler('srv/chaves/' + code + '/' + q.dev), DEV ? 1 : ST.ler('salas/' + code + '/jogadores/' + q.dev + '/ts'), ST.ler('srv/contas/' + code + '/' + q.dev)]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
   let t = null, foto = null, uid = null, coroa = false;
@@ -215,11 +223,13 @@ async function titulo(body) {
     }
   }
   // junto vai a foto da conta (aparece ao lado do nome na sala)
-  const v = (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa)
+  const v = naLista && (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa). Só para quem está na lista de jogadores
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
   // sem chat por castigo do dono ou por ser menor sem a liberação do responsável (_idade.js): as regras do banco conferem em srv/semchat, e a tela diz o motivo
   const [semChat, idade] = await Promise.all([PES.semChatAgora(q.dev, uid), IDADE.pode(uid, body.idade)]).catch(() => [null, null]); // não deu para ler: a marca da sala fica como está
-  await ST.gravaVarios(Object.assign({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid }, idade ? { ['srv/semchat/' + code + '/' + q.dev]: idade.chat ? semChat || null : Date.now() + 3650 * 864e5 } : {}));
+  await ST.gravaVarios(Object.assign({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid },
+    uid ? { ['srv/contasant/' + code + '/' + q.dev]: null } : antes ? { ['srv/contasant/' + code + '/' + q.dev]: antes } : {}, // saiu da conta no meio: o bloqueio e o reporte ainda sabem quem era
+    idade ? { ['srv/semchat/' + code + '/' + q.dev]: idade.chat ? semChat || null : FECHADO() } : {}));
   return Object.assign({ titulo: v, semChat: semChat || 0 }, idade ? { idade } : {});
 }
 const liberou = g => !!(g && g.qid && g.tk && (g.resp || (g.chosen !== null && g.chosen !== undefined) || g.phase === 'result' || g.phase === 'won'));
@@ -254,6 +264,8 @@ async function jogada(body) {
   const prevN = juiz.nucleo(estadoG(atual) || {});
   const nh = (h.length ? h : [{ v: base, c: prevN }]).concat([{ v, c: juiz.nucleo(next) }]).slice(-25);
   const mapa = { ['srv/hist/' + code]: nh };
+  // partida nova: de quem são as perguntas da turma fica decidido aqui, por quem criou a sala e com a sala como estava na espera
+  if (next.jogo && next.jogo !== (estadoG(atual) || {}).jogo) mapa['srv/turma/' + code] = !next.publica && [].concat(next.selThemes, next.themes).includes('F') ? q.dev : false;
   // quem criou a sala foi tirado da partida: o comando da sala passa para o primeiro da roda
   if (r.expulso && (r.saiu || [r.expulso]).includes(meta.host) && Array.isArray(next.players) && next.players[0]) mapa['salas/' + code + '/meta/host'] = juiz.devsDe(next.players[0])[0] || next.players[0].dev;
   if (r.resp) mapa['srv/resp/' + code + '/' + r.resp.qid] = Object.assign({}, r.resp, { jogo: next.jogo || null, w: agora });
@@ -528,10 +540,9 @@ async function qeAvanca(code, atual, est, g, lobby) {
 const FOLGA_INICIO = 600;
 async function sobrev(body) {
   const code = codigo(body.sala), q = quem(body), op = String(body.op || '');
-  const [meta, est, guardada, jog, lidos] = await Promise.all([
+  const [meta, est, guardada, jog] = await Promise.all([
     ST.ler('salas/' + code + '/meta'), ST.lerEtag('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev),
-    DEV ? Promise.resolve(body.lobby && typeof body.lobby === 'object' ? body.lobby : {}) : ST.ler('salas/' + code + '/jogadores'),
-    op === 'comeca' ? svLeHist(code) : null
+    DEV ? Promise.resolve(body.lobby && typeof body.lobby === 'object' ? body.lobby : {}) : ST.ler('salas/' + code + '/jogadores')
   ]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
@@ -543,7 +554,7 @@ async function sobrev(body) {
     const pi = !!g.pi, tj = !pi && !!g.tj, qe = !pi && !tj && !!g.qe, P = pi ? PI.jogadores(lobby, g.ordem, semPalavrao) : qe ? QE.jogadores(lobby, g.ordem, semPalavrao) : tj ? JT.jogadores(lobby, g.ordem, semPalavrao) : SV.jogadores(lobby, g.ordem, semPalavrao, SV.config(g).V);
     if (P.length < 2) throw erro(400, 'Precisa de pelo menos 2 jogadores conectados');
     if (P.length > MAX) throw erro(400, 'No máximo ' + MAX + ' jogadores');
-    const hist = await (qe ? qeHist : svMontaHist)(code, g, P, lidos);
+    const hist = await (qe ? qeHist : svMontaHist)(code, g, P, await svLeHist(code)); // a lista é grande: só depois de conferir quem pediu
     const jogo = crypto.randomBytes(6).toString('hex');
     const base = Object.assign({}, g, { sv: true, jogo, players: P, cur: 0, round: 1, seen: [], so: null, board: null, themes: null, equipes: false, times: {},
       theme: null, qt: null, q: null, qid: null, tk: null, qd: null, token: null, resp: null, chosen: null, ult: null, vt: null, desfazer: null, expulsar: null, tEnd: null },
@@ -657,12 +668,15 @@ async function senhaSala(body) {
   if (!SENHA_RE.test(senha)) throw erro(400, 'A senha precisa ter de 4 a 20 letras ou números.');
   // a senha nova vale para todo mundo que não está na sala agora: quem já foi embora (ou foi tirado) perde a chave.
   // A TV não aparece na lista: ela vê a marca meta/s mudar e pede a senha nova.
+  const s = Date.now();
+  await ST.gravaVarios({ ['srv/senhas/' + code]: hashSenha(code, senha), ['srv/tentativas/' + code]: null, ['salas/' + code + '/meta/s']: s });
+  // a senha já vale; espera terminar o pedido de quem estava entrando neste instante, para a lista de quem sai não deixar ninguém de fora
+  if (!DEV) await new Promise(ok => setTimeout(ok, 700));
   const [jog, est, chaves, donos, membros] = await Promise.all([DEV ? body.lobby || null : ST.ler('salas/' + code + '/jogadores'), ST.ler('salas/' + code + '/estado'),
     ST.ler('srv/chaves/' + code), ST.ler('srv/donos/' + code), ST.ler('srv/membros/' + code)]);
   const naSala = new Set([q.dev].concat(Object.keys(jog || {}).filter(d => jog[d] && +jog[d].ts > 0), ((estadoG(est) || {}).players || []).filter(Boolean).flatMap(p => juiz.devsDe(p))));
-  const s = Date.now();
-  await ST.gravaVarios(Object.assign(DEV && !jog ? {} : esquece(code, chaves, donos, membros, d => naSala.has(d)),
-    { ['srv/senhas/' + code]: hashSenha(code, senha), ['srv/tentativas/' + code]: null, ['salas/' + code + '/meta/s']: s }));
+  // sai também o lugar na lista de quem não fica: a regra do chat olha para ele
+  if (!(DEV && !jog)) await ST.gravaVarios(Object.assign(esquece(code, chaves, donos, membros, d => naSala.has(d)), Object.fromEntries(Object.keys(jog || {}).filter(d => ID.test(d) && !naSala.has(d)).map(d => ['salas/' + code + '/jogadores/' + d, null]))));
   return { senha: true, s };
 }
 
@@ -708,7 +722,7 @@ async function handle(acao, body, de) { // de: a rede de quem pede (_limite.js)
   if (acao === 'chaveTime') return chaveTime(body);
   if (acao === 'reportar') return reportar(body);
   if (acao === 'senha') return senhaSala(body);
-  if (acao === 'criar') return criar(body);
+  if (acao === 'criar') return criar(body, de);
   if (acao === 'entrar') return entrar(body, de);
   if (acao === 'tirar') return tirar(body);
   if (acao === 'jogada') return jogada(body);
@@ -730,8 +744,9 @@ async function handle(acao, body, de) { // de: a rede de quem pede (_limite.js)
     // primeiro as abertas esperando gente, depois as privadas e as que já estão jogando
     out.sort((a, b) => (a.privada || a.jogando) - (b.privada || b.jogando) || b.n - a.n || a.sala.localeCompare(b.sala));
     // no máximo 5 salas da mesma rede nas primeiras linhas; as outras dela vão para o fim
+    // (m: não é a primeira da rede dela; o "Jogar agora" prefere as outras)
     const conta = {}, sobra = [];
-    const antes = out.filter(x => { const o = rede[x.sala]; if (o && (conta[o] = (conta[o] || 0) + 1) > POR_REDE) { sobra.push(x); return false } return true });
+    const antes = out.filter(x => { const o = rede[x.sala]; if (o && (conta[o] = (conta[o] || 0) + 1) > 1) x.m = 1; if (o && conta[o] > POR_REDE) { sobra.push(x); return false } return true });
     return { salas: antes.concat(sobra).slice(0, 50) };
   }
   if (acao === 'ver') { // convite (?sala=): só o que a lista de salas já mostra; sala privada mostra só que tem senha
@@ -772,6 +787,7 @@ module.exports = async (req, res) => {
   if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
   try {
     freia(req, 's-' + (FREIO[acao] ? acao : 'outra'), FREIO[acao] || 60, 600e3);
+    if (acao === 'sv' && body && body.op === 'comeca') freia(req, 's-comeca', 60, 600e3);
     const out = await handle(acao, body || {}, rede(req));
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json(out);

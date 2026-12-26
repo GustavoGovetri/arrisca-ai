@@ -62,7 +62,10 @@
 
   // ----- avisos: no app quem recebe é o Android (Avisos.java) -----
   const AP='arrisca-aviso-app',guardado=()=>localStorage.getItem(AP); // o endereço deste aparelho que está na conta
-  const pede=async()=>{const r=await nativo('Avisos','liga');localStorage.setItem(AP,'app:'+r.aparelho);return {endpoint:'app:'+r.aparelho}};
+  // saiu da conta sem internet: o celular ainda recebe os avisos dela. Fica anotado e tenta de novo até conseguir
+  const FALTA='arrisca-aviso-falta',deve=()=>localStorage.getItem(FALTA)==='1';
+  const desliga=async()=>{localStorage.setItem(FALTA,'1');await nativo('Avisos','desliga');localStorage.removeItem(FALTA)};
+  const pede=async()=>{if(deve())await desliga();const r=await nativo('Avisos','liga');localStorage.setItem(AP,'app:'+r.aparelho);return {endpoint:'app:'+r.aparelho}};
   if(C.isPluginAvailable('Avisos')){
     NOTIF_AP={
       negado:()=>false,
@@ -75,8 +78,10 @@
         return true},
       cria:()=>pede().catch(e=>{console.warn('Avisos:',e&&e.code,e&&e.message);
         throw new Error(e&&e.code==='NEGADO'?'Os avisos estão bloqueados. Libere em Configurações > Apps > Arrisca Aí > Notificações.':'Não deu para ligar os avisos agora. Tente de novo.')}),
-      apaga(){localStorage.removeItem(AP);return nativo('Avisos','desliga')}
+      apaga(){localStorage.removeItem(AP);return desliga()}
     };
+    const paga=()=>{if(deve()&&!guardado())desliga().catch(()=>{})};
+    paga();addEventListener('online',paga);
     NOTIF.ok=true;notifEstado().then(()=>{if(amigosAberto())amigosRender()});
   }
 
@@ -102,7 +107,7 @@
         const j=await contaApi('POST',{acao:'solo',solo:meu});if(!CONTA.user||CONTA.user.uid!==u.uid)return;
         if(outra&&!meu)novo={v:1,som:p.som,lamp:5};
         Object.assign(novo,j.solo,{v:1,conta:dono,dsf:j.dsf});
-        if(!meu||!meu.conta)novo.rosto=j.solo.rosto||novo.rosto||''; // primeira vez nesta conta: vale o visual que já estava nela
+        if(meu){novo.tem=[...new Set([...(j.solo.tem||[]),...Object.values(meu.tem||{})])];novo.rosto=j.solo.rosto||meu.rosto||''} // visual comprado neste celular não some, mesmo que a conta ainda não saiba das moedas dele
       }else novo=Object.assign({v:1},p,{dsf:[...new Set([...(p&&p.dsf||[]),...Object.keys(dsfHist()).filter(d=>d>=INI)])].sort()});
       const s=JSON.stringify(novo);if(s===r.progresso||(!u&&!p&&!novo.dsf.length))return;
       const ok=await nativo('Solo','guarda',{antes:r.progresso,novo:s,arquiva:outra?p.conta:''});

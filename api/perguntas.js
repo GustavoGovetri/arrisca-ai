@@ -312,7 +312,11 @@ async function turma(acao, body) {
       if (!guardada || guardada !== crypto.createHash('sha256').update(chave).digest('hex')) throw falhaP(403, 'Só quem está na sala sorteia as perguntas da turma. Recarregue a página.');
       let g = null; try { g = JSON.parse(est.g) } catch (e) {}
       if (!g || g.publica || ![].concat(g.selThemes, g.themes).includes('F')) throw falhaP(403, 'Essa sala não tem as perguntas da turma.');
-      uid = meta && meta.host ? await ST.ler('srv/contas/' + sala + '/' + meta.host) : null;
+      // quem começou a partida, anotado pelo servidor (salas.js, jogada). Sem anotação: partida começada antes de ela existir
+      const de = await ST.ler('srv/turma/' + sala);
+      if (de === false) throw falhaP(403, 'Essa sala não tem as perguntas da turma.');
+      const dono = typeof de === 'string' ? de : meta && meta.host;
+      uid = dono ? await ST.ler('srv/contas/' + sala + '/' + dono) : null;
       if (!uid) throw falhaP(409, 'Quem criou a sala precisa entrar na conta para usar as perguntas da turma.');
     } else { // num aparelho só: o baralho da conta deste aparelho
       if (!body.conta) throw falhaP(403, 'Entre na conta para jogar com as suas perguntas.');

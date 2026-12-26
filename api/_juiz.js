@@ -14,6 +14,8 @@ const nao = motivo => ({ ok: false, motivo });
 const sim = extra => Object.assign({ ok: true }, extra || {});
 const J = x => JSON.stringify(x === undefined ? null : x);
 const igual = (a, b) => J(a) === J(b);
+// o que está escrito na pergunta (texto e alternativas): depois de sorteada, ninguém troca
+const escrita = g => { const q = Array.isArray(g.q) ? g.q : []; return [String(q[0] || ''), Array.isArray(q[1]) ? q[1].map(String) : null] };
 const num = x => (x === null || x === undefined || x === '') ? null : Number(x);
 
 function nf(g) { const f = +g.fichas; return [5, 6, 7].includes(f) ? f : 5 }
@@ -232,6 +234,7 @@ async function progresso(c, base, g, quem) {
 
   if (g.phase === 'won' || g.phase === 'result') { // nada importante muda depois do resultado
     for (const k of ['qid', 'tk', 'qd', 'theme', 'token', 'resp', 'chosen', 'hint', 'dobro', 'seen', 'ult']) if (!igual(base[k], g[k])) return nao('O resultado não pode mudar');
+    if (!igual(escrita(base), escrita(g))) return nao('O resultado não pode mudar');
     return sim();
   }
   if (novaQ) {
@@ -360,6 +363,7 @@ async function fechamento(c, base, g, quem) {
   if (u.q !== base.qid || !!u.ok !== ok || (u.d || null) !== (rd || null) || !!u.fim !== !!(ok && fin)) return nao('Registro da resposta não confere');
   if (num(g.token) !== null) return nao('A ficha continua na mesa');
   for (const k of ['qid', 'tk', 'qd', 'theme']) if (!igual(base[k], g[k])) return nao('A pergunta mudou ao responder');
+  if (!igual(escrita(base), escrita(g))) return nao('A pergunta mudou ao responder');
   const resp = { qid: base.qid, ok, d: rd || null, fim: !!(ok && fin), nivel: info.nivel, t: info.t };
   if (resp.fim && temMembros(dono)) resp.eq = devsDe(dono).filter(d => d !== rd); // o resto do time também leva a vitória
   return sim({ resp });
@@ -441,6 +445,9 @@ async function confere(c) {
   const f = fixosIguais(prev, g);
   if (f) return nao('Não dá para mudar ' + f + ' no meio da partida');
   if ((prev.jogo || null) !== (g.jogo || null)) return nao('Partida trocada');
+  // sala aberta ou privada e as perguntas da turma: só na sala de espera
+  const comF = x => [].concat(x.selThemes, x.themes).includes('F');
+  if (!!prev.publica !== !!g.publica || (comF(g) && !comF(prev))) return nao('Isso só muda na sala de espera');
   if (Q.length === P.length - 1) return expulsao(c, prev, g, quem);
   if (Q.length === P.length + 1) return entrada(c, prev, g, quem);
   if (P.length !== Q.length) return nao('Jogadores mudaram');
@@ -454,6 +461,7 @@ async function confere(c) {
     if (!igual(P.map(identidade), Q.map(identidade))) return nao('Desfazer não troca jogadores');
     if (!(prev.desfazer && prev.desfazer.dev === c.dev && desfazerAprovado(prev, c.votos, c.lobby))) return nao('Desfazer precisa do voto da turma');
     if (g.desfazer) return nao('Pedido de desfazer continua aberto');
+    if (g.expulsar && !igual(prev.expulsar, g.expulsar)) return nao('Desfazer não abre pedido para tirar alguém');
     return sim({ desfez: true });
   }
   return r;
@@ -470,9 +478,11 @@ function expulsarAprovado(g, votos, lobby) {
   // no modo equipes o alvo é um time inteiro; votam os aparelhos dos outros times
   const el = votantes(P, P.findIndex(p => p.dev === ex.alvo), lobby, votos, '_x', k);
   if (!el.includes(ex.dev) && pecaDe(P, ex.dev) >= 0 && P[pecaDe(P, ex.dev)].dev !== ex.alvo) el.push(ex.dev);
-  let s = 0, n = 0;
-  el.forEach(d => { if (d === ex.dev) { s++; return } const v = votos[d + '_x']; if (v && v.k === k) { if (v.v) s++; else n++ } });
-  if (s > el.length / 2) return true;
+  let s = 0, n = 0, outro = false;
+  el.forEach(d => { if (d === ex.dev) { s++; return } const v = votos[d + '_x']; if (v && v.k === k) { if (v.v) { s++; outro = true } else n++ } });
+  // quem está jogando agora não sai só pela vontade de quem pediu (os outros celulares podem estar com a tela apagada)
+  const alvo = P.find(p => p.dev === ex.alvo), presente = !!alvo && devsDe(alvo).some(d => lobby[d] && lobby[d].on !== false);
+  if (s > el.length / 2 && (outro || !presente)) return true;
   if (n >= el.length / 2) return false;
   return null;
 }
@@ -577,8 +587,10 @@ async function andamento(c, prev, g, quem) {
     if (idQ.some((x, i) => x.name !== idP.find(y => y.dev === x.dev).name)) return nao('Nome não muda no meio da partida');
     const porDev = d => P.find(p => p.dev === d);
     if (Q.some(p => !igual(nucleoJ(p), nucleoJ(porDev(p.dev))))) return nao('Mudar a ordem não mexe no placar');
+    if (Q.some(p => !igual(devsDe(p).sort(), devsDe(porDev(p.dev)).sort()))) return nao('Mudar a ordem não troca ninguém de time');
     if (P[+prev.cur].dev !== Q[+g.cur].dev) return nao('A vez continua com a mesma pessoa');
-    for (const k of ['phase', 'qid', 'token', 'round', 'resp', 'chosen', 'hint', 'dobro', 'seen']) if (!igual(prev[k], g[k])) return nao('Mudar a ordem não mexe na jogada');
+    if (!igual(escrita(prev), escrita(g))) return nao('Mudar a ordem não mexe na jogada');
+    for (const k of ['phase', 'qid', 'tk', 'qd', 'theme', 'exTheme', 'sortTema', 'vt', 'tEnd', 'token', 'round', 'resp', 'chosen', 'hint', 'dobro', 'seen']) if (!igual(prev[k], g[k])) return nao('Mudar a ordem não mexe na jogada');
     return sim();
   }
 

@@ -8,9 +8,12 @@ const CAMP = require('./_campeoes');
 
 const TOP = 50;
 let CACHE = {}; // período → { t, lista } (30 s)
+let GALERIA = null; // { t, p } (60 s): cada pedido lia o ranking do mês inteiro
+const galeria = () => { if (!GALERIA || Date.now() - GALERIA.t > (process.env.ARRISCA_DEV_SALAS ? 0 : 60e3)) { const g = GALERIA = { t: Date.now(), p: CAMP.galeria() }; g.p.catch(() => { if (GALERIA === g) GALERIA = null }) } return GALERIA.p };
 
 module.exports = async (req, res) => {
   try {
+    require('./_limite').freia(req, 'ranking', 600, 600e3);
     const acao = req.query && req.query.acao;
     if (acao === 'campeao') {
       const c = await CAMP.doMes();
@@ -18,7 +21,7 @@ module.exports = async (req, res) => {
       return res.status(200).json(c);
     }
     if (acao === 'campeoes') {
-      const g = await CAMP.galeria();
+      const g = await galeria();
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60');
       return res.status(200).json(g);
     }

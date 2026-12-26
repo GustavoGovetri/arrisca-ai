@@ -135,7 +135,7 @@ async function quemE(req) { // sem login, ou com o e-mail por confirmar, joga do
 }
 async function rota(acao, body, req) {
   if (acao === 'treinos') return recordes(await quemE(req));
-  if (body.op === 'comeca') return comeca(body, await quemE(req));
+  if (body.op === 'comeca') { require('./_limite').freia(req, 'treino-comeca', 60, 600e3); return comeca(body, await quemE(req)) }
   if (body.op === 'responde') return responde(body);
   if (body.op === 'proxima') return proxima(body);
   throw falha(400, 'Ação inválida');

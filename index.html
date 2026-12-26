@@ -30,7 +30,8 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
 // Os dados vão depois do "#" (não passam por servidor nenhum), compactados quando o navegador sabe.
 // Na primeira vez, o que vem do endereço anterior vale mais, e quem abre direto passa lá uma vez para buscar (até a data em ATE).
 // Depois disso só entram as chaves que ainda não existiam.
-// Só vale quando a pessoa chegou mesmo do endereço anterior (referrer): num link comum, qualquer um escreveria o que quisesse aqui.
+// Quem pede é sempre o endereço mais novo, com um código sorteado (#pede=), e só entra a resposta que traz o mesmo código (&c=):
+// num link pronto, qualquer um escreveria o que quisesse aqui. Quem abre o antigo só é trazido para cá, e daqui sai o pedido.
 // O aviso no celular do outro endereço é desligado (para não chegar em dobro); aqui, a pessoa liga de novo em Amigos.
 // O app não passa por aqui: a primeira versão dele abre o arrisca-ai.vercel.app e continua lá.
 (function(){
@@ -40,13 +41,19 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
   function b64(u8){var s='';for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   function deB64(t){var s=atob(t.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
   function passa(u8,S){return new Response(new Blob([u8]).stream().pipeThrough(new S('gzip'))).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k)||'';if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch(e){}return ''}
   function para(){document.documentElement.style.visibility='hidden';try{window.stop()}catch(e){}}
   try{
+    var PE=/[#&]pede=([0-9a-f]{32})/.exec(location.hash);
+    if(PE&&VAI)ss('casa-pede',PE[1]); // guarda enquanto passa no anterior
+    var pede=function(){var u=crypto.getRandomValues(new Uint8Array(16)),c='',i;for(i=0;i<16;i++)c+=('0'+u[i].toString(16)).slice(-2);ss('casa-cod',c);para();location.replace('https://'+DE+location.pathname+location.search+'#pede='+c)};
     var manda1=function(){
       para();
+      var cod=ss('casa-pede')||(PE?PE[1]:'');ss('casa-pede','');
+      if(!cod){location.replace('https://'+VAI+location.pathname+location.search);return}
       var d={},n=0,i,k;
       for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf(P)===0){d[k]=localStorage.getItem(k);n++}}
-      var vai=function(h){location.replace('https://'+VAI+location.pathname+location.search+'#migra='+(h||'n'))};
+      var vai=function(h){location.replace('https://'+VAI+location.pathname+location.search+'#migra='+(h||'n')+'&c='+cod)};
       var avisos=new Promise(function(ok){
         setTimeout(ok,1500);
         if(!('serviceWorker' in navigator))return ok();
@@ -66,12 +73,15 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
     if(!DE)return manda1();
     var veio=/[#&]migra=/.test(location.hash),v='1';
     try{v=localStorage.getItem(F)||''}catch(e){}
-    if(!veio&&v!=='1'&&window.name!==FEITO&&Date.now()<ATE){
+    if(!veio&&v!=='1'&&window.name!==FEITO&&(Date.now()<ATE||document.referrer.indexOf('https://'+DE+'/')===0)){
       // três idas sem volta (sem internet no meio, por exemplo): desiste e segue com o que tem
-      if(v.length<3){localStorage.setItem(F,v+'0');para();location.replace('https://'+DE+location.pathname+location.search);return}
+      if(v.length<3){localStorage.setItem(F,v+'0');pede();return}
       localStorage.setItem(F,'1');
     }
-    if(veio&&document.referrer.indexOf('https://'+DE+'/')!==0){para();location.replace(location.pathname+location.search);return}
+    if(veio){
+      var C=/[#&]c=([0-9a-f]{32})/.exec(location.hash),certo=!!C&&C[1]===ss('casa-cod');ss('casa-cod','');
+      if(!certo){para();location.replace(location.pathname+location.search);return}
+    }
     if(/[#&]migra=n/.test(location.hash)){try{localStorage.setItem(F,'1')}catch(e){}window.name=FEITO;history.replaceState(null,'',location.pathname+location.search);if(VAI)manda1();return}
     var m=/[#&]migra=([zj])([A-Za-z0-9_-]+)/.exec(location.hash);
     if(m){
@@ -5149,14 +5159,16 @@ function startTurn(){
 function themeDone(t){if(fontes(t,activeThemes()).length)return false;/* com perguntas emprestadas, quem sabe se acabou é o servidor */return QN(t)>0&&countUsed(t)>=QN(t)}
 let EXIDS=null; // perguntas já usadas do baralho que acabou (quando o tema recebe perguntas de outros)
 // ----- histórico compartilhado: na sala, evita as perguntas que qualquer pessoa ali já viu -----
-let SALA_USADAS={},SALA_USADAS_T=null;
+let SALA_USADAS={},SALA_USADAS_T=null,SALA_LIDAS={}; // SALA_LIDAS: a lista de cada aparelho, lida uma vez só (são grandes)
 function usadasTexto(){const o={},q=qeVistos();ORDER.forEach(k=>{if(USED[k]&&USED[k].length)o[k]=USED[k].slice(-6000).join(' ')});if(q.length)o.QE=q.join(' ');return o}
 async function mandaUsadasSala(){if(!online()||!NET||!NET.setUsadas||!ROOM)return;try{await NET.setUsadas(ROOM,MYDEV,usadasTexto())}catch(e){console.warn(e)}}
 async function carregaUsadasSala(){
   if(!online()||!NET||!NET.getUsadas||!ROOM)return;
   try{
-    const all=await NET.getUsadas(ROOM),m={};
-    Object.entries(all||{}).forEach(([d,o])=>{if(d===MYDEV||!o||typeof o!=='object')return;Object.entries(o).forEach(([k,txt])=>{if(!Object.prototype.hasOwnProperty.call(T,k)||typeof txt!=='string')return;const st=m[k]||(m[k]=new Set());txt.split(' ').forEach(id=>{if(ID_OK.test(id))st.add(id)})})});
+    const sala=ROOM,lidas=SALA_LIDAS,m={};
+    await Promise.all(Object.keys(LOBBY).filter(d=>d!==MYDEV&&!lidas[d]).map(async d=>{const o=await NET.getUsadas(sala,d);if(o&&typeof o==='object')lidas[d]=o}));
+    if(ROOM!==sala||lidas!==SALA_LIDAS)return;
+    Object.values(lidas).forEach(o=>{Object.entries(o).forEach(([k,txt])=>{if(!Object.prototype.hasOwnProperty.call(T,k)||typeof txt!=='string')return;const st=m[k]||(m[k]=new Set());txt.split(' ').forEach(id=>{if(ID_OK.test(id))st.add(id)})})});
     SALA_USADAS=m;
   }catch(e){console.warn(e)}
 }
@@ -5259,6 +5271,7 @@ function nextTurn(){snapshot('Próximo jogador');giraVez(G.players[G.cur]);G.cur
 const G_DEFAULT=JSON.stringify(G);
 let TITULOS={},MODE=null,ROOM=null,HOST=null,LOBBY={},RV=0,LASTSYNC='',APPLYING=false,HOSTALL=false,NET=null,NETREADY=false,QREADY=false,PENDING_ROOM=null,UNWATCH=null,CREATING=false,CONNECTED=true;
 const URLP=new URLSearchParams(location.search);
+if(/(^|\.)(arriscaai\.com\.br|vercel\.app)$/.test(location.hostname))URLP.delete('net'); // o modo de teste (?net=local) é só no PC de quem desenvolve (igual em net-firebase.js)
 PENDING_ROOM=(URLP.get('sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'')||null;
 // sala privada: a senha vem no link de convite (?s=), e fica guardada neste aparelho para mostrar e mandar no convite
 const SENHA_OK=/^[A-Za-z0-9]{4,20}$/,PENDING_SENHA=SENHA_OK.test(URLP.get('s')||'')?URLP.get('s'):null;
@@ -6503,17 +6516,19 @@ const coroaFoto=x=>x&&x.k?`<svg class="cmcoroa" viewBox="0 0 24 24" role="img" a
 function tituloChip(t){return t&&t.x?` <span class="titulo tn${t.n}" title="Título · ${NIVEIS_TIT[t.n-1]||''}">${esc(t.x)}</span>`:''}
 // mostra (ou tira) o título e a foto da conta para quem está na sala. Um pedido de cada vez, na ordem: quem entra na sala antes
 // de o login carregar manda um pedido sem conta e, logo depois, outro com a conta; se o primeiro chegasse por último, apagava a foto.
-let TIT_FILA=Promise.resolve();
+let TIT_FILA=Promise.resolve(),TIT_ERROS=0;
 function tituloSala(){return TIT_FILA=TIT_FILA.then(tituloSalaJa,tituloSalaJa)}
 async function tituloSalaJa(){
   if(!ROOM||!NET||MODE!=='online')return;
+  const sala=ROOM;
   try{
     const token=CONTA.user&&AUTH?await AUTH.token():null;
-    const r=await servidorSala('titulo',{sala:ROOM,token,idade:idadeAqui()||undefined});
+    const r=await servidorSala('titulo',{sala,token,idade:idadeAqui()||undefined});
+    TIT_ERROS=0;if(ROOM!==sala)return;
     if(NET.espelhaTitulo)NET.espelhaTitulo(ROOM,MYDEV,r.titulo||null);
     SEM_CHAT=+r.semChat||0;if(r.idade&&CONTA.user)CONTA.idade=Object.assign({},CONTA.idade,r.idade);
     if(CHAT_OPEN&&!chatLivre())chatFecha();chatBadge();chatPinta();
-  }catch(e){console.warn('título:',e.message)}
+  }catch(e){console.warn('título:',e.message);if(++TIT_ERROS<4)setTimeout(()=>{if(ROOM===sala)tituloSala()},3000*TIT_ERROS);else TIT_ERROS=0}
 }
 function plTag(p){if(!online())return '';let s='';if(Array.isArray(p.membros)){if(devsDe(p).includes(MYDEV))s+=' <span class="you">seu time</span>';if(!devsDe(p).some(ligado))s+=' <span class="off" title="Sem conexão">offline</span>';return s}if(p.dev===MYDEV)s+=' <span class="you">você</span>';const l=LOBBY[p.dev];if(!l||l.on===false)s+=' <span class="off" title="Sem conexão">offline</span>';else if(l.fora)s+=' <span class="fora" title="Está em outra aba">👀 fora da aba</span>';return s}
 function editBtn(ed){return can('host')?`<button class="small" onclick="G.editPl=!G.editPl;G.pickColor=null;renderScores()">${ed?'Pronto':'Ordem e cores'}</button>`:''}
@@ -7161,7 +7176,7 @@ async function enterRoom(code,created,publica,senha){
     const eu=NET.setMe(code,MYDEV,{nome:myName(),cor:myColor(),on:true,fora:false,pronto:false,ts:Date.now()});
     if(created){ENTRANDO=null;render()}
     await eu;if(ROOM!==code)return;
-    SALA_USADAS={};mandaUsadasSala().then(carregaUsadasSala);
+    SALA_USADAS={};SALA_LIDAS={};mandaUsadasSala().then(carregaUsadasSala);
     tituloSala().then(()=>amigosCarrega(true));
     render();
   }catch(e){
@@ -7264,7 +7279,7 @@ async function jogarRapido(){
   if(!NET){toast('O modo online não está disponível agora.');return}
   toast('Procurando uma sala aberta…');
   const lista=await carregaSalas();
-  const livres=(lista||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando),livre=livres[rndInt(livres.length||1)]; // sorteia: ninguém escolhe para onde vai todo mundo
+  const livres=(lista||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando),boas=livres.filter(s=>!s.m),de=boas.length?boas:livres,livre=de[rndInt(de.length||1)]; // sorteia: ninguém escolhe para onde vai todo mundo
   if(MODE||ENTRANDO)return; // enquanto procurava, a pessoa já foi para outro lugar
   if(livre){if(precisaNome())enterRoom(livre.sala,false);return}
   if(SALAS_ERRO&&!SOLO_AP){toast('Não consegui procurar salas agora. Confira a internet e tente de novo.');return}
@@ -7374,7 +7389,8 @@ function contaInicia(){
     const antes=CONTA.user&&CONTA.user.uid;
     CONTA.user=u;CONTA.saiu=!u;CONTA.admin=false;if(u)dsfDono(u.uid);if(!u||u.uid!==antes){CONTA.idade=null;CONTA.perfil=null;CONTA.dados=null;CONTA.resumo=null;CONTA_HIST.ok=false;BAR.lista=null;BAR.ed=null;BAR.erro=''}
     if(u){
-      try{const j=await contaApi('POST',{acao:'entrar',nome:myName(),cor:myColor()});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null}
+      try{const de=nomeDono(),meu=!de||de===u.uid; // o nome que está aqui é de outra conta: a conta nova não nasce com ele
+        const j=await contaApi('POST',{acao:'entrar',nome:meu?myName():'',cor:meu?myColor():''});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null}
       catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
       contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre).then(respLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>{if(SOLO_AP)SOLO_AP.junta()});
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
@@ -7387,8 +7403,11 @@ function contaInicia(){
 window.addEventListener('auth-ready',contaInicia);
 if(window.AUTH_DONE||URLP.get('net')==='local')setTimeout(contaInicia,0);
 setTimeout(()=>{if(!AUTH){window.AUTH_DONE=true;contaInicia()}},12000);
+const NOME_DE='arrisca-nome-de'; // de qual conta é o nome guardado neste aparelho (vazio: foi digitado sem conta)
+function nomeDono(){try{return localStorage.getItem(NOME_DE)||''}catch(e){return ''}}
 function contaAplica(p){ // o nome e a cor da conta valem neste aparelho também
   if(!p)return;CONTA.perfil=p;let mudou=false;
+  if(CONTA.user)try{localStorage.setItem(NOME_DE,CONTA.user.uid)}catch(e){}
   if(p.nome&&p.nome!==myName()){try{localStorage.setItem('arrisca-nome',p.nome)}catch(e){}if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{nome:p.nome}).catch(()=>{});mudou=true}
   if(p.cor&&p.cor!==myColor()){try{localStorage.setItem('arrisca-cor',p.cor)}catch(e){}if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{cor:p.cor}).catch(()=>{});mudou=true}
   if(!MODE)render(); // na tela inicial: mostra o nome, a cor e a foto da conta
@@ -7617,7 +7636,9 @@ function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({t
 function amigosAberto(){const b=document.getElementById('amigosbox');return !!b&&b.style.display!=='none'}
 async function amigosCarrega(silencioso){
   if(!CONTA.user||!contaEmailOk())return;
-  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);AMIGOS.dados=j;if(ns&&ROOM){render();chatBadge();chatPinta()}AMIGOS.erro='';amigosAvisos(j)}
+  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);AMIGOS.dados=j;
+    if(j.idade&&CONTA.idade&&(j.idade.f!==CONTA.idade.f||!!j.idade.chat!==!!CONTA.idade.chat)){CONTA.idade=Object.assign({},CONTA.idade,j.idade);if(CHAT_OPEN&&!chatLivre())chatFecha();chatBadge();chatPinta()} // o responsável mudou agora
+    if(ns&&ROOM){render();chatBadge();chatPinta()}AMIGOS.erro='';amigosAvisos(j)}
   catch(e){if(!silencioso)AMIGOS.erro=e.message}
   amigosBadge();
   const digitando=document.activeElement&&document.activeElement.id==='amgid';
@@ -7682,7 +7703,7 @@ function amigosHtml(){
   if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
   h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Desafie um amigo: as mesmas 10 perguntas, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
   if(d.convites.length)h+=`<h4 class="ctsub">Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
-  if(d.pedidos.length)h+=`<h4 class="ctsub">Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${coroaNome(p)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button></div></div>`).join('');
+  if(d.pedidos.length)h+=`<h4 class="ctsub">Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${coroaNome(p)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button><button class="small" ${dis} onclick="amigoFaz('bloquear','${idAm(p.id)}')">Bloquear</button></div></div>`).join('');
   const a=AMIGOS.achado;
   h+=`<h4 class="ctsub">Adicionar amigo</h4>
   <form class="amgadd" onsubmit="event.preventDefault();amigoProcura()"><input id="amgid" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" aria-label="ID do amigo" value="${fmtId(AMIGOS.busca)}" oninput="AMIGOS.busca=this.value.replace(/\\D/g,'').slice(0,8);this.value=fmtId(AMIGOS.busca);AMIGOS.achado=null"><button class="small primary" type="submit" ${dis}>Procurar</button></form>
@@ -7700,7 +7721,7 @@ async function amigoProcura(){
   try{AMIGOS.achado=await amigosApi('POST',{acao:'quem',id})}catch(e){AMIGOS.erro=e.message}
   AMIGOS.ocupado=false;amigosRender();
 }
-const AMIGO_MSG={pedir:'Pedido enviado! Quando a pessoa aceitar, ela aparece na sua lista.',aceitar:'🎉 Agora vocês são amigos!',recusar:'Pedido recusado.',cancelar:'Pedido cancelado.',remover:'Amizade desfeita.'};
+const AMIGO_MSG={pedir:'Pedido enviado! Quando a pessoa aceitar, ela aparece na sua lista.',aceitar:'🎉 Agora vocês são amigos!',recusar:'Pedido recusado.',bloquear:'Bloqueado. Essa pessoa não consegue mais te adicionar.',cancelar:'Pedido cancelado.',remover:'Amizade desfeita.'};
 async function amigoFaz(acao,id){
   if(acao==='remover'&&AMIGOS.remover!==id){AMIGOS.remover=id;amigosRender();setTimeout(()=>{if(AMIGOS.remover===id){AMIGOS.remover=null;amigosRender()}},3000);return}
   AMIGOS.ocupado=true;AMIGOS.erro='';AMIGOS.ok='';amigosRender();
@@ -8128,12 +8149,17 @@ function contaSair(){return contaFaz(async()=>{await notifSaiDaConta();await AUT
 function contaApaga(){
   if(!CONTA_UI.apagar){CONTA_UI.apagar=1;contaRender();setTimeout(()=>{if(CONTA_UI.apagar===1){CONTA_UI.apagar=0;contaRender()}},5000);return}
   return contaFaz(async()=>{
-    const tk=await AUTH.token(true); // pega o token antes: depois de apagar o login, ele ainda prova quem era
-    await AUTH.apagar();            // se o login for antigo, o Firebase pede para entrar de novo e nada é apagado
-    CONTA_UI.apagar=0;painelFecha();dsfDono('',true);
-    let foi=false; // o login já saiu: insiste, para não sobrar dado da conta no banco
+    // primeiro os dados, depois o login: se a internet cair no meio, a pessoa ainda consegue entrar e terminar
+    const tk=await AUTH.token(true);
+    let x={};try{x=JSON.parse(atob(tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){}
+    if(x.auth_time&&x.iat-x.auth_time>240)throw Object.assign(new Error('login antigo'),{code:'auth/requires-recent-login'}); // o Firebase só apaga o login de quem entrou há pouco: melhor saber antes de apagar os dados
+    CONTA_HIST.ok=false;
+    let foi=false;
     for(let i=0;i<4&&!foi;i++){if(i)await new Promise(r=>setTimeout(r,i*1500));try{await contaApi('POST',{acao:'apagar'},tk);foi=true}catch(e){console.warn(e)}}
-    toast(foi?'Sua conta foi apagada.':'O acesso foi apagado, mas parte dos dados não saiu agora. Veja o contato em Política de privacidade.');
+    if(!foi)throw new Error('Não consegui apagar agora. Confira a internet e tente de novo.');
+    try{await AUTH.apagar()}catch(e){console.warn(e);throw new Error('Seus dados já foram apagados. Falta o login: saia, entre de novo e toque em Apagar mais uma vez.')}
+    CONTA_UI.apagar=0;painelFecha();dsfDono('',true);
+    toast('Sua conta foi apagada.');
   }).finally(()=>{CONTA_UI.apagar=0;contaRender()});
 }
 // ----- painel do dono: bugs e perguntas reportadas -----
@@ -8488,6 +8514,29 @@ function sJogador(p,i){
     ...(Array.isArray(p.membros)&&p.membros.length?(()=>{const membros=p.membros.slice(0,10).map((m,j)=>{m=m&&typeof m==='object'?m:{};const o={name:semPalavrao(sStr(m.name,16).trim())||'Jogador '+(j+1),color:sCor(m.color,PCOLORS[j%PCOLORS.length])};const d=sId(m.dev);if(d)o.dev=d;return o});return {membros,vez:sInt(p.vez,0,membros.length-1,0)}})():{})};
 }
 function sCasa(s){s=s&&typeof s==='object'?s:{};const type=['start','final','normal'].includes(s.type)?s.type:'normal';return type==='normal'?{type,themes:sTemas(s.themes).slice(0,2)}:{type}}
+// As frases que o jogo mostra (acertou, nível, tema votado) vão de um aparelho para o outro. Só entram as que têm a forma das que esta
+// página escreve; no lugar de qualquer outra fica a frase curta, para ninguém escrever na tela dos outros pelo lugar em que o jogo fala.
+const FRASES=(()=>{
+  const te='(?:'+Object.values(T).map(t=>t.n).join('|')+')',ni='(?:fácil|médio|difícil|impossível)',r=(...l)=>l.map(s=>new RegExp('^'+s+'$','u'));
+  const antes='(?:⏰ Tempo esgotado\\. |⏰ O tempo acabou sem resposta\\. |Não soube responder\\. |🎯 Igual à resposta oficial\\. |⏰ Ninguém votou a tempo: a resposta vale\\. |🗳️ A turma (?:não )?aceitou a resposta \\(\\d{1,2} a \\d{1,2}\\)\\. |⏰ Acabou o tempo da votação: a resposta (?:não )?vale \\(\\d{1,2} a \\d{1,2}\\)\\. )?';
+  const fichas='(?: Todas as fichas foram usadas: as \\d voltam para a mão\\.)?',bonus='\\+\\d de bônus pela (?:impossível|difícil)';
+  return {
+    lvNote:r(`Acabaram as perguntas de nível ${ni}(?: e ${ni}){0,3} de ${te} que podiam cair agora; esta é de nível ${ni}\\.`),
+    resetNote:r(`As perguntas de ${te} foram liberadas de novo\\.`,`🗳️ Ninguém votou a tempo: o tema sorteado foi ${te}\\.`,`🗳️ Deu empate na votação \\(${te}(?:, ${te})*\\): ficou ${te}\\.`,`🗳️ A turma escolheu ${te} para a pergunta final \\(\\d{1,2} votos?\\)\\.`),
+    themeLabel:r('Você está na casa INÍCIO: escolha o tema da sua pergunta\\.','Última casa! Os outros jogadores escolhem juntos o tema da pergunta final\\.','Casa com dois temas: escolha qual quer responder\\.','Não consegui sortear a pergunta\\. Toque no tema para tentar de novo\\.'),
+    // o primeiro pedaço entre parênteses é o nome: tem de ser o de alguém que está jogando
+    msg:r(`${antes}Acertou! (.{1,16}) anda \\d{1,2} casas?(?: \\((?:arriscou o dobro(?: e ${bonus})?|${bonus})\\))?\\.(?: ⭐ Ganhou uma estrela!)?(?: Chegou à última casa! Na próxima vez, os outros votam no tema da pergunta final\\.)?${fichas}`,
+      `${antes}Errou! (.{1,16}) (?:volta \\d{1,2} casas? \\(arriscou o dobro\\)|fica na mesma casa)(?: e perde a ficha \\d)?\\. Na próxima rodada, (?:o tema é o da casa nova|responde outra pergunta de ${te})\\.${fichas}`)
+  };
+})();
+function sFrase(k,x,o,nomes){
+  const h=sHtml(x,3000);if(!h)return '';
+  const t=new DOMParser().parseFromString(h,'text/html').body.textContent;
+  if(FRASES[k].some(r=>{const m=r.exec(t);return !!m&&(m[1]===undefined||nomes.includes(m[1]))}))return h;
+  if(k==='themeLabel')return 'Escolha o tema da pergunta.';
+  if(k!=='msg'||(o.phase!=='result'&&o.phase!=='won'))return '';
+  return (o.timeUp?'⏰ Tempo esgotado. ':'')+(o.ult&&o.ult.ok?'Acertou! ':'Errou! ');
+}
 function limpaEstado(o){
   const g={};if(!o||typeof o!=='object')return g;
   if(Array.isArray(o.players))g.players=o.players.slice(0,10).map(sJogador);else g.players=null;
@@ -8502,7 +8551,7 @@ function limpaEstado(o){
   g.qd=sInt(o.qd,1,4,null);g.qid=sId(o.qid);g.tk=typeof o.tk==='string'&&/^[A-Za-z0-9._-]{1,800}$/.test(o.tk)?o.tk:null;
   if(o.hint&&typeof o.hint==='object')g.hint=o.hint.mask!==undefined?{mask:sStr(o.hint.mask,200),n:sInt(o.hint.n,0,999,0),words:sInt(o.hint.words,0,99,1)}:{elim:sInt(o.hint.elim,0,5,0)};else g.hint=null;
   ['timeUp','revealed','forcedNow','dobro','publica'].forEach(k=>g[k]=!!o[k]);
-  ['lvNote','resetNote','themeLabel','msg'].forEach(k=>g[k]=sHtml(o[k],3000));
+  const nomes=(g.players||[]).map(p=>p.name);['lvNote','resetNote','themeLabel','msg'].forEach(k=>g[k]=sFrase(k,o[k],o,nomes));
   g.seen=Array.isArray(o.seen)?o.seen.slice(-3000).filter(x=>Array.isArray(x)&&sTema(x[0])&&sId(x[1])).map(x=>[sTema(x[0]),x[1]]):[];
   g.token=o.token==null?null:sInt(o.token,1,9,null);g.lastTok=o.lastTok==null?null:sInt(o.lastTok,1,9,null);
   g.chosen=o.chosen==null?null:sInt(o.chosen,0,5,null);
@@ -8644,7 +8693,7 @@ function lobbyHtml(){
   }
   return h;
 }
-function setMyName(v){v=semPalavrao(String(v||'').trim().slice(0,16));try{localStorage.setItem('arrisca-nome',v)}catch(e){}if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{nome:v}).catch(()=>{})}
+function setMyName(v){v=semPalavrao(String(v||'').trim().slice(0,16));try{localStorage.setItem('arrisca-nome',v);if(!CONTA.user)localStorage.removeItem(NOME_DE)}catch(e){}if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{nome:v}).catch(()=>{})}
 function setMyColor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}G.pickColor=null;if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{cor:c}).catch(()=>{});render()}
 function kick(d){if(!amHost()||!NET)return;servidorSala('tirar',{sala:ROOM,alvo:d}).catch(e=>console.warn('tirar da sala:',e.message));NET.removePlayer(ROOM,d).catch(()=>{});G.ordem=(G.ordem||[]).filter(x=>x!==d);render()}
 function shuffleLobby(){const a=lobbyOrder();for(let i=a.length-1;i>0;i--){const j=rndInt(i+1);[a[i],a[j]]=[a[j],a[i]]}G.ordem=a;render();toast('🔀 Ordem sorteada')}
@@ -8714,7 +8763,7 @@ function localNet(){
     marcaPedido:async(c,d,o)=>{const k='salas/'+c+'/jogadores';const all=rd(k)||{};if(all[d]){all[d]=Object.assign(all[d],o);wr(k,all)}},
     removePlayer:async(c,d)=>{const k='salas/'+c+'/jogadores';const all=rd(k)||{};delete all[d];wr(k,all)},
     setUsadas:async(c,d,o)=>{const k='salas/'+c+'/usadas';const all=rd(k)||{};all[d]=o;wr(k,all)},
-    getUsadas:async c=>rd('salas/'+c+'/usadas')||{},
+    getUsadas:async(c,d)=>(rd('salas/'+c+'/usadas')||{})[d]||null,
     espelha:(k,v)=>wr(k,v), // o servidor de testes guarda a sala na memória; aqui só repassa para as outras abas
     espelhaVoto:(c,d,o)=>{const k='salas/'+c+'/votos';const all=rd(k)||{};all[d]=o;wr(k,all)},
     espelhaResposta:(c,q,r)=>{const k='salas/'+c+'/respostas';const all=rd(k)||{};all[q]=r;wr(k,all)},
@@ -8816,11 +8865,13 @@ function pedirExpulsar(dev){
 }
 function contaExpulsar(){ // mesma conta do servidor: quem pediu vale como sim; votam os outros conectados, menos quem vai sair
   const ex=G.expulsar;if(!ex||!G.players)return null;
-  const k='x:'+ex.id;let sim=0,nao=0;const falta=[];
+  const k='x:'+ex.id;let sim=0,nao=0,outro=false;const falta=[];
   const el=aparelhosFora(G.players.findIndex(p=>p.dev===ex.alvo)).map(x=>x.p).filter(p=>p.dev===ex.dev||ligado(p.dev)||(VOTES[p.dev+'_x']&&VOTES[p.dev+'_x'].k===k));
-  el.forEach(p=>{if(p.dev===ex.dev){sim++;return}const v=VOTES[p.dev+'_x'];if(v&&v.k===k){v.v?sim++:nao++}else falta.push(p)});
-  return {sim,nao,n:el.length,falta,aprovado:sim>el.length/2,negado:nao>=el.length/2};
+  el.forEach(p=>{if(p.dev===ex.dev){sim++;return}const v=VOTES[p.dev+'_x'];if(v&&v.k===k){if(v.v){sim++;outro=true}else nao++}else falta.push(p)});
+  const alvo=G.players.find(p=>p.dev===ex.alvo),presente=!!alvo&&devsDe(alvo).some(ligado); // quem está jogando agora só sai com o sim de mais alguém
+  return {sim,nao,n:el.length,falta,aprovado:sim>el.length/2&&(outro||!presente),negado:nao>=el.length/2};
 }
+function exNome(dev,nome){const p=(G.players||[]).find(p=>p.dev===dev||devsDe(p).includes(dev));return p?p.name:nome} // o nome sai da lista de jogadores, não do pedido
 function votoExpulsar(v){
   const ex=G.expulsar;if(!ex||!NET||ex.dev===MYDEV||alvoSouEu(ex)||myIdx()<0)return;
   const o={k:'x:'+ex.id,v:!!v,ts:Date.now()};
@@ -8841,15 +8892,15 @@ let EXP_VISTO=null;
 function confereExpulsar(){ // quem pediu aplica (ou qualquer jogador, se quem pediu sumiu); pedido negado ou vencido sai
   const ex=G.expulsar;if(!ex||!online()||myIdx()<0)return;
   const c=contaExpulsar(),ag=agora(),meu=ex.dev===MYDEV;
-  if(EXP_VISTO!==ex.id){EXP_VISTO=ex.id;if(alvoSouEu(ex))toast('⚠️ '+ex.nome+' pediu para tirar você da partida.')}
+  if(EXP_VISTO!==ex.id){EXP_VISTO=ex.id;if(alvoSouEu(ex))toast('⚠️ '+exNome(ex.dev,ex.nome)+' pediu para tirar você da partida.')}
   if(c.aprovado&&(meu||ag>ex.ate-DUR_EXPULSAR*1000+4000)){aplicaExpulsao();return}
-  if(c.negado||ag>ex.ate+(meu?0:3000)){if(meu)toast(c.negado?'A turma não quis tirar '+ex.nomeAlvo+'.':'O tempo para votar acabou: '+ex.nomeAlvo+' continua.');G.expulsar=null;render()}
+  if(c.negado||ag>ex.ate+(meu?0:3000)){if(meu)toast(c.negado?'A turma não quis tirar '+exNome(ex.alvo,ex.nomeAlvo)+'.':'O tempo para votar acabou: '+exNome(ex.alvo,ex.nomeAlvo)+' continua.');G.expulsar=null;render()}
 }
 setInterval(()=>{if(G.expulsar)confereExpulsar();const el=document.getElementById('extempo');if(el&&G.expulsar)el.textContent=Math.max(0,Math.ceil((G.expulsar.ate-agora())/1000))+' s'},1000);
 function expulsarHtml(){
   const ex=G.expulsar;if(!ex||!online())return '';
   const c=contaExpulsar(),meu=VOTES[MYDEV+'_x'],mv=meu&&meu.k==='x:'+ex.id?meu.v:null;
-  let h=`<div class="dzbox exbox"><div class="dztit">🚫 <b>${esc(ex.nome)}</b> quer tirar <b>${esc(ex.nomeAlvo)}</b> da partida <span class="muted" id="extempo">${Math.max(0,Math.ceil((ex.ate-agora())/1000))} s</span></div>`;
+  let h=`<div class="dzbox exbox"><div class="dztit">🚫 <b>${esc(exNome(ex.dev,ex.nome))}</b> quer tirar <b>${esc(exNome(ex.alvo,ex.nomeAlvo))}</b> da partida <span class="muted" id="extempo">${Math.max(0,Math.ceil((ex.ate-agora())/1000))} s</span></div>`;
   if(ex.dev===MYDEV)h+=`<p class="muted">Esperando a turma votar… precisa da maioria.</p><div class="row"><button class="small" onclick="G.expulsar=null;render()">Cancelar pedido</button></div>`;
   else if(alvoSouEu(ex))h+=`<p class="muted">A turma está votando se você sai. ${chatLivre()?'Se estiver aí, mande uma mensagem no chat 💬.':'Se estiver aí, continue jogando.'}</p>`;
   else if(myIdx()>=0)h+=`<div class="row votos"><button class="bad${mv===true?' on':''}" onclick="votoExpulsar(true)">🚫 Tirar</button><button class="ok${mv===false?' on':''}" onclick="votoExpulsar(false)">✋ Deixa jogar</button></div>`;
@@ -9349,6 +9400,7 @@ function chatMonta(){
   // mensagens conferidas e em ordem pela hora do servidor (o relógio de cada aparelho pode estar adiantado ou atrasado)
   const ids=[];CHAT=[];
   CHAT_RAW.forEach((m,i)=>{
+    if(!sId(m.dev))return; // sem um aparelho certo, não daria para silenciar nem reportar
     const id=String(m.id||('m'+i)).slice(0,40),tm=TIME_RE.exec(m.t);ids.push(id);
     let t=m.t,eq=null;
     if(tm){eq=tm[1];if(!(id in TIME_DEC)){timeAbre(id,eq,tm[2]);return}t=TIME_DEC[id];if(t==null)return}
@@ -9387,7 +9439,7 @@ function chatManda(t){
   const nc=meuNomeCor(),m={dev:MYDEV,n:nc.n,c:nc.c,t,ts:Date.now()};
   if(REACOES.includes(t))emojiVoa(t);
   if(chatAbaAtual()==='time'){ // só o time consegue ler
-    timeFecha(t).then(c=>NET.chat(ROOM,Object.assign(m,{t:c}))).catch(()=>toast('A mensagem do time não foi enviada. Tente de novo.'));
+    timeFecha(t).then(c=>NET.chat(ROOM,Object.assign(m,{t:c}))).catch(()=>{toast('A mensagem do time não foi enviada. Tente de novo.');tituloSala()});
     return;
   }
   NET.chat(ROOM,m).catch(()=>{toast('A mensagem não foi enviada. Confira a internet.');tituloSala()}); // tituloSala: se foi castigo, a tela fica sabendo

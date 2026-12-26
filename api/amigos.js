@@ -56,26 +56,39 @@ async function uidDoId(id) {
   return uid;
 }
 // conta de quem está na sala (pelo aparelho); só vale para quem também está nela com a conta
-async function uidDaSala(u, body) {
+async function uidDaSala(u, body, dentro) { // dentro: só vale para quem ainda está na sala (quem foi tirado dela perde a chave)
   const sala = String(body.sala || '').toUpperCase(), dev = String(body.dev || '');
   if (!SALA_RE.test(sala) || !DEV_RE.test(dev)) throw falha(400, 'Jogador inválido.');
-  const contas = await ler('srv/contas/' + sala);
-  if (!contas || !Object.values(contas).includes(u.uid)) throw falha(403, 'Entre na sala com a sua conta para adicionar quem está nela.');
-  const alvo = contas[dev];
+  const [contas, antes, vivos] = await Promise.all([ler('srv/contas/' + sala), dentro ? null : ler('srv/contasant/' + sala), dentro ? ler('srv/chaves/' + sala) : null]);
+  if (!contas || !Object.entries(contas).some(([d, x]) => x === u.uid && (!dentro || (vivos || {})[d]))) throw falha(403, 'Entre na sala com a sua conta para adicionar quem está nela.');
+  const alvo = contas[dev] || (antes || {})[dev];
   if (typeof alvo !== 'string' || !UID_RE.test(alvo)) throw falha(404, 'Essa pessoa está jogando sem conta.');
   return alvo;
 }
 // o que os amigos veem de uma conta (nunca o e-mail). naMinha: a sala em que quem pergunta também está com a conta
 // A pessoa pode esconder o "online" e o "visto por último" (perfil/esconde, aba Privacidade da conta). Quem esconde aparece "Offline".
+// o que aparece da pessoa em toda lista, sem ler a foto grande que mora no mesmo lugar (são até 58 mil letras por amigo, a cada
+// 30 segundos). Fica 3 minutos na memória; o que a pessoa escondeu é lido sempre na hora.
+const LEVE = new Map(), LEVE_T = process.env.ARRISCA_DEV_SALAS ? 0 : 180e3;
+async function perfilLeve(uid) {
+  const c = LEVE.get(uid);
+  if (c && Date.now() - c.t < LEVE_T) return c.p;
+  const base = 'usuarios/' + uid + '/perfil/', [id, nome, cor, mini, titulo] = await Promise.all(['id', 'nome', 'cor', 'mini', 'titulo'].map(k => ler(base + k)));
+  if (id == null && nome == null) return null;
+  const p = { id, nome, cor, mini, t: titulo ? ST.titulo(titulo, await ler('usuarios/' + uid + '/stats'), uid) : null };
+  if (LEVE.size > 2000) LEVE.clear();
+  LEVE.set(uid, { t: Date.now(), p });
+  return p;
+}
 const diaBR = ts => Math.floor((ts - 3 * 3600e3) / 864e5);
 async function publico(uid, comVisto, naMinha) {
-  const [p, st, visto, coroas] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler('usuarios/' + uid + '/stats'), comVisto ? ler('usuarios/' + uid + '/visto') : null, CAMP.coroas()]);
+  const [p, esconde, visto, coroas] = await Promise.all([perfilLeve(uid), comVisto ? ler('usuarios/' + uid + '/perfil/esconde') : null, comVisto ? ler('usuarios/' + uid + '/visto') : null, CAMP.coroas()]);
   if (!p) return null;
-  const t = p.titulo ? ST.titulo(p.titulo, st, uid) : null;
+  const t = p.t;
   const o = { id: ID_RE.test(p.id || '') ? p.id : null, nome: semPalavrao(String(p.nome || 'Jogador').slice(0, 16)), cor: corOk(p.cor), f: fotoMini(p.mini), t: t ? { x: t.x, n: t.n } : null, k: coroas.has(uid) };
   if (comVisto) {
     const agora = Date.now(), ts = visto && +visto.ts || 0, on = agora - ts < ONLINE, sala = on && visto && SALA_RE.test(visto.sala || '') ? visto.sala : null;
-    const e = p.esconde || {}, junto = !!sala && sala === naMinha; // na mesma sala não há o que esconder: a pessoa está ali na lista
+    const e = esconde || {}, junto = !!sala && sala === naMinha; // na mesma sala não há o que esconder: a pessoa está ali na lista
     o.on = on && (!e.on || junto); o.sala = e.on && !junto ? null : sala;
     o.visto = ts && !e.visto && !e.on ? ts : null;
     if (ts && e.on && !e.visto) o.dia = Math.max(0, diaBR(agora) - diaBR(ts)); // com o online escondido, os minutos entregariam: vai só o dia
@@ -86,14 +99,15 @@ async function publico(uid, comVisto, naMinha) {
 async function lista(u, q) {
   const base = 'usuarios/' + u.uid;
   const sala = SALA_RE.test(String(q.sala || '')) ? q.sala : null;
-  const [perfil, amigos, pedidos, enviados, convites, contas, duelos, bloq] = await Promise.all([
-    ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null, ler(base + '/duelos'), ler(base + '/bloqueados')]);
-  if (!perfil) throw falha(404, 'Conta não encontrada. Entre de novo.');
-  const id = await garanteId(u.uid, perfil);
+  const [meuId, meuNome, idade, vivos, antes, amigos, pedidos, enviados, convites, contas, duelos, bloq] = await Promise.all([
+    ler(base + '/perfil/id'), ler(base + '/perfil/nome'), require('./_idade').pode(u.uid), sala ? ler('srv/chaves/' + sala) : null, sala ? ler('srv/contasant/' + sala) : null, ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites'), sala ? ler('srv/contas/' + sala) : null, ler(base + '/duelos'), ler(base + '/bloqueados')]);
+  if (meuId == null && meuNome == null) throw falha(404, 'Conta não encontrada. Entre de novo.');
+  const id = await garanteId(u.uid, { id: meuId, nome: meuNome });
   // quem está na sala com conta (por aparelho): amigo, pedido enviado, pedido recebido ou livre. Só para quem está nela com a conta.
   let naSala;
-  if (contas && typeof contas === 'object' && Object.values(contas).includes(u.uid)) {
+  if (contas && typeof contas === 'object' && Object.entries(contas).some(([d, x]) => x === u.uid && (vivos || {})[d])) {
     naSala = {};
+    for (const [dev, x] of Object.entries(antes || {})) if (DEV_RE.test(dev) && (bloq || {})[x]) naSala[dev] = 'bloqueado'; // saiu da conta no meio da sala: continua bloqueado
     for (const [dev, x] of Object.entries(contas)) if (DEV_RE.test(dev) && typeof x === 'string' && UID_RE.test(x) && x !== u.uid)
       naSala[dev] = (bloq || {})[x] ? 'bloqueado' : (amigos || {})[x] ? 'amigo' : (enviados || {})[x] ? 'enviado' : (pedidos || {})[x] ? 'recebido' : 'livre';
   }
@@ -111,7 +125,7 @@ async function lista(u, q) {
   ]);
   const ok = a => a.filter(o => o && o.id);
   return {
-    id,
+    id, idade, // idade: se o chat está liberado agora (o responsável pode ter acabado de mudar)
     amigos: ok(la).sort((a, b) => (b.on - a.on) || (!!b.sala - !!a.sala) || a.nome.localeCompare(b.nome)),
     pedidos: ok(lp), enviados: ok(le), convites: ok(lc).sort((a, b) => b.quando - a.quando), naSala, duelos: DUELO.pendentes(duelos),
     bloqueados: ok(lb).map(({ id, nome, cor, f }) => ({ id, nome, cor, f })).sort((a, b) => a.nome.localeCompare(b.nome))
@@ -137,7 +151,7 @@ async function viramAmigos(a, b) {
 }
 
 async function pedir(u, body) {
-  const alvo = body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id);
+  const alvo = body.dev != null ? await uidDaSala(u, body, true) : await uidDoId(body.id);
   if (alvo === u.uid) throw falha(400, body.dev != null ? 'Esse aparelho está com a sua própria conta.' : 'Esse é o seu próprio ID. Peça o ID do seu amigo.');
   const eu = 'usuarios/' + u.uid, ele = 'usuarios/' + alvo;
   const [perfilAlvo, ja, recebi, meus, enviados, pedidosDele, bloqueei, bloqueado] = await Promise.all([
@@ -182,12 +196,12 @@ async function convidar(u, body) {
   await notifica(u.uid, alvo, 'c', nome => ({ titulo: '🎮 Bora jogar?', corpo: nome + ' te chamou para a sala ' + sala + '. Toque para entrar.', url: '/?sala=' + sala + (senha ? '&s=' + senha : ''), tag: 'convite-' + u.uid }), CONVITE / 1000);
   return { ok: true };
 }
-// notificação no aparelho do amigo (se ele ligou). Freio: no máximo uma a cada 2 minutos da mesma pessoa, por tipo.
+// notificação no aparelho do amigo (se ele ligou). Freio: no máximo uma a cada 2 minutos da mesma pessoa, por tipo; pedido de amizade, uma por dia.
 async function notifica(de, para, tipo, monta, ttl) {
   if (!PUSH.ligado()) return;
   try {
     const k = 'usuarios/' + para + '/pushvez/' + de + tipo, [vez, aparelhos] = await Promise.all([ler(k), ler('usuarios/' + para + '/push')]);
-    if (!aparelhos || Date.now() - (+vez || 0) < 120e3) return;
+    if (!aparelhos || Date.now() - (+vez || 0) < (tipo === 'p' ? 864e5 : 120e3)) return;
     await gravaVarios({ [k]: Date.now() });
     const p = await publico(de, false);
     await PUSH.avisa(para, monta(p ? p.nome : 'Um amigo'), Math.round(ttl));
@@ -203,13 +217,13 @@ async function perfilAmigo(u, q) {
   const alvo = await uidDoId(q.id);
   if (alvo !== u.uid && !(await ler('usuarios/' + u.uid + '/amigos/' + alvo))) throw falha(403, 'Só dá para ver o perfil dos seus amigos.');
   const base = 'usuarios/' + alvo;
-  const [p, st, conq, desde] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats'), ler(base + '/conquistas'), ler('usuarios/' + u.uid + '/amigos/' + alvo)]);
+  const [p, st, desde] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats'), ler('usuarios/' + u.uid + '/amigos/' + alvo)]);
   if (!p) throw falha(404, 'Essa conta não existe mais.');
   const s = ST.normaliza(st), per = ST.periodo(), pub = await publico(alvo, true);
   return Object.assign(pub, {
     foto: fotoGrande(p.foto), desde: desde && desde.desde || null,
     stats: { p: s.p, a: s.a, e: s.e, v: s.v, np: s.np, maxSeq: s.maxSeq, tema: s.tema, semana: s.sem.id === per.semana ? s.sem.p : 0, mes: s.mes.id === per.mes ? s.mes.p : 0 },
-    conquistas: ST.conquistasLista(s, conq || {})
+    conquistas: ST.conquistasLista(s) // sem a hora em que ganhou cada uma
   });
 }
 
@@ -217,10 +231,10 @@ async function ranking(u, q) {
   const periodo = q.periodo === 'mes' ? 'mes' : 'semana', per = ST.periodo();
   const amigos = chaves(await ler('usuarios/' + u.uid + '/amigos')), coroas = await CAMP.coroas();
   const linhas = await Promise.all([u.uid].concat(amigos).map(async uid => {
-    const [p, st] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler('usuarios/' + uid + '/stats')]);
+    const [p, st] = await Promise.all([perfilLeve(uid), ler('usuarios/' + uid + '/stats')]);
     if (!p) return null;
     const s = ST.normaliza(st), pts = periodo === 'semana' ? (s.sem.id === per.semana ? s.sem.p : 0) : (s.mes.id === per.mes ? s.mes.p : 0);
-    const t = p.titulo ? ST.titulo(p.titulo, s, uid) : null;
+    const t = p.t;
     return { id: ID_RE.test(p.id || '') ? p.id : null, n: semPalavrao(String(p.nome || 'Jogador').slice(0, 16)), c: corOk(p.cor), f: fotoMini(p.mini), t: t ? { x: t.x, n: t.n } : null, k: coroas.has(uid), p: Math.floor(pts), eu: uid === u.uid };
   }));
   const l = linhas.filter(Boolean).sort((a, b) => b.p - a.p || a.n.localeCompare(b.n));

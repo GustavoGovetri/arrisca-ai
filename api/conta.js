@@ -384,10 +384,11 @@ async function desafio(u, body, get) {
 
 async function apagar(u) {
   const base = 'usuarios/' + u.uid;
-  const rk = await ler(base + '/rk');
+  const rk = await ler(base + '/rk'), cuida = Object.keys((await ler(base + '/cuida')) || {});
   const mapa = Object.assign(await require('./amigos.js').apagaDe(u.uid), await require('./_campeoes').apagaDe(u.uid), await require('./_treino').apagaDe(u.uid), await IDADE.apagaDe(u.uid), { [base]: null }); // some da lista dos amigos e libera o ID
   Object.keys(rk || {}).forEach(k => { const m = /^(semana|mes)_([-A-Za-z0-9]+)$/.exec(k); if (m) mapa['ranking/' + m[1] + '/' + m[2] + '/' + u.uid] = null });
   await gravaVarios(mapa);
+  for (const x of cuida) await IDADE.naSala(x).catch(e => console.warn('chat do menor:', e.message)); // sem responsável, o chat fecha na sala em que a criança está
 }
 
 function lista(obj) {

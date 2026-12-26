@@ -34,7 +34,7 @@ async function semChat(dev, uid) { // até quando está sem chat (0: pode falar)
 // o castigo lido na hora, sem a cópia de 1 minuto: é o que decide se alguém volta a falar na sala (bloqueado: não volta)
 async function semChatAgora(dev, uid) {
   const [d, c] = await Promise.all([ler('srv/castigos/d/' + dev), uid ? ler('srv/castigos/c/' + uid) : null]), agora = Date.now();
-  if (d && d.fora) return agora + SEMPRE;
+  if ((d && d.fora) || (c && c.fora)) return agora + SEMPRE;
   const ate = Math.max(+(d && d.chat) || 0, +(c && c.chat) || 0);
   return ate > agora ? ate : 0;
 }
@@ -58,11 +58,11 @@ async function reporta(sala, quem, body, chave) {
   const motivo = Object.prototype.hasOwnProperty.call(MOTIVOS, body.motivo) ? body.motivo : null;
   if (!motivo) throw falha(400, 'Escolha o motivo.');
   const cam = 'salas/' + sala + '/chat', por = c => ler(cam, 'orderBy=' + encodeURIComponent('"' + c + '"') + '&limitToLast=300'), escolhida = MSG_RE.test(String(body.msg || '')) ? body.msg : null;
-  const [entrou, jog, contas, ultimas, uma] = await Promise.all([ler('srv/chaves/' + sala + '/' + alvo), ler('salas/' + sala + '/jogadores/' + alvo), ler('srv/contas/' + sala),
+  const [entrou, jog, contas, antes, ultimas, uma] = await Promise.all([ler('srv/chaves/' + sala + '/' + alvo), ler('salas/' + sala + '/jogadores/' + alvo), ler('srv/contas/' + sala), ler('srv/contasant/' + sala), // antes: quem era, se saiu da conta no meio
     por('ts').catch(() => por('$key')), // pela hora do servidor (precisa do índice nas regras do banco; sem ele, pelo nome da mensagem)
     escolhida ? ler(cam + '/' + escolhida) : null]); // a mensagem que a pessoa apontou vai sempre, por mais antiga que seja
   const chat = Object.assign({}, ultimas, uma ? { [escolhida]: uma } : {});
-  const conta = d => contas && typeof contas[d] === 'string' && UID_RE.test(contas[d]) ? contas[d] : null;
+  const conta = d => [contas && contas[d], antes && antes[d]].find(u => typeof u === 'string' && UID_RE.test(u)) || null;
   const uid = conta(alvo), perfil = uid ? await ler('usuarios/' + uid + '/perfil') : null;
   // no simulador o chat fica no navegador: vem no pedido
   const todas = Object.entries(DEV && Array.isArray(body.chat) ? body.chat : chat).map(([id, m]) => Object.assign({ id }, m)).filter(m => m.dev === alvo && typeof m.t === 'string');
@@ -134,6 +134,7 @@ async function castiga(body) {
   } else throw falha(400, 'Ação desconhecida.');
   await gravaVarios(mapa);
   CAST = null;
+  if (a.uid && body.tipo !== 'nome') await require('./_idade').naSala(a.uid); // vale também na sala em que a pessoa está agora
 }
 
 // ---------------------------------------------------------------- bloquear (entre contas)
