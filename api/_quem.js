@@ -39,7 +39,8 @@ function jogadores(lobby, ordemSala, limpaNome) { return SV.jogadores(lobby, ord
 const lista = x => Array.isArray(x) ? x : x && typeof x === 'object' ? Object.keys(x).sort((a, b) => a - b).map(k => x[k]) : [];
 function monta(raw, id) {
   const r = lista(raw && raw.r).map(lista).filter(x => TEMA[x[0]] && x.length >= 12).map(x => ({
-    id: 'q' + id(x[0] + '|' + x[2] + '|' + x[8]), // com a última pista junto: pelo id não dá para achar a resposta na lista de nomes
+    id: 'q' + id(x[0] + '|' + x[8]),
+    v: 'q' + id(x[0] + '|' + x[2] + '|' + x[8]), // o id de antes de 26/12/2026, que ainda está na lista de já vistas dos aparelhos
     c: x[0], t: x[1] || TEMA[x[0]], n: String(x[2]), ps: x.slice(4, 9).map(String), al: x.slice(9, 12).map(String), b: x[3] || ''
   }));
   const l = {};
@@ -55,7 +56,7 @@ function monta(raw, id) {
 // o tipo com mais respostas sai mais, e assim nenhum acaba (e começa a repetir) bem antes dos outros
 function sorteia(Q, cats, evitar, ultima, rnd) {
   const ev = new Set(evitar || []);
-  let cs = config({ qeC: cats }).C.split('').map(k => [k, Q.r.filter(x => GRUPOS[k].includes(x.c) && !ev.has(x.id))]).filter(x => x[1].length);
+  let cs = config({ qeC: cats }).C.split('').map(k => [k, Q.r.filter(x => GRUPOS[k].includes(x.c) && !ev.has(x.id) && !ev.has(x.v))]).filter(x => x[1].length);
   if (cs.length > 1 && ultima) cs = cs.filter(x => !GRUPOS[x[0]].includes(ultima));
   if (!cs.length) return null;
   const l = [].concat(...cs.map(x => x[1]));

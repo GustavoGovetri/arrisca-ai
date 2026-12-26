@@ -179,8 +179,8 @@ function temaPermitido(base, g, tema, pulou) {
   const P = pls(base), p = P[+base.cur || 0];
   if (!TEMAS.includes(tema) || !ativos(base).includes(tema)) return false;
   if (pulou) return tema === base.theme;
-  if (base.phase === 'exhausted') return true;
-  if (base.phase === 'sorteio' && base.sortTema && tema === base.sortTema) return true; // o sorteio desse tema já foi conferido // acabaram as perguntas: pode liberar de novo ou escolher outro tema
+  if (base.phase === 'exhausted' && tema === base.exTheme) return true; // acabaram as perguntas: libera as do mesmo tema (que já foi conferido)
+  if (base.phase === 'sorteio' && base.sortTema) return tema === base.sortTema; // o sorteio desse tema já foi conferido, e a pergunta é dele
   if (p.forced) return tema === p.forced;
   const casa = (base.board || [])[+p.pos || 0];
   if (casa && casa.type === 'normal') return Array.isArray(casa.themes) && casa.themes.includes(tema);
@@ -198,9 +198,8 @@ async function progresso(c, base, g, quem) {
   const P = pls(base), Q = pls(g), cur = +base.cur || 0, fin = (+P[cur].pos || 0) === final(base);
   const { ehHost, idx } = quem, ehCur = idx === cur;
   if (!['theme', 'sorteio', 'question', 'exhausted', 'result', 'won'].includes(g.phase)) return nao('Fase inválida');
-  if (g.phase === 'result' || g.phase === 'won') {
-    if (base.phase !== g.phase) return nao('Resultado sem resposta');
-  }
+  // resultado e vitória só mudam pelo fechamento, e de lá a vez só segue adiante (voltar atrás é o desfazer, com o voto da turma)
+  if ((FIM.includes(g.phase) || FIM.includes(base.phase)) && base.phase !== g.phase) return nao(FIM.includes(g.phase) ? 'Resultado sem resposta' : 'A pergunta já foi respondida');
   // jogadores: só o da vez muda, e só as ajudas (de não usada para usada)
   for (let i = 0; i < P.length; i++) {
     const a = nucleoJ(P[i]), b = nucleoJ(Q[i]);
@@ -211,6 +210,11 @@ async function progresso(c, base, g, quem) {
   }
   const ajA = aj(P[cur]), ajB = aj(Q[cur]);
   const pulou = !ajA.pular && ajB.pular, deuDica = !ajA.dica && ajB.dica;
+  // a pergunta aberta só sai da tela respondida ou pulada, e só dá para pular antes de responder
+  if (base.phase === 'question') {
+    if (pulou && respondeu(base)) return nao('A pergunta já foi respondida');
+    if (!pulou && (g.phase !== 'question' || g.qid !== base.qid)) return nao('A pergunta ainda está aberta');
+  }
   const votoFinal = fin && !P[cur].forced; // na última casa o tema sai da votação dos outros jogadores
   // quem aplica o tema que ganhou a votação pode ser qualquer um da sala: o servidor confere o resultado (escolhaFinal)
   const podeTema = fin ? (votoFinal && base.vt ? idx >= 0 || ehHost : !ehCur && idx >= 0) : ehCur;
@@ -229,6 +233,7 @@ async function progresso(c, base, g, quem) {
     const d = base.phase === 'sorteio' ? { t: base.sortTema } : temaFinal(base, c.votos, c.lobby, c.agora >= +base.vt.ate - 3000);
     if (!d || d.t !== g.exTheme) return nao('O tema da pergunta final sai da votação');
   }
+  if (g.phase === 'exhausted' && (base.phase === 'exhausted' ? g.exTheme !== base.exTheme : !temaPermitido(base, g, g.exTheme, pulou))) return nao('Tema não permitido nessa casa');
   const podeCur = ehCur; // ninguém joga pelo outro (quem some pode ser tirado da partida por votação)
   const novaQ = g.phase === 'question' && !!g.qid && (g.qid !== base.qid || base.phase !== 'question');
 
@@ -244,6 +249,10 @@ async function progresso(c, base, g, quem) {
     if (votoFinal && !pulou) { const e = escolhaFinal(c, base, g.theme, quem); if (e) return nao(e) }
     const [info, erro] = await perguntaOk(c, g);
     if (erro) return nao(erro);
+    // só a pergunta que o servidor sorteou para esse tema nessa vez (api/perguntas.js, daSala). Sem a anotação, é teste do juiz sozinho; r: recibo de antes desta regra não tem
+    if (c.sorteio && info.r && (c.sorteio[vaga(g)] || {}).i !== g.qid) return nao('Essa pergunta não é a que foi sorteada. Sorteie de novo');
+    // quem abre a pergunta de outra pessoa não escolhe a ficha dela nem encurta o tempo
+    if (!podeCur && (num(g.token) !== null || (temPrazo(g) && !(fin && +g.tEnd >= c.agora + 22000)))) return nao('A ficha e o tempo são de quem está na vez');
     const sa = Array.isArray(base.seen) ? base.seen : [], sb = Array.isArray(g.seen) ? g.seen : [];
     const extra = sb.length - sa.length;
     if (extra < 1 || extra > 2 || !igual(sb.slice(0, sa.length), sa) || !igual(sb[sb.length - 1], [info.t, g.qid])) return nao('Histórico de perguntas não confere');
@@ -258,13 +267,14 @@ async function progresso(c, base, g, quem) {
     // escolhendo tema, sorteando ou sem perguntas no tema: nada da pergunta fica valendo
     if (num(g.token) !== num(base.token) && num(g.token) !== null) return nao('Ficha fora da hora');
     if (deuDica) return nao('Dica fora da hora');
-    const pulando = pulou && base.phase === 'question' && g.phase === 'sorteio';
+    const pulando = pulou && base.phase === 'question' && (g.phase === 'sorteio' || g.phase === 'exhausted');
     if (pulou && !pulando) return nao('Pular sem trocar a pergunta');
     if (pulando) {
       if (!podeCur) return nao('Só quem está na vez pode pular');
-      if ((g.sortTema || base.theme) !== base.theme) return nao('Pular troca só a pergunta, não o tema');
+      if (((g.phase === 'sorteio' ? g.sortTema : g.exTheme) || base.theme) !== base.theme) return nao('Pular troca só a pergunta, não o tema');
       return sim();
     }
+    if (g.phase === 'sorteio' && base.phase === 'sorteio' && !igual(base.sortTema, g.sortTema)) return nao('O tema já foi escolhido');
     if (g.phase === 'sorteio' && g.sortTema && !temaPermitido(base, g, g.sortTema, false)) return nao('Tema não permitido nessa casa');
     if (g.phase === 'sorteio' && base.phase !== 'sorteio' && !(podeTema || quem.inicioVez)) return nao('Não é você quem escolhe o tema agora');
     if (g.phase === 'sorteio' && base.phase !== 'sorteio' && votoFinal) { const e = escolhaFinal(c, base, g.sortTema, quem); if (e) return nao(e) }
@@ -277,6 +287,7 @@ async function progresso(c, base, g, quem) {
   for (const k of ['tk', 'qd', 'q', 'theme', 'qt']) if (!igual(base[k], g[k])) return nao('A pergunta não pode mudar');
   const mud = k => !igual(base[k], g[k]);
   if ((mud('token') || mud('dobro') || mud('resp') || mud('chosen') || mud('hint') || mud('tEnd') || deuDica) && !podeCur) return nao('Só quem está na vez responde');
+  if ((mud('token') || mud('dobro')) && respondeu(base)) return nao('A aposta é feita antes de responder');
   if (mud('token')) {
     if (num(base.token) !== null) return nao('A ficha já foi escolhida');
     if (fin) return nao('Na pergunta final não tem ficha');
@@ -285,11 +296,10 @@ async function progresso(c, base, g, quem) {
   if (g.dobro) {
     const lv = num(base.qd) || 0;
     if (!dobroOn(base) || lv < 3 || fin || num(g.token) === null) return nao('Não dá para arriscar o dobro aqui');
-    if (mud('dobro') && (base.resp || (base.chosen !== null && base.chosen !== undefined))) return nao('Dobro depois de responder');
   }
   if (mud('hint')) { if (base.hint || !deuDica) return nao('Dica inválida') } else if (deuDica) return nao('Dica inválida');
   if (mud('resp')) {
-    if (base.resp || !g.resp || typeof g.resp.t !== 'string' || !g.resp.k || chaveUsada(c.votos, g.resp.k)) return nao('Resposta inválida'); if (mc(base)) return nao('Resposta inválida');
+    if (base.resp || !g.resp || typeof g.resp.t !== 'string' || typeof g.resp.k !== 'string' || !/^[A-Za-z0-9_-]{4,60}$/.test(g.resp.k) || chaveUsada(c.votos, g.resp.k)) return nao('Resposta inválida'); if (mc(base)) return nao('Resposta inválida');
     // prazo da votação: só com a opção ligada e perto de agora + o tempo da sala (aparelho antigo manda sem prazo e espera todos)
     if (g.resp.ate !== undefined) { const ms = tvoto(base) * 1000, a = +g.resp.ate; if (!ms || !Number.isFinite(a) || a < c.agora + ms - 5000 || a > c.agora + ms + 5000) return nao('Tempo da votação inválido') }
   }
@@ -301,6 +311,18 @@ async function progresso(c, base, g, quem) {
   if (mud('tEnd') && (Number.isFinite(+base.tEnd) && base.tEnd !== null || !tempoOk(c, g))) return nao('Tempo inválido');
   return sim();
 }
+// cada vez da partida tem o seu lugar na anotação do sorteio. A primeira vez não leva o número da partida: a pergunta é buscada antes de a sala saber que ela começou
+const vaga = g => +g.round === 1 && !+g.cur ? 'r1_0' : 'r' + (+g.round || 0) + '_' + (+g.cur || 0) + '_' + String(g.jogo || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
+// as vezes para que dá para sortear agora: a de quem está jogando e a do próximo (os aparelhos buscam a pergunta dele antes)
+function vagas(g) {
+  const P = g && pls(g);
+  if (!P || !P.length || !['theme', 'sorteio', 'question', 'exhausted', 'result'].includes(g.phase)) return ['r1_0'];
+  const nx = ((+g.cur || 0) + 1) % P.length, prox = vaga({ jogo: g.jogo, cur: nx, round: (+g.round || 1) + (nx ? 0 : 1) });
+  return g.phase === 'result' ? [prox] : [vaga(g), prox];
+}
+const FIM = ['result', 'won'];
+const respondeu = g => !!g.resp || num(g.chosen) !== null;
+const temPrazo = g => g.tEnd !== null && g.tEnd !== undefined;
 function fichaValida(base, g) {
   const P = pls(base), p = P[+base.cur || 0], t = num(g.token);
   return Number.isInteger(t) && t >= 1 && t <= nf(base) && !usadas(p).includes(t) && (+p.pos || 0) !== final(base);
@@ -344,7 +366,7 @@ async function fechamento(c, base, g, quem) {
   if (ok === null) return nao('Movimento que o jogo não permite');
   if (ok && num(base.token) === null && !fin) return nao('Acerto sem ficha');
   const ehCur = quem.idx === cur;
-  const escolha = base.chosen !== null && base.chosen !== undefined ? num(base.chosen) : num(g.chosen);
+  const escolha = num(base.chosen); // a alternativa que já estava marcada na sala
   if (ok) {
     if (mc(base) || temOpts(info)) {
       const o = Array.isArray(base.q) && Array.isArray(base.q[1]) ? base.q[1] : [];
@@ -438,7 +460,8 @@ async function confere(c) {
     const seen = Array.isArray(g.seen) ? g.seen : [];
     if (seen.length > 1) return nao('Partida nova com perguntas antigas');
     const base = baseDaVez(g, 0, 1, Q.map(p => Object.assign({}, p)), []);
-    return progresso(c, base, g, quem);
+    const r = await progresso(c, base, g, quem);
+    return r.ok ? Object.assign(r, { comeco: true }) : r;
   }
 
   // daqui para baixo: partida em andamento
@@ -457,7 +480,10 @@ async function confere(c) {
   if (r.ok) return r;
   // desfazer: volta a um estado que o servidor já aceitou, com o pedido aprovado pela turma
   const nq = nucleo(g);
-  if (nq !== nucleo(prev) && Array.isArray(c.hist) && c.hist.some(h => h && h.c === nq)) {
+  const volta = nq !== nucleo(prev) && Array.isArray(c.hist) ? c.hist.map(h => h && h.c).lastIndexOf(nq) : -1;
+  if (volta >= 0) {
+    // o pedido é de quem jogou por último: só volta por cima das jogadas da própria pessoa (d: quem fez; sala de antes desta regra não tem)
+    if (c.hist.slice(volta + 1).some(h => h && h.d && h.d !== c.dev)) return nao('Só dá para desfazer as suas últimas jogadas');
     if (!igual(P.map(identidade), Q.map(identidade))) return nao('Desfazer não troca jogadores');
     if (!(prev.desfazer && prev.desfazer.dev === c.dev && desfazerAprovado(prev, c.votos, c.lobby))) return nao('Desfazer precisa do voto da turma');
     if (g.desfazer) return nao('Pedido de desfazer continua aberto');
@@ -613,4 +639,4 @@ async function andamento(c, prev, g, quem) {
   return progresso(c, base, g, Object.assign({}, quem, { inicioVez: true }));
 }
 
-module.exports = { confere, nucleo, decisaoVoto, desfazerAprovado, expulsarAprovado, igualOficial, temaFinal, devsDe, respDe, pecaDe };
+module.exports = { vaga, vagas, confere, nucleo, decisaoVoto, desfazerAprovado, expulsarAprovado, igualOficial, temaFinal, devsDe, respDe, pecaDe };

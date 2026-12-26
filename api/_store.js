@@ -59,4 +59,19 @@ async function gravaSe(caminho, valor, etag) {
   return true;
 }
 
-module.exports = { DEV, MEM, ler, grava, gravaVarios, lerEtag, gravaSe };
+// os mais recentes de uma lista (a chave segue a ordem de chegada), de página em página até juntar "quantos" que servem.
+// No máximo 12 páginas: a função da Vercel tem hora para acabar.
+async function ultimos(caminho, quantos, serve, le = DEV ? null : ler) {
+  if (!le) return (await ler(caminho)) || {};
+  const out = {}; let ate = null, bons = 0;
+  for (let p = 0; p < 12; p++) {
+    const n = quantos + (ate ? 1 : 0), x = (await le(caminho, 'orderBy=' + encodeURIComponent('"$key"') + (ate ? '&endAt=' + encodeURIComponent(JSON.stringify(ate)) : '') + '&limitToLast=' + n)) || {};
+    const todas = Object.keys(x), ks = todas.filter(k => !(k in out)).sort();
+    for (const k of ks) { out[k] = x[k]; if (serve(x[k])) bons++ }
+    if (bons >= quantos || todas.length < n || !ks.length) break;
+    ate = ks[0];
+  }
+  return out;
+}
+
+module.exports = { ultimos, DEV, MEM, ler, grava, gravaVarios, lerEtag, gravaSe };

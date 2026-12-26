@@ -39,6 +39,8 @@ function chaveTk() { // chave para assinar os tokens de pergunta (derivada da cr
 // ---------------------------------------------------------------- banco em memória
 function cyrb53(str, seed = 0) { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677) } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return 4294967296 * (2097151 & h2) + (h1 >>> 0) }
 const qid = (t, q) => cyrb53(t === 'V' ? t + '|' + q[0] + '|' + q[1][q[2]] : t + '|' + q[0]).toString(36);
+// o id de Variedades que vai para os aparelhos. O de cima fica só no servidor (é o que o plano do Desafio usa)
+const qidPub = (q, dup) => cyrb53('V?|' + q[0] + (dup ? '|' + q[1].map(String).sort().join('|') : '')).toString(36);
 const bucketOf = (t, q) => (t === 'V' ? q[3] : q[2]) || 'geral';
 const qDiff = (t, q) => (t === 'V' ? q[4] : q[3]) || 2;
 const resposta = (t, q) => t === 'V' ? q[1][q[2]] : q[1];
@@ -59,8 +61,13 @@ function monta(raw, versao, erradas) {
   ORDER.forEach(t => {
     const items = arr(raw && raw[t]).map(q => { q = arr(q); if (t === 'V') q[1] = arr(q[1]); return q });
     const ids = items.map(q => qid(t, q)), idx = new Map(ids.map((id, i) => [id, i]));
+    let pub = ids; // os dois ids acham a pergunta: os aparelhos ainda têm o antigo na lista de já usadas
+    if (t === 'V') {
+      const n = new Map(); items.forEach(q => n.set(q[0], (n.get(q[0]) || 0) + 1));
+      pub = items.map(q => qidPub(q, n.get(q[0]) > 1)); pub.forEach((id, i) => { if (!idx.has(id)) idx.set(id, i) });
+    }
     const lv = [0, 0, 0, 0, 0]; items.forEach(q => lv[qDiff(t, q)]++);
-    B.temas[t] = { items, ids, idx, lv, info: new Map() };
+    B.temas[t] = { items, ids, pub, idx, lv, info: new Map() };
   });
   // alternativas erradas escritas à mão (nó banco/erradas: [pergunta, errada1, errada2, errada3]), usadas em api/_desafio.js
   // (com um 1 no fim, a pergunta é de um lote que já nasce com as erradas: não entra nos moldes que geram erradas para as outras)
@@ -132,6 +139,7 @@ function leaks(B, t, i, vistas) {
   }
   return false;
 }
+const tem = (set, T, i) => set.has(T.ids[i]) || set.has(T.pub[i]);
 const rnd = n => crypto.randomInt(n);
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a }
 function sortear(B, t, nivel, usadas, vistas, junta, minimo) {
@@ -139,7 +147,7 @@ function sortear(B, t, nivel, usadas, vistas, junta, minimo) {
   const used = new Set(usadas), byLv = { 1: [], 2: [], 3: [], 4: [] };
   const refs = B.temas[t].items.map((_, i) => [t, i]);
   if (junta && B.extra[t]) refs.push(...B.extra[t]);
-  for (const r of refs) { const [s, i] = r; if (!used.has(B.temas[s].ids[i])) byLv[qDiff(s, B.temas[s].items[i])].push(r) }
+  for (const r of refs) { const [s, i] = r; if (!tem(used, B.temas[s], i)) byLv[qDiff(s, B.temas[s].items[i])].push(r) }
   // nível: 'misto' (todos), um só ('3') ou vários juntos ('12', '34'...)
   let lv = String(nivel || 'misto');
   const escolhidos = lv === 'misto' ? [1, 2, 3, 4] : [...new Set(lv.replace(/[^1-4]/g, '').split('').map(Number))].sort();
@@ -169,7 +177,7 @@ function sortear(B, t, nivel, usadas, vistas, junta, minimo) {
   order = order.filter(l => byLv[l].length);
   if (!order.length) { // acabou o tema: diz quais perguntas usadas são deste baralho (para liberar só elas)
     const ids = {};
-    for (const [s, i] of refs) { const id = B.temas[s].ids[i]; if (used.has(id)) (ids[s] = ids[s] || []).push(id) }
+    for (const [s, i] of refs) for (const id of new Set([B.temas[s].ids[i], B.temas[s].pub[i]])) if (used.has(id)) (ids[s] = ids[s] || []).push(id);
     return { esgotado: true, ids };
   }
   const tryPool = pool => {
@@ -268,7 +276,7 @@ async function salaLiberou(sala, id) {
   if (!e || !e.g) return false;
   let g; try { g = JSON.parse(e.g) } catch (x) { return false }
   if (g.qid !== id) return false;
-  return !!(g.resp || (g.chosen !== null && g.chosen !== undefined) || g.phase === 'result' || g.phase === 'won');
+  return g.phase === 'result' || g.phase === 'won' || (g.phase === 'question' && !!(g.resp || (g.chosen !== null && g.chosen !== undefined)));
 }
 function mascara(a) {
   let m = String(a).replace(/\(.*?\)/g, ' ').split(/[;\/]/)[0].replace(/\s+/g, ' ').trim();
@@ -326,10 +334,12 @@ async function turma(acao, body) {
     if (!lista.length) throw falhaP(404, 'O baralho da turma está vazio.');
     const usadas = new Set(Array.isArray(body.usadas) ? body.usadas.slice(0, 2000).map(String) : []);
     const livres = lista.filter(([id]) => !usadas.has(id));
-    if (!livres.length) return { esgotado: true, ids: { F: lista.map(([id]) => id) } };
-    const [id, x] = livres[rnd(livres.length)], nv = nivelF(x), ops = opsF(x);
+    const sorteia = () => livres.length ? { i: livres[rnd(livres.length)][0] } : { esgotado: true, ids: { F: lista.map(([id]) => id) } };
+    const r = sala ? await daSala(sala, 'F', body.vez, sorteia, y => lista.some(([id]) => id === y.i)) : sorteia();
+    if (r.esgotado) return r;
+    const [id, x] = lista.find(([k]) => k === r.i), nv = nivelF(x), ops = opsF(x);
     if (sala) await ST.grava('PUT', 'srv/fq/' + sala + '/' + id, { q: x.q, a: x.a, e: ops ? x.e : null, nv });
-    const out = { id, t: 'F', q: x.q, b: 'turma', d: nv, lvNote: '', tk: assina({ i: id, t: 'F', m: sala ? 'o' : 'l', s: sala, u: sala ? null : uid, e: Date.now() + 864e5 }) };
+    const out = { id, t: 'F', q: x.q, b: 'turma', d: nv, lvNote: '', tk: assina({ i: id, t: 'F', m: sala ? 'o' : 'l', s: sala, u: sala ? null : uid, e: Date.now() + 864e5, r: sala ? 1 : undefined }) };
     if (ops) out.opts = shuffle(ops.slice());
     return out;
   }
@@ -343,12 +353,55 @@ async function turma(acao, body) {
   }
   if (acao === 'dica') {
     const ops = opsF(x);
-    if (ops) { const h = crypto.createHmac('sha256', chaveTk()).update('dica|' + body.tk).digest(); return { elim: x.e[h.readUInt32BE(0) % 3] } }
+    if (tk.m === 'o') await dicaDaSala(tk, body);
+    if (ops) return { elim: x.e[qualDica(tk, body) % 3] };
     return mascara(x.a);
   }
   if (acao === 'forma') throw falhaP(404, 'Essa pergunta não tem desenho.');
   throw falhaP(400, 'Ação inválida');
 }
+
+// Sala online: cada vez tem uma pergunta só por tema. Quem pedir de novo recebe a mesma, até ela ser aberta (salas.js, jogada, tira a anotação).
+// vez: [rodada, peça] para quem é o pedido; sorteia(g) devolve { i: id, ... } ou { esgotado }; vale(x): a anotada ainda existe no banco
+async function daSala(sala, t, vez, sorteia, vale) {
+  const no = 'srv/sorteio/' + sala + '/' + t;
+  let [est, reg] = await Promise.all([ST.ler('salas/' + sala + '/estado'), ST.lerEtag(no)]), g = null;
+  try { g = JSON.parse(est.g) } catch (e) {}
+  if (!g) return sorteia(null);
+  const J = require('./_juiz.js'), ha = J.vagas(g), quer = Array.isArray(vez) ? J.vaga({ jogo: g.jogo, round: vez[0], cur: vez[1] }) : '', aqui = ha.includes(quer) ? quer : ha[0];
+  const ja = new Set((Array.isArray(g.seen) ? g.seen : []).map(x => String(x && x[1])));
+  for (let n = 0; ; n++) {
+    const v = reg.v && typeof reg.v === 'object' ? reg.v : {}, x = v[aqui];
+    if (x && !ja.has(String(x.i)) && vale(x)) return x;
+    const y = sorteia(g);
+    if (y.esgotado) return y;
+    // dois aparelhos pedindo juntos ficam com a mesma: quem gravou primeiro
+    if (await ST.gravaSe(no, Object.assign(Object.fromEntries(Object.entries(v).filter(([k]) => ha.includes(k))), { [aqui]: y }), reg.etag)) return y;
+    if (n >= 4) throw falhaP(409, 'Mais gente sorteou ao mesmo tempo. Tente de novo.');
+    reg = await ST.lerEtag(no);
+  }
+}
+// a dica é uma por peça em cada partida, e só para quem está na vez, com a pergunta aberta
+async function dicaDaSala(tk, body) {
+  const dev = String(body.dev || ''), chave = String(body.chave || '');
+  if (!/^[A-Za-z0-9_-]{1,60}$/.test(dev) || !chave) throw falhaP(403, 'Recarregue a página para usar a dica.');
+  const [est, guardada] = await Promise.all([ST.ler('salas/' + tk.s + '/estado'), ST.ler('srv/chaves/' + tk.s + '/' + dev)]);
+  if (!guardada || guardada !== crypto.createHash('sha256').update(chave).digest('hex')) throw falhaP(403, 'Recarregue a página para usar a dica.');
+  let g = null; try { g = JSON.parse(est.g) } catch (e) {}
+  const J = require('./_juiz.js'), p = g && Array.isArray(g.players) && g.players[+g.cur || 0];
+  if (!p || g.phase !== 'question' || g.qid !== tk.i || g.resp || (g.chosen !== null && g.chosen !== undefined)) throw falhaP(409, 'Essa pergunta já foi respondida.');
+  if (!J.devsDe(p).includes(dev)) throw falhaP(403, 'A dica é de quem está na vez.');
+  const no = 'srv/dica/' + tk.s + '/' + p.dev, jogo = String(g.jogo || '');
+  for (let n = 0; n < 4; n++) {
+    const r = await ST.lerEtag(no), v = r.v;
+    if (v && v.j === jogo && v.q === tk.i) return; // pediu de novo na mesma pergunta: a mesma dica
+    if ((v && v.j === jogo) || (p.aj && p.aj.dica)) throw falhaP(409, 'A dica dessa partida já foi usada.');
+    if (await ST.gravaSe(no, { j: jogo, q: tk.i }, r.etag)) return;
+  }
+  throw falhaP(409, 'Não consegui buscar a dica agora. Tente de novo.');
+}
+// qual errada sai: sempre a mesma para a mesma pergunta (na sala, também se ela for sorteada de novo)
+const qualDica = (tk, body) => crypto.createHmac('sha256', chaveTk()).update('dica|' + (tk.m === 'o' ? tk.s + '|' + tk.t + '|' + tk.i : body.tk)).digest().readUInt32BE(0);
 
 // ---------------------------------------------------------------- rotas
 async function handle(acao, body) {
@@ -378,11 +431,17 @@ async function handle(acao, body) {
     const sala = body.sala && /^[A-Z0-9]{4,6}$/.test(body.sala) ? body.sala : null;
     let fora = usadas; // na sala online, as perguntas que já saíram no Desafio do dia ficam de fora (a certa está no arquivo)
     if (sala) { try { fora = usadas.concat([...(await idsDesafios(B))]) } catch (e) {} }
-    const r = sortear(B, t, body.nivel, fora, vistas, !!body.junta && CLASSICO.includes(t), sala ? 40 : 0);
+    // na partida em andamento vale o nível que está na sala; antes de começar, o que o aparelho mandou
+    const sorteia = g => {
+      const r = sortear(B, t, g && Array.isArray(g.players) && g.players.length && g.phase !== 'setup' && g.phase !== 'won' ? g.level : body.nivel, fora, vistas, !!body.junta && CLASSICO.includes(t), sala ? 40 : 0);
+      return r.esgotado ? r : { i: B.temas[r.s].pub[r.i], s: r.s, n: r.lvNote || null };
+    };
+    const acha = y => B.temas[y.s] ? B.temas[y.s].idx.get(y.i) : undefined;
+    const r = sala ? await daSala(sala, t, body.vez, sorteia, y => acha(y) !== undefined) : sorteia(null);
     if (r.esgotado) return r;
-    const s = r.s, q = B.temas[s].items[r.i], id = B.temas[s].ids[r.i];
+    const s = r.s, id = r.i, q = B.temas[s].items[acha(r)];
     // o nível vai junto no recibo: a conta dá os pontos lendo daqui, sem baixar o banco inteiro (4 MB) só para isso
-    const out = { id, t: s, q: textoQ(q[0]), b: bucketOf(s, q), d: qDiff(s, q), lvNote: r.lvNote, tk: assina({ i: id, t: s, m: sala ? 'o' : 'l', s: sala, e: Date.now() + 864e5, n: Math.min(4, Math.max(1, +qDiff(s, q) || 2)) }) };
+    const out = { id, t: s, q: textoQ(q[0]), b: bucketOf(s, q), d: qDiff(s, q), lvNote: r.n || '', tk: assina({ i: id, t: s, m: sala ? 'o' : 'l', s: sala, e: Date.now() + 864e5, n: Math.min(4, Math.max(1, +qDiff(s, q) || 2)), r: sala ? 1 : undefined }) }; // r: saiu com anotação na sala (o juiz confere)
     if (s === 'V') out.opts = shuffle(q[1].slice());
     return out;
   }
@@ -404,7 +463,8 @@ async function handle(acao, body) {
   }
   if (acao === 'dica') {
     // a alternativa eliminada é sempre a mesma para a mesma pergunta: pedir de novo não vai tirando as erradas até sobrar a certa
-    if (t === 'V') { const erradas = q[1].filter((_, j) => j !== q[2]); const h = crypto.createHmac('sha256', chaveTk()).update('dica|' + body.tk).digest(); return { elim: erradas[h.readUInt32BE(0) % erradas.length] } }
+    if (tk.m === 'o') await dicaDaSala(tk, body);
+    if (t === 'V') { const erradas = q[1].filter((_, j) => j !== q[2]); return { elim: erradas[qualDica(tk, body) % erradas.length] } }
     return mascara(q[1]);
   }
   throw Object.assign(new Error('Ação inválida'), { status: 400 });
@@ -444,14 +504,14 @@ module.exports._pergTk = async tk => {
   if (!x || typeof x.i !== 'string' || typeof x.t !== 'string') return null;
   if (x.t === 'F') {
     const f = await perguntaF(x);
-    return f ? { qid: x.i, t: 'F', m: x.m, s: x.s || null, e: +x.e || 0, nivel: nivelF(f), q: f.q, a: f.a, opts: opsF(f), mapa: null } : null;
+    return f ? { qid: x.i, t: 'F', m: x.m, s: x.s || null, e: +x.e || 0, r: x.r, nivel: nivelF(f), q: f.q, a: f.a, opts: opsF(f), mapa: null } : null;
   }
   const B = await banco(), T = B.temas[x.t];
   if (!T) return null;
   const i = T.idx.get(x.i);
   if (i === undefined) return null;
   const q = T.items[i];
-  return { qid: x.i, t: x.t, m: x.m, s: x.s || null, e: +x.e || 0, nivel: Math.min(4, Math.max(1, +qDiff(x.t, q) || 2)),
+  return { qid: x.i, t: x.t, m: x.m, s: x.s || null, e: +x.e || 0, r: x.r, nivel: Math.min(4, Math.max(1, +qDiff(x.t, q) || 2)),
     q: textoQ(q[0]), a: resposta(x.t, q), opts: x.t === 'V' ? q[1].slice() : null, mapa: formaDe(q) ? B.mapa[formaDe(q)] || null : null };
 };
 // Sobrevivência relâmpago: uma pergunta de múltipla escolha do nível pedido (ou do mais perto), de um dos temas,
@@ -461,7 +521,7 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
   const B = await banco(), ev = new Set((evitar || []).map(String));
   try { (await idsDesafios(B)).forEach(id => ev.add(id)) } catch (e) {} // nada que já saiu num Desafio do dia (a certa está no arquivo)
   const lista = [...new Set(temas || [])].filter(t => B.temas[t] && B.temas[t].items.length);
-  const livres = (t, n) => n < 1 || n > 4 ? [] : DSF.pool(B, FX, t, n).filter(i => !ev.has(B.temas[t].ids[i]));
+  const livres = (t, n) => n < 1 || n > 4 ? [] : DSF.pool(B, FX, t, n).filter(i => !tem(ev, B.temas[t], i));
   for (const alt of [nv, nv - 1, nv + 1, nv - 2, nv + 2, nv - 3, nv + 3]) {
     if (alt < 1 || alt > 4) continue;
     // tema com poucas perguntas de múltipla escolha nesse nível (as de resposta digitada nem sempre ganham alternativas):
@@ -479,7 +539,7 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
       const l = l1.length && (!l2.length || rnd(2) === 0) ? l1 : l2, i = l[rnd(l.length)], o = DSF.opcoes(B, FX, t, i);
       if (!o) { l.splice(l.indexOf(i), 1); if (!l1.length && !l2.length) cands.splice(k, 1); continue }
       const q = B.temas[t].items[i], ops = shuffle(o.ops.slice());
-      return { qid: B.temas[t].ids[i], t, q: DSF.semLista(textoQ(q[0]), ops), o: ops, c: ops.indexOf(o.certa), nv: Math.min(4, Math.max(1, +qDiff(t, q) || 2)) };
+      return { qid: B.temas[t].pub[i], t, q: DSF.semLista(textoQ(q[0]), ops), o: ops, c: ops.indexOf(o.certa), nv: Math.min(4, Math.max(1, +qDiff(t, q) || 2)) };
     }
   }
   return null;
@@ -494,7 +554,7 @@ module.exports._svFiltra = async (temas, ids) => {
   const ok = new Set();
   for (const t of new Set(temas || [])) {
     if (!B.temas[t]) continue;
-    if (!SV_IDS.t[t]) { const s = new Set(); for (let n = 1; n <= 4; n++) DSF.pool(B, FX, t, n).forEach(i => s.add(B.temas[t].ids[i])); SV_IDS.t[t] = s }
+    if (!SV_IDS.t[t]) { const s = new Set(); for (let n = 1; n <= 4; n++) DSF.pool(B, FX, t, n).forEach(i => s.add(B.temas[t].ids[i]).add(B.temas[t].pub[i])); SV_IDS.t[t] = s }
     SV_IDS.t[t].forEach(id => ok.add(id));
   }
   const out = [], vistos = new Set();
@@ -525,7 +585,7 @@ module.exports._pergId = async (t, id) => {
   const i = T.idx.get(id);
   if (i === undefined) return null;
   const q = T.items[i];
-  return { q: textoQ(q[0]), a: resposta(t, q), nivel: Math.min(4, Math.max(1, +qDiff(t, q) || 2)), assunto: bucketOf(t, q), tema: TEMA_N[t] || t };
+  return { id: T.ids[i], q: textoQ(q[0]), a: resposta(t, q), nivel: Math.min(4, Math.max(1, +qDiff(t, q) || 2)), assunto: bucketOf(t, q), tema: TEMA_N[t] || t };
 };
 // para conferir o desafio nos testes
 module.exports._desafioTeste = async (dia, temas) => { const B = await banco(); return DSF.monta(B, FX, dia, temas || ORDER.filter(t => t !== 'N')) };

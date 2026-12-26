@@ -99,27 +99,52 @@
 
   // ----- modo solo: mora dentro do app (Solo.java); aqui é só o cartão do início -----
   if(C.isPluginAvailable('Solo')){
-    const abre=()=>{SOLO_ABERTO=true;musAnda();return nativo('Solo','abre').catch(e=>{SOLO_ABERTO=false;throw e})},INI='2026-12-25'; // primeiro dia da fase do dia (igual em api/_solo.js)
+    const abre=async()=>{SOLO_ABERTO=true;musAnda();await gaveta().catch(e=>console.warn('modo solo:',e&&e.message));return nativo('Solo','abre').catch(e=>{SOLO_ABERTO=false;throw e})},INI='2026-12-25'; // primeiro dia da fase do dia (igual em api/_solo.js)
     const lido=s=>{try{const p=JSON.parse(s);return p&&p.v===1?p:null}catch(e){return null}};
+    // cada conta tem o seu progresso neste celular: o que está em uso leva a marca de quem é, o das outras fica guardado (Solo.java, "arquivo")
+    const donoDe=async uid=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
+    const limpo=(p,x)=>Object.assign({v:1,som:p.som,efx:p.efx,mus:p.mus,vib:p.vib,lamp:5,cnt:{}},x); // do começo, com os sons do jeito que estavam
+    // vai abrir com o progresso de outra conta no lugar: troca aqui mesmo, sem precisar de internet
+    async function gaveta(){
+      const u=CONTA.user;if(!u)return;
+      const dono=await donoDe(u.uid),r=await nativo('Solo','estado',{conta:dono}),p=lido(r.progresso);
+      if(!r.guarda||!p||!p.cnt||!p.conta||p.conta===dono)return;
+      const novo=Object.assign(lido(r.arquivo)||limpo(p),{conta:dono});
+      if((await nativo('Solo','guarda',{antes:r.progresso,novo:JSON.stringify(novo),arquiva:p.conta})).ok)pinta(novo);
+    }
+    // a pessoa tocou em "Sair da conta": o progresso fica guardado para ela e o modo solo recomeça do zero para quem ficar. Só aqui:
+    // estar sem conta porque a internet caiu ou o app acabou de abrir não mexe em nada
+    async function sai(uid){
+      const dono=await donoDe(uid);
+      for(let i=0;i<3;i++){
+        const r=await nativo('Solo','estado',{conta:dono}),p=lido(r.progresso);
+        if(!r.guarda||!p||!p.cnt||(!p.conta&&r.arquivo))return false; // os dois ainda não foram juntados: deixa como está, para não perder nenhum
+        const novo=limpo(p),ok=await nativo('Solo','guarda',{antes:r.progresso,novo:JSON.stringify(novo),arquiva:p.conta||dono});
+        if(ok.ok){pinta(novo);return true}
+        if(ok.aberto)return false;
+      }
+      return false;
+    }
     // dias seguidos: vale a fase do dia ou o Desafio; a cada 7, uma lâmpada reserva, que cobre um dia perdido (igual a seguidos() em solo/jogo.js do app)
     const seguidos=(l,hoje)=>{const tem=new Set(l);let seq=0,res=0;if(l.length)for(let t=Date.parse(l[0]);;t+=864e5){const d=new Date(t).toISOString().slice(0,10);if(d>hoje)break;if(tem.has(d)){if(++seq%7===0)res=Math.min(2,res+1)}else if(d<hoje){if(res)res--;else seq=0}}return seq};
     const pinta=p=>{p=p||{};const antes=SOLO_AP&&SOLO_AP.k,dd=p.dd||{},hoje=diaBrasilia(),dias=[...new Set([...Object.keys(dd),...(p.dsf||[])])].sort(),seq=seguidos(dias,hoje),hj=dias.includes(hoje),pr=!!p.pr&&!Object.values(p.ent||{}).includes(hoje),k=JSON.stringify([p.est,p.nc,seq,hj,dd[hoje],!!p.cnt,pr]); // pr: o prêmio de hoje ainda espera (app 1.13 em diante)
-      SOLO_AP={est:p.est||[],nc:p.nc||1,dia:!!p.cnt,seq,hj,fez:!!dd[hoje],pr,k,abre,junta};if(!MODE&&k!==antes)render()};
+      SOLO_AP={est:p.est||[],nc:p.nc||1,dia:!!p.cnt,seq,hj,fez:!!dd[hoje],pr,k,abre,junta,sai};if(!MODE&&k!==antes)render()};
     // junta o progresso daqui com o da conta (api/_solo.js) e devolve ao celular. Sem conta, só conta ao modo solo os dias de Desafio.
     // O app só aceita gravar se nada mudou desde a leitura (a pessoa pode ter jogado enquanto a internet respondia).
     let indo=null;
     const junta=()=>indo||(indo=faz().catch(e=>console.warn('modo solo na conta:',e&&e.message)).finally(()=>{indo=null}));
     async function faz(vez=0){
-      const u=CONTA.user,dono=u?[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.uid)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join(''):'';
+      const u=CONTA.user,dono=u?await donoDe(u.uid):'';
       const r=await nativo('Solo','estado',{conta:dono}),p=lido(r.progresso);pinta(p);
       if(!r.guarda||(p&&!p.cnt))return; // app antigo, ou progresso antigo que o modo solo ainda vai arrumar quando abrir
       const outra=!!(u&&p&&p.conta&&p.conta!==dono),meu=outra?lido(r.arquivo):p; // o que está aqui é de outra conta: fica guardado para ela
+      const gav=u&&p&&!p.conta?lido(r.arquivo):null; // jogou sem conta e voltou para ela: junta também o que estava guardado
       let novo=Object.assign({},p,meu||{});
       if(u){
-        const j=await contaApi('POST',{acao:'solo',solo:meu});if(!CONTA.user||CONTA.user.uid!==u.uid)return;
-        if(outra&&!meu)novo={v:1,som:p.som,lamp:5};
+        let j=await contaApi('POST',{acao:'solo',solo:meu});if(gav)j=await contaApi('POST',{acao:'solo',solo:gav});if(!CONTA.user||CONTA.user.uid!==u.uid)return;
+        if(outra&&!meu)novo=limpo(p);
         Object.assign(novo,j.solo,{v:1,conta:dono,dsf:j.dsf,mis:j.mis||[]}); // mis: dias em que fechou as três missões (app 1.15 em diante)
-        if(meu){novo.tem=[...new Set([...(j.solo.tem||[]),...Object.values(meu.tem||{})])];novo.rosto=j.solo.rosto||meu.rosto||''} // visual comprado neste celular não some, mesmo que a conta ainda não saiba das moedas dele
+        if(meu){novo.tem=[...new Set([...(j.solo.tem||[]),...Object.values(meu.tem||{}),...Object.values(gav&&gav.tem||{})])];novo.rosto=j.solo.rosto||meu.rosto||gav&&gav.rosto||''} // visual comprado neste celular não some, mesmo que a conta ainda não saiba das moedas dele
       }else novo=Object.assign({v:1},p,{dsf:[...new Set([...(p&&p.dsf||[]),...Object.keys(dsfHist()).filter(d=>d>=INI)])].sort()});
       const s=JSON.stringify(novo);if(s===r.progresso||(!u&&!p&&!novo.dsf.length))return;
       const ok=await nativo('Solo','guarda',{antes:r.progresso,novo:s,arquiva:outra?p.conta:''});

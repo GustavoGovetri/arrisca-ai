@@ -232,40 +232,46 @@ async function titulo(body) {
     idade ? { ['srv/semchat/' + code + '/' + q.dev]: idade.chat ? semChat || null : FECHADO() } : {}));
   return Object.assign({ titulo: v, semChat: semChat || 0 }, idade ? { idade } : {});
 }
-const liberou = g => !!(g && g.qid && g.tk && (g.resp || (g.chosen !== null && g.chosen !== undefined) || g.phase === 'result' || g.phase === 'won'));
+const liberou = g => !!(g && g.qid && g.tk && (g.phase === 'result' || g.phase === 'won' || (g.phase === 'question' && (g.resp || (g.chosen !== null && g.chosen !== undefined)))));
 let PERG = null;
 function perg() { if (!PERG) PERG = require('./perguntas.js')._pergTk; return PERG }
 async function jogada(body) {
   const code = codigo(body.sala), q = quem(body);
   if (typeof body.g !== 'string' || body.g.length > MAX_G) throw erro(400, 'Estado inválido');
   if (body.g.length > MAX_G_ESPERA && (estadoG({ g: body.g }) || {}).phase === 'setup') throw erro(400, 'Estado inválido');
-  const base = Number(body.base);
-  const [meta, est, guardada, jog, votos, hist] = await Promise.all([
+  const base = Number(body.base), next = estadoG({ g: body.g });
+  const noSorteio = next && next.phase === 'question' && TEMAS_VOTO.includes(next.theme) ? 'srv/sorteio/' + code + '/' + next.theme : null;
+  const [meta, est, guardada, jog, votos, hist, sorteio] = await Promise.all([
     ST.ler('salas/' + code + '/meta'), ST.lerEtag('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev),
     DEV ? Promise.resolve(body.lobby && typeof body.lobby === 'object' ? body.lobby : {}) : ST.ler('salas/' + code + '/jogadores'),
-    ST.ler('salas/' + code + '/votos'), ST.ler('srv/hist/' + code)
+    ST.ler('salas/' + code + '/votos'), ST.ler('srv/hist/' + code), noSorteio ? ST.ler(noSorteio) : null
   ]);
   if (!meta) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
   const atual = est.v || null;
   const devolve = atual && typeof atual.v === 'number' ? { v: atual.v, g: atual.g, por: atual.por || null, ts: atual.ts || 0 } : null;
   if (!atual || atual.v !== base) throw erro(409, 'Alguém mexeu ao mesmo tempo', { estado: devolve });
-  const next = estadoG({ g: body.g });
-  const h = Array.isArray(hist) ? hist : [];
+  const h = Array.isArray(hist) ? hist : [], antes = estadoG(atual) || {};
   const r = await juiz.confere({ prev: estadoG(atual), next, dev: q.dev, host: meta.host, lobby: jog || {}, votos: votos || {}, hist: h,
-    sala: code, agora: Date.now(), perg: perg(), semLobby: DEV && !body.lobby, porAnterior: atual.por || null });
+    sala: code, agora: Date.now(), perg: perg(), semLobby: DEV && !body.lobby, porAnterior: atual.por || null, sorteio: sorteio || {} });
   if (!r.ok) {
     if (DEV) { const a = estadoG(atual) || {}; console.log('[juiz] recusou', q.dev, r.motivo, '|', a.phase, a.cur, a.qid, a.resp && a.resp.k, '→', next.phase, next.cur, next.qid, '| votos', JSON.stringify(votos)) }
     throw erro(403, r.motivo, { estado: devolve });
   }
   const agora = Date.now(), v = base + 1;
+  // cada partida em equipes tem um número só do servidor, que entra na chave do chat de cada time. Antes do estado: quem recebe a partida já pede a chave
+  if (r.comeco && next.equipes) await ST.grava('PUT', 'srv/semente/' + code, crypto.randomBytes(12).toString('hex'));
   const gravou = await ST.gravaSe('salas/' + code + '/estado', { v, g: body.g, por: q.dev, ts: agora }, est.etag);
   if (!gravou) { const e2 = await ST.ler('salas/' + code + '/estado'); throw erro(409, 'Alguém mexeu ao mesmo tempo', { estado: e2 }) }
-  const prevN = juiz.nucleo(estadoG(atual) || {});
-  const nh = (h.length ? h : [{ v: base, c: prevN }]).concat([{ v, c: juiz.nucleo(next) }]).slice(-25);
+  const prevN = juiz.nucleo(antes);
+  const nh = (h.length ? h : [{ v: base, c: prevN }]).concat([{ v, c: juiz.nucleo(next), d: q.dev }]).slice(-25); // d: quem fez a jogada (só ela desfaz)
   const mapa = { ['srv/hist/' + code]: nh };
   // partida nova: de quem são as perguntas da turma fica decidido aqui, por quem criou a sala e com a sala como estava na espera
-  if (next.jogo && next.jogo !== (estadoG(atual) || {}).jogo) mapa['srv/turma/' + code] = !next.publica && [].concat(next.selThemes, next.themes).includes('F') ? q.dev : false;
+  if (r.comeco) mapa['srv/turma/' + code] = !next.publica && [].concat(next.selThemes, next.themes).includes('F') ? q.dev : false;
+  // a pergunta sorteada foi aberta: o próximo sorteio desse tema já pode ser outra (perguntas.js, daSala)
+  if (noSorteio && ((sorteio || {})[juiz.vaga(next)] || {}).i === next.qid) mapa[noSorteio + '/' + juiz.vaga(next)] = null;
+  // a turma aprovou desfazer uma dica: a peça pode usar a dela de novo
+  if (r.desfez) antes.players.forEach((p, i) => { const n = next.players[i]; if (p && p.aj && p.aj.dica && !(n && n.aj && n.aj.dica) && ID.test(String(p.dev))) mapa['srv/dica/' + code + '/' + p.dev] = null });
   // quem criou a sala foi tirado da partida: o comando da sala passa para o primeiro da roda
   if (r.expulso && (r.saiu || [r.expulso]).includes(meta.host) && Array.isArray(next.players) && next.players[0]) mapa['salas/' + code + '/meta/host'] = juiz.devsDe(next.players[0])[0] || next.players[0].dev;
   if (r.resp) mapa['srv/resp/' + code + '/' + r.resp.qid] = Object.assign({}, r.resp, { jogo: next.jogo || null, w: agora });
@@ -519,7 +525,7 @@ async function qeHist(code, g, P, [h, us]) { // o que a sala e os aparelhos de q
   if (us && typeof us === 'object') P.forEach(p => { const o = us[p.dev]; if (o && typeof o.QE === 'string') ids.push(...o.QE.split(' ').slice(-2000)) });
   if (typeof h === 'string' && h) ids.push(...h.split(' '));
   (g.seen || []).forEach(s => s && s[1] && ids.push(String(s[1])));
-  const tem = new Set(Q.r.map(x => x.id));
+  const tem = new Set(Q.r.flatMap(x => [x.id, x.v])); // v: o id que os aparelhos guardavam até 26/12/2026
   return [...new Set(ids)].filter(i => tem.has(i)).slice(-SV_HIST);
 }
 const qeGuarda = (code, x, jogo) => ({ ['srv/sv/' + code + '/' + x.id]: { n: x.n, ps: x.ps, al: x.al, c: x.c, t: x.t, jogo } });
@@ -694,28 +700,28 @@ function segredoTime() {
   if (process.env.ARRISCA_DEV_KEY) return process.env.ARRISCA_DEV_KEY + '|time';
   return require('./_fb').cred().private_key + '|arrisca-time';
 }
-function timeDe(code, g, dev) { // null: não está num time
+function timeDe(code, g, dev, semente) { // null: não está num time
   const p = g && g.equipes && Array.isArray(g.players) && g.jogo ? g.players.find(x => x && Array.isArray(x.membros) && juiz.devsDe(x).includes(dev)) : null;
   if (!p || !/^eq[0-3]$/.test(String(p.dev))) return null;
-  return { eq: p.dev, jogo: g.jogo, k: crypto.createHmac('sha256', segredoTime()).update('time|' + code + '|' + g.jogo + '|' + p.dev).digest() };
+  return { eq: p.dev, jogo: g.jogo, k: crypto.createHmac('sha256', segredoTime()).update('time|' + code + '|' + g.jogo + '|' + p.dev + (semente ? '|' + semente : '')).digest() };
 }
 async function chaveTime(body) {
   const code = codigo(body.sala), q = quem(body);
-  const [est, guardada] = await Promise.all([ST.ler('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
+  const [est, guardada, semente] = await Promise.all([ST.ler('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/semente/' + code)]);
   if (!est) throw erro(404, 'Sala não encontrada');
   await confereChave(code, q, guardada);
   const g = estadoG(est);
   if (!g || !g.equipes || !Array.isArray(g.players) || !g.jogo) throw erro(409, 'A partida não é em equipes');
-  const t = timeDe(code, g, q.dev);
+  const t = timeDe(code, g, q.dev, semente);
   if (!t) throw erro(403, 'Só quem está num time');
   return { eq: t.eq, jogo: t.jogo, k: t.k.toString('base64') };
 }
 // reportar alguém: só quem entrou na sala com este aparelho
 async function reportar(body) {
   const code = codigo(body.sala), q = quem(body);
-  const [est, guardada] = await Promise.all([ST.ler('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev)]);
+  const [est, guardada, semente] = await Promise.all([ST.ler('salas/' + code + '/estado'), ST.ler('srv/chaves/' + code + '/' + q.dev), ST.ler('srv/semente/' + code)]);
   if (guardada !== q.h) throw erro(403, 'Só quem está na sala pode reportar alguém dela.');
-  return PES.reporta(code, q.dev, body, timeDe(code, estadoG(est), q.dev));
+  return PES.reporta(code, q.dev, body, timeDe(code, estadoG(est), q.dev, semente));
 }
 
 // sala com todo mundo desconectado há 10 minutos sai do banco (varredura no máximo uma vez por minuto, aproveitando quem

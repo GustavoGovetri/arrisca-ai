@@ -1,6 +1,6 @@
 // Pontos, estatísticas, ranking e conquistas das contas (só partidas online).
 const PONTOS = [0, 1, 2, 3, 5]; // por nível: fácil 1, médio 2, difícil 3, impossível 5
-const VITORIA = 10;
+const VITORIA = 10, VITORIAS_DIA = 30; // passou disso no mesmo dia: a vitória conta, os +10 não
 const TEMAS = {
   M: ['Mundo', '🌍'], H: ['História', '📜'], AL: ['Artes e Literatura', '🎨'], MU: ['Música', '🎵'], CS: ['Cinema e Séries', '🎬'], S: ['Sociedade', '🏛️'],
   CT: ['Ciência', '🔬'], TI: ['Tecnologia e Internet', '💻'], ES: ['Esporte', '⚽'], GG: ['Games e Geek', '🎮'], V: ['Variedades', '🎲']
@@ -33,7 +33,7 @@ function normaliza(s) {
   return {
     p: Math.max(0, +s.p || 0), a: n5(s.a), e: n5(s.e), v: Math.max(0, +s.v || 0), np: Math.max(0, +s.np || 0), mi: Math.max(0, Math.floor(+s.mi || 0)), du: Math.max(0, Math.floor(+s.du || 0)),
     seq: Math.max(0, +s.seq || 0), maxSeq: Math.max(0, +s.maxSeq || 0), tema,
-    sem: per(s.sem), mes: per(s.mes), dia: { id: String((s.dia && s.dia.id) || ''), n: Math.max(0, +(s.dia && s.dia.n) || 0) },
+    sem: per(s.sem), mes: per(s.mes), dia: { id: String((s.dia && s.dia.id) || ''), n: Math.max(0, +(s.dia && s.dia.n) || 0), v: Math.max(0, +(s.dia && s.dia.v) || 0) }, // v: vitórias do dia
     ev: Object.fromEntries(EVENTOS.map(e => [e.id, Math.max(0, Math.floor(+(s.ev && s.ev[e.id]) || 0))]).filter(([, n]) => n > 0))
   };
 }
@@ -86,19 +86,26 @@ function eventosLista(s) {
   return EVENTOS.map(e => ({ id: 'ev-' + e.id, e: e.e, ti: e.ti, n: e.n, d: e.d, mes: e.mes, alvo: e.alvo, prog: Math.min(e.alvo, s.ev[e.id] || 0), ok: (s.ev[e.id] || 0) >= e.alvo }));
 }
 
-// aplica uma resposta nas estatísticas; devolve os pontos ganhos
-function aplica(s, { ok, nivel, tema, fim, agora = Date.now() }) {
+// zera o que é da semana, do mês e do dia quando eles viram
+function viraPeriodo(s, agora) {
   const per = periodo(agora);
   if (s.sem.id !== per.semana) s.sem = { id: per.semana, p: 0 };
   if (s.mes.id !== per.mes) s.mes = { id: per.mes, p: 0 };
-  if (s.dia.id !== per.dia) s.dia = { id: per.dia, n: 0 };
+  if (s.dia.id !== per.dia) s.dia = { id: per.dia, n: 0, v: 0 };
+}
+// mais uma vitória; devolve os pontos dela
+function venceu(s) { s.v++; s.dia.v = (s.dia.v || 0) + 1; return s.dia.v <= VITORIAS_DIA ? VITORIA : 0 }
+
+// aplica uma resposta nas estatísticas; devolve os pontos ganhos
+function aplica(s, { ok, nivel, tema, fim, agora = Date.now() }) {
+  viraPeriodo(s, agora);
   s.dia.n++;
   const t = s.tema[tema] || (s.tema[tema] = { a: 0, e: 0 });
   let pts = 0;
   if (ok) {
     s.a[nivel]++; t.a++; s.seq++; s.maxSeq = Math.max(s.maxSeq, s.seq);
     pts = PONTOS[nivel] || 0;
-    if (fim) { s.v++; pts += VITORIA }
+    if (fim) pts += venceu(s);
   } else { s.e[nivel]++; t.e++; s.seq = 0 }
   s.p += pts; s.sem.p += pts; s.mes.p += pts;
   return pts;
@@ -106,12 +113,10 @@ function aplica(s, { ok, nivel, tema, fim, agora = Date.now() }) {
 
 // modo equipes: a vitória do time para quem não respondeu a pergunta final (não conta como resposta)
 function vitoria(s, agora = Date.now()) {
-  const per = periodo(agora);
-  if (s.sem.id !== per.semana) s.sem = { id: per.semana, p: 0 };
-  if (s.mes.id !== per.mes) s.mes = { id: per.mes, p: 0 };
-  s.v++;
-  s.p += VITORIA; s.sem.p += VITORIA; s.mes.p += VITORIA;
-  return VITORIA;
+  viraPeriodo(s, agora);
+  const pts = venceu(s);
+  s.p += pts; s.sem.p += pts; s.mes.p += pts;
+  return pts;
 }
 
 // título escolhido (id da conquista) → texto e nível atuais; null se ainda não liberou
@@ -126,4 +131,4 @@ function titulo(id, s, uid) {
   return nivel ? { id: c.id, x: c.e + ' ' + c.ti, n: nivel } : null;
 }
 
-module.exports = { PONTOS, VITORIA, TEMAS, CONQ, NIVEIS_CONQ, EVENTOS, periodo, normaliza, conquistasLista, eventosLista, novas, novaPartida, aplica, vitoria, soma, titulo };
+module.exports = { PONTOS, VITORIA, VITORIAS_DIA, TEMAS, CONQ, NIVEIS_CONQ, EVENTOS, periodo, normaliza, conquistasLista, eventosLista, novas, novaPartida, aplica, vitoria, soma, titulo };

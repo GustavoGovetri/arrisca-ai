@@ -4060,6 +4060,7 @@ function rndInt(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);retu
 // ---------- perguntas vêm do servidor, uma por vez ----------
 async function api(acao,body){
   if(acao==='sortear'&&body&&body.t==='F'&&body.sala)body=Object.assign({},body,{dev:MYDEV,chave:MYKEY}); // perguntas da turma: só para quem está na sala
+  else if(acao==='dica'&&body&&online())body=Object.assign({},body,{dev:MYDEV,chave:MYKEY}); // na sala, a dica é de quem está na vez
   else if(acao==='sortear'&&body&&body.t==='F'&&AUTH&&CONTA.user){try{body=Object.assign({},body,{conta:await AUTH.token()})}catch(e){}}
   API_N++;
   const r=await fetch('/api/perguntas?acao='+acao,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});
@@ -4494,7 +4495,7 @@ function renderPanel(){
   const head=`${partidaTab()&&!meio?ptopoHtml()+trilhaHtml():''}${rdCab(p)}${palco}${desfazerHtml()}${expulsarHtml()}${entradaHtml()}`;
   if(G.phase==='sorteio'){const t=G.sortTema;el.innerHTML=head+`<p class="msg"><span class="dots">🎲 Sorteando uma pergunta de <b style="color:${T[t]?T[t].c:'#fff'}">${T[t]?T[t].n:''}</b></span></p>${!SORTEANDO&&(can('cur')||canTheme())?`<button class="small" onclick="pickTheme('${t}',true)">Tentar de novo</button>`:''}`;return}
   if(G.phase==='exhausted'){
-    const t=G.exTheme,outros=activeThemes().some(k=>k!==t&&!themeDone(k));
+    const t=G.exTheme,outros=exOutros().length>0;
     if(!can('cur')){el.innerHTML=head+waitHtml('cur','decidir: as perguntas de '+T[t].n+' acabaram');return}
     el.innerHTML=head+`<p class="msg">Todas as <b>${QNj(t,activeThemes()).toLocaleString('pt-BR')}</b> perguntas de <b style="color:${T[t].c}">${T[t].n}</b> já saíram.</p><p class="msg">Quer liberar as perguntas desse tema para que voltem a cair?</p><div class="row"><button class="primary" onclick="approveReset()">Sim, liberar ${T[t].n}</button>${outros?`<button onclick="otherTheme()">${vtFinal()?'Não, votar outro tema':'Não, sortear de outro tema'}</button>`:''}</div>`;
     return;
@@ -5354,11 +5355,11 @@ async function carregaUsadasSala(){
   }catch(e){console.warn(e)}
 }
 function carregaUsadasDepois(){clearTimeout(SALA_USADAS_T);SALA_USADAS_T=setTimeout(carregaUsadasSala,1500)}
-function pedidoSorteio(t,soMeu){
+function pedidoSorteio(t,soMeu,vez){ // vez: de quem é a pergunta (rodada e lugar na roda); na sala cada vez tem uma só por tema
   const fs=fontes(t,activeThemes());
   const daSala=k=>soMeu||!online()?[]:[...(SALA_USADAS[k]||[])];
   const usadas=[...new Set(fs.length?[...(USED[t]||[]),...daSala(t),...fs.flatMap(s=>[...(USED[s]||[]),...daSala(s)])]:[...(USED[t]||[]),...daSala(t)])];
-  return {t,nivel:G.level||'misto',usadas,vistas:(G.seen||[]).slice(-200),sala:online()?ROOM:null,junta:fs.length?1:0};
+  return {t,nivel:G.level||'misto',usadas,vistas:(G.seen||[]).slice(-200),sala:online()?ROOM:null,vez:vez||[G.round,G.cur],junta:fs.length?1:0};
 }
 async function approveReset(){
   const t=G.exTheme;
@@ -5367,22 +5368,25 @@ async function approveReset(){
     if(EXIDS)Object.entries(EXIDS.ids).forEach(([s,ids])=>{if(!USED[s])return;const rm=new Set(ids);USED[s]=USED[s].filter(x=>!rm.has(x));usedSet[s]=new Set(USED[s]);contaHistLibera(s,ids)});
   }else{USED[t]=[];usedSet[t]=new Set();contaHistLibera(t)}
   EXIDS=null;persist();G.resetNote=`As perguntas de ${T[t].n} foram liberadas de novo.`;pickTheme(t,true)}
+function exOutros(){ // os temas que ainda dá para escolher no lugar do que acabou: na sala, só os da casa
+  const p=G.players[G.cur],s=board[p.pos]||{},l=!online()||vtFinal()?activeThemes():p.forced?[]:s.type==='normal'?s.themes||[]:activeThemes();
+  return l.filter(k=>k!==G.exTheme&&!themeDone(k))}
 function otherTheme(){
   if(vtFinal()){G.resetNote='';G.vt=vtNova([...((G.vt&&G.vt.sem)||[]),G.exTheme]);G.phase='theme';SFX.whoosh&&SFX.whoosh();render();return} // última casa: a turma vota de novo, sem esse tema
-  const ops=activeThemes().filter(k=>k!==G.exTheme&&!themeDone(k));pickTheme(ops[rndInt(ops.length)])}
+  const ops=exOutros();if(ops.length)pickTheme(ops[rndInt(ops.length)])}
 let SORTEANDO=false,PRE={},API_N=0;
 function chavePre(t,cur,rodada,pos){
   if(cur==null){cur=G.cur;rodada=G.round;pos=(G.players&&G.players[G.cur]&&G.players[G.cur].pos)||0}
   const pd=pedidoSorteio(t);return [t,pd.nivel,pd.junta,pd.sala||'',rodada,cur,pos].join('|');
 }
-function preBusca(t,k){if(PRE[k])return;const o=PRE[k]={r:null};o.p=api('sortear',pedidoSorteio(t)).then(r=>(o.r=r)).catch(()=>{delete PRE[k];return null})}
+function preBusca(t,k,vez){if(PRE[k])return;const o=PRE[k]={r:null};o.p=api('sortear',pedidoSorteio(t,false,vez)).then(r=>(o.r=r)).catch(()=>{delete PRE[k];return null})}
 function preProximo(){ // na tela de resultado já busca a pergunta de quem vem depois (se a casa dele tiver 1 ou 2 temas)
   if(G.phase!=='result'||!G.players||(online()&&myIdx()<0))return;
   const n=G.players.length,nx=(G.cur+1)%n,rod=nx===0?G.round+1:G.round,q=G.players[nx];if(!q)return;
   let ops;
   if(q.forced)ops=[q.forced];
   else{const s=board[q.pos];if(!s||s.type==='start'||s.type==='final')return;ops=s.themes}
-  ops.filter(t=>T[t]&&!themeDone(t)).slice(0,2).forEach(t=>preBusca(t,chavePre(t,nx,rod,q.pos)));
+  ops.filter(t=>T[t]&&!themeDone(t)).slice(0,2).forEach(t=>preBusca(t,chavePre(t,nx,rod,q.pos),[rod,nx]));
 }
 function preSorteia(){
   if(G.phase!=='theme'||SORTEANDO||!G.players||!canTheme())return;
@@ -8618,7 +8622,13 @@ async function cartaoAbre(){
 }
 async function cartaoCopia(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':CARTAO.blob})]);toast('Cartão copiado. É só colar na conversa.')}catch(e){toast('Não deu para copiar. Use o botão Baixar.')}}
 function cartaoBaixa(){const a=document.createElement('a');a.href=CARTAO.url;a.download='arrisca-ai-cartao.png';document.body.appendChild(a);a.click();a.remove()}
-function contaSair(){return contaFaz(async()=>{await notifSaiDaConta();await AUTH.sair();dsfDono('');painelFecha();toast('Você saiu da conta.')})}
+function contaSair(){return contaFaz(async()=>{
+  const uid=CONTA.user&&CONTA.user.uid,solo=uid&&SOLO_AP&&SOLO_AP.sai;
+  await notifSaiDaConta();
+  if(solo)await Promise.race([SOLO_AP.junta(),new Promise(r=>setTimeout(r,4000))]); // o que ainda não foi para a conta vai agora, se tiver internet
+  await AUTH.sair();dsfDono('');
+  const ficou=solo?await solo(uid).catch(()=>false):false;
+  painelFecha();toast(ficou?'Você saiu da conta. O modo solo dela fica guardado e volta quando você entrar.':'Você saiu da conta.')})}
 function contaApaga(){
   if(!CONTA_UI.apagar){CONTA_UI.apagar=1;contaRender();setTimeout(()=>{if(CONTA_UI.apagar===1){CONTA_UI.apagar=0;contaRender()}},5000);return}
   return contaFaz(async()=>{

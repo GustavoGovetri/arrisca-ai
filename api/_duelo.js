@@ -153,28 +153,37 @@ async function termina(u, id, d, eu, aux) {
 }
 
 // a pergunta da vez (a mesma, se já foi entregue e ainda está no tempo)
-async function pergunta(u, body, aux) {
-  const id = String(body.duelo || ''), d = await carrega(u, id), eu = jog(d, u.uid), agora = Date.now();
+// a parte de quem está jogando, com etiqueta: dois pedidos ao mesmo tempo não gravam um por cima do outro
+async function minhaVez(u, body) {
+  const id = String(body.duelo || '');
+  if (!ID_RE.test(id)) throw falha(400, 'Duelo inválido.');
+  const no = 'duelos/' + id + '/j/' + u.uid, [d, t] = await Promise.all([carrega(u, id), lerEtag(no)]);
+  d.j = Object.assign({}, d.j, { [u.uid]: t.v });
+  return { id, d, eu: jog(d, u.uid), guarda: v => gravaSe(no, v, t.etag) };
+}
+async function pergunta(u, body, aux, vez = 0) {
+  const { id, d, eu, guarda } = await minhaVez(u, body), agora = Date.now(), denovo = () => { if (vez < 3) return pergunta(u, body, aux, vez + 1); throw falha(409, 'Esse duelo está aberto em outro lugar. Tente de novo.') };
   if (eu.fim) return { fim: true };
   if (agora > (+d.ate || 0)) throw falha(410, 'Esse duelo expirou.');
   if (eu.ini && agora - eu.ini > TEMPO + FOLGA) { eu.r.push({ o: -1, ok: false, ms: TEMPO }); eu.ini = 0 } // saiu no meio: a pergunta perdida conta como erro
   const i = eu.r.length;
-  if (i >= N) { eu.fim = agora; await gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: { r: eu.r, fim: eu.fim } }); await termina(u, id, d, eu, aux); return { fim: true, mis: await MIS.conta(u.uid, { jogo: true }) } }
+  if (i >= N) { eu.fim = agora; if (!(await guarda({ r: eu.r, fim: eu.fim }))) return denovo(); await termina(u, id, d, eu, aux); return { fim: true, mis: await MIS.conta(u.uid, { jogo: true }) } }
   if (!eu.ini) eu.ini = agora;
-  await gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: { r: eu.r, ini: eu.ini } });
+  if (!(await guarda({ r: eu.r, ini: eu.ini }))) return denovo();
   const x = d.itens[i];
   return { i, n: N, t: x.t, q: x.q, o: x.o, nv: x.nv, resta: Math.max(0, TEMPO - (agora - eu.ini)) };
 }
 
 async function responde(u, body, aux) {
-  const id = String(body.duelo || ''), d = await carrega(u, id), eu = jog(d, u.uid), agora = Date.now();
+  const { id, d, eu, guarda } = await minhaVez(u, body), agora = Date.now();
   const i = eu.r.length, o = Number.isInteger(body.o) && body.o >= -1 && body.o <= 3 ? body.o : null;
   if (eu.fim || !eu.ini || body.i !== i || o === null) throw falha(409, 'Essa pergunta já foi respondida.');
   const x = d.itens[i], ms = agora - eu.ini, noTempo = ms <= TEMPO + FOLGA;
   const ok = noTempo && o === x.c;
   eu.r.push({ o: noTempo ? o : -1, ok, ms: Math.min(ms, TEMPO) }); eu.ini = 0;
   if (eu.r.length >= N) eu.fim = agora;
-  const [mis] = await Promise.all([MIS.conta(u.uid, { r: [{ ok, t: x.t, nv: x.nv }], jogo: !!eu.fim }), gravaVarios({ ['duelos/' + id + '/j/' + u.uid]: Object.assign({ r: eu.r }, eu.fim ? { fim: eu.fim } : {}) })]);
+  if (!(await guarda(Object.assign({ r: eu.r }, eu.fim ? { fim: eu.fim } : {})))) throw falha(409, 'Essa pergunta já foi respondida.'); // só a primeira vale
+  const mis = await MIS.conta(u.uid, { r: [{ ok, t: x.t, nv: x.nv }], jogo: !!eu.fim });
   if (eu.fim) await termina(u, id, d, eu, aux);
   return { c: x.c, ok, tempo: !noTempo, ms: Math.min(ms, TEMPO), fim: !!eu.fim, mis };
 }

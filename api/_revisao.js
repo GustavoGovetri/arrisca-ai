@@ -5,7 +5,7 @@
 // Precisa da variável GITHUB_REVISAO_TOKEN na Vercel: token do GitHub com acesso só ao repositório de perguntas
 // (Contents: leitura e escrita). Nos testes locais, ARRISCA_REVISAO_PASTA troca o GitHub por uma pasta.
 const fs = require('fs'), path = require('path');
-const { DEV, ler, grava } = require('./_store');
+const { DEV, ler, grava, ultimos } = require('./_store');
 
 const REPO = 'GustavoGovetri/arrisca-ai-perguntas', RAMO = 'main';
 const ARQ = 'revisao/reportes.json', DEC = 'revisao/decisoes.json';
@@ -58,6 +58,7 @@ async function limpaRep(id, r) {
   if (r.nivelCerto) out.nivelCerto = corta(r.nivelCerto, 20);
   try { // como a pergunta está hoje no banco (pode já ter sido corrigida)
     const p = r.t && r.id ? await require('./perguntas.js')._pergId(String(r.t), String(r.id)) : null;
+    if (p) out.qid = p.id; // o id que os arquivos de perguntas usam (o aparelho manda o público, em Variedades)
     out.noBanco = p ? { pergunta: p.q, resposta: p.a, nivel: p.nivel } : 'não está mais no banco';
   } catch (e) {}
   return out;
@@ -78,10 +79,10 @@ async function revisa() {
     await gravaArq(DEC, { leia: 'Coloque em "pendentes" os ids aprovados pelo dono; o site marca como resolvido e esvazia a lista.', pendentes: { bugs: [], perguntas: [], erros: [] }, feitas }, dec.sha, 'Revisão: aplica o que o dono aprovou');
   }
   // 2. o que está aberto
-  const q = 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + LIMITE;
+  const aberto = v => !!v && typeof v === 'object' && !v.resolvido;
   const [bugs, reps, erros] = await Promise.all([
-    DEV ? Object.fromEntries(require('./bugs.js').MEM.map((b, i) => ['b' + i, b])) : ler('bugs', q),
-    ler('reportes', DEV ? '' : q), ler('erros')]);
+    DEV ? Object.fromEntries(require('./bugs.js').MEM.map((b, i) => ['b' + i, b])) : ultimos('bugs', LIMITE, aberto),
+    ultimos('reportes', LIMITE, aberto), ler('erros')]);
   const novo = {
     bugs: abertos(bugs).map(([id, b]) => limpaBug(id, b)),
     perguntas: await Promise.all(abertos(reps).map(([id, r]) => limpaRep(id, r))),

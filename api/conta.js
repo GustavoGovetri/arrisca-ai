@@ -17,7 +17,7 @@
 //   POST {acao:'castigo', id, tipo:'chat'|'nome'|'fora', desfaz} → (só o dono) pune quem foi reportado (_pessoas.js)
 const { quemE, ehAdmin } = require('./_auth');
 const { limpa: semPalavrao, tem: temPalavrao } = require('./_palavrao');
-const { DEV, ler, grava, gravaVarios, lerEtag, gravaSe } = require('./_store');
+const { DEV, ler, grava, gravaVarios, lerEtag, gravaSe, ultimos } = require('./_store');
 const ST = require('./_stats');
 const PES = require('./_pessoas');
 const IDADE = require('./_idade');
@@ -132,6 +132,9 @@ async function eu(u) {
   };
 }
 
+// cada partida conta para a conta por um aparelho só: o primeiro que marcou ponto nela (partida de antes desta regra não tem dev: fica com o que pedir agora)
+const outroAparelho = (part, dev) => !!(part && part.dev && part.dev !== dev);
+
 // uma resposta de partida online. O servidor confere a pergunta pelo token que ele mesmo assinou ao sortear,
 // e confere no estado da sala que ela saiu mesmo ali; cada pergunta da sala vale uma vez só.
 async function resposta(u, body) {
@@ -173,10 +176,11 @@ async function resposta(u, body) {
   const agora = Date.now(), quando = new Date(agora).toISOString();
   const nivel = info.nivel;
   let part = part0 && typeof part0 === 'object' ? part0 : null;
+  if (outroAparelho(part, dev)) return { ja: true };
   if (!part) { ST.novaPartida(s, agora); part = { sala, inicio: quando, a: 0, e: 0, p: 0, venceu: false, modo: txt(body.modo, 12), nj: Math.max(2, Math.min(10, +body.nj || 2)) } }
   const pts = ST.aplica(s, { ok, nivel, tema: info.t, fim, agora });
   if (ok) part.a++; else part.e++;
-  part.p += pts; part.fim = quando; if (fim) part.venceu = true;
+  part.dev = dev; part.p += pts; part.fim = quando; if (fim) part.venceu = true;
   const ganhou = ST.novas(s, conq || {});
   // marca a pergunta como contada só se ninguém marcou no meio (duas chamadas ao mesmo tempo não contam duas vezes)
   if (!(await gravaSe(regC, { u: u.uid, ok, n: nivel, w: agora }, reg.etag))) return { ja: true };
@@ -248,9 +252,10 @@ async function vitoriaTime(u, body) {
   if (!rr || !rr.ok || !rr.fim || !Array.isArray(rr.eq) || !rr.eq.includes(dev) || (rr.jogo || 'x') !== jogo) throw falha(400, 'Essa vitória não confere com a sala.');
   const s = ST.normaliza(st), agora = Date.now();
   let part = part0 && typeof part0 === 'object' ? part0 : null;
+  if (outroAparelho(part, dev)) return { ja: true };
   if (!part) { ST.novaPartida(s, agora); part = { sala, inicio: new Date(agora).toISOString(), a: 0, e: 0, p: 0, venceu: false, modo: txt(body.modo, 12), nj: Math.max(2, Math.min(10, +body.nj || 2)) } }
   const pts = ST.vitoria(s, agora);
-  part.p += pts; part.fim = new Date(agora).toISOString(); part.venceu = true;
+  part.dev = dev; part.p += pts; part.fim = new Date(agora).toISOString(); part.venceu = true;
   const ganhou = ST.novas(s, conq || {});
   if (!(await gravaSe(regV, { u: u.uid, w: agora }, reg.etag))) return { ja: true };
   await gravaVarios(mapaPontos(u, s, part, chave, perfil, ganhou, agora));
@@ -282,6 +287,7 @@ async function sobrevivencia(u, body) {
   const s = ST.normaliza(st), agora = Date.now();
   if (!fim && s.dia.id === ST.periodo().dia && s.dia.n >= LIMITE_DIA) throw falha(429, 'Limite de respostas de hoje.');
   let part = part0 && typeof part0 === 'object' ? part0 : null;
+  if (outroAparelho(part, dev)) return { ja: true };
   if (!part) { ST.novaPartida(s, agora); part = { sala, inicio: new Date(agora).toISOString(), a: 0, e: 0, p: 0, venceu: false, modo: rr.m === 'pi' ? 'piramide' : rr.m === 'tj' ? 'juntos' : rr.m === 'qe' ? 'quem' : 'sobrevivencia', nj: Math.max(2, Math.min(10, +rr.nj || 2)) } }
   let pts, ok = null, mi = null;
   if (fim) { pts = ST.vitoria(s, agora); part.venceu = true }
@@ -292,7 +298,7 @@ async function sobrevivencia(u, body) {
     mi = { r: [{ ok, t: temaOk(rr.t) ? rr.t : 'V', nv: nivel }], jogo: true };
     if (ok) part.a++; else part.e++;
   }
-  part.p += pts; part.fim = new Date(agora).toISOString();
+  part.dev = dev; part.p += pts; part.fim = new Date(agora).toISOString();
   const ganhou = ST.novas(s, conq || {});
   if (!(await gravaSe(regC, { u: u.uid, w: agora }, reg.etag))) return { ja: true };
   await gravaVarios(mapaPontos(u, s, part, chave, perfil, ganhou, agora));
@@ -412,12 +418,13 @@ async function apagar(u) {
 }
 
 function lista(obj) {
-  return Object.entries(obj || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => Object.assign({}, v, { _id: id }))
-    .sort((a, b) => String(b.quando || '').localeCompare(String(a.quando || ''))).slice(0, LIMITE_LISTA);
+  const data = (a, b) => String(b.quando || '').localeCompare(String(a.quando || ''));
+  const l = Object.entries(obj || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => Object.assign({}, v, { _id: id }));
+  return l.sort((a, b) => !!a.resolvido - !!b.resolvido || data(a, b)).slice(0, LIMITE_LISTA).sort(data); // os resolvidos não tiram da lista o que ainda está aberto
 }
 async function painel() {
-  const q = 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=' + LIMITE_LISTA;
-  const [bugs, reportes, erros, pessoas] = await Promise.all([DEV ? bugsDev() : ler('bugs', q), ler('reportes', DEV ? '' : q), ler('erros'), PES.painel()]);
+  const aberto = v => !!v && !v.resolvido;
+  const [bugs, reportes, erros, pessoas] = await Promise.all([DEV ? bugsDev() : ultimos('bugs', LIMITE_LISTA, aberto), ultimos('reportes', LIMITE_LISTA, aberto), ler('erros'), PES.painel()]);
   return { pessoas, bugs: lista(bugs), reportes: lista(reportes), erros: listaErros(erros) };
 }
 // erros automáticos (api/_erros.js): os mais recentes primeiro

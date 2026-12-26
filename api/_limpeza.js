@@ -6,7 +6,7 @@
 const ST = require('./_store');
 const DIAS = 7, VAZIA_H = 12, POR_VEZ = 300, LOTE = 25, VAZIA_MIN = 10;
 const CODIGO = /^[A-Z0-9]{4,6}$/;
-const PREFIXOS = ['salas/', 'publicas/', 'srv/chaves/', 'srv/hist/', 'srv/resp/', 'srv/palp/', 'srv/reg/', 'srv/regv/', 'srv/regs/', 'srv/sv/', 'srv/svresp/', 'srv/svreg/', 'srv/svfim/', 'srv/svhist/', 'srv/fq/', 'srv/senhas/', 'srv/tentativas/', 'srv/vazia/', 'srv/contas/', 'srv/donos/', 'srv/membros/', 'srv/semchat/', 'srv/svdica/', 'srv/turma/', 'srv/redesala/', 'srv/contasant/'];
+const PREFIXOS = ['salas/', 'publicas/', 'srv/chaves/', 'srv/hist/', 'srv/resp/', 'srv/palp/', 'srv/reg/', 'srv/regv/', 'srv/regs/', 'srv/sv/', 'srv/svresp/', 'srv/svreg/', 'srv/svfim/', 'srv/svhist/', 'srv/fq/', 'srv/senhas/', 'srv/tentativas/', 'srv/vazia/', 'srv/contas/', 'srv/donos/', 'srv/membros/', 'srv/semchat/', 'srv/svdica/', 'srv/turma/', 'srv/redesala/', 'srv/contasant/', 'srv/sorteio/', 'srv/dica/', 'srv/semente/'];
 const mistura = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] } return l };
 function mapaApaga(codes) { const m = {}; for (const c of codes) for (const p of PREFIXOS) m[p + c] = null; return m }
 // alguém conectado: o Firebase marca on=false sozinho quando a conexão do aparelho cai
