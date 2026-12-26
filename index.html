@@ -333,7 +333,7 @@ button:active:not(:disabled){transform:scale(.94)}
 .dsfetq .dsfnum{margin-left:auto;font-size:14px;color:var(--tx2)}
 .dsfcard{margin-top:12px;padding:22px 20px;border-radius:26px;background:#FFF3DE;color:#2A0510;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:22px;font-weight:600;line-height:1.3;-webkit-user-select:none;user-select:none}
 #desafiobox .pialts{margin-top:16px}
-#desafiobox .pialt{background:rgba(0,18,10,.4)}
+html:is(:not([data-estilo]),[data-estilo="palco"]) #desafiobox .pialts{--cx:rgba(0,18,10,.4)} /* no Palco o Desafio é verde: a caixa vinho das outras telas não combina */
 #desafiobox .dsfmsg{margin:14px 0 0}
 #desafiobox .dltempo{margin:14px 0 0}#desafiobox .dltempo.pouco b{color:var(--vm)}#desafiobox .dltempo.pouco i{background:#FF9DB0}
 .dsfres{text-align:center;display:flex;flex-direction:column;align-items:center}.dsfres small{font-size:15px;color:var(--tx2)}.dsfres>b{font-size:20px;font-weight:700;margin-top:6px}
