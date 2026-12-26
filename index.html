@@ -216,16 +216,10 @@ body.arrastando{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tab.on{background:#30364a;color:#fff;box-shadow:0 0 0 2px #ffb02e inset}
 .pill{display:inline-block;background:#ffb02e;color:#1a1a1a;border-radius:20px;padding:1px 8px;font-size:12px;margin-left:4px}
 .pill:empty{display:none}
-.hrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2a2e3a}
-.hinfo{flex:1;min-width:0}
-.hrow .badge{min-width:36px;text-align:center}
-.hname{font-weight:700;font-size:14px}
 .bar{height:8px;background:#13151b;border-radius:6px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:6px}
 .small{padding:6px 10px;font-size:13px}
 .bigcount{font-size:28px;font-weight:900;margin:6px 0 2px}
-.hlist{max-height:260px;overflow:auto;font-size:13px;color:#c3c7d0;padding-left:18px;margin:8px 0}
-.hlist li{margin:3px 0}
 .note2{background:#203225;color:#b6f0c6;padding:8px 10px;border-radius:8px;font-size:13px;margin-top:8px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2e9e5b;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -426,17 +420,8 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 @media(max-width:600px){.focolbl{font-size:3.4cqw}}
 .toolbar{display:flex;gap:6px;justify-content:flex-end;margin-bottom:12px}
 .histbox{width:min(480px,calc(100vw - 24px));height:min(640px,82vh)}
-.chatbox.modal.folha.histbox{height:min(720px,calc(100vh - 48px))}
-.folha #hist details{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.25)}
-.folha #hist summary{cursor:pointer;font-weight:600}
-.folha .hv .badge{font-size:12px}
-.folha .hv .hq,.folha .hv .ha{overflow-wrap:anywhere}
 @media(max-width:600px){.histbox{height:82vh}}
 .histcorpo{flex:1;overflow:auto;padding:12px 14px}
-.hv{padding:9px 0;border-bottom:1px solid #2a2e3a}
-.hv .hq{font-size:14px;line-height:1.35;margin-top:4px}
-.hv .ha{font-size:15px;font-weight:800;margin-top:3px;color:#ffd79a}
-.hv .badge{font-size:11px;padding:2px 8px}
 .histcorpo details{margin-top:14px}
 .histcorpo summary{color:#c3c7d0}
 .lob.novo{animation:novoPop 1.4s ease-out;border-radius:10px}
@@ -600,15 +585,13 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amarelo);outline
 .estrelas{text-shadow:0 1px 0 var(--k)}
 .win{font-family:'Lilita One',sans-serif;font-weight:400;font-size:34px;color:var(--amarelo);text-shadow:var(--txt-contorno)}
 .rei{font-weight:700}
-.hrow,.hv{border-bottom:2px solid rgba(42,4,16,.45)}
-.hv .ha{color:var(--amarelo)}
 .bar{background:#2a0410;border:2px solid var(--k);height:12px}
 .bigcount{font-family:'Lilita One',sans-serif;font-weight:400}
 .pill{border:2px solid var(--k);font-weight:700}
 #toast{border:3px solid var(--k);border-radius:14px;box-shadow:0 4px 0 var(--k);font-weight:700;font-size:16px;background:linear-gradient(180deg,#5ee88c,#22b558);color:#0b3319}
 
 /* nomes e temas coloridos continuam legíveis no fundo roxo */
-.msg b[style*="color"],.turninfo b[style*="color"],.wait b[style*="color"],.rei b[style*="color"],.rasteira b,.hname{text-shadow:0 0 1px var(--k),0 2px 0 var(--k),0 0 10px rgba(255,255,255,.18)}
+.msg b[style*="color"],.turninfo b[style*="color"],.wait b[style*="color"],.rei b[style*="color"],.rasteira b{text-shadow:0 0 1px var(--k),0 2px 0 var(--k),0 0 10px rgba(255,255,255,.18)}
 
 /* chat e histórico */
 .chatbox{background:linear-gradient(180deg,var(--painel1),var(--painel2));border:3px solid var(--k);border-radius:22px;box-shadow:0 6px 0 var(--k),0 20px 50px rgba(20,0,8,.6)}
@@ -802,16 +785,41 @@ input.chama{animation:chama .9s}
 .senhawrap input{padding-right:48px}
 .olho{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important;font-size:18px}
 button.olho,button.olho:hover:not(:disabled),button.olho:active:not(:disabled){transform:translateY(-50%)} /* sem isso o botão descia ao passar o mouse */
-.ctbanner{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;margin:-2px 0 12px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,var(--painel2)),var(--ladrilho));border:3px solid var(--k)}
+.ctbanner{display:flex;align-items:center;gap:14px;padding:14px;margin:0 0 14px;border-radius:20px;background:color-mix(in srgb,var(--c) 26%,#2B0510)}
+button.ctcart{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 12px;border-radius:14px;--eb:#FFC93C;--ec:#3A0612;font-weight:700;font-size:13.5px}.ctcart svg{width:22px;height:22px}
+.ctquem .titulo{margin:5px 0 1px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+button.ctlinha{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;margin-top:8px;border-radius:16px;text-align:left;font-size:16px;--eb:rgba(255,243,222,.07)}
+.ctlinha b{flex:1;font-weight:600}.ctlinha>svg{flex:none;width:18px;height:18px;opacity:.7;transition:transform .15s}.ctlinha[aria-expanded=true]>svg{transform:rotate(90deg)}.ctlinha .titulo{font-size:13px;padding:3px 10px;margin:0}.ctnada{color:#F2B8C2;font-size:15px}
+.ctcor{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 3px #FFF3DE}
+.contabox .palette{margin:8px 0 0;padding:14px;gap:12px;border:0;border-radius:16px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));justify-items:center}.contabox .palette .swatch{width:32px;height:32px;box-shadow:none}
+.ctnomer{display:flex;gap:8px}.ctnomer input{flex:1}
+button.ctbt{min-height:48px;padding:0 18px;border-radius:15px;font-weight:600;font-size:15.5px;--eb:rgba(255,243,222,.09)}button.ctbt.ouro{--eb:#FFC93C;--ec:#3A0612;font-weight:700}button.ctbt.perigo{--ec:#FFA3B1}button.ctbt:disabled{opacity:.5}.contapes .ctbt{flex:1}
+.contabox .ctform :is(input:not([type=file]),textarea){border-radius:14px;border:1.5px solid rgba(255,243,222,.2);background:rgba(0,0,0,.28);color:#FFF3DE;box-shadow:none;font-weight:500}.contabox .ctform input:not([type=file]){height:50px;padding:0 14px}.contabox .ctform ::placeholder{color:rgba(255,243,222,.5)}.contabox .ctform :is(input,textarea):focus{border-color:#FFC93C;outline:2px solid rgba(255,201,60,.35);outline-offset:1px}
+.bcab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 10px}.folha .bcab .ctsub{margin:0}
+:is(.ctlinha,.ctbt,.ctcart,.titlin,.titchip):focus-visible{outline:3px solid #FFF3DE;outline-offset:2px}
+/* últimas partidas */
+.pts{display:grid;gap:8px}.pt{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:16px;background:rgba(255,243,222,.07)}
+.ptico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(255,243,222,.1);color:#F2B8C2}.ptico svg{width:23px;height:23px}.pt.venceu .ptico{background:#FFC93C;color:#3A0612}
+.pttx{flex:1;min-width:0}.pt b{font-weight:600;font-size:16px;line-height:1.2}.pt small{display:block;font-size:13.5px;color:#F2B8C2;line-height:1.3;margin-top:2px}.pttx em{font-style:normal;font-size:13px;font-weight:700;color:#FFC93C;margin-left:8px}
+.ptnum{text-align:right;flex:none}.ptnum b{font:400 21px/1 'Lilita One',sans-serif;color:#FFC93C}button.ptmais{width:100%;margin-top:10px}
+/* janela dos títulos e do cartão */
+@media(min-width:641px){.chatbox.modal.folha.titsbox{width:min(680px,calc(100vw - 48px));height:min(720px,calc(100vh - 48px))}}
+@media(max-width:640px){.chatbox.modal.folha.titsbox{height:calc(100vh - 40px);height:min(720px,calc(100dvh - 40px))}}
+.titfiltro{flex:none;padding:14px 22px 2px}.titfiltro input{width:100%;height:48px;padding:0 16px;border-radius:15px;border:1.5px solid rgba(255,243,222,.2);background:rgba(0,0,0,.28);color:#FFF3DE;font:500 16px 'Fredoka',sans-serif;box-shadow:none;-webkit-appearance:none;appearance:none}.titfiltro input::placeholder{color:rgba(255,243,222,.55)}.titfiltro input:focus{border-color:#FFC93C;outline:2px solid rgba(255,201,60,.35);outline-offset:1px}
+#titchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}button.titchip{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:13px;font-size:14px;font-weight:600;white-space:nowrap;--eb:rgba(255,243,222,.08)}button.titchip.on{--eb:#FFC93C;--ec:#3A0612}.titchip i{width:11px;height:11px;border-radius:50%}.titchip span{opacity:.75;font-weight:500}
+@media(max-width:640px){.titfiltro{padding:12px 18px 0}#titchips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 6px;scrollbar-width:none}}
+.titgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+.titlin,button.titlin{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:12px 14px;border-radius:16px;text-align:left;background:rgba(255,243,222,.07);--eb:rgba(255,243,222,.07)}button.titlin.on{--eb:rgba(255,201,60,.16);--es:inset 0 0 0 2.5px #FFC93C}
+.titlin .titulo{margin:0;font-size:13.5px;padding:3px 11px}.titlin small{font-size:13.5px;line-height:1.3;font-weight:400;color:#F2B8C2}.titlin .cqbar{width:100%;margin:0}button.titlin.tira{align-items:center;justify-content:center;font-size:15px;font-weight:600;min-height:52px}
+#cartcorpo{text-align:center}.cartimg{display:block;width:min(270px,100%);height:auto;aspect-ratio:4/5;margin:4px auto 0;border-radius:20px;background:rgba(0,0,0,.25)}.cartbts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}.cartbts .ctbt{flex:1 1 auto}
 .ctav{width:58px!important;height:58px!important;border-width:3px!important;flex:none}
-.ctquem{min-width:0;text-align:left}
+.ctquem{flex:1;min-width:0;text-align:left}
 .ctquem b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:22px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctquem small{display:block;opacity:.85;font-size:12.5px;word-break:break-all}
 .ctabas{margin-bottom:14px}
-@media(max-width:560px){.chatbox .ctabas{flex-wrap:wrap}.chatbox .ctabas>button.small,.chatbox .ctabas>button.small:not(.on){flex:1 1 30%}} /* cinco abas: em duas linhas, nenhuma fora da tela */
+@media(max-width:560px){.chatbox .abas.ctabas.cinco{display:grid;grid-template-columns:repeat(6,1fr)}.chatbox .ctabas.cinco>button.small{grid-column:span 2;padding-inline:2px}.chatbox .ctabas.cinco>button.small:nth-child(n+4){grid-column:span 3}} /* cinco abas: em duas linhas, nenhuma fora da tela */
 .ctstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ctstats div{background:rgba(0,0,0,.22);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.ctstats span{font-size:18px}
 .ctstats b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:22px;color:var(--amarelo);line-height:1.1}
 .ctstats small{font-size:11.5px;opacity:.85;line-height:1.2}
 .ctniveis{background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px;margin-top:10px}
@@ -872,10 +880,6 @@ html.parado .silhmapa i{animation:none}
 .nivchip:hover:not(:disabled):not(.on){background:rgba(255,255,255,.12)}
 .nivchip.on:hover:not(:disabled){background:var(--btn-h)}
 .nivchip small{opacity:.8;font-weight:600;font-size:11px}
-.titsel{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
-.titop{padding:5px 8px;border-radius:12px;font-size:13px;background:rgba(0,0,0,.22);border:2px solid transparent;box-shadow:none}
-.titop.on{border-color:var(--amarelo);background:rgba(255,208,0,.15)}
-.titop .titulo{margin-left:0}
 .rknome .titulo{font-size:10.5px}
 .somvol{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font-size:15.5px;font-weight:600}
 .somvol input[type=range]{flex:1;min-width:0;accent-color:#FFC93C;height:28px}
@@ -962,7 +966,6 @@ button.flin:disabled{opacity:.5;cursor:not-allowed}
 .convbts{display:flex;flex-direction:column;gap:6px;flex:none}
 @media (max-width:420px){.amg{flex-wrap:wrap}.amgbts{width:100%;justify-content:flex-end}.amg.clica .amgbts:empty{display:none}}
 .amgchamado{display:flex;align-items:center;gap:4px;font-weight:700;color:#8fe3a8}.amgchamado svg.traco{width:15px;height:15px}
-.ctpainel{width:100%;margin-top:14px}
 .conqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .conq{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
 .conq .cqe{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(0,0,0,.3);border:3px solid rgba(255,255,255,.15);filter:grayscale(1) opacity(.5)}
@@ -983,13 +986,6 @@ button.flin:disabled{opacity:.5;cursor:not-allowed}
 .cqlegenda{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:4px 0 2px;font-size:11.5px;opacity:.9}
 .cqleg{display:inline-flex;align-items:center;gap:4px}
 .cqleg i{width:10px;height:10px;border-radius:50%;background:var(--m);border:1.5px solid var(--k)}
-.hist{display:flex;flex-direction:column;gap:8px}
-.hitem{background:rgba(0,0,0,.22);border-radius:14px;padding:9px 12px}
-.hitem.venceu{box-shadow:inset 0 0 0 2px rgba(255,210,63,.6)}
-.hl1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.hl1 span,.hl2{font-size:12.5px;opacity:.85}
-.hl3{display:flex;gap:14px;font-size:14px;margin-top:3px}
-.hl3 b{margin-left:auto;color:var(--amarelo)}
 .rkper{text-align:center;margin:12px 0 10px;font-size:14px;color:var(--suave,#f2b8c2)}
 .rklista{display:flex;flex-direction:column;gap:2px}
 .rk{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px}
@@ -1025,10 +1021,8 @@ button.flin:disabled{opacity:.5;cursor:not-allowed}
 .contatopo .avatar{width:54px;height:54px;border-width:3px}
 .contatopo b{display:block;font-size:19px}
 .contatopo small{display:block;opacity:.85;word-break:break-all}
-.contabox .palette{margin:4px 0 2px}
 .embreve{background:rgba(0,0,0,.2);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin:16px 0}
 .contapes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:2px dashed rgba(255,255,255,.18)}
-.contapes button{flex:1}
 button.perigo{background:#5a0f22}
 
 .pfiltro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -2149,8 +2143,8 @@ html.escaberta{overflow:hidden}
 .escjan{width:min(520px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:26px;background:linear-gradient(180deg,#3A0715,#22040C 60%);border:1px solid rgba(255,201,60,.3);box-shadow:0 20px 50px rgba(0,0,0,.5);color:#FFF3DE;font-family:'Fredoka',sans-serif;box-sizing:border-box}
 .escjan.larga{width:min(760px,100%)}
 .escalca{display:none}
-.esccab{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 0}
-.esccab>div{flex:1;min-width:0}
+.esccab{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px 22px;box-shadow:0 1px 0 rgba(255,243,222,.12);flex:none}
+.esccab>div{flex:1;min-width:0;padding-top:5px}
 .escjan .esccab h2{margin:0!important;font:700 21px 'Fredoka',sans-serif;color:#FFF3DE;text-shadow:none;letter-spacing:0}
 .esccab p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#F2B8C2}
 .escmeio{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 22px 6px}
@@ -2234,8 +2228,6 @@ button.cvok{width:100%;height:62px;border-radius:20px;--eb:linear-gradient(180de
 .cvsecs{display:flex;gap:10px}button.cvsec{flex:1;height:50px;border-radius:15px;--ed:1.5px solid rgba(255,243,222,.22);--eb:rgba(255,243,222,.06);font-weight:600;font-size:15px}
 #cvtela button:focus-visible{outline:3px solid #FFF3DE;outline-offset:3px}
 .cvfechou{padding:70px 10px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.cvfechou .vzico{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,201,60,.2),rgba(255,201,60,.04) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.3);color:#FFC93C;display:flex;align-items:center;justify-content:center}
-.cvfechou .vzico svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #cvtela .cvfechou h1{font-size:32px;line-height:1.1}.cvfechou p{margin:0;font-size:16px;line-height:1.45;color:#F2B8C2}
 /* Salas abertas (design/SALAS-ABERTAS.md) */
 .escjan.salasjan{width:min(640px,100%)}
@@ -2245,7 +2237,7 @@ button.criarop{width:100%;display:flex;align-items:center;gap:14px;padding:16px;
 button.criarop.on{--eb:rgba(255,201,60,.1);--es:inset 0 0 0 2.5px #FFC93C}
 .criarop:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 .criarico{width:48px;height:48px;flex:none;border-radius:15px;background:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center}
-.criarop.on .criarico{color:#FFC93C}
+.criarop.on .criarico{color:#FFC93C}.criarop.chama .criarico{background:#FFC93C;color:#3A0612}.criarop.chama .criartx span{color:#FFC93C}
 .criarico svg{width:26px;height:26px}
 .criartx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3}
 .criartx b{font-size:17px;font-weight:700}.criartx span{font-size:13.5px;color:var(--suave,#f2b8c2)}
@@ -2291,7 +2283,7 @@ button.escok.salascria{flex:1;height:58px;border-radius:18px;font-size:18px;disp
   .salanome b{font-size:16.5px}
   .salalot,.salabar{display:none}.salanc{display:inline}
 }
-button.escx{width:40px;height:40px;flex:none;padding:0;border-radius:12px;--eb:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center}
+button.escx{width:40px;height:40px;flex:none;padding:0;border-radius:50%;--eb:rgba(255,243,222,.14);display:flex;align-items:center;justify-content:center}
 .escx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 button.escok{height:52px;padding:0 22px;border-radius:16px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 5px 0 #B9780A;font-weight:700;font-size:17px}
 button.esccanc{height:52px;padding:0 18px;border-radius:16px;--ed:2px solid rgba(255,243,222,.16);font-weight:600;font-size:15px}
@@ -2426,16 +2418,14 @@ button.ptbt{width:42px;height:42px;flex:none;padding:0;border-radius:13px;--eb:r
   body.partidatab #panel .hb{font-size:16px!important;min-height:44px}
 }
 /* Telas vazias e carregando (design/REVISAO-GERAL.md, passo 8; tela Vazios) */
+.vzpk{--mw:84px;margin:20px 0 2px}
 .vazio{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 16px 22px;text-align:center}
-.vzico{width:86px;height:86px;flex:none;margin-bottom:4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,201,60,.2),rgba(255,201,60,.04) 70%);box-shadow:inset 0 0 0 1.5px rgba(255,201,60,.3);color:#FFC93C;display:flex;align-items:center;justify-content:center}
-.vzico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vztit{font-size:18px;font-weight:700;line-height:1.25;color:#FFF3DE}
 .vztxt{margin:0;max-width:340px;font-size:14px;line-height:1.45;color:#F2B8C2}
 button.vzbtn{margin-top:4px;height:46px;padding:0 18px;border-radius:14px;--eb:linear-gradient(180deg,#FFD866,#FFB81F);--ec:#3A0612;--es:0 4px 0 #B9780A;font-weight:700;font-size:15px;white-space:nowrap}
 button.vzbtn.sec{--eb:rgba(255,243,222,.06);--ed:1.5px solid rgba(255,243,222,.22);--ec:#FFF3DE;--es:none;font-weight:600}
 .vazio button:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
-.vazio.mini{flex-direction:row;align-items:center;gap:12px;padding:6px 0;text-align:left}
-.vazio.mini .vzico{width:48px;height:48px;margin:0}.vazio.mini .vzico svg{width:24px;height:24px}
+.vazio.mini{flex-direction:row;padding:6px 0;text-align:left}
 .vazio.mini .vztit{font-size:15px}.vazio.mini .vztxt{font-size:13px}.vazio.mini>b,.vazio.mini>p{display:block}
 .vzmini{display:flex;flex-direction:column;gap:2px;min-width:0}
 .carrega{display:flex;flex-direction:column;gap:14px;padding:10px 2px}
@@ -2545,7 +2535,7 @@ button.tnb2{height:56px;padding:0 26px;border-radius:17px;--eb:rgba(0,0,0,.3);--
   .cmoutros{display:flex;gap:26px}.cmoutros>span{display:flex;align-items:center;gap:10px}.cmoutros b{display:block;font:600 16px/1.2 'Fredoka',sans-serif}.cmoutros small{font-size:14px;color:#F2B8C2}
   .cmver{margin-left:10px}.cmver span{display:inline}
 }
-.cmjan{text-align:center}.cmjan .esccab{position:relative;padding:26px 62px 0}.cmjan .escx{position:absolute;right:20px;top:18px}
+.cmjan{text-align:center}.cmjan .esccab{position:relative;padding:26px 62px 0;box-shadow:none}.cmjan .escx{position:absolute;right:20px;top:18px}
 .escjan.cmjan .esccab h2{font:400 32px/1.1 'Lilita One',sans-serif;color:#FFC93C;text-shadow:0 3px 0 #8E1530;text-wrap:balance}
 .cmsub{margin:-6px 0 0;font-size:15.5px;color:#F7DCE1}.cmjan .podio{margin-top:26px}
 .cmesp{position:relative;display:grid;place-items:center;width:128px;height:128px}
@@ -2625,7 +2615,7 @@ button.maisit:last-child{border-bottom:0}
 .maisico{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(255,243,222,.08);display:flex;align-items:center;justify-content:center}.maisico svg{width:22px;height:22px}
 .maisit .esctx b{font-weight:600;font-size:16px}.maisit .esctx small{font-size:13px}
 .maisseta{color:#F2B8C2;display:flex}.maisseta svg{width:18px;height:18px}
-#maisjan .escmeio{padding-top:6px}
+#maisjan .escmeio{padding-top:10px}
 @media(max-width:980px){
   body.inicio .toolbar,body.inicio .bugflut{display:none}
   body.inicio .nvabas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(68px + env(safe-area-inset-bottom));padding:6px 6px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(26,3,9,.94);border-top:1px solid rgba(255,243,222,.1)}
@@ -2649,7 +2639,7 @@ button.escok.escperigo{--eb:linear-gradient(180deg,#E5484D,#B0123A);--ec:#FFF3DE
   .escjan,.escjan.larga{width:100%;max-height:calc(100vh - 40px);border-radius:26px 26px 0 0;border-width:1px 0 0}
   .escalca{display:block;position:relative;width:120px;height:20px;margin:0 auto;touch-action:none;cursor:grab}
   .escalca::before{content:'';position:absolute;left:38px;right:38px;top:10px;height:5px;border-radius:3px;background:rgba(255,243,222,.3)}
-  .esccab{padding:8px 18px 0}
+  .esccab{padding:6px 14px 12px 18px}
   .escmeio{padding:14px 18px 6px}
   .escpe{padding:12px 18px 22px}
   button.esccanc{display:none}
@@ -3436,7 +3426,7 @@ body:not(.tv) .pptopo{padding-left:0}
   <div id="pirpalco" class="pirpalco"></div>
   <div id="previa"></div>
   <div>
-    <div class="toolbar" role="toolbar" aria-label="Menu"><button id="dsfbtn" class="tab snd dsfbar" title="Desafio do dia" aria-label="Desafio do dia" onclick="desafioAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="histbtn" class="tab snd" title="Histórico: as perguntas que já saíram" aria-label="Histórico de perguntas" onclick="setTab(TAB==='hist'?'jogo':'hist')"></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="cfgbtn" class="tab snd" title="Configurações: visual, música, sons e jogo" aria-label="Configurações" onclick="cfgAbre()"></button></div>
+    <div class="toolbar" role="toolbar" aria-label="Menu"><button id="dsfbtn" class="tab snd dsfbar" title="Desafio do dia" aria-label="Desafio do dia" onclick="desafioAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="cfgbtn" class="tab snd" title="Configurações: visual, música, sons e jogo" aria-label="Configurações" onclick="cfgAbre()"></button></div>
     <div id="view-jogo">
     <div class="card" id="panel"></div>
     <div class="card" id="scores" style="display:none"></div>
@@ -3494,7 +3484,7 @@ body:not(.tv) .pptopo{padding-left:0}
         <li><b>🎯 Treino sozinho:</b> escolha um tema e responda até errar 3. São 20 segundos por pergunta, e elas vão ficando difíceis. Com conta, você disputa o recorde de cada tema. Não vale ranking.</li>
         <li><b>⚔️ Duelo:</b> em Amigos, desafie um amigo para 10 perguntas de múltipla escolha, 15 segundos cada, nos temas que você escolher. Você joga primeiro e ele tem 3 dias para responder as mesmas. Empatou nos acertos, ganha quem foi mais rápido. Não vale ranking.</li>
         <li><b>🎄 Natal:</b> em dezembro tem tema de Natal, e quem jogar 5 partidas online com conta ganha o título <span class="titulo tn8">🎄 Natal 2026</span>.</li>
-        <li>As perguntas que já saíram não voltam a cair (veja no Histórico, nos botões do alto).</li>
+        <li>As perguntas que já saíram não voltam a cair. Quando um tema acaba, o jogo pergunta se pode repetir.</li>
         <li>Pergunta errada? Use ⚑ Reportar pergunta. Problema no site? Use o botão <b>!</b> no canto da tela.</li>
       </ul></details>
     </div>
@@ -3519,7 +3509,8 @@ body:not(.tv) .pptopo{padding-left:0}
 <div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
 <div id="cfgbox" class="chatbox modal folha cfgbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cfgtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="cfgtit">Configurações</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('cfgbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cfgabas" class="abas" role="group" aria-label="Parte das configurações"></div><div id="cfgcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
-<div id="histbox" class="chatbox modal histbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="histtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="histtit">Histórico</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="setTab('jogo')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hist" class="escmeio"></div></div>
+<div id="titsbox" class="chatbox modal folha titsbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="titstit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="titstit">Títulos</h2><p>Aparece ao lado do seu nome no jogo.</p></div><button type="button" class="eb escx" aria-label="Voltar para a conta" onclick="contaVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="titfiltro"><input id="titbusca" type="search" autocomplete="off" placeholder="Procurar um título" aria-label="Procurar um título" oninput="TITS.q=this.value;titPinta()"><div id="titchips" role="group" aria-label="Raridade"></div></div><div id="titlista" class="escmeio"></div></div>
+<div id="cartbox" class="chatbox modal folha cartbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="carttit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="carttit">Seu cartão</h2><p>Mande para os amigos te adicionarem.</p></div><button type="button" class="eb escx" aria-label="Voltar para a conta" onclick="contaVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cartcorpo" class="escmeio"></div></div>
 <div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Pessoas da sala" aria-label="Pessoas da sala" onclick="chatMudosTroca()"></button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><p id="chatsem" class="chatsem" style="display:none"></p><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
 <script src="pisca.js"></script>
 <script src="musica.js"></script>
@@ -3633,7 +3624,7 @@ function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
 
 function icoBarra(){
-  const p=[['rankbtn','ranking','Ranking'],['contabtn','conta','Conta'],['amigosbtn','amigos','Amigos'],['histbtn','hist','Histórico'],['chatbtn','chat','Chat'],['cfgbtn','config','Configurações']];
+  const p=[['rankbtn','ranking','Ranking'],['contabtn','conta','Conta'],['amigosbtn','amigos','Amigos'],['chatbtn','chat','Chat'],['cfgbtn','config','Configurações']];
   p.forEach(([id,k,n])=>{const b=document.getElementById(id);if(b&&!b.querySelector('svg.traco')){b.insertAdjacentHTML('afterbegin',ICO[k]);b.insertAdjacentHTML('beforeend','<span class="tbn">'+n+'</span>')}});
 }
 icoBarra();
@@ -3795,7 +3786,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 // ---------- histórico de perguntas usadas ----------
 const USED={},usedSet={},IDS={},IDX={};
 TODOS_TEMAS.forEach(k=>{USED[k]=[];usedSet[k]=new Set()});
-let HIST_TS=0,localOk=true,dbRef=null,writing=false,dirty=false,syncNote='';
+let HIST_TS=0,localOk=true,dbRef=null,writing=false,dirty=false;
 const LS_KEY='arrisca-perguntas-usadas-v1';
 function QN(k){if(k==='F')return online()&&!amHost()?(G.nF||0):(BAR.lista?BAR.lista.length:(G.nF||0));return Q&&Q.n?(Q.n[k]||0):0}
 function countUsed(k){return usedSet[k]?Math.min(usedSet[k].size,QN(k)):0}
@@ -3817,11 +3808,10 @@ async function flush(){
       try{await dbRef.set(histObj())}
       catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));await dbRef.set(histObj())}else throw e}
     }while(dirty);
-    syncNote='';
-  }catch(e){dbRef=null;syncNote='Não foi possível salvar na sua conta; o histórico fica só neste navegador.'}
-  finally{writing=false;if(TAB==='hist')renderHist()}
+  }catch(e){dbRef=null}
+  finally{writing=false}
 }
-function persist(){HIST_TS=Date.now();saveLocal();flush();renderTabCount();if(typeof contaHistDepois==='function')contaHistDepois()}
+function persist(){HIST_TS=Date.now();saveLocal();flush();if(typeof contaHistDepois==='function')contaHistDepois()}
 async function initGameDb(ref){
   try{
     const snap=await ref.get();
@@ -3850,10 +3840,6 @@ async function apiSalas(acao,body){
   return j;
 }
 const ANS={};let BUSCA={};
-// textos das perguntas que já saíram neste aparelho (para o histórico 📜)
-const VIS_KEY='arrisca-vistas-v1';let VISTAS={};
-try{VISTAS=JSON.parse(localStorage.getItem(VIS_KEY)||'{}')||{}}catch(e){VISTAS={}}
-function guardaVista(t,id,q,a){delete VISTAS[id];VISTAS[id]=[t,q,a,Date.now()];const ks=Object.keys(VISTAS);if(ks.length>4000)ks.slice(0,ks.length-4000).forEach(k=>delete VISTAS[k]);try{localStorage.setItem(VIS_KEY,JSON.stringify(VISTAS))}catch(e){}}
 // ----- perguntas de imagem: silhueta (contorno em preto; na resposta ganha cor e aparece no mapa) e bandeira -----
 const FORMAS={},MAPAS={};
 const ehSilhueta=()=>!!(G.q&&(G.q[2]==='silhueta'||G.q[2]==='bandeira'));
@@ -3887,7 +3873,7 @@ function buscaResposta(){
   if(!id)return Promise.reject(new Error('sem pergunta'));
   if(ANS[id]!=null)return Promise.resolve(ANS[id]);
   if(BUSCA[id])return BUSCA[id];
-  BUSCA[id]=api('resposta',{id,t,tk:G.tk}).then(r=>{if(mapaOk(r.m))MAPAS[id]=r.m;ANS[id]=r.a;guardaVista(t,id,q0,r.a);return r.a}).finally(()=>{delete BUSCA[id]});
+  BUSCA[id]=api('resposta',{id,t,tk:G.tk}).then(r=>{if(mapaOk(r.m))MAPAS[id]=r.m;ANS[id]=r.a;return r.a}).finally(()=>{delete BUSCA[id]});
   return BUSCA[id];
 }
 // na sala, a resposta oficial chega junto com a jogada que a revela (o servidor grava em salas/<código>/respostas)
@@ -3898,7 +3884,7 @@ function recebeRespostas(o){
     if(!r||typeof r.a!=='string'||!/^[a-z0-9]{1,16}$/.test(id)||ANS[id]!=null)return;
     ANS[id]=r.a;if(mapaOk(r.m))MAPAS[id]=r.m;
     if(r.p&&typeof r.p==='object')PALP[id]={j:String(r.j||''),p:r.p};
-    if(id===G.qid){guardaVista(G.qt||G.theme,id,G.q&&G.q[0],r.a);mudou=true}
+    if(id===G.qid){mudou=true}
   });
   if(mudou){forcePanel();render()}
 }
@@ -3928,14 +3914,6 @@ function garanteResposta(){
 function esperaPush(){ // na sala, espera a jogada chegar no servidor antes de pedir a resposta
   return new Promise(res=>{let n=0;const f=()=>{if(!online()||(!PUSHING&&syncJson()===LASTSYNC)||n++>60)return res();if(!PUSHING)netPush();setTimeout(f,100)};f()});
 }
-function resetTheme(k){
-  if(G.confirmReset!==k){G.confirmReset=k;renderHist();setTimeout(()=>{if(G.confirmReset===k){G.confirmReset=null;renderHist()}},3000);return}
-  G.confirmReset=null;
-  const keys=k==='ALL'?temasHist():[k];
-  keys.forEach(x=>{USED[x]=[];usedSet[x]=new Set();contaHistLibera(x)});
-  persist();renderHist();
-}
-let TAB='jogo';
 // ---------- desfazer ----------
 const DRAWLOG=[];let UNDO=[];
 const SNAP_KEYS=['players','cur','round','phase','theme','q','qd','qid','hint','timeUp','lvNote','seen','token','lastTok','chosen','revealed','forcedNow','resetNote','themeOptions','themeLabel','msg','resp','tEnd','tk','sortTema','dobro','rasteira','qt','aba','ult'];
@@ -4000,41 +3978,6 @@ function undoBtn(){
   if(!UNDO.length)return '';
   const l=UNDO[UNDO.length-1].label;
   return `<button title="Desfazer: ${esc(l)}" onclick="desfazerClick()">↩ Desfazer</button>`;
-}
-function setTab(t){
-  if(t==='hist'&&TAB!=='hist')modaisFecha(); // uma janela por vez
-  TAB=t;const b=document.getElementById('histbox');if(b)b.style.display=t==='hist'?'flex':'none';
-  const f=document.getElementById('modalfundo');if(f){if(t==='hist')f.style.display='block';else if(!MODAIS.some(m=>{const x=document.getElementById(m);return x&&x.style.display!=='none'}))f.style.display='none'}
-  const hb=document.getElementById('histbtn');if(hb)hb.classList.toggle('on',t==='hist');
-  if(t==='hist'){HIST_N=40;if(typeof CHAT_OPEN!=='undefined'&&CHAT_OPEN)chatFecha();renderHist();const x=b&&b.querySelector('.escx');if(x)x.focus({preventScroll:true})}
-}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&TAB==='hist')setTab('jogo')});
-function renderTabCount(){}
-let HIST_N=40;
-function renderHist(){
-  const el=document.getElementById('hist');if(!el)return;
-  if(!Q){el.innerHTML=carregandoHtml(5,false);return}
-  // redesenhar não pode fechar as seções abertas nem pular a rolagem (ex.: ao liberar um tema)
-  const abertos=new Set([...el.querySelectorAll('details[data-k]')].filter(d=>d.open).map(d=>d.dataset.k)),rolagem=el.scrollTop;
-  let tot=0,totU=0;
-  temasHist().forEach(k=>{tot+=QN(k);totU+=countUsed(k)});
-  const vistas=Object.entries(VISTAS).map(([id,v])=>({id,t:v[0],q:v[1],a:v[2],ts:v[3]||0})).filter(v=>v.q).sort((x,y)=>y.ts-x.ts);
-  const itens=vistas.slice(0,HIST_N).map(v=>`<div class="hv"><span class="badge" style="background:${(T[v.t]||{c:'#555'}).c}">${T[v.t]?ic(v.t)+' '+esc(T[v.t].n):esc(v.t)}</span><div class="hq">${esc(v.q)}</div><div class="ha">${esc(v.a)}</div></div>`).join('');
-  const linhas=temasHist().map(k=>{const n=QN(k),u=countUsed(k);
-    const conf=G.confirmReset===k;
-    return `<div class="hrow"><span class="badge tico" style="background:${T[k].c}">${ic(k)}</span><div class="hinfo"><div class="hname">${T[k].n}</div><div class="muted">${u.toLocaleString('pt-BR')} já saíram · ${(n-u).toLocaleString('pt-BR')} disponíveis</div><div class="bar"><i style="width:${n?(u/n*100).toFixed(1):0}%;background:${T[k].c}"></i></div></div><button class="small${conf?' bad':''}" ${u?'':'disabled'} onclick="resetTheme('${k}')">${conf?'Confirmar?':'Liberar'}</button></div>`}).join('');
-  const confAll=G.confirmReset==='ALL';
-  el.innerHTML=`<p class="fnota" style="margin:0 0 6px">Já saíram <b>${totU.toLocaleString('pt-BR')}</b> de ${tot.toLocaleString('pt-BR')} perguntas neste aparelho. Elas não voltam a cair.</p>
-  ${itens||vazioHtml('hist',totU?'Nenhuma pergunta para mostrar':'Nenhuma pergunta saiu ainda','As perguntas aparecem aqui depois que a resposta é mostrada.',MODE?null:['Jogar agora',"setTab('jogo');jogarRapido()"])}
-  ${vistas.length>HIST_N?`<div class="row" style="justify-content:center;margin-top:10px"><button class="small" onclick="HIST_N+=100;renderHist()">Mostrar mais (${(vistas.length-HIST_N).toLocaleString('pt-BR')})</button></div>`:''}
-  ${REPORTS.length?`<details data-k="rep"><summary>Perguntas que você reportou (${REPORTS.length})</summary><p class="muted">Enviadas para revisão. Quando a correção entrar no jogo, elas saem desta lista.</p><ol class="hlist">${REPORTS.map((r,i)=>`<li>${esc(r.q)} <span class="muted">— ${esc(r.a)} · <b>${esc(r.motivo)}</b></span> <button class="small" aria-label="Tirar da lista" title="Tirar da lista" onclick="removeReport(${i})">Tirar</button></li>`).join('')}</ol></details>`:''}
-  <details data-k="liberar"><summary>Avançado: liberar perguntas</summary>
-  <p class="muted">Liberar faz as perguntas de um tema voltarem a cair neste aparelho. Quando um tema acaba, o jogo já pergunta se você quer liberar.</p>
-  ${linhas}
-  <div class="row" style="margin-top:12px"><button class="${confAll?'bad':''}" ${totU?'':'disabled'} onclick="resetTheme('ALL')">${confAll?'Clique de novo para confirmar':'Liberar todas as perguntas'}</button></div>
-  </details>`;
-  el.querySelectorAll('details[data-k]').forEach(d=>{if(abertos.has(d.dataset.k))d.open=true});
-  el.scrollTop=rolagem;
 }
 
 let G={phase:'setup',sv:false,so:null,equipes:false,nEq:2,times:{},timesL:[],count:4,fichas:5,names:['Jogador 1','Jogador 2','Jogador 3','Jogador 4','Jogador 5','Jogador 6','Jogador 7','Jogador 8','Jogador 9','Jogador 10'],colors:[...PCOLORS],selThemes:[...ORDER],size:'normal',level:'misto',seen:[],modo:'bonus',publica:false};
@@ -4165,7 +4108,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?coroaNome(TITULOS[p.dev])+tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj||!!G.so.qe));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();renderTabCount();if(TAB==='hist')renderHist();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj||!!G.so.qe));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 // ----- a partida do Tabuleiro (22/12/2026): no computador e na TV a pergunta fica no meio da roda e as lâmpadas de dentro são o tempo;
 // no celular e no tablet a roda fica no botão "Ver tabuleiro" e a pergunta vai num letreiro, como na Sobrevivência -----
@@ -4448,7 +4391,6 @@ function chipConta(k,a,soma){ // número curto no canto do chip: 2,1 mil pergunt
   const n=parseInt(t.replace(/\D/g,''),10);return n>=1000?(n/1000).toFixed(1).replace('.',',')+' mil':String(n);
 }
 function toggleTheme(k){if(!T[k])return;const i=G.selThemes.indexOf(k);if(i>=0)G.selThemes.splice(i,1);else{G.selThemes.push(k);G.selThemes.sort((a,b)=>TODOS_TEMAS.indexOf(a)-TODOS_TEMAS.indexOf(b))}render()}
-function temasHist(){const l=temasEscolha().slice();if(!l.includes('N')&&countUsed('N'))l.push('N');if(!l.includes('F')&&countUsed('F'))l.push('F');return l}
 // em dezembro, o tema de Natal fica à vista na hora de criar a sala (fora do Avançado)
 // ----- perguntas da turma: o baralho da conta (Conta → Perguntas) vira o tema "Turma" -----
 var BAR={lista:null,max:300,carregando:false,erro:'',ed:null,ocupado:false,msg:''};
@@ -4465,20 +4407,22 @@ function turmaPrepara(){ // na hora de começar: o tema só fica se dá para usa
 }
 function baralhoHtml(){
   if(BAR.lista===null){if(!BAR.carregando)setTimeout(baralhoCarrega,0);return BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div><button class="small" onclick="BAR.erro='';baralhoCarrega()">Tentar de novo</button>`:carregandoHtml(3,false)}
-  const ed=BAR.ed||{q:'',a:'',e:['','',''],nv:2},dis=BAR.ocupado?'disabled':'';
-  let h=`<p class="ctdica">Escreva perguntas que só a sua turma sabe responder (família, amigos, viagens, apelidos). Na sala privada, quem criou a sala liga o tema <b style="color:${T.F.c}">👪 Turma</b> e elas caem no tabuleiro como os outros temas. Não valem pontos no ranking.</p>
-  <form class="ctform bform" onsubmit="event.preventDefault();baralhoSalva()">
+  const ed=BAR.ed,dis=BAR.ocupado?'disabled':'';
+  const avisos=(BAR.msg?`<p class="contaok">${esc(BAR.msg)}</p>`:'')+(BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div>`:'');
+  let h=ed?`<form class="ctform bform" onsubmit="event.preventDefault();baralhoSalva()">
     <h4 class="ctsub" style="margin-top:4px">${ed.id?'Editar pergunta':'Nova pergunta'}</h4>
     <label for="bq">Pergunta</label><textarea id="bq" maxlength="200" rows="2" placeholder="Ex.: Em que cidade a vó Maria nasceu?" oninput="baralhoCampo('q',this.value)">${esc(ed.q)}</textarea>
     <label for="ba">Resposta</label><input id="ba" maxlength="80" placeholder="Ex.: Ribeirão Preto" value="${esc(ed.a)}" oninput="baralhoCampo('a',this.value)">
     <label>Nível</label><div class="bniveis">${[1,2,3,4].map(l=>`<button type="button" class="small${ed.nv===l?' on':''}" aria-pressed="${ed.nv===l}" onclick="baralhoCampo('nv',${l});contaRender()">${LEVELS[l]}</button>`).join('')}</div>
     <label>Alternativas erradas <small>(opcional: com as 3, vira múltipla escolha)</small></label>${[0,1,2].map(i=>`<input maxlength="80" aria-label="Alternativa errada ${i+1}" placeholder="Errada ${i+1}" value="${esc(ed.e[i]||'')}" oninput="baralhoCampo('e${i}',this.value)">`).join('')}
-    <div class="row"><button class="primary" type="submit" ${dis}>${BAR.ocupado?'Salvando…':ed.id?'Salvar mudanças':'Adicionar'}</button>${ed.id?`<button type="button" class="small" ${dis} onclick="BAR.ed=null;BAR.msg='';contaRender()">Cancelar</button>`:''}</div>
-  </form>${BAR.msg?`<p class="contaok">${esc(BAR.msg)}</p>`:''}${BAR.erro?`<div class="contaerro">${esc(BAR.erro)}</div>`:''}
-  <h4 class="ctsub">Suas perguntas <span class="muted">(${BAR.lista.length} de ${BAR.max})</span></h4>`;
-  if(!BAR.lista.length)return h+vazioHtml('perg','Nenhuma pergunta ainda','Escreva perguntas que só a sua turma sabe responder. Elas entram na partida quando você liga "Perguntas da turma" na sala.');
+    <div class="row"><button class="eb ctbt ouro" type="submit" ${dis}>${BAR.ocupado?'Salvando…':ed.id?'Salvar mudanças':'Adicionar'}</button><button type="button" class="eb ctbt" ${dis} onclick="BAR.ed=null;BAR.msg='';BAR.erro='';contaRender()">${ed.id?'Cancelar':'Fechar'}</button></div>
+  </form>${avisos}`:avisos;
+  const nova=`<button type="button" class="eb ctbt ouro" ${dis} onclick="baralhoNova()">Nova pergunta</button>`;
+  if(!BAR.lista.length)return ed?h:h+vazioHtml('Nenhuma pergunta ainda','Escreva perguntas que só a sua turma sabe responder. Elas entram na partida quando quem criou a sala liga o tema Turma, e não valem pontos no ranking.',['Escrever a primeira','baralhoNova()']);
+  h+=`<div class="bcab"><h4 class="ctsub">Suas perguntas <span class="muted">(${BAR.lista.length} de ${BAR.max})</span></h4>${ed?'':nova}</div>`;
   return h+`<div class="blista">${BAR.lista.slice().reverse().map(x=>`<div class="bitem"><div class="bq">${esc(x.q)}</div><div class="ba">${esc(x.a)}${x.e?` <span class="muted">· ${x.e.map(esc).join(' · ')}</span>`:''}</div><div class="bpe"><span class="badge" style="background:${LVCOLOR[x.nv]||LVCOLOR[2]}">${LEVELS[x.nv]||LEVELS[2]}</span>${x.e?'<span class="muted">múltipla escolha</span>':''}<span class="bacoes"><button type="button" class="small" ${dis} onclick="baralhoEdita('${x.id}')">Editar</button><button type="button" class="small${BAR.apagar===x.id?' confirma':''}" ${dis} onclick="baralhoApaga('${x.id}')">${BAR.apagar===x.id?'Apagar mesmo?':'Apagar'}</button></span></div></div>`).join('')}</div>`;
 }
+function baralhoNova(){BAR.ed={q:'',a:'',e:['','',''],nv:2};BAR.msg='';BAR.erro='';contaRender();const x=document.getElementById('bq');if(x)x.focus()}
 function baralhoCampo(k,v){const ed=BAR.ed||(BAR.ed={q:'',a:'',e:['','',''],nv:2});if(k.startsWith('e'))ed.e[+k.slice(1)]=v;else ed[k]=v;BAR.msg=''}
 function baralhoEdita(id){const x=(BAR.lista||[]).find(y=>y.id===id);if(!x)return;BAR.ed={id,q:x.q,a:x.a,e:x.e?x.e.slice():['','',''],nv:+x.nv||2};BAR.msg='';BAR.erro='';contaRender();const el=document.getElementById('bq');if(el){el.scrollIntoView({block:'center'});el.focus()}}
 async function baralhoSalva(){
@@ -4487,7 +4431,7 @@ async function baralhoSalva(){
   BAR.ocupado=true;BAR.erro='';contaRender();
   try{
     const j=await contaApi('POST',{acao:'baralho',op:'salva',id:ed.id||undefined,q:ed.q,a:ed.a,nv:ed.nv||2,e:e.some(Boolean)?e:[]});
-    BAR.lista=j.lista;BAR.msg=ed.id?'Pergunta atualizada.':'Pergunta adicionada.';BAR.ed=null;SFX.pop&&SFX.pop();
+    BAR.lista=j.lista;BAR.msg=ed.id?'Pergunta atualizada.':'Pergunta adicionada. Pode escrever outra.';BAR.ed=ed.id?null:{q:'',a:'',e:['','',''],nv:ed.nv||2};SFX.pop&&SFX.pop();
   }catch(x){BAR.erro=x.message}
   finally{BAR.ocupado=false;contaRender();render()}
 }
@@ -4567,7 +4511,6 @@ async function initReports(ref){
     REPORTS=mergeReports((d&&d.itens)||[],REPORTS);tirarResolvidos();repRef=ref;
     if(!d||REPORTS.length!==((d.itens||[]).length)||REPORTS.length!==before||RESOLVIDOS.length!==((d.resolvidos||[]).length)||RESOLVIDOS.length!==beforeR)saveReports();
     else{try{localStorage.setItem(REP_KEY,JSON.stringify({itens:REPORTS,resolvidos:RESOLVIDOS}))}catch(e){}}
-    if(TAB==='hist')renderHist();
   }catch(e){}
 }
 const MOTIVOS=['Resposta errada','Pergunta confusa','A pergunta entrega a resposta','Nível de dificuldade errado','Outro'];
@@ -4899,7 +4842,7 @@ function dsfListaHtml(){
   const h=dsfHist(),a=dsfArq(),dias=dsfDias();
   let t=`<div class="dsftopo"><span></span><button type="button" class="small" onclick="dsfHoje()">Voltar para hoje</button></div>
   <p class="muted dsfarqtxt">Jogue os desafios que já passaram. Eles não contam para a sequência de dias seguidos.</p>`;
-  if(!dias.length)return t+vazioHtml('cal','Ainda não tem dias anteriores','Volte amanhã: cada desafio que passa fica guardado aqui.');
+  if(!dias.length)return t+vazioHtml('Ainda não tem dias anteriores','Volte amanhã: cada desafio que passa fica guardado aqui.');
   return t+`<div class="dsfdias">${dias.map(d=>{
     const x=a[d],ac=x&&Array.isArray(x.resp)?x.resp.filter(r=>r&&r.o===r.c).length:0;
     const st=[d in h?`No dia: <b>${h[d]}/10</b>`:'',x&&x.fim?`Depois: <b>${ac}/10</b>`:x&&x.resp&&x.resp.length?`Parou em ${x.resp.length} de 10`:''].filter(Boolean).join(' · ')||'<span class="muted">Ainda não jogou</span>';
@@ -4987,7 +4930,6 @@ function sendReport(){
   REPORTS.push(r);netReport(r);
   G.reportOpen=false;saveReports();toast('⚑ Pergunta reportada. Vou revisar.');render();
 }
-function removeReport(i){const r=REPORTS[i];if(r)RESOLVIDOS.push(repKey(r));REPORTS.splice(i,1);saveReports();renderHist()}
 function startGame(){
   turmaPrepara();
   UNDO=[];G.jogo=Math.random().toString(36).slice(2,10);G.ult=null; // identifica a partida (para as contas)
@@ -6254,7 +6196,7 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan,.folha'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';modalFecha(j.id)}else if(dy>70)(j.closest('#rbjan')?rbFecha():j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';DA_CONTA.includes(j.id)?contaVolta():modalFecha(j.id)}else if(dy>70)(j.closest('#rbjan')?rbFecha():j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
@@ -6643,12 +6585,9 @@ function trilhaHtml(){ // o caminho até o fim em linha reta, com quem está ond
   return `<button type="button" class="eb trilha" onclick="verTab(true)" aria-label="Ver tabuleiro. ${esc(lista)}. São ${FINAL} casas."><span class="trfaixa">${marcas}${alvo>0?`<span class="trcam" style="left:${x(cur.pos)}%;width:${x(alvo)-x(cur.pos)}%"></span>`:''}</span>${l.map(({i,p,x})=>{const f=online()?fotoUrl(fotoDe(respDe(p))):null;return `<span class="trpeca${i===G.cur?' vez':''}${corClara(p.color)?' escuro':''}" data-k="${i}" data-p="${p.pos||0}" style="left:calc(14px + (100% - 28px)*${(x/100).toFixed(3)});--c:${p.color}${f?`;background:var(--c) url(${f}) center/cover`:''}">${f?'':esc(inicialDe(p))}</span>`}).join('')}<span class="trfim">${ICO.ranking}</span></button>`;
 }
 // ----- telas vazias e carregando (design/REVISAO-GERAL.md, passo 8; tela Vazios) -----
-// Vazio: desenho de traço, uma frase do que está acontecendo e no máximo um botão. Carregando: linhas no formato do que vai chegar.
-const VZ_ICO={sala:'<path d="M5 21V4h10v17M15 6h4v15M11 12h.01"/>',trofeu:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5v4h-5z"/>',
-  hist:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/>',amigos:'<path d="M5.5 7.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>',
-  perg:'<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.1-.6.4-.6.8v.3M12 14h.01"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
-function vazioHtml(ico,tit,txt,btn,cls){ // btn: [texto, onclick, neutro?]
-  return `<div class="vazio${cls?' '+cls:''}"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO[ico]||''}</svg></span><b class="vztit">${tit}</b>${txt?`<p class="vztxt">${txt}</p>`:''}${btn?`<button type="button" class="eb vzbtn${btn[2]?' sec':''}" onclick="${btn[1]}">${btn[0]}</button>`:''}</div>`;
+// Vazio: o Pisca, uma frase do que está acontecendo e no máximo um botão. Carregando: linhas no formato do que vai chegar.
+function vazioHtml(tit,txt,btn,cls){ // btn: [texto, onclick, neutro?]
+  return `<div class="vazio${cls?' '+cls:''}"><span class="mscot vzpk" aria-hidden="true">${PISCA.inicio}</span><b class="vztit">${tit}</b>${txt?`<p class="vztxt">${txt}</p>`:''}${btn?`<button type="button" class="eb vzbtn${btn[2]?' sec':''}" onclick="${btn[1]}">${btn[0]}</button>`:''}</div>`;
 }
 function carregandoHtml(n,av){return `<div class="carrega" role="status" aria-label="Carregando">${Array.from({length:n||4},()=>`<div class="crlin">${av===false?'':'<i class="crav"></i>'}<span><i></i><i></i></span></div>`).join('')}</div>`}
 // ----- fim da partida com pódio (design/REVISAO-GERAL.md, passo 6; tela FimPodio) -----
@@ -6731,7 +6670,7 @@ function maisRender(){
   el=document.createElement('div');el.id='maisjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)maisFecha()});
   el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="maistit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
   <div class="esccab"><div><h2 id="maistit">Mais</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="maisFecha()">${ESC_X}</button></div>
-  <div class="escmeio">${it('config','Configurações','Visual, música, sons e avisos','maisVai(cfgAbre)')}${it('hist','Histórico de perguntas','O que já saiu neste aparelho',"maisVai(()=>setTab('hist'))")}${it('como','Como jogar','Regras de cada modo','maisVai(maisRegras)')}${it('tv','Abrir como TV','Tela grande para a sala','maisVai(tvAbre)')}${it('bug','Reportar um problema','Algo travou ou ficou estranho','maisVai(bugAbre)')}</div></div>`;
+  <div class="escmeio">${it('config','Configurações','Visual, música, sons e avisos','maisVai(cfgAbre)')}${it('como','Como jogar','Regras de cada modo','maisVai(maisRegras)')}${it('tv','Abrir como TV','Tela grande para a sala','maisVai(tvAbre)')}${it('bug','Reportar um problema','Algo travou ou ficou estranho','maisVai(bugAbre)')}</div></div>`;
   document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300);
   const a=el.querySelector('.maisit');if(a)a.focus({preventScroll:true});
 }
@@ -6816,7 +6755,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
-    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>sala aberta, duelo ou desafio</small></span></button>
     <div class="hm-linha">
       <button class="hm-btn" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">Neste aparelho</button>
@@ -7040,7 +6979,7 @@ function campPodioHtml(){
 function campGaleriaHtml(d){
   const a=d.atual,q=a.dias<1?'Fecha hoje, à meia-noite.':a.dias===1?'Fecha amanhã, à meia-noite.':`Fecha em ${a.dias} dias.`;
   let h=`<div class="cmagora">${a.l.length?campAv(a.l[0],42):''}<span><b>${a.nome} ainda está em jogo</b><small>${a.l.length?`${esc(campNomes(a.l))} na frente com ${campPts(a.l[0].p)}.`:'Ninguém pontuou ainda.'} ${q}</small></span></div>`;
-  if(!d.meses.length)return h+vazioHtml('trofeu','O primeiro campeão sai no dia 1º','Quem tiver mais pontos no fim do mês entra aqui e usa a coroa o mês seguinte inteiro.');
+  if(!d.meses.length)return h+vazioHtml('O primeiro campeão sai no dia 1º','Quem tiver mais pontos no fim do mês entra aqui e usa a coroa o mês seguinte inteiro.');
   let ano='';
   d.meses.forEach(m=>{
     const g=campDe(m),o=m.l.filter(x=>x.pos>1).slice(0,2),y=m.mes.slice(0,4);
@@ -7077,7 +7016,7 @@ function homeHtml(){
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}</div>`:''}
     ${natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12 dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:''}
     ${semNet?`<p class="muted" role="status" style="margin:12px 0 0">Sem internet. Jogar sozinho funciona assim mesmo.</p>${solo}`:campFaixaHtml()}
-    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>entra numa sala aberta</small></span></button>
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>sala aberta, duelo ou desafio</small></span></button>
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
@@ -7100,7 +7039,7 @@ var HOME_SALAS={t:0,lista:null,timer:null};
 function homeSalasHtml(){
   const l=typeof HOME_SALAS==='object'&&HOME_SALAS?HOME_SALAS.lista:null;
   if(l===null)return carregandoHtml(2);
-  if(!l.length)return `<div class="vazio mini"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><span class="vzmini"><b class="vztit">Nenhuma sala aberta agora</b><span class="vztxt">Crie uma sala aberta e ela aparece aqui para quem entrar no site.</span></span></div>`;
+  if(!l.length)return `<div class="vazio mini"><span class="vzmini"><b class="vztit">Nenhuma sala aberta agora</b><span class="vztxt">Crie uma sala aberta e ela aparece aqui para quem entrar no site.</span></span></div>`;
   const gente=l.reduce((n,x)=>n+(+x.n||0),0);
   return `<p class="hm-aovivo"><i></i>${gente} ${gente===1?'pessoa jogando':'pessoas jogando'} agora</p>`+l.slice(0,3).map(x=>`<button class="hm-sala" onclick="entraSala('${sSala(x.sala)}')"><span class="avatar mini" style="--c:${/^#[0-9a-f]{6}$/i.test(x.cor||'')?x.cor:'#ffd23f'}"></span><span class="hm-stxt"><b>${x.privada?'🔒 ':''}Sala de ${esc(x.dono||'alguém')}</b><small>${esc(infoSala(x))}</small></span><span class="hm-sn">${+x.n||0}/${+x.max||0}</span><span class="hm-sent">Entrar</span></button>`).join('');
 }
@@ -7132,16 +7071,32 @@ function criarRender(){ // Criar sala numa janela (design/JANELAS-BARRA-CRIAR.md
   <div class="escpe"><button type="submit" form="criarform" class="eb escok">Criar sala</button></div></div>`;
   if(novo){const f=priv?el.querySelector('#criarsenha'):el.querySelector('.criarop.on');if(f)setTimeout(()=>f.focus({preventScroll:true}),60)}
 }
-// Jogar agora sem ninguém esperando: em vez de deixar a pessoa sozinha numa sala, mostra o que dá para jogar já
+// Jogar agora: as três coisas que dão para jogar já. A sala aberta muda conforme a lista que chega do servidor
+const salasLivres=()=>(SALAS||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando);
 function semSalaHtml(){
-  const op=(k,ic,t,d)=>`<button type="button" class="eb criarop" onclick="semSalaVai('${k}')"><span class="criarico">${ic}</span><span class="criartx"><b>${t}</b><span>${d}</span></span><span class="criarseta">${ICO.seta}</span></button>`;
+  const op=(k,ic,t,d,n)=>`<button type="button" class="eb criarop${n?' chama':''}" onclick="semSalaVai('${k}')"><span class="criarico">${ic}</span><span class="criartx"><b>${t}</b><span>${d}</span></span><span class="criarseta">${ICO.seta}</span></button>`;
+  const l=salasLivres(),g=l.reduce((n,x)=>n+(+x.n||0),0),du=AMIGOS.dados&&+AMIGOS.dados.duelos||0,st=dsfDeHoje();
+  const sala=CRIAR.busca?['sala','Sala aberta','Procurando quem está esperando…']:SALAS_ERRO?['sala','Sala aberta','Não consegui procurar. Toque para tentar de novo']:l.length?['sala','Entrar numa sala aberta',`${g} ${g===1?'pessoa esperando':'pessoas esperando'} em ${l.length} ${l.length===1?'sala':'salas'}`]:['chama','Abrir uma sala','Ninguém esperando agora. Abra a sua e chame os amigos'];
   return `<div class="escjan criarjan" role="dialog" aria-modal="true" aria-labelledby="criartit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
-  <div class="esccab"><div><h2 id="criartit">${SALAS_ERRO?'Não consegui procurar salas':'Ninguém esperando agora'}</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
-  <div class="escmeio criarform semsala"><p class="criarq">${SALAS_ERRO?'Confira a internet. Enquanto isso:':'Dá para jogar assim mesmo:'}</p>
-  ${SALAS_ERRO?'':op('chama',CRIAR_ICO.gente,'Chamar alguém','Abre uma sala e manda o convite')+(dsfFeito(dsfDeHoje())?'':op('dia',ICO.desafio,'Desafio do dia','Dez perguntas, iguais para todo mundo'))}
-  ${SOLO_AP?op('solo',TRACO(TN_ALVO),'Jogar sozinho','As histórias do Pisca, fase por fase'):op('solo',TRACO(TN_ALVO),'Treino sozinho','Escolha um tema e vá até errar 3')}</div></div>`;
+  <div class="esccab"><div><h2 id="criartit">O que vamos jogar?</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
+  <div class="escmeio criarform semsala">
+  ${op(sala[0],CRIAR_ICO.gente,sala[1],sala[2],!CRIAR.busca&&!SALAS_ERRO&&l.length)}
+  ${op('duelo',ICO.duelo,'Duelar com um amigo',du?`${du} ${du===1?'duelo esperando':'duelos esperando'} você`:CONTA.user?'As mesmas 10 perguntas, cada um na sua hora':'As mesmas 10 perguntas, cada um na sua hora. Precisa de conta, é grátis',du)}
+  ${dsfFeito(st)?op('dia',ICO.desafio,'Desafio do dia',`Você já fez o de hoje: ${dsfAcertos(st)} de ${st.itens.length}`):op('dia',ICO.desafio,'Desafio do dia',st&&st.resp.length?`Continuar da pergunta ${st.resp.length+1}`:'10 perguntas, iguais para todo mundo')}
+  ${SOLO_AP?op('solo',TRACO(TN_ALVO),'Jogar sozinho','As histórias do Pisca, fase por fase'):''}</div></div>`;
 }
-function semSalaVai(k){criarFecha();if(k==='chama')chamaTurma();else if(k==='dia')desafioAbre();else if(SOLO_AP)SOLO_AP.abre();else tnAbre()}
+async function semSalaBusca(){ // procura as salas com a janela já aberta, sem deixar a pessoa esperando
+  CRIAR.busca=true;criarRender();await carregaSalas();CRIAR.busca=false;if(CRIAR.aberto&&CRIAR.vazia)criarRender();
+}
+async function semSalaVai(k){
+  if(k==='sala'){
+    if(CRIAR.busca)return;if(SALAS_ERRO)return semSalaBusca();
+    const livres=salasLivres(),boas=livres.filter(s=>!s.m),de=boas.length?boas:livres,livre=de[rndInt(de.length||1)]; // sorteia: ninguém escolhe para onde vai todo mundo
+    if(!livre)return semSalaBusca();
+    criarFecha();if(precisaNome())enterRoom(livre.sala,false);return;
+  }
+  criarFecha();if(k==='chama'){if(precisaNome())chamaTurma()}else if(k==='duelo')dueloAbre();else if(k==='dia')desafioAbre();else if(SOLO_AP)SOLO_AP.abre();
+}
 async function chamaTurma(){await createRoom(true);if(online()&&ROOM&&navigator.share)shareRoom()}
 function criarConfirma(){
   const priv=CRIAR.tipo==='privada',v=String(CRIAR.senha||'').trim();
@@ -7274,21 +7229,16 @@ function renderSalas(){
   const el=document.getElementById('salascorpo');if(!el)return;
   let h='';
   if(SALAS===null)h=carregandoHtml(3);
-  else if(!SALAS.length)h=vazioHtml('sala','Nenhuma sala aberta agora','Crie uma sala aberta e ela aparece aqui para quem entrar no site.');
+  else if(!SALAS.length)h=vazioHtml('Nenhuma sala aberta agora','Crie uma sala aberta e ela aparece aqui para quem entrar no site.');
   else h=`<div class="salalista">${SALAS.map(salaCard).join('')}</div>`;
   if(SALAS_ERRO)h+=`<p class="salaerro">Não consegui atualizar a lista agora (${esc(SALAS_ERRO)}).</p>`;
   el.innerHTML=h;
 }
 function entraSala(code){if(!precisaNome())return;fechaSalas();enterRoom(code,false)}
-async function jogarRapido(){
+function jogarRapido(){
   if(!NET){toast('O modo online não está disponível agora.');return}
-  toast('Procurando uma sala aberta…');
-  const lista=await carregaSalas();
-  const livres=(lista||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando),boas=livres.filter(s=>!s.m),de=boas.length?boas:livres,livre=de[rndInt(de.length||1)]; // sorteia: ninguém escolhe para onde vai todo mundo
-  if(MODE||ENTRANDO)return; // enquanto procurava, a pessoa já foi para outro lugar
-  if(livre){if(precisaNome())enterRoom(livre.sala,false);return}
-  if(SALAS_ERRO&&!SOLO_AP){toast('Não consegui procurar salas agora. Confira a internet e tente de novo.');return}
-  CRIAR.vazia=CRIAR.aberto=true;criarRender();
+  if(NET.aquece)NET.aquece();CRIAR.vazia=CRIAR.aberto=true;semSalaBusca();
+  const x=document.querySelector('#criarbox .criarop');if(x)x.focus({preventScroll:true});
 }
 // ----- reportar bug: vai para /api/bugs (guardado no Firebase, fechado para o público) -----
 const BUG_TIPOS=[['travou','😵 Travou ou não carregou'],['visual','🎨 Tela estranha'],['online','🌐 Sala online'],['som','🔊 Som'],['outro','💬 Outra coisa']];
@@ -7308,7 +7258,7 @@ function bugHtml(){
   <button class="primary bugenvia" ${BUG.enviando?'disabled':''} onclick="bugEnvia()">${BUG.enviando?'Enviando…':'Enviar'}</button>`;
 }
 function bugRender(){const el=document.getElementById('bugcorpo');if(el)el.innerHTML=bugHtml()}
-function bugAbre(){chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();if(TAB==='hist')setTab('jogo');bugRender();document.getElementById('bugbox').style.display='flex';setTimeout(()=>{const t=document.getElementById('bugtexto');if(t&&innerWidth>700)t.focus()},50)}
+function bugAbre(){chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();bugRender();document.getElementById('bugbox').style.display='flex';setTimeout(()=>{const t=document.getElementById('bugtexto');if(t&&innerWidth>700)t.focus()},50)}
 function bugFecha(){document.getElementById('bugbox').style.display='none'}
 async function bugEnvia(){
   const t=(BUG.texto||'').trim();
@@ -7324,7 +7274,7 @@ async function bugEnvia(){
 // ================= Contas: login (Google ou e-mail), perfil e painel do dono =================
 let AUTH=null,CONTA_T=null,PAINEL={aba:'bugs',viu:false,certeza:'',ocupado:false,dados:null,erro:'',resolvidos:false};
 const CONTA={user:null,perfil:null,admin:false,pronto:false};
-const CONTA_UI={aba:'entrar',email:'',nome:'',pnome:null,pcor:null,ptit:null,ocupado:false,esperando:false,erro:'',ok:'',apagar:0};
+const CONTA_UI={aba:'entrar',email:'',nome:'',pnome:null,pcor:null,corAb:false,pt:0,ocupado:false,esperando:false,erro:'',ok:'',apagar:0};
 const GOOGLE_SVG=`<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 function contaErroTxt(e){
   const c=(e&&e.code)||'';
@@ -7428,20 +7378,20 @@ function contaSalvaDepois(){ // mudou nome ou cor na tela inicial: guarda na con
   },1200);
 }
 // ----- janelas por cima da tela (conta, ranking, painel), com fundo escurecido -----
-const MODAIS=['contabox','rankbox','painelbox','cfgbox','amigosbox','desafiobox','duelobox'];
+const DA_CONTA=['titsbox','cartbox'],contaVolta=()=>{modalAbre('contabox');contaRender()}; // abertas de dentro da conta: fechar volta para ela
+const MODAIS=['contabox',...DA_CONTA,'rankbox','painelbox','cfgbox','amigosbox','desafiobox','duelobox'];
 function modalAbre(id){
-  chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();bugFecha();if(TAB==='hist')setTab('jogo');
+  chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();bugFecha();
   MODAIS.forEach(m=>{if(m!==id){const b=document.getElementById(m);if(b)b.style.display='none'}});
   document.getElementById(id).style.display='flex';document.getElementById('modalfundo').style.display='block';
   const x=document.querySelector('#'+id+'.folha .escx');if(x)x.focus({preventScroll:true});
 }
 function modalFecha(id){
-  if(id==='histbox'){setTab('jogo');return} // puxar a folha para baixo
   const b=document.getElementById(id);if(b)b.style.display='none';
   if(!MODAIS.some(m=>{const x=document.getElementById(m);return x&&x.style.display!=='none'})){const f=document.getElementById('modalfundo');if(f)f.style.display='none'}
 }
-function modaisFecha(){MODAIS.forEach(modalFecha);if(TAB==='hist')setTab('jogo')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalfundo').style.display==='block')modaisFecha()});
+function modaisFecha(){MODAIS.forEach(modalFecha)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalfundo').style.display==='block')DA_CONTA.some(m=>document.getElementById(m).style.display!=='none')?contaVolta():modaisFecha()});
 
 function contaCartoesHtml(){ // tela inicial: conta e ranking, lado a lado
   const p=CONTA.perfil,u=CONTA.user,r=CONTA.resumo;
@@ -7471,7 +7421,7 @@ function contaHtml(){
   const u=CONTA.user;
   if(!u){
     const criar=CONTA_UI.aba==='criar';
-    return `<div class="ctvant">${[[ICO.ranking,'Ranking da semana e do mês'],[TRACO('<path d="M8 3l4 6 4-6M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>'),'Conquistas'],[ICO.hist,'Histórico em qualquer aparelho']].map(([i,t])=>`<div><span>${i}</span>${t}</div>`).join('')}</div>
+    return `<div class="ctvant">${[[ICO.ranking,'Ranking da semana e do mês'],[TRACO('<path d="M8 3l4 6 4-6M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>'),'Conquistas'],[ICO.hist,'Suas últimas partidas em qualquer aparelho']].map(([i,t])=>`<div><span>${i}</span>${t}</div>`).join('')}</div>
     <button type="button" class="btgoogle" ${dis} onclick="contaGoogle()">${GOOGLE_SVG}Continuar com Google</button>
     <div class="ou">ou com e-mail</div>
     <div class="abas"><button type="button" class="small${criar?'':' on'}" aria-pressed="${!criar}" onclick="contaAba('entrar')">Entrar</button><button type="button" class="small${criar?' on':''}" aria-pressed="${criar}" onclick="contaAba('criar')">Criar conta</button></div>
@@ -7485,10 +7435,11 @@ function contaHtml(){
   const p=CONTA.perfil||{},d=CONTA.dados;
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
   const google=u.provedor==='google.com';
-  const topo=`<div class="ctbanner" style="--c:${p.cor||cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${p.cor||cor}${fotoUrl(p.foto)?`;background:${p.cor||cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b><small>${esc(u.email)} · ${google?'Google':'e-mail e senha'}</small>${p.id?`<small class="ctid">ID ${fmtId(p.id)} ${NOAPP?'':`<button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','📋 ID copiado')">copiar</button> `}· <button type="button" class="linkbtn" onclick="amigosAbre()">👥 amigos</button></small>`:''}</div></div>
-    <div class="abas ctabas">${[['perfil','Perfil'],['conq','Conquistas'],['hist','Histórico'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
+  const tit=titLista(d).find(x=>x.nv&&x.id===p.titulo);
+  const topo=`<div class="ctbanner" style="--c:${cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b>${tit?`<span class="titulo tn${tit.nv}">${esc(tit.t)}</span>`:''}${p.id?`<small class="ctid">ID ${fmtId(p.id)}${NOAPP?'':` <button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','ID copiado')">copiar</button>`}</small>`:''}</div>${p.id&&d?`<button type="button" class="eb ctcart" onclick="cartaoAbre()">${ICO.compartilhar}Cartão</button>`:''}</div>
+    <div class="abas ctabas cinco">${[['perfil','Perfil'],['part','Partidas'],['conq','Conquistas'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" aria-pressed="${CONTA_UI.tab===k}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
   if(CONTA_UI.tab==='conq')return topo+conquistasHtml(d);
-  if(CONTA_UI.tab==='hist')return topo+historicoHtml(d);
+  if(CONTA_UI.tab==='part')return topo+partidasHtml(d);
   if(CONTA_UI.tab==='perg')return topo+baralhoHtml();
   if(CONTA_UI.tab==='priv')return topo+privacidadeHtml(p);
   const nome=CONTA_UI.pnome!=null?CONTA_UI.pnome:(p.nome||'');
@@ -7496,20 +7447,21 @@ function contaHtml(){
     ${statsHtml(d)}
     <h4 class="ctsub">Editar perfil</h4>
     <form class="ctform" onsubmit="event.preventDefault();contaSalva()">
-      <label>Foto</label><div class="fotorow"><span class="avatar ctfoto${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><input type="file" id="ctfotoin" accept="image/*" hidden onchange="fotoEscolhe(this)"><button type="button" class="small" ${dis} onclick="document.getElementById('ctfotoin').click()">📷 ${fotoUrl(p.foto)?'Trocar foto':'Escolher foto'}</button>${fotoUrl(p.foto)?`<button type="button" class="small" ${dis} onclick="fotoTira()">Tirar</button>`:''}</div><small class="muted" style="margin:-2px 0 4px">${fotoUrl(p.foto)&&!(p.fr>1)?'Esta foto foi guardada em tamanho pequeno. Escolha de novo para ela aparecer nítida.':'Aparece junto do seu nome na sala, no chat e no ranking.'}</small>${recorteHtml()}
-      <label for="ctnome2">Nome no jogo</label><input id="ctnome2" maxlength="16" autocomplete="nickname" value="${esc(nome)}" oninput="CONTA_UI.pnome=this.value">
-      <label>Cor</label><div class="palette">${PALETA.map(([c,n])=>`<button type="button" class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="CONTA_UI.pcor='${c}';contaRender()"></button>`).join('')}</div>
-      ${tituloEscolhaHtml(d,p)}
-      <button class="primary" type="submit" ${dis}>Salvar</button>
-    </form>${contaMsgs()}
-    ${CONTA.admin?`<button class="ctpainel" onclick="painelAbre()">🛠 Painel do dono: pessoas, bugs e perguntas reportadas</button>`:''}
-    <div class="contapes"><button ${dis} onclick="contaSair()">Sair da conta</button><button class="perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Clique de novo para apagar':'Apagar conta'}</button></div>${PRIV_LINK}`;
+      <label>Foto</label><div class="fotorow"><span class="avatar ctfoto${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><input type="file" id="ctfotoin" accept="image/*" hidden onchange="fotoEscolhe(this)"><button type="button" class="small" ${dis} onclick="document.getElementById('ctfotoin').click()">${fotoUrl(p.foto)?'Trocar foto':'Escolher foto'}</button>${fotoUrl(p.foto)?`<button type="button" class="small" ${dis} onclick="fotoTira()">Tirar</button>`:''}</div><small class="muted" style="margin:-2px 0 4px">${fotoUrl(p.foto)&&!(p.fr>1)?'Esta foto foi guardada em tamanho pequeno. Escolha de novo para ela aparecer nítida.':'Aparece junto do seu nome na sala, no chat e no ranking.'}</small>${recorteHtml()}
+      <label for="ctnome2">Nome no jogo</label><div class="ctnomer"><input id="ctnome2" maxlength="16" autocomplete="nickname" value="${esc(nome)}" oninput="CONTA_UI.pnome=this.value"><button class="eb ctbt ouro" type="submit" ${dis}>Salvar</button></div>
+    </form>
+    <button type="button" class="eb ctlinha" aria-expanded="${!!CONTA_UI.corAb}" onclick="CONTA_UI.corAb=!CONTA_UI.corAb;contaRender()"><b>Cor</b><i class="ctcor" style="background:${cor}"></i>${ICO.seta}</button>
+    ${CONTA_UI.corAb?`<div class="palette">${PALETA.map(([c,n])=>`<button type="button" class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" aria-label="${n}" onclick="corUsa('${c}')"></button>`).join('')}</div>`:''}
+    <button type="button" class="eb ctlinha" ${d?'':'disabled'} onclick="titAbre()"><b>Título</b>${tit?`<span class="titulo tn${tit.nv}">${esc(tit.t)}</span>`:'<span class="ctnada">Nenhum</span>'}${ICO.seta}</button>${contaMsgs()}
+    ${CONTA.admin?`<button type="button" class="eb ctlinha" onclick="painelAbre()"><b>Painel do dono</b>${ICO.seta}</button>`:''}
+    <div class="contapes"><button type="button" class="eb ctbt" ${dis} onclick="contaSair()">Sair da conta</button><button type="button" class="eb ctbt perigo" ${dis} onclick="contaApaga()">${CONTA_UI.apagar?'Toque de novo para apagar':'Apagar conta'}</button></div>${PRIV_LINK}`;
 }
 // aba Privacidade: o que os amigos veem. Quem esconde é o servidor (api/amigos.js); aqui só guarda a escolha na conta
+const emailCurto=e=>{const [a,b]=String(e||'').split('@');return b?a.slice(0,2)+'•••@'+b:''}; // inteiro ele aparecia em todo print da conta
 function privacidadeHtml(p){
   const e=p.esconde||{},como=e.on?(e.visto?'sempre <b>Offline</b>, mesmo jogando':'<b>Visto hoje</b>, mesmo jogando. Os minutos não aparecem'):`<b>Online agora</b> e, depois que você sai, ${e.visto?'<b>Offline</b>':'<b>Visto há 5 min</b>'}`;
   return `<h4 class="ctsub">O que seus amigos veem</h4>`+chaveHtml(!e.on,'Quando estou online','Inclui a sala em que você está',"privTroca('on')",'pv-on')+chaveHtml(!e.visto,'Quando fui visto por último','Há quanto tempo você saiu do jogo',"privTroca('visto')",'pv-visto')
-    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>${chatContaHtml()}`;
+    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>${chatContaHtml()}<h4 class="ctsub">Como você entra</h4><p class="ctdica">${CONTA.user&&CONTA.user.provedor==='google.com'?'Conta Google':'E-mail e senha'}: ${esc(emailCurto(CONTA.user&&CONTA.user.email))}</p>`;
 }
 async function privTroca(k){ // muda na hora; se não der para guardar, volta como estava
   const p=CONTA.perfil;if(!p||CONTA_UI.priv)return;
@@ -7524,14 +7476,14 @@ function statsHtml(d,outro){
   if(!d)return carregandoHtml(3,false);
   const s=d.stats,ac=s.a.reduce((x,y)=>x+y,0),er=s.e.reduce((x,y)=>x+y,0);
   const fav=Object.entries(s.tema||{}).sort((a,b)=>b[1].a-a[1].a)[0];
-  const cards=[['🏆',s.semana,'pontos na semana'],['📅',s.mes,'pontos no mês'],['⭐',s.p,'pontos no total'],['🎮',s.np,s.np===1?'partida':'partidas'],['🥇',s.v,s.v===1?'vitória':'vitórias'],['🔥',s.maxSeq,'melhor sequência']];
-  let h=`<div class="ctstats">${cards.map(([e,n,l])=>`<div><span>${e}</span><b>${Number(n||0).toLocaleString('pt-BR')}</b><small>${l}</small></div>`).join('')}</div>`;
+  const cards=[[s.semana,'pontos na semana'],[s.mes,'pontos no mês'],[s.p,'pontos no total'],[s.np,s.np===1?'partida':'partidas'],[s.v,s.v===1?'vitória':'vitórias'],[s.maxSeq,'melhor sequência']];
+  let h=`<div class="ctstats">${cards.map(([n,l])=>`<div><b>${Number(n||0).toLocaleString('pt-BR')}</b><small>${l}</small></div>`).join('')}</div>`;
   if(!ac&&!er&&outro)return h+`<p class="ctdica">Ainda não jogou partidas online com a conta.</p>`;
   if(!ac&&!er)return h+`<p class="ctdica">Jogue uma partida <b>online</b> com a conta para começar a pontuar. Fácil vale 1 ponto, médio 2, difícil 3, impossível 5 e cada vitória +10.</p>`;
   h+=`<div class="ctniveis"><div class="ctnt">Acertos por nível <small>${ac} de ${ac+er} (${Math.round(100*ac/Math.max(1,ac+er))}%)</small></div>`;
   for(let i=1;i<=4;i++){const a=s.a[i],t=a+s.e[i];h+=`<div class="ctnv"><span>${NIVEIS[i][0]}</span><i><em style="width:${t?Math.round(100*a/t):0}%;background:${NIVEIS[i][1]}"></em></i><small>${a}/${t}</small></div>`}
   h+='</div>';
-  if(fav&&fav[1].a&&T[fav[0]])h+=`<p class="ctdica">${outro?'Tema mais forte':'Seu tema mais forte'}: <b style="color:${T[fav[0]].c}">${T[fav[0]].n}</b> (${fav[1].a} acerto${fav[1].a>1?'s':''}).</p>`;
+  if(fav&&fav[1].a&&T[fav[0]])h+=`<p class="ctdica">${outro?'Tema mais forte':'Seu tema mais forte'}: <b>${T[fav[0]].n}</b> (${fav[1].a} acerto${fav[1].a>1?'s':''}).</p>`;
   return h;
 }
 const NIV_CONQ=[['Bronze','#cd7f32'],['Prata','#c9d1d9'],['Ouro','#ffd000'],['Platina','#7fe7ff'],['Diamante','#4d8dff'],['Grão-mestre','#ff3fb4']];
@@ -7551,11 +7503,20 @@ function conquistasHtml(d){
       ${prox?`<i class="cqbar"><em style="width:${pc}%"></em></i><small>${Number(c.prog).toLocaleString('pt-BR')} de ${prox.toLocaleString('pt-BR')} para <b>${NIV_CONQ[nv][0]}</b></small>`:`<small>👑 Nível máximo!</small>`}
       <small class="cqd">${esc(c.d)}</small>${c.ti?`<small class="cqtit">${nv?'Título liberado:':'Libera o título'} <span class="titulo tn${nv||1}${nv?'':' bloq'}">${esc(c.e+' '+c.ti)}</span></small>`:''}</div>`}).join('')}</div>`;
 }
-function historicoHtml(d){
+// últimas partidas online da conta (o servidor manda as 40 últimas)
+const PT_TR=d=>TRACO(`<path d="${d}"/>`),PT_VIDA=PT_TR('M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z');
+const PT_JOGO={sobrevivencia:['Sobrevivência',PT_VIDA],juntos:['Todos juntos',PT_VIDA],piramide:['Pirâmide',PT_TR('M4 20h16M6.500 15h11M9 10h6M11 5h2')],quem:['Quem sou eu?',PT_TR('M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18.500h.01')],bonus:['Tabuleiro Bônus',ICO.estrela],arriscado:['Tabuleiro Arriscado',ICO.fogo]};
+function quandoDia(iso){
+  const d=new Date(iso);if(isNaN(d))return '';
+  const z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),n=Math.round((z(new Date())-z(d))/864e5);
+  return (n===0?'Hoje':n===1?'Ontem':d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.',''))+', '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+function partidasHtml(d){
   if(!d)return carregandoHtml();
-  const l=d.historico||[];
-  if(!l.length)return vazioHtml('hist','Nenhuma partida online ainda','As partidas que você jogar com a conta aparecem aqui.');
-  return `<div class="hist">${l.map(x=>`<div class="hitem${x.venceu?' venceu':''}"><div class="hl1"><b>${x.venceu?'🏆 Venceu':'🎲 Partida'}</b><span>${quandoTxt(x.fim||x.inicio)}</span></div><div class="hl2">Sala ${esc(x.sala||'')} · ${+x.nj||2} jogadores${x.modo&&MODOS[x.modo]?' · '+ICI(MODOS[x.modo].ico)+' '+MODOS[x.modo].n:x.modo==='piramide'?' · Pirâmide':x.modo==='sobrevivencia'?' · Sobrevivência':x.modo==='juntos'?' · Sobrevivência, todos juntos':x.modo==='quem'?' · Quem sou eu?':''}</div><div class="hl3"><span>✔ ${+x.a||0}</span><span>✘ ${+x.e||0}</span><b>+${+x.p||0} pts</b></div></div>`).join('')}</div>`;
+  const l=d.historico||[],n=CONTA_UI.pt||12;
+  if(!l.length)return vazioHtml('Nenhuma partida online ainda','As partidas que você jogar com a conta aparecem aqui.');
+  return `<div class="pts">${l.slice(0,n).map(x=>{const [jogo,ico]=PT_JOGO[x.modo]||['Tabuleiro',ICO.dado],a=+x.a||0,tot=a+(+x.e||0),nj=+x.nj||2;
+    return `<div class="pt${x.venceu?' venceu':''}"><span class="ptico">${ico}</span><div class="pttx"><b>${jogo}${x.venceu?'<em>Venceu</em>':''}</b><small>${quandoDia(x.fim||x.inicio)}, ${nj} jogadores</small></div><div class="ptnum"><b>+${(+x.p||0).toLocaleString('pt-BR')}</b><small>${tot?`${a} de ${tot} certas`:'pontos'}</small></div></div>`}).join('')}</div>${l.length>n?`<button type="button" class="eb ctbt ptmais" onclick="CONTA_UI.pt=40;contaRender()">Ver mais</button>`:''}`;
 }
 function contaRender(){
   const el=document.getElementById('contacorpo');if(!el)return;
@@ -7574,7 +7535,7 @@ function contaLinkAbre(){
   contaAbre();
 }
 function contaAbre(tab){
-  Object.assign(CONTA_UI,{erro:'',ok:'',apagar:0,pnome:null,pcor:null,ptit:null,tab:tab||'perfil'});
+  Object.assign(CONTA_UI,{erro:'',ok:'',apagar:0,pnome:null,pcor:null,corAb:false,pt:0,tab:tab||'perfil'});
   contaRender();modalAbre('contabox');
   if(CONTA.user)contaResumo().then(contaRender);
 }
@@ -7609,11 +7570,11 @@ function rankingHtml(){
   let h=`<div class="abas"><button class="small${RANK.periodo==='semana'?' on':''}" aria-pressed="${RANK.periodo==='semana'}" onclick="RANK.periodo='semana';rankingCarrega()">Semana</button><button class="small${RANK.periodo==='mes'?' on':''}" aria-pressed="${RANK.periodo==='mes'}" onclick="RANK.periodo='mes';rankingCarrega()">Mês</button><button class="small${RANK.periodo==='campeoes'?' on':''}" aria-pressed="${RANK.periodo==='campeoes'}" onclick="RANK.periodo='campeoes';rankingCarrega()">Campeões</button></div>${CONTA.user&&RANK.periodo!=='campeoes'?`<div class="abas"><button class="small${RANK.escopo!=='amigos'?' on':''}" aria-pressed="${RANK.escopo!=='amigos'}" onclick="RANK.escopo='todos';rankingCarrega()">Todos</button><button class="small${RANK.escopo==='amigos'?' on':''}" aria-pressed="${RANK.escopo==='amigos'}" onclick="RANK.escopo='amigos';rankingCarrega()">Amigos</button></div>`:''}`;
   if(RANK.escopo==='amigos'&&!CONTA.user)RANK.escopo='todos';
   if(RANK.periodo==='campeoes')return h+(RANK.erro?`<div class="contaerro">${esc(RANK.erro)}</div>`:d&&d.meses?campGaleriaHtml(d):carregandoHtml(5));
-  if(d&&d.soAmigos&&!d.amigos)return h+vazioHtml('amigos','Nenhum amigo para comparar','Adicione amigos pelo ID de 8 números e vejam quem faz mais pontos.',['Adicionar amigos','rankingFecha();amigosAbre()']);
+  if(d&&d.soAmigos&&!d.amigos)return h+vazioHtml('Nenhum amigo para comparar','Adicione amigos pelo ID de 8 números e vejam quem faz mais pontos.',['Adicionar amigos','rankingFecha();amigosAbre()']);
   if(RANK.erro)return h+`<div class="contaerro">${esc(RANK.erro)}</div>`;
   if(!d)return h+carregandoHtml(6);
   h+=`<p class="rkper">${esc(/^Semana de /.test(d.texto||'')?d.texto.replace(/^Semana de /,'De ')+' · termina domingo':d.texto)}</p>`;
-  if(!d.lista.length)h+=vazioHtml('trofeu',`Ninguém pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}`,'Só contam partidas online de quem tem conta. A primeira vitória já te põe no topo.');
+  if(!d.lista.length)h+=vazioHtml(`Ninguém pontuou ${RANK.periodo==='semana'?'nesta semana':'neste mês'}`,'Só contam partidas online de quem tem conta. A primeira vitória já te põe no topo.');
   else h+=`<div class="rklista">${d.lista.map(x=>`<div class="rk${x.eu?' eu':''}">${rkPos(x.pos)}${rkAv(x)}<span class="rknome">${esc(x.n)}${coroaNome(x)}${tituloChip(x.t)}${x.eu?'<span class="vh"> (você)</span>':''}</span><b>${x.p.toLocaleString('pt-BR')}<small> pts</small></b></div>`).join('')}</div>`;
   if(d.minha&&!d.lista.some(x=>x.eu))h+=`<div class="rk eu rkfora">${rkPos(d.minha.pos)}<span class="rknome">Você</span><b>${(+d.minha.p||0).toLocaleString('pt-BR')}<small> pts</small></b></div>`;
   if(!CONTA.user)h+=`<div class="rkcta"><p>Quer aparecer aqui? Com conta, suas partidas online valem pontos.</p><button type="button" class="eb escok" onclick="contaAbre()">Entrar ou criar conta</button></div>`;
@@ -7676,7 +7637,7 @@ function chamarAbre(){amigosAbre();AMIGOS.modo='chamar';amigosRender()}
 function chamarHtml(){
   const d=AMIGOS.dados,todos=()=>`<button class="small" onclick="AMIGOS.modo=null;amigosRender()">${d&&d.amigos.length?'Ver amigos e adicionar':'Adicionar amigo'}</button>`;
   if(!d)return amigosMsgs()+(AMIGOS.erro?'':carregandoHtml());
-  if(!d.amigos.length)return amigosMsgs()+vazioHtml('amigos','Nenhum amigo ainda','Adicione pelo ID de 8 números de cada um e depois chame daqui.')+`<div class="row" style="justify-content:center">${todos()}</div>`;
+  if(!d.amigos.length)return amigosMsgs()+vazioHtml('Nenhum amigo ainda','Adicione pelo ID de 8 números de cada um e depois chame daqui.')+`<div class="row" style="justify-content:center">${todos()}</div>`;
   const ordem=a=>a.sala===ROOM?3:a.on&&!a.sala?0:a.sala?1:2;
   const lista=d.amigos.slice().sort((x,y)=>ordem(x)-ordem(y)||String(x.nome).localeCompare(String(y.nome)));
   return amigosMsgs()+`<p class="amgdica" style="margin:0 0 10px">Quem você chamar recebe um aviso na tela para entrar ${G.publica?'':'(já com a senha) '}e, se ligou os avisos, no celular também.</p>`+lista.map(a=>{
@@ -7698,7 +7659,7 @@ function amigoBotoes(a,dis){
   return `<button class="small" onclick="event.stopPropagation();dueloNovo('${id}')">Desafiar</button>`;
 }
 function amigosHtml(){
-  if(!CONTA.user)return vazioHtml('amigos','Jogue com seus amigos','Com conta você ganha um ID de 8 números para adicionar amigos e chamar para a sala.',['Entrar ou criar conta','contaAbre()',true])+bloqueadosHtml();
+  if(!CONTA.user)return vazioHtml('Jogue com seus amigos','Com conta você ganha um ID de 8 números para adicionar amigos e chamar para a sala.',['Entrar ou criar conta','contaAbre()',true])+bloqueadosHtml();
   if(!contaEmailOk())return `<div class="contaerro">Confirme seu e-mail para usar os amigos.</div>`+bloqueadosHtml();
   if(AMIGOS.ver)return amigoPerfilHtml();
   if(AMIGOS.modo==='chamar'&&online()&&ROOM)return chamarHtml();
@@ -7715,7 +7676,7 @@ function amigosHtml(){
   <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e ${NOAPP?'manda com o botão <b>Compartilhar</b>':'copia com o botão <b>Copiar ID</b>'}. Se ele te mandar o link de amigo, é só abrir.</p>`;
   if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.bloqueado?'<small>Bloqueado por você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
-  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('amigos','Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
+  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
   if(d.enviados.length)h+=`<h4 class="ctsub">Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
   return h+bloqueadosHtml();
 }
@@ -8031,7 +7992,7 @@ async function contaHistInicia(){ // ao entrar: junta o histórico da conta com 
     CONTA_HIST.conhecidas={};
     Object.entries(srv).forEach(([k,txt])=>{if(!usedSet[k]||typeof txt!=='string')return;const st=CONTA_HIST.conhecidas[k]=new Set();txt.split(' ').forEach(id=>{if(!ID_OK.test(id))return;st.add(id);if(!usedSet[k].has(id)){USED[k].push(id);usedSet[k].add(id);mudou=true}})});
     CONTA_HIST.ok=true;
-    if(mudou){saveLocal();if(typeof renderTabCount==='function')renderTabCount();if(online())mandaUsadasSala()}
+    if(mudou){saveLocal();if(online())mandaUsadasSala()}
     contaHistManda();
   }catch(e){console.warn('histórico da conta:',e.message)}
 }
@@ -8131,25 +8092,84 @@ function contaEsqueci(){
 }
 function contaReenvia(){return contaFaz(async()=>{await AUTH.reenviar();CONTA_UI.ok='Mandamos o link de novo para '+CONTA.user.email+'.'})}
 function contaJaConfirmei(){return contaFaz(async()=>{const u=await AUTH.recarrega();if(u){CONTA.user=u;await AUTH.token(true)}if(!(u&&u.verificado))throw new Error('Ainda não aparece como confirmado. Clique no link do e-mail e tente de novo.');CONTA_UI.ok='E-mail confirmado. ✔'})}
-function tituloEscolhaHtml(d,p){ // títulos liberados pelas conquistas (a cor acompanha o nível)
-  if(!d||!Array.isArray(d.conquistas))return '';
-  const lib=d.conquistas.filter(c=>c.nivel>0&&c.ti).sort((a,b)=>b.nivel-a.nivel);
-  (d.eventos||[]).filter(e=>e.ok).forEach(e=>lib.unshift({id:e.id,e:e.e,ti:e.ti,n:e.n,nivel:8}));
-  if(CONTA.admin)lib.unshift({id:'dono',e:'👑',ti:'Dono do Jogo',n:'Título exclusivo do dono',nivel:7});
-  const sel=CONTA_UI.ptit!=null?CONTA_UI.ptit:((p&&p.titulo)||'');
-  if(!lib.length)return `<label>Título ao lado do nome</label><p class="muted" style="margin:4px 0">Jogue partidas online para ganhar conquistas: cada uma libera um título, tipo <span class="titulo tn1">🎮 Gamer</span> para quem acerta muito de Games.</p>`;
-  return `<label>Título ao lado do nome</label><div class="titsel"><button type="button" class="titop${!sel?' on':''}" onclick="CONTA_UI.ptit='';contaRender()">Nenhum</button>${lib.map(c=>`<button type="button" class="titop${sel===c.id?' on':''}" title="${esc(c.n)} · ${NIVEIS_TIT[c.nivel-1]}" onclick="CONTA_UI.ptit='${c.id}';contaRender()"><span class="titulo tn${c.nivel}">${esc(c.e+' '+c.ti)}</span></button>`).join('')}</div><p class="muted" style="margin:2px 0 0;font-size:12px">A cor muda conforme o nível: bronze, prata, ouro, platina, diamante e grão-mestre.</p>`;
+// ----- títulos: os das conquistas (a cor acompanha o nível), os de evento e o do dono. nv: 0 falta ganhar, 1 a 6 bronze a grão-mestre, 7 e 8 especiais -----
+const TITS={q:'',f:'todos',ocupado:false},titPuro=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function titLista(d){
+  if(!d||!Array.isArray(d.conquistas))return [];
+  const l=d.conquistas.filter(c=>c.ti).map(c=>({id:c.id,t:c.e+' '+c.ti,nome:c.ti,d:c.d,nv:c.nivel||0,prog:+c.prog||0,alvo:c.alvos[0]}));
+  (d.eventos||[]).forEach(e=>{if(e.ok||e.mes===mesBrasilia())l.push({id:e.id,t:e.e+' '+e.ti,nome:e.ti,d:e.d,nv:e.ok?8:0,prog:+e.prog||0,alvo:e.alvo})});
+  if(CONTA.admin)l.push({id:'dono',t:'👑 Dono do Jogo',nome:'Dono do Jogo',d:'Só quem fez o jogo tem',nv:7});
+  return l.sort((a,b)=>b.nv-a.nv||(a.nv?0:b.prog/b.alvo-a.prog/a.alvo)||a.nome.localeCompare(b.nome,'pt-BR'));
+}
+const TIT_F=[['todos','Todos',x=>x.nv],['esp','Especiais',x=>x.nv>6],...[6,5,4,3,2,1].map(n=>[String(n),NIV_CONQ[n-1][0],x=>x.nv===n]),['falta','Faltam ganhar',x=>!x.nv]];
+function titAbre(){TITS.q='';TITS.f='todos';const b=document.getElementById('titbusca');b.value='';modalAbre('titsbox');titPinta();document.getElementById('titlista').scrollTop=0}
+function titPinta(){
+  const l=titLista(CONTA.dados),q=titPuro(TITS.q),sel=(CONTA.perfil&&CONTA.perfil.titulo)||'',f=TIT_F.find(x=>x[0]===TITS.f)||TIT_F[0];
+  document.getElementById('titchips').innerHTML=TIT_F.map(([k,n,ok])=>{const c=l.filter(ok).length;return c||k==='todos'?`<button type="button" class="eb titchip${k===f[0]?' on':''}" aria-pressed="${k===f[0]}" onclick="TITS.f='${k}';titPinta();document.getElementById('titlista').scrollTop=0">${+k?`<i style="background:${NIV_CONQ[k-1][1]}"></i>`:''}${n}<span>${c}</span></button>`:''}).join('');
+  const v=l.filter(x=>f[2](x)&&(!q||titPuro(x.nome+' '+x.d).includes(q)));
+  const h=v.map(x=>x.nv?`<button type="button" class="eb titlin${x.id===sel?' on':''}" aria-pressed="${x.id===sel}" onclick="titUsa('${x.id}')"><span class="titulo tn${x.nv}">${esc(x.t)}</span><small>${esc(x.d)}</small></button>`
+    :`<div class="titlin falta"><span class="titulo tn1 bloq">${esc(x.t)}</span><small>${esc(x.d)}: ${x.prog.toLocaleString('pt-BR')} de ${x.alvo.toLocaleString('pt-BR')}</small><i class="cqbar"><em style="width:${Math.min(100,Math.round(100*x.prog/x.alvo))}%"></em></i></div>`).join('');
+  const nada=f[0]==='todos'&&!q&&sel?`<button type="button" class="eb titlin tira" onclick="titUsa('')">Ficar sem título</button>`:'';
+  document.getElementById('titlista').innerHTML=h||nada?`<div class="titgrade">${h}${nada}</div>`:q?vazioHtml('Nenhum título com esse nome','Tente outra palavra ou outra raridade.'):vazioHtml('Você ainda não ganhou títulos','Jogue partidas online: cada conquista libera um. Em "Faltam ganhar" dá para ver quais.');
+}
+async function contaMuda(d){ // grava nome, cor ou título na conta e repinta o que mostra o perfil
+  const j=await contaApi('POST',Object.assign({acao:'perfil'},d));contaAplica(j.perfil);
+  const h=document.getElementById('homeconta');if(h)h.innerHTML=contaLinhaHtml();
+}
+async function titUsa(id){
+  const p=CONTA.perfil;if(!p||TITS.ocupado)return;const antes=p.titulo||'';if(antes===id)return contaVolta();
+  TITS.ocupado=true;p.titulo=id;titPinta();
+  try{await contaMuda({titulo:id});if(ROOM)tituloSala();SFX.pop&&SFX.pop();toast(id?'Título trocado.':'Você ficou sem título.');if(document.getElementById('titsbox').style.display!=='none')contaVolta()}
+  catch(e){p.titulo=antes;titPinta();toast('Não deu para trocar: '+contaErroTxt(e))}
+  TITS.ocupado=false;
+}
+async function corUsa(c){
+  CONTA_UI.pcor=c;CONTA_UI.corAb=false;contaRender();
+  try{await contaMuda({cor:c})}catch(e){toast('Não deu para trocar a cor: '+contaErroTxt(e))}
+  if(CONTA_UI.pcor===c)CONTA_UI.pcor=null;contaRender();
 }
 function contaSalva(){
-  const nome=((document.getElementById('ctnome2')||{}).value||'').trim().slice(0,16),cor=CONTA_UI.pcor;
+  const nome=((document.getElementById('ctnome2')||{}).value||'').trim().slice(0,16);
   if(!nome){CONTA_UI.erro='Escolha um nome para o jogo.';contaRender();return}if(temPalavrao(nome)){CONTA_UI.erro='Esse nome não pode. Escolha outro.';contaRender();return}
-  return contaFaz(async()=>{
-    const d={acao:'perfil',nome};if(cor)d.cor=cor;const mudouTit=CONTA_UI.ptit!=null&&CONTA_UI.ptit!==((CONTA.perfil||{}).titulo||'');if(mudouTit)d.titulo=CONTA_UI.ptit;
-    const j=await contaApi('POST',d);CONTA_UI.pnome=null;CONTA_UI.pcor=null;CONTA_UI.ptit=null;contaAplica(j.perfil);CONTA_UI.ok='Salvo!';
-    if(mudouTit&&ROOM)tituloSala();
-    const h=document.getElementById('homeconta');if(h)h.innerHTML=contaLinhaHtml();
-  });
+  return contaFaz(async()=>{await contaMuda({nome});CONTA_UI.pnome=null;CONTA_UI.ok='Nome salvo.'});
 }
+// ----- cartão do perfil: uma imagem com foto, título e números, para mandar com o link de amigo -----
+const TIT_COR=[null,['#f0b07a','#c9783c'],['#f4f6fa','#b9c1cf'],['#ffe76a','#ffc21a'],['#c9fff5','#6fd9c8'],['#d6e6ff','#7fa8ff'],['#ff6ad5','#8795e8'],['#ff5a5a','#c1121f'],['#2fbf5b','#147a36']];
+let CARTAO={url:'',blob:null};
+async function cartaoImagem(){
+  const p=CONTA.perfil,s=CONTA.dados.stats,cor=/^#[0-9a-f]{6}$/i.test(p.cor||'')?p.cor:'#FFC93C',{c,x}=await imgBase('#8E1530','#4A0817',.5,'#22040C');
+  imgRR(x,34,100,472,480,30);x.fillStyle='rgba(255,243,222,.08)';x.fill();
+  const u=fotoUrl(p.foto),foto=u&&await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}),fx=196,fy=186,r=62;
+  x.beginPath();x.arc(fx,fy,r+6,0,7);x.fillStyle='#FFF3DE';x.fill();x.beginPath();x.arc(fx,fy,r,0,7);x.fillStyle=cor;x.fill();
+  if(foto){x.save();x.beginPath();x.arc(fx,fy,r,0,7);x.clip();x.drawImage(foto,fx-r,fy-r,2*r,2*r);x.restore()}
+  else{ // o mesmo rostinho que aparece na conta
+    const g=x.createRadialGradient(fx-20,fy-28,0,fx-20,fy-28,r*1.1);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(fx,fy,r,0,7);x.fill();
+    for(const d of [-20,20]){x.fillStyle='#fff';x.beginPath();x.arc(fx+d,fy-8,17,0,7);x.fill();x.fillStyle='#2a0410';x.beginPath();x.arc(fx+d,fy-6,8,0,7);x.fill()}
+    x.fillStyle='rgba(42,4,16,.75)';x.beginPath();x.arc(fx,fy+20,16,0,Math.PI);x.fill();
+  }
+  const pk=criaPisca();pk.humor('calmo');for(let i=0;i<34;i++)pk.anda(.05);x.save();x.translate(354,254);x.scale(.48,.48);pk.desenha(x);x.restore();
+  let f=44;x.font=f+"px 'Lilita One'";while(f>24&&x.measureText(p.nome||'').width>430)x.font=(f-=2)+"px 'Lilita One'";
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#FFF3DE';x.fillText(p.nome||'Jogador',270,290);
+  const t=titLista(CONTA.dados).find(q=>q.nv&&q.id===p.titulo);
+  if(t){x.font="700 20px Fredoka";const w=x.measureText(t.t).width+34,[a,b]=TIT_COR[t.nv],g=x.createLinearGradient(0,314,0,350);g.addColorStop(0,a);g.addColorStop(1,b);imgRR(x,270-w/2,316,w,36,18);x.fillStyle=g;x.fill();x.fillStyle=t.nv>5?'#fff':'#2a0410';x.fillText(t.t,270,335)}
+  const y=t?368:340,n=[[s.p,'pontos'],[s.v,s.v===1?'vitória':'vitórias'],[s.np,s.np===1?'partida':'partidas'],[s.maxSeq,'acertos seguidos']];
+  n.forEach(([v,l],i)=>{const X=54+(i%2)*220,Y=y+(i>>1)*82;imgRR(x,X,Y,212,74,18);x.fillStyle='rgba(0,0,0,.28)';x.fill();
+    x.textAlign='center';x.font="34px 'Lilita One'";x.fillStyle='#FFC93C';x.fillText(Number(v||0).toLocaleString('pt-BR'),X+106,Y+28);x.font="500 16px Fredoka";x.fillStyle='#F7DCE1';x.fillText(l,X+106,Y+56)});
+  const fav=Object.entries(s.tema||{}).filter(([k,q])=>T[k]&&q.a).sort((a,b)=>b[1].a-a[1].a)[0];
+  if(fav)imgTxt(x,'Tema mais forte: '+T[fav[0]].n,y+182,"600 19px Fredoka",'#FFF3DE',430);
+  imgRodape(x,'ID '+fmtId(p.id)+' em');
+  return c;
+}
+async function cartaoAbre(){
+  if(!CONTA.perfil||!CONTA.dados)return;
+  modalAbre('cartbox');const el=document.getElementById('cartcorpo');el.innerHTML='<div class="cartimg" role="status" aria-label="Montando o cartão"></div>';
+  try{const b=await imgBlob(await cartaoImagem());if(CARTAO.url)URL.revokeObjectURL(CARTAO.url);CARTAO={blob:b,url:URL.createObjectURL(b)}}
+  catch(e){console.warn(e);el.innerHTML='<div class="contaerro">Não consegui montar o cartão agora. Tente de novo.</div>';return}
+  const cola=!navigator.share&&typeof ClipboardItem==='function'&&navigator.clipboard&&navigator.clipboard.write;
+  el.innerHTML=`<img class="cartimg" src="${CARTAO.url}" width="270" height="338" alt="Cartão com sua foto, seu título, seus números e o seu ID"><div class="cartbts">${navigator.share?'<button type="button" class="eb ctbt ouro" onclick="imgEnvia(CARTAO.blob,\'arrisca-ai-cartao.png\',textoAmigo())">Mandar para os amigos</button>':cola?'<button type="button" class="eb ctbt ouro" onclick="cartaoCopia()">Copiar a imagem</button>':''}<button type="button" class="eb ctbt" onclick="cartaoBaixa()">Baixar</button>${NOAPP||navigator.share?'':'<button type="button" class="eb ctbt" onclick="copia(textoAmigo(),\'Convite copiado com o link. É só colar na conversa.\')">Copiar o link</button>'}</div>`;
+}
+async function cartaoCopia(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':CARTAO.blob})]);toast('Cartão copiado. É só colar na conversa.')}catch(e){toast('Não deu para copiar. Use o botão Baixar.')}}
+function cartaoBaixa(){const a=document.createElement('a');a.href=CARTAO.url;a.download='arrisca-ai-cartao.png';document.body.appendChild(a);a.click();a.remove()}
 function contaSair(){return contaFaz(async()=>{await notifSaiDaConta();await AUTH.sair();dsfDono('');painelFecha();toast('Você saiu da conta.')})}
 function contaApaga(){
   if(!CONTA_UI.apagar){CONTA_UI.apagar=1;contaRender();setTimeout(()=>{if(CONTA_UI.apagar===1){CONTA_UI.apagar=0;contaRender()}},5000);return}
@@ -8391,7 +8411,7 @@ function cvNomes(l,n){const a=l.map(x=>esc(x.n));if(n>a.length)a.push('mais '+(n
 function conviteHtml(){
   const cv=CONVITE,c=esc(cv.code),i=cv.info;
   const topo=`<div class="cvmarca"><img src="/icones/simbolo.svg?v=3" alt="" width="34" height="35"><span>Arrisca Aí</span></div>`;
-  if(cv.fechou)return `${topo}<div class="cvfechou"><span class="vzico" aria-hidden="true"><svg viewBox="0 0 24 24">${VZ_ICO.sala}</svg></span><h1>Essa sala já fechou</h1><p>A sala ${c} não existe mais. Peça um link novo para quem te chamou ou entre numa sala aberta.</p></div>
+  if(cv.fechou)return `${topo}<div class="cvfechou"><span class="mscot vzpk" aria-hidden="true">${PISCA.inicio}</span><h1>Essa sala já fechou</h1><p>A sala ${c} não existe mais. Peça um link novo para quem te chamou ou entre numa sala aberta.</p></div>
   <div class="cvpe"><button type="button" class="eb cvok" onclick="conviteSai('rapido')">Jogar numa sala aberta</button><div class="cvsecs"><button type="button" class="eb cvsec" onclick="conviteSai('criar')">Criar sala</button><button type="button" class="eb cvsec" onclick="conviteSai('codigo')">Digitar código</button></div></div>`;
   const dono=i&&!i.privada&&i.dono?esc(i.dono):'';
   let card=`<div class="cvcard"><div class="cvlin"><span class="cvjogo">${i&&!i.privada?(()=>{const j=i.pi?['pi','Pirâmide',i.piN?i.piN+' níveis':'']:i.tjN?['tj','Sobrevivência','Todos juntos, '+i.tjN+' perguntas']:i.qeN?['qe','Quem sou eu?',i.qeN+' rodadas']:i.sv?['sv','Sobrevivência','Com vidas']:['tab','Tabuleiro',[(MODOS[i.modo]||MODOS.classico).n,i.tam?i.tam+' casas':''].filter(Boolean).join(' · ')];return salaSvg(j[0])+j[1]+(j[2]?` <small>· ${esc(j[2])}</small>`:'')})():i&&i.privada?salaSvg('cadeado')+'Sala com senha':'Código da sala'}</span><b class="cvcod">${c}</b></div>`;
@@ -8713,7 +8733,7 @@ function lobbyStart(){
 
 // ----- reportes -----
 let RESOLVIDOS_SITE=new Set();
-function loadResolvidos(){fetch('resolvidos.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a))return;RESOLVIDOS_SITE=new Set(a);const antes=REPORTS.length;REPORTS=REPORTS.filter(r=>!RESOLVIDOS_SITE.has(repKey(r)));if(REPORTS.length!==antes){saveReports();if(TAB==='hist')renderHist()}}).catch(()=>{})}
+function loadResolvidos(){fetch('resolvidos.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a))return;RESOLVIDOS_SITE=new Set(a);const antes=REPORTS.length;REPORTS=REPORTS.filter(r=>!RESOLVIDOS_SITE.has(repKey(r)));if(REPORTS.length!==antes){saveReports()}}).catch(()=>{})}
 function filaReportes(add){let f=[];try{f=JSON.parse(localStorage.getItem('arrisca-reportes-fila')||'[]')}catch(e){}if(add){f.push(add);try{localStorage.setItem('arrisca-reportes-fila',JSON.stringify(f))}catch(e){}}return f}
 function netReport(r){
   const env=Object.assign({},r,{aparelho:MYDEV});

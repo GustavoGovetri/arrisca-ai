@@ -17,7 +17,6 @@
     if(ESC||MENU_P||MAIS||SALAS_ABERTO||INFO||CRIAR.aberto||document.getElementById('modalfundo').style.display==='block'){
       document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));return}
     if(typeof VERTAB!=='undefined'&&VERTAB)return verTab(false);
-    if(TAB==='hist')return setTab('jogo');
     // 2) sai de onde está; no meio do jogo, só no segundo toque
     if(CONVITE)return conviteSai();
     if(TN.on)return ['pergunta','envia','falhou','resposta'].includes(TN.fase)?duasVezes('Toque em voltar de novo para sair do treino.',tnSai):tnSai();
