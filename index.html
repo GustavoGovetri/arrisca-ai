@@ -2532,6 +2532,8 @@ button.dupver{all:unset;cursor:pointer;flex:none;padding:6px 0;font:600 14.500px
 .duplin{display:flex;align-items:center;gap:11px;margin-top:12px}
 .duptx{flex:1;min-width:0}.duptx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 16px/1.25 'Rubik',sans-serif}.duptx small{display:block;margin-top:2px;font:500 13.500px/1.3 'Rubik',sans-serif;color:var(--tx2)}
 .dupn{display:inline-flex;align-items:center;gap:7px;flex:none;font:700 19px/1 'Rubik',sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}.dupn .dupf{width:22px;height:25px}.dupn.espera{color:var(--tx2)}
+/* o convite do widget (só no app) */
+.widbl>b{font:700 17px/1.2 'Rubik',sans-serif}.widbts{display:flex;align-items:center;gap:18px;margin-top:12px}.widpas{margin:0 0 14px;padding:0 0 0 1.4em;font:500 16px/1.45 'Rubik',sans-serif}.widpas li{margin:0 0 9px;padding-left:4px}.widpas li::marker{font-weight:800;color:var(--act)}
 button.duplb{flex:none;min-height:42px;padding:0 14px;border-radius:15px;--eb:var(--ac);--ec:var(--acs);--es:none;font:700 14.500px 'Rubik',sans-serif}button.duplb:disabled{--eb:rgb(var(--fio)/.12);--ec:var(--tx2);opacity:1}
 .escjan.dupjan .esccab h2{font:400 28px/1.1 'Rubik Preta',sans-serif}.dupjan .dupre{margin:0 0 14px;font-size:15px}
 .dupjan .duplin{min-height:66px;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:22px;background:rgb(var(--fio)/.07)}.dupjan .escok{width:100%;margin-top:16px}
@@ -4230,6 +4232,7 @@ function targetPos(){
   return Math.min(FINAL,p.pos+rodaPassos(G.token));
 }
 let BOARD_KEY='',SQ=[],SZ=8.4,CENTER_H='',PAWN_KEY='',PAWN_EL=[],PAWN_POS=[],PAWN_ANIM=[];
+let WID_AP=null; // widget da tela inicial, só no app 1.16 em diante: {tem, pode, manda, poe}, posto pelo app-nativo.js
 let SOLO_AP=null; // modo solo, só no app: {est, nc, dia, seq, fez, abre, junta}, posto pelo app-nativo.js quando o app tem o modo
 const NOAPP=/ArriscaAiApp/.test(navigator.userAgent); // no app nada se copia (app-trava.js): os botões de copiar dão lugar ao Compartilhar
 const REDUZ=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
@@ -4769,7 +4772,7 @@ function dsfDono(uid,apaga){
       const v=k!==DSF_KEY?Object.assign({},s,g):s&&(s.dia>g.dia||(s.dia===g.dia&&(s.resp||[]).length>(g.resp||[]).length))?s:g;
       L.setItem(k,JSON.stringify(v));L.removeItem(k+'@'+uid)});
     if(uid)L.setItem(DSF_DONO,uid);else L.removeItem(DSF_DONO);
-    if(mudou){DSF.st=null;DSF.tela=null;dsfCartaoAtualiza()}
+    if(mudou){DSF.st=null;DSF.tela=null;dsfCartaoAtualiza();if(WID_AP)WID_AP.manda()}
   }catch(e){console.warn(e)}
 }
 // tempo para responder (pedido dele em 24/12/2026): vale do desafio desse dia em diante; os de antes foram jogados sem tempo e continuam assim.
@@ -4788,7 +4791,7 @@ function dataCurta(d){return d.slice(8,10)+'/'+d.slice(5,7)}
 function dsfLe(){try{const o=JSON.parse(localStorage.getItem(DSF_KEY)||'null');if(o&&typeof o.dia==='string'&&Array.isArray(o.itens)&&o.itens.length&&Array.isArray(o.resp))return o}catch(e){}return null}
 function dsfSalva(){const st=DSF.st;if(st&&st.arq){const a=dsfArq();a[st.dia]={resp:st.resp,fim:!!st.fim,ini:st.ini};dsfArqSalva(a);return}try{localStorage.setItem(DSF_KEY,JSON.stringify(st))}catch(e){}}
 function dsfHist(){let h={};try{h=JSON.parse(localStorage.getItem(DSF_HIST)||'{}')||{}}catch(e){}return h&&typeof h==='object'?h:{}}
-function dsfHistSalva(h){const k=Object.keys(h).sort();k.slice(0,Math.max(0,k.length-400)).forEach(x=>delete h[x]);try{localStorage.setItem(DSF_HIST,JSON.stringify(h))}catch(e){}}
+function dsfHistSalva(h){const k=Object.keys(h).sort();k.slice(0,Math.max(0,k.length-400)).forEach(x=>delete h[x]);try{localStorage.setItem(DSF_HIST,JSON.stringify(h))}catch(e){}if(WID_AP)WID_AP.manda()}
 function dsfAcertos(st){return st.resp.filter(r=>r&&r.o===r.c).length}
 function dsfSeq(){ // dias seguidos (contando hoje, ou até ontem se hoje ainda não jogou) e o recorde
   const h=dsfHist();let d=diaBrasilia();if(!(d in h))d=diaAntes(d);let seq=0;while(d in h){seq++;d=diaAntes(d)}
@@ -5146,7 +5149,7 @@ function dsfFimHtml(){
   <div class="dsfsecs"><button type="button" class="dsfsec${DSF.rev?' on':''}" aria-expanded="${!!DSF.rev}" onclick="DSF.rev=!DSF.rev;desafioRender()">${DSF.rev?'Esconder respostas':'Ver respostas'}</button>${st.arq?`<button type="button" class="dsfsec" onclick="dsfHoje()">Voltar para hoje</button>`:dias}</div>`;
   const pe=st.arq?'':`<p class="dsfprox">${DSF_ICO.relogio}Próximo desafio em <b id="dsfconta">${faltaTxt()}</b></p>${CONTA.user?'':'<p class="muted dsfvolta">Sem conta, a sequência fica só neste aparelho. <button type="button" class="small" onclick="desafioFecha();contaAbre()">Entrar</button></p>'}`;
   const prev=`<div class="dsfprev"><small>Vai assim para o grupo</small><img id="dsfprevimg" alt="Imagem do resultado para mandar no grupo" width="164" height="205"></div>`;
-  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${st.arq?'':dupBlocoHtml()+misFaixaHtml()}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
+  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${st.arq?'':widBlocoHtml()+dupBlocoHtml()+misFaixaHtml()}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
 }
 
 function reportHtml(){
@@ -6994,7 +6997,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}${homeFotoHtml()}</div>`:''}
-    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>sala aberta, duelo ou desafio</small></span></button>
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>salas, duelo ou desafio</small></span></button>
     <div class="hm-linha">
       <button class="hm-btn" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">Neste aparelho</button>
@@ -7020,9 +7023,9 @@ function tvInfoHtml(){
 }
 function infoRender(){
   let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
-  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():INFO==='missoes'?misHtml():INFO==='dupla'?dupJanelaHtml():comoHtml();
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():INFO==='missoes'?misHtml():INFO==='dupla'?dupJanelaHtml():INFO==='widget'?widAjudaHtml():comoHtml();
   if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
-  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan',missoes:' misjan',dupla:' dupjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho',missoes:misVale()&&misFeitas(MIS.d)===3?'Missões feitas!':'Missões do dia',dupla:'Sequência com amigos'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan',missoes:' misjan',dupla:' dupjan',widget:' dupjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho',missoes:misVale()&&misFeitas(MIS.d)===3?'Missões feitas!':'Missões do dia',dupla:'Sequência com amigos',widget:'Pisca na tela do celular'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
   const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
 }
 // ----- Treino sozinho (design/TREINO-SOZINHO.md): escolhe um tema e joga até errar 3, atrás do recorde -----
@@ -7278,6 +7281,16 @@ function dupBlocoHtml(){ // no fim do Desafio
   if(!l.length)return `<div class="dupbl">${cab}${re}<div class="duplin"><div class="duptx"><small>Adicione alguém para começar.</small></div><button type="button" class="eb duplb" onclick="desafioFecha();amigosAbre()">Adicionar</button></div></div>`;
   return `<div class="dupbl${DSF.festa?' novo':''}">${cab}${l.some(a=>a.dup.n>1)?'':re}${l.slice(0,3).map(dupLinha).join('')}</div>`;
 }
+// ----- widget: o Pisca na tela inicial do celular, com a sequência do Desafio (só no app). O convite aparece no fim do Desafio até a pessoa pôr ou dispensar
+const WID_NAO='arrisca-widget-nao';
+const widPode=()=>!!WID_AP&&WID_AP.pode&&!WID_AP.tem;
+function widBlocoHtml(){
+  let nao=false;try{nao=localStorage.getItem(WID_NAO)==='1'}catch(e){}
+  return !widPode()||nao?'<div class="dupbl widbl" hidden></div>':`<div class="dupbl widbl"><b>Leve o Pisca para a tela do celular</b><p class="dupre">Ele mostra a sua sequência e apaga se você esquecer o Desafio.</p><div class="widbts"><button type="button" class="eb duplb" onclick="WID_AP.poe()">Colocar</button><button type="button" class="dupver" onclick="widDispensa()">Agora não</button></div></div>`;
+}
+function widDispensa(){try{localStorage.setItem(WID_NAO,'1')}catch(e){}widPinta()}
+function widPinta(){document.querySelectorAll('.widbl').forEach(e=>{e.outerHTML=widBlocoHtml()});if(document.getElementById('cfgbox').style.display==='flex')cfgRender()}
+const widAjudaHtml=()=>`<ol class="widpas"><li>Segure o dedo num espaço vazio da tela inicial do celular.</li><li>Toque em <b>Widgets</b>.</li><li>Procure <b>Arrisca Aí</b> e arraste o Pisca para a tela.</li></ol><p class="dupre">Para mudar o tamanho, segure o dedo nele e puxe as bordas. No mais largo aparecem os últimos sete dias.</p>`;
 function dupAbre(){if(document.getElementById('desafiobox').style.display!=='none')desafioFecha();if(amigosAberto())amigosFecha();infoAbre('dupla');amigosCarrega(true)}
 function dupJanelaHtml(){
   const l=dupLista();
@@ -7390,7 +7403,7 @@ function homeHtml(){
     ${piscaMarca(true)}
     ${eu}
     ${semNet?`<p class="muted" role="status" style="margin:12px 0 0">Sem internet. Jogar sozinho funciona assim mesmo.</p>${solo}`:campFaixaHtml()}
-    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>sala aberta, duelo ou desafio</small></span></button>
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>salas, duelo ou desafio</small></span></button>
     <div class="hm-sec">
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
@@ -7474,11 +7487,12 @@ const salasLivres=()=>(SALAS||[]).filter(s=>s.n<s.max&&!s.privada&&!s.jogando);
 function semSalaHtml(){
   const op=(k,ic,t,d,n)=>`<button type="button" class="eb criarop${n?' chama':''}" onclick="semSalaVai('${k}')"><span class="criarico">${ic}</span><span class="criartx"><b>${t}</b><span>${d}</span></span><span class="criarseta">${ICO.seta}</span></button>`;
   const l=salasLivres(),g=l.reduce((n,x)=>n+(+x.n||0),0),du=AMIGOS.dados&&+AMIGOS.dados.duelos||0,st=dsfDeHoje();
-  const sala=CRIAR.busca?['sala','Sala aberta','Procurando quem está esperando…']:SALAS_ERRO?['sala','Sala aberta','Não consegui procurar. Toque para tentar de novo']:l.length?['sala','Entrar numa sala aberta',`${g} ${g===1?'pessoa esperando':'pessoas esperando'} em ${l.length} ${l.length===1?'sala':'salas'}`]:['chama','Abrir uma sala','Ninguém esperando agora. Abra a sua e chame os amigos'];
+  const sala=CRIAR.busca?['sala','Sala aberta','Procurando quem está esperando…']:SALAS_ERRO?['sala','Sala aberta','Não consegui procurar. Toque para tentar de novo']:l.length?['sala','Entrar numa sala aberta',`${g} ${g===1?'pessoa esperando':'pessoas esperando'} em ${l.length} ${l.length===1?'sala':'salas'}`]:null; // ninguém esperando: sobra só o Criar sala
   return `<div class="escjan criarjan" role="dialog" aria-modal="true" aria-labelledby="criartit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
   <div class="esccab"><div><h2 id="criartit">O que vamos jogar?</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
   <div class="escmeio criarform semsala">
-  ${op(sala[0],CRIAR_ICO.gente,sala[1],sala[2],!CRIAR.busca&&!SALAS_ERRO&&l.length)}
+  ${sala?op(sala[0],CRIAR_ICO.gente,sala[1],sala[2],!CRIAR.busca&&!SALAS_ERRO&&l.length):''}
+  ${op('criar',ICO.mais,'Criar sala',sala?'Aberta ou só para os amigos':'Ninguém esperando agora. Crie a sua e chame os amigos')}
   ${op('qualquer',ICO.duelo,'Duelo com qualquer pessoa',CONTA.user?'10 perguntas contra quem aparecer':'10 perguntas contra quem aparecer. Precisa de conta, é grátis')}
   ${op('duelo',ICO.amigos,'Duelar com um amigo',du?`${du} ${du===1?'duelo esperando':'duelos esperando'} você`:'As mesmas 10 perguntas, cada um na sua hora',du)}
   ${dsfFeito(st)?op('dia',ICO.desafio,'Desafio do dia',`Você já fez o de hoje: ${dsfAcertos(st)} de ${st.itens.length}`):op('dia',ICO.desafio,'Desafio do dia',st&&st.resp.length?`Continuar da pergunta ${st.resp.length+1}`:'10 perguntas, iguais para todo mundo')}
@@ -7494,9 +7508,8 @@ async function semSalaVai(k){
     if(!livre)return semSalaBusca();
     criarFecha();if(precisaNome())enterRoom(livre.sala,false);return;
   }
-  criarFecha();if(k==='chama'){if(precisaNome())chamaTurma()}else if(k==='qualquer')dueloQualquer();else if(k==='duelo')dueloAbre();else if(k==='dia')desafioAbre();else if(k==='treino')tnAbre();else if(k==='local')playLocal();else if(SOLO_AP)SOLO_AP.abre();
+  criarFecha();if(k==='criar')criarAbre();else if(k==='qualquer')dueloQualquer();else if(k==='duelo')dueloAbre();else if(k==='dia')desafioAbre();else if(k==='treino')tnAbre();else if(k==='local')playLocal();else if(SOLO_AP)SOLO_AP.abre();
 }
-async function chamaTurma(){await createRoom(true);if(online()&&ROOM&&navigator.share)shareRoom()}
 function criarConfirma(){
   const priv=CRIAR.tipo==='privada',v=String(CRIAR.senha||'').trim();
   if(priv&&!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');const i=document.getElementById('criarsenha');if(i)i.focus();return}
@@ -10133,6 +10146,7 @@ function cfgJogo(){
     <h4 class="ctsub">Para facilitar</h4>
     ${VOZ_OK?chaveHtml(PREF.voz,'Ler a pergunta sozinho','Bom para criança pequena e para quem enxerga pouco. Se todo mundo joga no mesmo lugar, deixe ligado em um aparelho só. O botão de som ao lado da pergunta lê a qualquer momento.','somVoz()','voz'):''}
     ${chaveHtml(ordemToque(),'Ordenar jogadores sem arrastar','Toque num jogador e depois no lugar para onde ele vai.','trocaOrdemToque();cfgRender()','toque')}
+    ${widPode()?'<button type="button" class="eb tutver" onclick="WID_AP.poe()">Pôr o Pisca na tela do celular</button>':''}
     ${MODE?'':'<button type="button" class="eb tutver" onclick="window.TUTORIAL&&TUTORIAL.abre()">Ver o tutorial do Pisca</button>'}`;
 }
 // ----- Configurações: tudo o que cada um escolhe para o seu aparelho, separado em abas -----

@@ -130,6 +130,18 @@
     C.addListener('Solo','fechou',e=>{SOLO_ABERTO=false;musAnda();junta();if(e&&e.conta){if(window.TUTORIAL)TUTORIAL.conhece();contaAbre()}}); // voltou da fase: o cartão anda e a conta guarda. "Já tenho conta": quem já conhece o jogo não vê o tutorial
   }
 
+  // ----- widget da tela inicial (WidgetDesafio.java, app 1.16 em diante): daqui vão os dias do Desafio; quem conta o dia de hoje é o próprio widget -----
+  if(C.isPluginAvailable('Widget')){
+    let foi='';
+    const ve=async()=>{const r=await nativo('Widget','estado'),novo=r.tem&&!WID_AP.tem&&WID_AP.pediu;WID_AP.tem=r.tem;WID_AP.pode=r.pode;if(novo){WID_AP.pediu=false;if(INFO==='widget')infoFecha();toast('Pronto! O Pisca está na tela do seu celular.')}widPinta()};
+    WID_AP={tem:true,pode:false,pediu:false,
+      manda(){const dias=Object.keys(dsfHist()).sort().slice(-14),seq=dsfSeq().seq,k=seq+'|'+dias;if(k===foi)return;foi=k;nativo('Widget','guarda',{dias,seq}).catch(()=>{foi=''})},
+      // o Android pergunta se pode pôr. Alguns celulares não mostram nada: aí aparece o passo a passo
+      async poe(){WID_AP.pediu=true;let r={};try{r=await nativo('Widget','poe')}catch(e){}if(!r.abriu&&!WID_AP.tem)infoAbre('widget')}};
+    WID_AP.manda();ve().catch(()=>{});
+    C.addListener('Widget','voltou',()=>setTimeout(()=>ve().catch(()=>{}),700));
+  }
+
   // ----- abertura: some assim que o jogo aparece -----
   requestAnimationFrame(()=>setTimeout(()=>nativo('SplashScreen','hide',{fadeOutDuration:200}).catch(()=>{}),60));
 })();
