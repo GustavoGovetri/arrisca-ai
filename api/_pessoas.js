@@ -153,7 +153,7 @@ async function bloqueia(eu, alvo) { // desfaz a amizade, os pedidos, os convites
   if (!perfil) throw falha(404, 'Essa conta não existe mais.');
   if (Object.keys(ja || {}).length >= MAX_BLOQ && !ja[alvo]) throw falha(400, 'Você chegou ao limite de ' + MAX_BLOQ + ' pessoas bloqueadas.');
   const mapa = { ['usuarios/' + eu + '/bloqueados/' + alvo]: { quando: Date.now() } };
-  for (const [a, b] of [[eu, alvo], [alvo, eu]]) for (const k of ['amigos', 'pedidos', 'enviados', 'convites']) mapa['usuarios/' + a + '/' + k + '/' + b] = null;
+  for (const [a, b] of [[eu, alvo], [alvo, eu]]) for (const k of ['amigos', 'pedidos', 'enviados', 'convites', 'dupla']) mapa['usuarios/' + a + '/' + k + '/' + b] = null;
   // os duelos dos dois lados: o que a outra pessoa ainda não terminou só aparece na lista dela
   Object.entries(duelos || {}).filter(([, x]) => x && x.com === alvo).concat(Object.entries(dele || {}).filter(([, x]) => x && x.com === eu)).forEach(([id]) => { [eu, alvo].forEach(u => { mapa['usuarios/' + u + '/duelos/' + id] = null }), mapa['duelos/' + id] = null, mapa['duelofila/' + id] = null });
   await gravaVarios(mapa);

@@ -31,7 +31,7 @@ function normaliza(s) {
   Object.keys(TEMAS).forEach(k => { const x = s.tema && s.tema[k]; if (x) tema[k] = { a: Math.max(0, +x.a || 0), e: Math.max(0, +x.e || 0) } });
   const per = x => ({ id: String((x && x.id) || ''), p: Math.max(0, +(x && x.p) || 0) });
   return {
-    p: Math.max(0, +s.p || 0), a: n5(s.a), e: n5(s.e), v: Math.max(0, +s.v || 0), np: Math.max(0, +s.np || 0), mi: Math.max(0, Math.floor(+s.mi || 0)),
+    p: Math.max(0, +s.p || 0), a: n5(s.a), e: n5(s.e), v: Math.max(0, +s.v || 0), np: Math.max(0, +s.np || 0), mi: Math.max(0, Math.floor(+s.mi || 0)), du: Math.max(0, Math.floor(+s.du || 0)),
     seq: Math.max(0, +s.seq || 0), maxSeq: Math.max(0, +s.maxSeq || 0), tema,
     sem: per(s.sem), mes: per(s.mes), dia: { id: String((s.dia && s.dia.id) || ''), n: Math.max(0, +(s.dia && s.dia.n) || 0) },
     ev: Object.fromEntries(EVENTOS.map(e => [e.id, Math.max(0, Math.floor(+(s.ev && s.ev[e.id]) || 0))]).filter(([, n]) => n > 0))
@@ -55,6 +55,7 @@ const CONQ = [
   { id: 'partidas', e: '🎟️', n: 'Figurinha carimbada', ti: 'Figurinha Carimbada', d: 'Partidas online jogadas', alvos: [1, 10, 30, 75, 200, 500], v: s => s.np },
   { id: 'ecletico', e: '🌈', n: 'Eclético', ti: 'Sabe de Tudo', d: 'Acertos em cada um dos 11 temas (conta o tema com menos)', alvos: [1, 5, 15, 40, 100, 250], v: minTemas },
   { id: 'missoes', e: '💡', n: 'Missão cumprida', ti: 'Pau pra Toda Obra', d: 'Dias em que fechou as três missões', alvos: [1, 7, 30, 90, 180, 365], v: s => s.mi }, // mi: posto por api/_missoes.js
+  { id: 'dupla', e: '🤝', n: 'Dupla fiel', ti: 'Unha e Carne', d: 'Dias seguidos fazendo o Desafio com o mesmo amigo (seu recorde)', alvos: [3, 7, 15, 30, 90, 180], v: s => s.du }, // du: posto por api/_dupla.js
   ...Object.entries(TEMAS).map(([k, [nome, e]]) => ({ id: 'tema-' + k, e, n: 'Mestre em ' + nome, ti: TITULO_TEMA[k], d: 'Acertos em ' + nome, alvos: [5, 25, 75, 200, 500, 1000], v: s => (s.tema[k] && s.tema[k].a) || 0, tema: k }))
 ];
 

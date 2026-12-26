@@ -197,6 +197,14 @@ async function umDeCadaVez(uid, f) {
   }
   throw falha(503, 'Sua conta está ocupada contando outros pontos. Tente de novo.');
 }
+// números que não vêm das partidas (dias de missões, sequência com amigo): grava e vê se abriu conquista
+const poeStat = (uid, campo, f) => umDeCadaVez(uid, async () => {
+  const base = 'usuarios/' + uid, [st, conq] = await Promise.all([ler(base + '/stats'), ler(base + '/conquistas')]);
+  const s = ST.normaliza(st); s[campo] = await f(s);
+  const mapa = { [base + '/stats/' + campo]: s[campo] };
+  ST.novas(s, conq || {}).forEach(c => { mapa[base + '/conquistas/' + c.id] = new Date().toISOString() });
+  await gravaVarios(mapa);
+});
 // conta os pontos e depois, já fora da trava, as missões do dia (fechar as três também mexe nas estatísticas)
 async function comMissao(u, f) {
   const { mi, ...r } = await umDeCadaVez(u.uid, f);
@@ -389,6 +397,8 @@ async function desafio(u, body, get) {
   });
   Object.keys(dias).forEach(k => { if (k < ontem) { delete dias[k]; mapa[base + '/dias/' + k] = null } }); // só hoje e ontem
   if (Object.keys(mapa).length) await gravaVarios(mapa);
+  const novos = Object.keys(hist).filter(k => (base + '/hist/' + k) in mapa).sort(), ult = Object.keys(hist).sort().pop();
+  if (novos.length) await require('./_dupla').fez(u.uid, ult, hist, novos.length > 1 || novos[0] !== ult); // sequência com os amigos
   return Object.assign({ hist, dias, hoje }, mi ? { mis: await MIS.conta(u.uid, mi) } : {});
 }
 
@@ -478,4 +488,4 @@ module.exports = async (req, res) => {
   }
 };
 module.exports.semNomeFoto = semNomeFoto;
-module.exports.umDeCadaVez = umDeCadaVez;
+module.exports.poeStat = poeStat;

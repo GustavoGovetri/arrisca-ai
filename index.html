@@ -2523,6 +2523,23 @@ input,textarea,select,#painelbox{-webkit-user-select:text;user-select:text}
 .cmav.cam{box-shadow:0 0 0 3px var(--ac)}
 .cmfotos{display:flex;flex:none}.cmfotos .cmav+.cmav{margin-left:calc(var(--t)*-.22)}
 .cmtx{flex:1;min-width:0}
+/* ----- sequência com amigos: o bloco no fim do Desafio, a janela e o número na lista de amigos ----- */
+.dupf{display:block;overflow:visible}.dupf path{fill:rgb(var(--fio)/.2)}.dupf path+path{fill:rgb(var(--fio)/.16)}.dupf.on path{fill:#FF8A1F}.dupf.on path+path{fill:#FFD24A}
+.dupbl{margin-top:12px;padding:15px 16px;border-radius:24px;background:rgb(var(--fio)/.09);text-align:left}.dupbl[hidden]{display:none}
+.dupcab{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.dupcab b{font:700 17px/1.2 'Rubik',sans-serif}
+button.dupver{all:unset;cursor:pointer;flex:none;padding:6px 0;font:600 14.500px 'Rubik',sans-serif;color:var(--act)}button.dupver:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.dupre{margin:4px 0 0;font:500 14px/1.4 'Rubik',sans-serif;color:var(--tx2)}
+.duplin{display:flex;align-items:center;gap:11px;margin-top:12px}
+.duptx{flex:1;min-width:0}.duptx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 16px/1.25 'Rubik',sans-serif}.duptx small{display:block;margin-top:2px;font:500 13.500px/1.3 'Rubik',sans-serif;color:var(--tx2)}
+.dupn{display:inline-flex;align-items:center;gap:7px;flex:none;font:700 19px/1 'Rubik',sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}.dupn .dupf{width:22px;height:25px}.dupn.espera{color:var(--tx2)}
+button.duplb{flex:none;min-height:42px;padding:0 14px;border-radius:15px;--eb:var(--ac);--ec:var(--acs);--es:none;font:700 14.500px 'Rubik',sans-serif}button.duplb:disabled{--eb:rgb(var(--fio)/.12);--ec:var(--tx2);opacity:1}
+.escjan.dupjan .esccab h2{font:400 28px/1.1 'Rubik Preta',sans-serif}.dupjan .dupre{margin:0 0 14px;font-size:15px}
+.dupjan .duplin{min-height:66px;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:22px;background:rgb(var(--fio)/.07)}.dupjan .escok{width:100%;margin-top:16px}
+.amgbts .dupn{margin-right:4px;font-size:16px;gap:5px}.amgbts .dupn .dupf{width:17px;height:20px}
+.dsfc-seq .dupf{flex:none;width:18px;height:21px;margin:0 1px}
+.dlbtn>.dupf:first-child{flex:none;width:22px;height:26px;margin:0 1px}
+.hmcel .misl.dup em{display:none}.hmcel .misl.dup .mistx small{display:block;margin-top:1px;font-size:13.500px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.dupbl.novo .dupf.on{transform-origin:50% 90%;animation:misacende .6s cubic-bezier(.3,1.700,.5,1) 1.9s both}}
 /* ----- missões do dia: a faixa com as três lâmpadas e a janela ----- */
 .mislp{display:block;overflow:visible}.mislp .b{fill:var(--misoff,rgb(var(--fio)/.2))}.mislp .r{fill:rgb(var(--fio)/.34)}.mislp.on .b{fill:#FFC93C}.mislp.on .r{fill:#C97A00}.mislp .c{fill:none;stroke:#7A4300;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
 button.misl{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:24px;--eb:var(--cx);--es:none;--ec:var(--tx);text-align:left}
@@ -4808,17 +4825,17 @@ function dsfCartaoHtml(){
   return `<section id="dsfcartao" class="dsfc${feito?' feito':''}" aria-label="Desafio do dia">
     <div class="dsfc-cab"><span class="dsfc-ico">${DSF_ICO.cal}</span><div class="dsfc-tit"><b>Desafio do dia</b><small>nº ${dsfNum(hoje)} · <span class="dsfc-sem">${sem}, </span>${data}</small></div>${feito?`<span class="dsfc-placar"><b>${ac}</b><small>/${tot}</small></span>`:resp.length?'':'<span class="dsfc-pilula">Ainda não jogou</span>'}</div>
     <div class="dsfc-quad" role="img" aria-label="${qtxt}">${quad}</div>
-    ${linha?`<p class="dsfc-seq">${seq?DSF_ICO.fogo:''}<span>${linha}</span></p>`:''}
+    ${linha?`<p class="dsfc-seq">${seq?DSF_ICO.fogo:''}<span>${linha}</span></p>`:''}${dupCartao()}
     ${fim}
   </section>`;
 }
 function dsfCartaoAtualiza(){const c=document.getElementById('dsfcartao');if(c)c.outerHTML=dsfCartaoHtml();else dsfMarcaPonto()}
 function dsfCartaoCompartilha(){const st=dsfDeHoje();if(!st)return;DSF.st=st;dsfCompartilha()}
 // com conta, o desafio vale em qualquer aparelho: junta o que está na conta com o que está aqui
-function dsfEnvia(){
+async function dsfEnvia(){
   if(!CONTA.user)return;const st=dsfLe(),d={acao:'desafio',hist:dsfHist()};
   if(st){d.dia=st.dia;d.resp=st.resp.map(r=>[r.o,r.c]);d.fim=!!st.fim}
-  contaApi('POST',d).catch(e=>console.warn('desafio na conta:',e.message));
+  await contaApi('POST',d).catch(e=>console.warn('desafio na conta:',e.message));
 }
 async function dsfConta(){
   if(!CONTA.user)return;
@@ -4905,7 +4922,7 @@ function dsfProxima(){
 }
 function dsfTermina(quieto){
   const st=DSF.st;st.fim=true;dsfSalva();
-  if(!st.arq){const h=dsfHist();h[st.dia]=dsfAcertos(st);dsfHistSalva(h);dsfEnvia();if(SOLO_AP)setTimeout(()=>SOLO_AP.junta(),4000)}
+  if(!st.arq){const h=dsfHist();h[st.dia]=dsfAcertos(st);dsfHistSalva(h);dsfEnvia().then(()=>amigosCarrega(true));if(SOLO_AP)setTimeout(()=>SOLO_AP.junta(),4000)}
   DSF.festa=!quieto&&!REDUZ;desafioRender();DSF.festa=false;
   if(!quieto){
     const ac=dsfAcertos(st),n=document.querySelector('#desafiocorpo .dsfn'),fim=()=>{if(ac>=8&&DSF.st===st){SFX.win&&SFX.win();const el=document.querySelector('#desafiocorpo .dsfnota');if(el){const [x,y]=centro(el);CONF.burst(ac===10?160:90,x,y)}}};
@@ -5129,7 +5146,7 @@ function dsfFimHtml(){
   <div class="dsfsecs"><button type="button" class="dsfsec${DSF.rev?' on':''}" aria-expanded="${!!DSF.rev}" onclick="DSF.rev=!DSF.rev;desafioRender()">${DSF.rev?'Esconder respostas':'Ver respostas'}</button>${st.arq?`<button type="button" class="dsfsec" onclick="dsfHoje()">Voltar para hoje</button>`:dias}</div>`;
   const pe=st.arq?'':`<p class="dsfprox">${DSF_ICO.relogio}Próximo desafio em <b id="dsfconta">${faltaTxt()}</b></p>${CONTA.user?'':'<p class="muted dsfvolta">Sem conta, a sequência fica só neste aparelho. <button type="button" class="small" onclick="desafioFecha();contaAbre()">Entrar</button></p>'}`;
   const prev=`<div class="dsfprev"><small>Vai assim para o grupo</small><img id="dsfprevimg" alt="Imagem do resultado para mandar no grupo" width="164" height="205"></div>`;
-  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${st.arq?'':misFaixaHtml()}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
+  return `<div class="dsffim${DSF.festa?' novo':''}">${topo}${card}${st.arq?'':dupBlocoHtml()+misFaixaHtml()}${prev}${bts}${DSF.rev?dsfRevHtml(st):''}${pe}</div>`;
 }
 
 function reportHtml(){
@@ -7003,9 +7020,9 @@ function tvInfoHtml(){
 }
 function infoRender(){
   let el=document.getElementById('infobox');if(!INFO){if(el)el.remove();return}
-  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():INFO==='missoes'?misHtml():comoHtml();
+  const reg=document.getElementById('regrasdet'),c=INFO==='regras'?(reg?reg.innerHTML.replace(/<summary>[\s\S]*?<\/summary>/,''):''):INFO==='tv'?tvInfoHtml():INFO==='podio'?campPodioHtml():INFO==='treino'?tnTemasHtml():INFO==='missoes'?misHtml():INFO==='dupla'?dupJanelaHtml():comoHtml();
   if(!el){el=document.createElement('div');el.id='infobox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)infoFecha()};document.body.appendChild(el)}
-  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan',missoes:' misjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho',missoes:misVale()&&misFeitas(MIS.d)===3?'Missões feitas!':'Missões do dia'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
+  el.innerHTML=`<div class="escjan infojan${{podio:' cmjan',treino:' tnjan',missoes:' misjan',dupla:' dupjan'}[INFO]||''}" role="dialog" aria-modal="true" aria-labelledby="infotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="infotit">${{regras:'Regras',tv:'Abrir como TV',podio:CAMP.d?esc(campTit(CAMP.d))+'!':'',treino:'Treino sozinho',missoes:misVale()&&misFeitas(MIS.d)===3?'Missões feitas!':'Missões do dia',dupla:'Sequência com amigos'}[INFO]||'Como jogar'}</h2>${INFO==='treino'?'<p>São 20 segundos por pergunta, e elas vão ficando difíceis. No terceiro erro, acabou.</p>':''}</div><button type="button" class="eb escx" aria-label="Fechar" onclick="infoFecha()">${ESC_X}</button></div><div class="escmeio">${c}</div></div>`;
   const x=el.querySelector('.escx');if(x)x.focus({preventScroll:true});
 }
 // ----- Treino sozinho (design/TREINO-SOZINHO.md): escolhe um tema e joga até errar 3, atrás do recorde -----
@@ -7213,8 +7230,8 @@ function misFesta(){ // fechou as três: comemora assim que a pessoa volta para 
 }
 function misFaixaHtml(){ // a faixa do início e do fim do Desafio
   const d=misVale();if(!misMostra()||!d&&(MIS.erro||!navigator.onLine))return '<span class="misl" hidden></span>';
-  const n=d?misFeitas(d):0,falta=d&&d.l.find(m=>m.n<m.alvo);
-  return `<button type="button" class="eb misl${n===3?' tudo':''}" onclick="misAbre()" aria-haspopup="dialog" aria-label="Missões do dia, ${n} de 3 feitas"><span class="mislz" aria-hidden="true">${[0,1,2].map(i=>MIS_LAMP(d&&i<n)).join('')}</span><span class="mistx"><b>${n===3?'Missões feitas':'Missões do dia'}</b><small>${!d?'':n===3?'Três novas à meia-noite':misTx(falta)[0]}</small></span><em>${d?n+' de 3':''}</em></button>`;
+  const n=d?misFeitas(d):0,falta=d&&d.l.find(m=>m.n<m.alvo),am=falta&&falta.id==='desafio'?dupFalta():'';
+  return `<button type="button" class="eb misl${n===3?' tudo':''}${am?' dup':''}" onclick="misAbre()" aria-haspopup="dialog" aria-label="Missões do dia, ${n} de 3 feitas"><span class="mislz" aria-hidden="true">${[0,1,2].map(i=>MIS_LAMP(d&&i<n)).join('')}</span><span class="mistx"><b>${n===3?'Missões feitas':'Missões do dia'}</b><small>${!d?'':n===3?'Três novas à meia-noite':esc(am||misTx(falta)[0])}</small></span><em>${d?n+' de 3':''}</em></button>`;
 }
 function misPinta(){
   document.querySelectorAll('.misl').forEach(e=>{e.outerHTML=misFaixaHtml()});
@@ -7234,6 +7251,68 @@ function misHtml(){
   <h3 class="esch3">${n===3?'O prêmio de hoje':'Fazendo as três'}</h3>${premio}
   ${d.conta?'':'<p class="tnaviso">As missões contam para quem tem conta.</p><button type="button" class="eb escok misconta" onclick="infoFecha();contaAbre()">Entrar ou criar conta</button>'}
   <p class="mispe">${n===3?'':'Vale o que você acerta no Desafio, nos duelos, no treino e nas partidas online. '}Missões novas em <b>${faltaTxt()}</b>.</p>`;
+}
+// ----- sequência com amigos (api/_dupla.js): dias seguidos em que os dois terminaram o Desafio. Vale com todos os amigos, sem convidar -----
+var DUP={k:''};
+const DUP_FOGO=on=>`<svg class="dupf${on?' on':''}" viewBox="0 0 24 27" aria-hidden="true"><path d="M12.6 1.200c1.100 4.300 8.400 7.600 8.400 15.300a9 9 0 0 1-18 0c0-3.900 2-6.300 3.600-8.200.7 1.500 1.500 2.400 2.600 2.900.3-3.700 1.100-7 3.400-10z"/><path d="M12.200 13c.6 2 3.800 3.300 3.800 6.900a4 4 0 0 1-8 0c0-2 1-3.200 1.800-4.100.4.7.8 1 1.300 1.200.1-1.600.4-2.800 1.100-4z"/></svg>`;
+const dupFeito=()=>diaBrasilia() in dsfHist(),dupDias=n=>n===1?'1 dia':n+' dias seguidos';
+// acabei de terminar e o amigo já tinha terminado: o dia conta na hora, sem esperar o servidor
+const dupDe=a=>dupFeito()&&a.dup.ele&&!a.dup.hoje?Object.assign({},a.dup,{n:a.dup.n+1,hoje:true}):a.dup;
+function dupLista(){ // as maiores primeiro; depois quem já jogou hoje e quem apareceu há menos tempo
+  const l=CONTA.user&&AMIGOS.dados?AMIGOS.dados.amigos.filter(a=>a.dup).map(a=>Object.assign({},a,{dup:dupDe(a)})):[];
+  return l.sort((a,b)=>b.dup.n-a.dup.n||!!b.dup.ele-!!a.dup.ele||!!b.on-!!a.on||(b.visto||0)-(a.visto||0));
+}
+function dupMandados(id){ // quem eu já lembrei hoje
+  const k='arrisca-lembrei',h=diaBrasilia();let l=[];try{const g=JSON.parse(localStorage.getItem(k)||'{}');if(g.d===h&&Array.isArray(g.l))l=g.l}catch(e){}
+  if(id){l.push(id);try{localStorage.setItem(k,JSON.stringify({d:h,l}))}catch(e){}}return l;
+}
+const dupNum=d=>d.n?`<span class="dupn${d.hoje?'':' espera'}" role="img" aria-label="${dupDias(d.n)} juntos">${DUP_FOGO(d.hoje)}${d.n}</span>`:'';
+function dupLinha(a){
+  const d=a.dup,eu=dupFeito(),n=esc(a.nome),id=idAm(a.id),falta=eu&&d.ele===false,ja=falta&&dupMandados().includes(id);
+  const tx=d.hoje?(d.n===1?'Começou hoje':'Os dois jogaram hoje'):falta?'Ainda não jogou hoje':!eu&&d.ele?'Falta você jogar hoje':eu?'Quando os dois jogarem, o dia conta':d.n?'Hoje ainda não jogaram':'Terminem o Desafio no mesmo dia';
+  return `<div class="duplin">${campAv({n:a.nome,c:a.cor,f:a.f},42)}<div class="duptx"><b>${n}</b><small>${tx}</small></div>${dupNum(d)}${falta?`<button type="button" class="eb duplb" ${ja?'disabled':''} onclick="dupLembra('${id}')">${ja?'Avisado':'Lembrar'}</button>`:''}</div>`;
+}
+function dupBlocoHtml(){ // no fim do Desafio
+  if(!CONTA.user||!AMIGOS.dados)return '<div class="dupbl" hidden></div>';
+  const l=dupLista(),cab=`<div class="dupcab"><b>Sequência com amigos</b>${l.length>3?'<button type="button" class="dupver" onclick="dupAbre()">Ver todos</button>':''}</div>`,re='<p class="dupre">Cresce a cada dia em que os dois terminam o Desafio.</p>';
+  if(!l.length)return `<div class="dupbl">${cab}${re}<div class="duplin"><div class="duptx"><small>Adicione alguém para começar.</small></div><button type="button" class="eb duplb" onclick="desafioFecha();amigosAbre()">Adicionar</button></div></div>`;
+  return `<div class="dupbl${DSF.festa?' novo':''}">${cab}${l.some(a=>a.dup.n>1)?'':re}${l.slice(0,3).map(dupLinha).join('')}</div>`;
+}
+function dupAbre(){if(document.getElementById('desafiobox').style.display!=='none')desafioFecha();if(amigosAberto())amigosFecha();infoAbre('dupla');amigosCarrega(true)}
+function dupJanelaHtml(){
+  const l=dupLista();
+  return `<p class="dupre">A sequência cresce a cada dia em que os dois terminam o Desafio. Se um dos dois faltar, ela volta para o começo.</p>`
+    +(l.length?l.map(dupLinha).join(''):AMIGOS.dados?vazioHtml('Nenhum amigo ainda','Adicione alguém pelo ID de 8 números e joguem o Desafio no mesmo dia.',['Adicionar amigos','infoFecha();amigosAbre()']):carregandoHtml(3))
+    +(l.length&&!dupFeito()&&!MODE&&!ENTRANDO?'<button type="button" class="eb escok" onclick="infoFecha();desafioAbre()">Jogar o Desafio de hoje</button>':'');
+}
+// para o início: um amigo já jogou hoje e falta eu
+function dupFalta(){const a=dupFeito()?null:dupLista().find(x=>x.dup.ele);const n=a&&a.nome.trim().split(/\s+/)[0];return !a?'':a.dup.n?`Falta você: ${a.dup.n+1} dias com ${n}`:`${n} já fez o Desafio de hoje`}
+function dupCartao(){ // linha no cartão do Desafio (computador e tablet)
+  const f=dupFalta(),a=f?null:dupLista().find(x=>x.dup.n>1);
+  return f||a?`<p class="dsfc-seq">${DUP_FOGO(!f&&a.dup.hoje)}<span>${f?esc(f):`<b>${dupDias(a.dup.n)}</b> com ${esc(a.nome)}`}</span></p>`:'';
+}
+function dupBotao(){ // na janela Amigos
+  const a=dupLista()[0],f=dupFalta();
+  return `<button type="button" class="dsfarqbtn dlbtn" onclick="dupAbre()">${DUP_FOGO(!!a&&a.dup.hoje)}<span><b>Sequência com amigos</b><small>${esc(f||(a&&a.dup.n?`${dupDias(a.dup.n)} com ${a.nome}`:'Terminem o Desafio no mesmo dia, todo dia'))}</small></span>${ICO.seta}</button>`;
+}
+async function dupLembra(id){
+  const a=AMIGOS.dados&&AMIGOS.dados.amigos.find(x=>idAm(x.id)===id);if(!a)return;
+  try{await amigosApi('POST',{acao:'lembrar',id});dupMandados(id);toast(`Aviso mandado para ${a.nome}.`)}catch(e){toast(e.message)}
+  dupPinta();
+}
+function dupPinta(){document.querySelectorAll('.dupbl').forEach(e=>{e.outerHTML=dupBlocoHtml()});if(INFO==='dupla')infoRender()}
+// a lista de amigos chegou: mostra o que mudou
+function dupChegou(antes,d){
+  const v=antes&&!MODE&&!document.hidden&&document.getElementById('desafiobox').style.display==='none'?d.amigos.find(x=>x.dup&&x.dup.hoje&&x.dup.n>1&&antes.amigos.some(y=>y.id===x.id&&y.dup&&y.dup.ele===false)):null;
+  if(v)toast(`${v.nome} terminou o Desafio. Já são ${dupDias(v.dup.n)} com você!`);
+  const k=JSON.stringify([dupFeito(),dupLista().map(a=>[a.id,a.nome,a.dup.n,a.dup.hoje,a.dup.ele])]);
+  if(k!==DUP.k){DUP.k=k;dupPinta();misPinta();if(document.getElementById('dsfcartao'))dsfCartaoAtualiza()}
+  // um amigo me chamou para o Desafio: mostra uma vez por dia, quando a tela está livre
+  const c=d.amigos.find(x=>x.dup&&x.dup.chamou),el=document.getElementById('convite'),h=diaBrasilia();
+  if(!c||dupFeito()||!misLivre()||!el||el.style.display!=='none')return;
+  try{if(localStorage.getItem('arrisca-chamado')===h)return;localStorage.setItem('arrisca-chamado',h)}catch(e){return}
+  el.innerHTML=`<div class="convcard">${bolinha(c.f,c.cor||'#b0b8c4','convfoto')}<div class="convtxt"><b>${esc(c.nome)}</b> te chamou para o Desafio de hoje<small>${c.dup.n?`Terminando, vocês fazem ${c.dup.n+1} dias`:'Terminando, a sequência começa'}</small></div><div class="convbts"><button class="small primary" onclick="conviteEsconde();desafioAbre()">Jogar</button><button class="small" onclick="conviteEsconde()">Agora não</button></div></div>`;
+  el.style.display='';SFX.join&&SFX.join();
 }
 // ----- campeão do mês: faixa no início na primeira semana, janela do pódio e galeria no Ranking (design/CAMPEAO-DO-MES.md) -----
 const CAMP={mes:'',d:null,t:0,nada:false}; // d: o pódio do mês que fechou; nada: já perguntou e não veio
@@ -7783,7 +7862,7 @@ const emailCurto=e=>{const [a,b]=String(e||'').split('@');return b?a.slice(0,2)+
 function privacidadeHtml(p){
   const e=p.esconde||{},como=e.on?(e.visto?'sempre <b>Offline</b>, mesmo jogando':'<b>Visto hoje</b>, mesmo jogando. Os minutos não aparecem'):`<b>Online agora</b> e, depois que você sai, ${e.visto?'<b>Offline</b>':'<b>Visto há 5 min</b>'}`;
   return `<h4 class="ctsub">O que seus amigos veem</h4>`+chaveHtml(!e.on,'Quando estou online','Inclui a sala em que você está',"privTroca('on')",'pv-on')+chaveHtml(!e.visto,'Quando fui visto por último','Há quanto tempo você saiu do jogo',"privTroca('visto')",'pv-visto')
-    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá.</p>${chatContaHtml()}<h4 class="ctsub">Como você entra</h4><p class="ctdica">${CONTA.user&&CONTA.user.provedor==='google.com'?'Conta Google':'E-mail e senha'}: ${esc(emailCurto(CONTA.user&&CONTA.user.email))}</p>`;
+    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá. Escondendo quando foi visto, eles também não veem se você já fez o Desafio de hoje.</p>${chatContaHtml()}<h4 class="ctsub">Como você entra</h4><p class="ctdica">${CONTA.user&&CONTA.user.provedor==='google.com'?'Conta Google':'E-mail e senha'}: ${esc(emailCurto(CONTA.user&&CONTA.user.email))}</p>`;
 }
 async function privTroca(k){ // muda na hora; se não der para guardar, volta como estava
   const p=CONTA.perfil;if(!p||CONTA_UI.priv)return;
@@ -7925,9 +8004,9 @@ function mandaAmigo(){const t=textoAmigo();if(navigator.share)navigator.share({t
 function amigosAberto(){const b=document.getElementById('amigosbox');return !!b&&b.style.display!=='none'}
 async function amigosCarrega(silencioso){
   if(!CONTA.user||!contaEmailOk())return;
-  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);AMIGOS.dados=j;
+  try{const j=await amigosApi('GET',{acao:'lista',sala:online()&&ROOM?ROOM:''});const ns=JSON.stringify(AMIGOS.dados&&AMIGOS.dados.naSala||null)!==JSON.stringify(j.naSala||null);const antes=AMIGOS.dados;AMIGOS.dados=j;
     if(j.idade&&CONTA.idade&&(j.idade.f!==CONTA.idade.f||!!j.idade.chat!==!!CONTA.idade.chat)){CONTA.idade=Object.assign({},CONTA.idade,j.idade);if(CHAT_OPEN&&!chatLivre())chatFecha();chatBadge();chatPinta()} // o responsável mudou agora
-    if(ns&&ROOM){render();chatBadge();chatPinta()}AMIGOS.erro='';amigosAvisos(j)}
+    if(ns&&ROOM){render();chatBadge();chatPinta()}AMIGOS.erro='';amigosAvisos(j);dupChegou(antes,j)}
   catch(e){if(!silencioso)AMIGOS.erro=e.message}
   amigosBadge();
   const digitando=document.activeElement&&document.activeElement.id==='amgid';
@@ -7990,7 +8069,7 @@ function amigosHtml(){
   let h=`<div class="meuid"><small>Seu ID</small><b>${id?fmtId(id):'· · · ·'}</b>${id?`<div class="row">${NOAPP?'':`<button class="small primary" onclick="copia('${idAm(id)}','📋 ID copiado')">Copiar ID</button><button class="small" onclick="copia(textoAmigo(),'🔗 Convite copiado com o link. É só colar na conversa!')">Copiar link</button>`}${NOAPP||navigator.share?`<button class="small${NOAPP?' primary':''}" onclick="mandaAmigo()">Compartilhar</button>`:''}</div>`:''}<p>Mande esse número (ou o link) para quem você quer adicionar. Seu e-mail nunca aparece para ninguém.</p></div>`+amigosMsgs();
   h+=notifHtml()+'<button type="button" class="linkbtn" onclick="notifSoEste()">Desligar os avisos nos outros aparelhos</button>';
   if(!d)return h+(AMIGOS.erro?'':carregandoHtml());
-  h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Com um amigo ou com qualquer pessoa, cada um na sua hora'}</small></span>${ICO.seta}</button>`;
+  h+=`<button type="button" class="dsfarqbtn dlbtn" onclick="dueloAbre()">${ICO.duelo}<span><b>Duelos</b><small>${d.duelos?d.duelos+(d.duelos===1?' duelo esperando você':' duelos esperando você'):'Com um amigo ou com qualquer pessoa, cada um na sua hora'}</small></span>${ICO.seta}</button>`+dupBotao();
   if(d.convites.length)h+=`<h4 class="ctsub">Te chamaram para jogar</h4>`+d.convites.map(c=>`<div class="amg">${bolinha(c.f,c.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(c.nome)}</b><small>Sala ${esc(sSala(c.sala))}</small></div><div class="amgbts"><button class="small primary" onclick="conviteEntra('${idAm(c.id)}','${sSala(c.sala)}','${SENHA_OK.test(c.senha||'')?c.senha:''}')">Entrar</button><button class="small" title="Dispensar" onclick="conviteFecha('${idAm(c.id)}')">✕</button></div></div>`).join('');
   if(d.pedidos.length)h+=`<h4 class="ctsub">Pedidos de amizade</h4>`+d.pedidos.map(p=>`<div class="amg">${bolinha(p.f,p.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(p.nome)}${coroaNome(p)}${tituloChip(p.t)}</b><small>ID ${fmtId(p.id)} quer ser seu amigo</small></div><div class="amgbts"><button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(p.id)}')">Aceitar</button><button class="small" ${dis} onclick="amigoFaz('recusar','${idAm(p.id)}')">Recusar</button><button class="small" ${dis} onclick="amigoFaz('bloquear','${idAm(p.id)}')">Bloquear</button></div></div>`).join('');
   const a=AMIGOS.achado;
@@ -7999,7 +8078,7 @@ function amigosHtml(){
   <p class="amgdica">Você precisa do <b>ID de 8 números</b> do seu amigo. Ele encontra o dele em <b>Amigos</b>, no alto da tela, em <b>Seu ID</b>, e ${NOAPP?'manda com o botão <b>Compartilhar</b>':'copia com o botão <b>Copiar ID</b>'}. Se ele te mandar o link de amigo, é só abrir.</p>`;
   if(a)h+=`<div class="amg achado">${bolinha(a.f,a.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(a.nome)}${coroaNome(a)}${tituloChip(a.t)}</b><small>ID ${fmtId(a.id)}</small></div><div class="amgbts">${a.eu?'<small>É você</small>':a.bloqueado?'<small>Bloqueado por você</small>':a.amigo?'<small>Já é seu amigo</small>':a.pedido==='enviado'?'<small>Pedido enviado</small>':a.pedido==='recebido'?`<button class="small primary" ${dis} onclick="amigoFaz('aceitar','${idAm(a.id)}')">Aceitar pedido</button>`:`<button class="small primary" ${dis} onclick="amigoFaz('pedir','${idAm(a.id)}')">Enviar pedido</button>`}</div></div>`;
   h+=`<h4 class="ctsub">Seus amigos <span class="muted">(${d.amigos.length})</span></h4>`;
-  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
+  h+=d.amigos.length?d.amigos.map(x=>`<div class="amg clica" role="button" tabindex="0" title="Ver o perfil" onclick="amigoVer('${idAm(x.id)}')">${bolinha(x.f,x.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(x.nome)}${coroaNome(x)}${tituloChip(x.t)}</b>${amigoStatus(x)}</div><div class="amgbts">${x.dup?dupNum(dupDe(x)):''}${amigoBotoes(x,dis)}</div></div>`).join(''):vazioHtml('Nenhum amigo ainda','Mande o seu ID para quem você quer chamar, ou adicione pelo ID de 8 números de cada um.');
   if(d.enviados.length)h+=`<h4 class="ctsub">Esperando resposta</h4>`+d.enviados.map(e=>`<div class="amg">${bolinha(e.f,e.cor||'#b0b8c4','swatch')}<div class="amgtxt"><b>${esc(e.nome)}</b><small>ID ${fmtId(e.id)}</small></div><div class="amgbts"><button class="small" ${dis} onclick="amigoFaz('cancelar','${idAm(e.id)}')">Cancelar</button></div></div>`).join('');
   return h+bloqueadosHtml();
 }
@@ -8048,7 +8127,7 @@ function amigoPerfilHtml(){
   let h=`<button class="small" onclick="AMIGOS.ver=null;AMIGOS.erro='';amigosRender()">← Amigos</button>`+amigosMsgs();
   if(!p)return h+(AMIGOS.erro?'':carregandoHtml());
   const foto=fotoUrl(p.foto)||fotoUrl(p.f),cor=p.cor||'#b0b8c4';
-  h+=`<div class="ctbanner" style="--c:${cor};margin-top:10px"><span class="avatar ctav${foto?' temfoto':''}" style="--c:${cor}${foto?`;background:${cor} url(${foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome)}${coroaNome(p)}</b>${p.t?`<small>${tituloChip(p.t)}</small>`:''}<small>ID ${fmtId(p.id)}${p.desde?' · amigos desde '+new Date(p.desde).toLocaleDateString('pt-BR'):''}</small><small>${amigoStatus(p)}</small></div></div>`;
+  h+=`<div class="ctbanner" style="--c:${cor};margin-top:10px"><span class="avatar ctav${foto?' temfoto':''}" style="--c:${cor}${foto?`;background:${cor} url(${foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome)}${coroaNome(p)}</b>${p.t?`<small>${tituloChip(p.t)}</small>`:''}<small>ID ${fmtId(p.id)}${p.desde?' · amigos desde '+new Date(p.desde).toLocaleDateString('pt-BR'):''}</small><small>${amigoStatus(p)}</small>${p.dup&&p.dup.r?`<small>${p.dup.n?dupDias(p.dup.n)+' juntos no Desafio':'Sequência no Desafio parada'}${p.dup.r>p.dup.n?`, recorde de ${p.dup.r}`:''}</small>`:''}</div></div>`;
   const bt=amigoBotoes(p,dis);if(bt)h+=`<div class="row" style="justify-content:center;margin-bottom:10px">${bt}</div>`;
   h+=`<div class="abas ctabas">${[['perfil','Estatísticas'],['conq','Conquistas']].map(([k,l])=>`<button class="small${AMIGOS.ptab===k?' on':''}" onclick="AMIGOS.ptab='${k}';amigosRender()">${l}</button>`).join('')}</div>`;
   h+=AMIGOS.ptab==='conq'?conquistasHtml(p):statsHtml(p,true);
@@ -8316,6 +8395,7 @@ function avisoAbre(url){
   let u;try{u=new URL(url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
   const sala=sSala(u.searchParams.get('sala')||'');
   if(u.searchParams.get('painel')){if(CONTA.admin){PAINEL.aba='pessoas';painelAbre()}return}
+  if(u.searchParams.has('desafio')){if(!MODE&&!ENTRANDO)desafioAbre();return}
   const du=u.searchParams.get('duelo');if(DUELO_RE.test(du||'')){if(CONTA.user)dueloEntra(du);return}
   if(sala&&sala===ROOM)return;
   if(!ROOM&&MODE==null){if(sala)enterRoom(sala,false,false,SENHA_OK.test(u.searchParams.get('s')||'')?u.searchParams.get('s'):null);else if(CONTA.user)amigosAbre();return}

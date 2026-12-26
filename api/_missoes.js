@@ -48,13 +48,7 @@ async function conta(uid, ev) {
 // o dia fechado vale moeda no app e conta para a conquista
 async function fechou(uid, dia) {
   await gravaVarios({ ['usuarios/' + uid + '/misfeitas/' + dia]: true });
-  await require('./conta.js').umDeCadaVez(uid, async () => {
-    const base = 'usuarios/' + uid, [st, conq, dias] = await Promise.all([ler(base + '/stats'), ler(base + '/conquistas'), ler(base + '/misfeitas')]);
-    const s = ST.normaliza(st); s.mi = Object.keys(dias || {}).length;
-    const mapa = { [base + '/stats/mi']: s.mi };
-    ST.novas(s, conq || {}).forEach(c => { mapa[base + '/conquistas/' + c.id] = new Date().toISOString() });
-    await gravaVarios(mapa);
-  });
+  await require('./conta.js').poeStat(uid, 'mi', async () => Object.keys((await ler('usuarios/' + uid + '/misfeitas')) || {}).length);
 }
 // a lista de hoje; com login, com o progresso e quantos dias a pessoa já fechou
 async function ver(uid) {

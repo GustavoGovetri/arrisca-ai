@@ -7,6 +7,7 @@
 //   POST {acao:'aceitar'|'recusar'|'cancelar'|'remover', id}
 //   POST {acao:'convidar', id, sala} chama um amigo para a sala
 //   POST {acao:'dispensar', id}     tira o aviso de convite
+//   POST {acao:'lembrar', id}       chama um amigo para o Desafio de hoje (uma vez por dia; sequência com amigo, em _dupla.js)
 //   POST {acao:'bloquear', id} ou {acao:'bloquear', sala, dev}, e 'desbloquear' do mesmo jeito   quem não pode mais adicionar, convidar nem desafiar
 //   GET  ?acao=perfil&id=           perfil de um amigo (estatísticas e conquistas)
 //   GET  ?acao=ranking&periodo=semana|mes   ranking só com você e seus amigos
@@ -26,6 +27,7 @@ const { freia } = require('./_limite');
 const PUSH = require('./_push');
 const DUELO = require('./_duelo');
 const PES = require('./_pessoas');
+const DUPLA = require('./_dupla');
 
 const MAX_AMIGOS = 200, MAX_ENVIADOS = 30, MAX_PEDIDOS = 100;
 const ONLINE = 90 * 1000, CONVITE = 15 * 60 * 1000;
@@ -82,7 +84,7 @@ async function perfilLeve(uid) {
   return p;
 }
 const diaBR = ts => Math.floor((ts - 3 * 3600e3) / 864e5);
-async function publico(uid, comVisto, naMinha) {
+async function publico(uid, comVisto, naMinha, dupla) {
   const [p, esconde, visto, coroas] = await Promise.all([perfilLeve(uid), comVisto ? ler('usuarios/' + uid + '/perfil/esconde') : null, comVisto ? ler('usuarios/' + uid + '/visto') : null, CAMP.coroas()]);
   if (!p) return null;
   const t = p.t;
@@ -93,6 +95,7 @@ async function publico(uid, comVisto, naMinha) {
     o.on = on && (!e.on || junto); o.sala = e.on && !junto ? null : sala;
     o.visto = ts && !e.visto && !e.on ? ts : null;
     if (ts && e.on && !e.visto) o.dia = Math.max(0, diaBR(agora) - diaBR(ts)); // com o online escondido, os minutos entregariam: vai só o dia
+    if (dupla !== undefined) o.dup = DUPLA.mostra(dupla, !!e.visto);
   }
   return o;
 }
@@ -116,9 +119,9 @@ async function lista(u, q) {
   const agora = Date.now(), mapa = { [base + '/visto']: { ts: agora, sala } };
   const conv = Object.entries(convites || {}).filter(([k, v]) => UID_RE.test(k) && v && agora - (+v.quando || 0) < CONVITE && SALA_RE.test(v.sala || ''));
   Object.keys(convites || {}).forEach(k => { if (!conv.some(([c]) => c === k)) mapa[base + '/convites/' + k] = null }); // convites vencidos
-  await gravaVarios(mapa);
+  const [du] = await Promise.all([DUPLA.todas(u.uid, amigos), gravaVarios(mapa)]);
   const [la, lp, le, lc, lb] = await Promise.all([
-    Promise.all(chaves(amigos).map(x => publico(x, true, naSala && sala))),
+    Promise.all(chaves(amigos).map(x => publico(x, true, naSala && sala, du[x] || null))),
     Promise.all(chaves(pedidos).map(x => publico(x).then(o => o && Object.assign(o, { quando: (pedidos[x] || {}).quando || null })))),
     Promise.all(chaves(enviados).map(x => publico(x))),
     Promise.all(conv.map(([x, v]) => publico(x).then(o => o && Object.assign(o, { sala: v.sala, quando: +v.quando || 0 }, typeof v.senha === 'string' && /^[A-Za-z0-9]{4,20}$/.test(v.senha) ? { senha: v.senha } : {})))),
@@ -144,7 +147,7 @@ async function quem(u, body) {
 
 async function viramAmigos(a, b) {
   const quando = new Date().toISOString();
-  await gravaVarios({
+  await gravaVarios({ ...DUPLA.apaga(a, b), // a sequência começa a contar de novo a partir de hoje
     ['usuarios/' + a + '/amigos/' + b]: { desde: quando }, ['usuarios/' + b + '/amigos/' + a]: { desde: quando },
     ['usuarios/' + a + '/pedidos/' + b]: null, ['usuarios/' + b + '/pedidos/' + a]: null,
     ['usuarios/' + a + '/enviados/' + b]: null, ['usuarios/' + b + '/enviados/' + a]: null
@@ -181,7 +184,7 @@ async function desfaz(u, body, tipo) { // recusar, cancelar ou remover
   const alvo = await uidDoId(body.id), eu = 'usuarios/' + u.uid + '/', ele = 'usuarios/' + alvo + '/';
   const mapa = tipo === 'recusar' ? { [eu + 'pedidos/' + alvo]: null, [ele + 'enviados/' + u.uid]: null }
     : tipo === 'cancelar' ? { [eu + 'enviados/' + alvo]: null, [ele + 'pedidos/' + u.uid]: null }
-    : { [eu + 'amigos/' + alvo]: null, [ele + 'amigos/' + u.uid]: null, [eu + 'convites/' + alvo]: null, [ele + 'convites/' + u.uid]: null };
+    : { ...DUPLA.apaga(u.uid, alvo), [eu + 'amigos/' + alvo]: null, [ele + 'amigos/' + u.uid]: null, [eu + 'convites/' + alvo]: null, [ele + 'convites/' + u.uid]: null };
   await gravaVarios(mapa);
   return { ok: true };
 }
@@ -214,13 +217,25 @@ async function dispensar(u, body) {
   return { ok: true };
 }
 
+// sequência com amigo: chama para o Desafio de hoje. Aparece no aparelho (se ele ligou os avisos) e na tela quando ele abrir o jogo.
+async function lembrar(u, body) {
+  const alvo = await uidDoId(body.id), hoje = DUPLA.hoje(), meu = DUPLA.cam(alvo, u.uid);
+  const [amigo, j, dele] = await Promise.all([ler('usuarios/' + u.uid + '/amigos/' + alvo), ler('usuarios/' + alvo + '/dupla/' + u.uid), ler('usuarios/' + alvo + '/desafio/hist/' + hoje)]);
+  if (!amigo) throw falha(403, 'Só dá para chamar quem é seu amigo.');
+  if (dele != null || (j && j.l === hoje)) return { ok: true }; // já jogou ou já foi chamado hoje
+  await gravaVarios({ [meu + 'l']: hoje });
+  const n = DUPLA.mostra(j).n, meiaNoite = (diaBR(Date.now()) + 1) * 864e5 + 3 * 3600e3;
+  await notifica(u.uid, alvo, 's', nome => ({ titulo: '🔥 Desafio do dia', corpo: nome + ' te chamou para o Desafio de hoje. ' + (n ? 'Se os dois terminarem, são ' + (n + 1) + ' dias seguidos juntos.' : 'Se os dois terminarem, começa a sequência de vocês.'), url: '/?desafio=1', tag: 'desafio-' + u.uid }), (meiaNoite - Date.now()) / 1000);
+  return { ok: true };
+}
+
 async function perfilAmigo(u, q) {
   const alvo = await uidDoId(q.id);
   if (alvo !== u.uid && !(await ler('usuarios/' + u.uid + '/amigos/' + alvo))) throw falha(403, 'Só dá para ver o perfil dos seus amigos.');
   const base = 'usuarios/' + alvo;
-  const [p, st, desde] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats'), ler('usuarios/' + u.uid + '/amigos/' + alvo)]);
+  const [p, st, desde, du] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats'), ler('usuarios/' + u.uid + '/amigos/' + alvo), ler('usuarios/' + u.uid + '/dupla/' + alvo)]);
   if (!p) throw falha(404, 'Essa conta não existe mais.');
-  const s = ST.normaliza(st), per = ST.periodo(), pub = await publico(alvo, true);
+  const s = ST.normaliza(st), per = ST.periodo(), pub = await publico(alvo, true, null, alvo === u.uid ? undefined : du);
   return Object.assign(pub, {
     foto: fotoGrande(p.foto), desde: desde && desde.desde || null,
     stats: { p: s.p, a: s.a, e: s.e, v: s.v, np: s.np, maxSeq: s.maxSeq, tema: s.tema, semana: s.sem.id === per.semana ? s.sem.p : 0, mes: s.mes.id === per.mes ? s.mes.p : 0 },
@@ -250,7 +265,7 @@ async function apagaDe(uid) {
   const [p, am, pe, en, du] = await Promise.all([ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/duelos')]);
   const mapa = {};
   Object.entries(du || {}).forEach(([id, x]) => { if (x && x.qq && !x.vez && /^d[0-9a-f]{12}$/.test(id)) mapa['duelofila/' + id] = null }); // ninguém mais pega um duelo desta conta
-  chaves(am).forEach(x => { mapa['usuarios/' + x + '/amigos/' + uid] = null; mapa['usuarios/' + x + '/convites/' + uid] = null });
+  chaves(am).forEach(x => { mapa['usuarios/' + x + '/amigos/' + uid] = null; mapa['usuarios/' + x + '/convites/' + uid] = null; mapa['usuarios/' + x + '/dupla/' + uid] = null });
   chaves(pe).forEach(x => { mapa['usuarios/' + x + '/enviados/' + uid] = null });
   chaves(en).forEach(x => { mapa['usuarios/' + x + '/pedidos/' + uid] = null });
   if (p && ID_RE.test(p.id || '')) mapa['ids/' + p.id] = null;
@@ -278,6 +293,7 @@ module.exports = async (req, res) => {
     else if (!get && ['recusar', 'cancelar', 'remover'].includes(acao)) r = await desfaz(u, body, acao);
     else if (!get && acao === 'convidar') r = await convidar(u, body);
     else if (!get && acao === 'dispensar') r = await dispensar(u, body);
+    else if (!get && acao === 'lembrar') r = await lembrar(u, body);
     else if (!get && acao === 'bloquear') { await PES.bloqueia(u.uid, body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id)); r = { ok: true } }
     else if (!get && acao === 'desbloquear') { await PES.desbloqueia(u.uid, body.dev != null ? await uidDaSala(u, body) : await uidDoId(body.id)); r = { ok: true } }
     else if (get && acao === 'push') r = { chave: PUSH.chavePublica() };

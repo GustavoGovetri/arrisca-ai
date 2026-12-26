@@ -66,7 +66,7 @@
     if(!/^(arriscaai\.com\.br|(arrisca-ai|palpitao-jogo)\.vercel\.app)$/.test(u.hostname))return;
     if(u.pathname+u.search===location.pathname+location.search)return; // o app abriu já nesta página
     const sala=sSala(u.searchParams.get('sala')||'');if(sala&&sala===ROOM)return;
-    if(!sala&&CONTA.user&&(u.searchParams.has('amigos')||u.searchParams.has('duelo')||u.searchParams.has('painel')))return avisoAbre(u.pathname+u.search); // aviso de amigo, duelo ou reporte: sem recarregar
+    if(!sala&&CONTA.user&&(u.searchParams.has('amigos')||u.searchParams.has('duelo')||u.searchParams.has('painel')||u.searchParams.has('desafio')))return avisoAbre(u.pathname+u.search); // aviso de amigo, duelo ou reporte: sem recarregar
     const vai=()=>{location.href=location.origin+u.pathname+u.search};
     if(online()&&ROOM){if(!confirm('Sair desta sala e abrir o convite?'))return;leaveRoom();vai();return}
     vai();
