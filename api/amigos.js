@@ -14,6 +14,7 @@
 //   POST {acao:'push-liga', inscricao} / {acao:'push-desliga', endpoint}   notificações neste aparelho
 //   GET  ?acao=duelos | ?acao=duelo&id=   POST {acao:'duelo-cria', id, temas} | 'duelo-pergunta' | 'duelo-responde' | 'duelo-apaga'
 //                                   duelo com um amigo (regras em _duelo.js)
+//   POST {acao:'duelo-acha'}        duelo com qualquer pessoa   {acao:'duelo-reporta', duelo}   nome que não pode
 // Tudo fica em /usuarios e /ids, que só o servidor lê e grava.
 const crypto = require('crypto');
 const { limpa: semPalavrao } = require('./_palavrao');
@@ -246,8 +247,9 @@ async function ranking(u, q) {
 // ao apagar a conta: some das listas dos amigos e libera o ID
 async function apagaDe(uid) {
   const base = 'usuarios/' + uid;
-  const [p, am, pe, en, co] = await Promise.all([ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/convites')]);
+  const [p, am, pe, en, du] = await Promise.all([ler(base + '/perfil'), ler(base + '/amigos'), ler(base + '/pedidos'), ler(base + '/enviados'), ler(base + '/duelos')]);
   const mapa = {};
+  Object.entries(du || {}).forEach(([id, x]) => { if (x && x.qq && !x.vez && /^d[0-9a-f]{12}$/.test(id)) mapa['duelofila/' + id] = null }); // ninguém mais pega um duelo desta conta
   chaves(am).forEach(x => { mapa['usuarios/' + x + '/amigos/' + uid] = null; mapa['usuarios/' + x + '/convites/' + uid] = null });
   chaves(pe).forEach(x => { mapa['usuarios/' + x + '/enviados/' + uid] = null });
   chaves(en).forEach(x => { mapa['usuarios/' + x + '/pedidos/' + uid] = null });
@@ -285,6 +287,8 @@ module.exports = async (req, res) => {
     else if (get && acao === 'duelos') r = await DUELO.lista(u, AUX);
     else if (get && acao === 'duelo') r = await DUELO.ver(u, q, AUX);
     else if (!get && acao === 'duelo-cria') { freia(req, 'duelo-cria', 30, 3600e3); r = await DUELO.cria(u, body, AUX) }
+    else if (!get && acao === 'duelo-acha') { freia(req, 'duelo-acha', 60, 3600e3); r = await DUELO.acha(u, AUX) }
+    else if (!get && acao === 'duelo-reporta') { freia(req, 'duelo-reporta', 10, 3600e3); r = await DUELO.reporta(u, body) }
     else if (!get && acao === 'duelo-pergunta') r = await DUELO.pergunta(u, body, AUX);
     else if (!get && acao === 'duelo-responde') r = await DUELO.responde(u, body, AUX);
     else if (!get && acao === 'duelo-apaga') r = await DUELO.apaga(u, body);

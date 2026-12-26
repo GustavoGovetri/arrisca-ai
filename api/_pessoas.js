@@ -82,15 +82,23 @@ async function reporta(sala, quem, body, chave) {
     alvo: { dev: alvo, uid, nome, id: (perfil && perfil.id) || null, foto: motivo === 'nome' ? fotoMini(perfil && perfil.mini) : null },
     de: { dev: quem, uid: eu }
   });
-  await avisaDono(MOTIVOS[motivo], sala, agora).catch(e => console.warn('aviso do reporte:', e.message));
+  await avisaDono(MOTIVOS[motivo], 'na sala ' + sala, agora).catch(e => console.warn('aviso do reporte:', e.message));
   return { ok: true };
 }
+// num duelo com desconhecido só aparece o nome: é a única coisa que dá para reportar
+async function reportaNome(eu, alvo) {
+  const agora = Date.now(), quando = new Date(agora).toISOString(), perfil = await ler('usuarios/' + alvo + '/perfil');
+  if (!perfil) return;
+  const id = 'd' + quando.slice(0, 10).replace(/-/g, '') + crypto.createHash('sha256').update(['duelo', eu, alvo].join('|')).digest('hex').slice(0, 16);
+  await grava('PUT', 'denuncias/' + id, { motivo: 'nome', quando, sala: 'duelo', alvo: { uid: alvo, nome: txt(perfil.nome || 'Jogador', 16), id: perfil.id || null }, de: { uid: eu } });
+  await avisaDono(MOTIVOS.nome, 'num duelo', agora).catch(e => console.warn('aviso do reporte:', e.message));
+}
 // aviso no aparelho do dono: no máximo um a cada 10 minutos
-async function avisaDono(motivo, sala, agora) {
+async function avisaDono(motivo, onde, agora) {
   const PUSH = require('./_push');
   if (!PUSH.ligado() || agora - (+(await ler('srv/avisodenuncia')) || 0) < 600e3) return;
   await grava('PUT', 'srv/avisodenuncia', agora);
-  await Promise.all(require('./_auth').DONOS.map(uid => PUSH.avisa(uid, { titulo: 'Alguém foi reportado', corpo: motivo + ', na sala ' + sala + '. Toque para ver no Painel.', url: '/?painel=pessoas', tag: 'reporte' }, 86400)));
+  await Promise.all(require('./_auth').DONOS.map(uid => PUSH.avisa(uid, { titulo: 'Alguém foi reportado', corpo: motivo + ', ' + onde + '. Toque para ver no Painel.', url: '/?painel=pessoas', tag: 'reporte' }, 86400)));
 }
 
 // ---------------------------------------------------------------- Painel do dono
@@ -118,7 +126,7 @@ async function castiga(body) {
   const d = await pega(body.id), a = d.alvo, volta = !!body.desfaz, agora = Date.now(), mapa = {};
   if (a.uid && require('./_auth').DONOS.includes(a.uid)) throw falha(400, 'Essa é a sua própria conta.');
   const temSala = !!(await ler('salas/' + d.sala + '/meta')); // sala que já acabou: não deixa marca solta no banco
-  const alvos = ['srv/castigos/d/' + a.dev].concat(a.uid ? ['srv/castigos/c/' + a.uid] : []);
+  const alvos = (a.dev ? ['srv/castigos/d/' + a.dev] : []).concat(a.uid ? ['srv/castigos/c/' + a.uid] : []);
   if (body.tipo === 'chat') {
     const ate = volta ? null : agora + SEM_CHAT;
     alvos.forEach(k => { mapa[k + '/chat'] = ate });
@@ -147,7 +155,7 @@ async function bloqueia(eu, alvo) { // desfaz a amizade, os pedidos, os convites
   const mapa = { ['usuarios/' + eu + '/bloqueados/' + alvo]: { quando: Date.now() } };
   for (const [a, b] of [[eu, alvo], [alvo, eu]]) for (const k of ['amigos', 'pedidos', 'enviados', 'convites']) mapa['usuarios/' + a + '/' + k + '/' + b] = null;
   // os duelos dos dois lados: o que a outra pessoa ainda não terminou só aparece na lista dela
-  Object.entries(duelos || {}).filter(([, x]) => x && x.com === alvo).concat(Object.entries(dele || {}).filter(([, x]) => x && x.com === eu)).forEach(([id]) => { [eu, alvo].forEach(u => { mapa['usuarios/' + u + '/duelos/' + id] = null }), mapa['duelos/' + id] = null });
+  Object.entries(duelos || {}).filter(([, x]) => x && x.com === alvo).concat(Object.entries(dele || {}).filter(([, x]) => x && x.com === eu)).forEach(([id]) => { [eu, alvo].forEach(u => { mapa['usuarios/' + u + '/duelos/' + id] = null }), mapa['duelos/' + id] = null, mapa['duelofila/' + id] = null });
   await gravaVarios(mapa);
 }
 const desbloqueia = (eu, alvo) => grava('PUT', 'usuarios/' + eu + '/bloqueados/' + alvo, null);
@@ -163,4 +171,4 @@ async function limpa(agora = Date.now()) {
   return { reportes, castigos: Object.keys(mapa).length - reportes };
 }
 
-module.exports = { MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };
+module.exports = { MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, reportaNome, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };
