@@ -44,7 +44,7 @@ function fotoOk(x, max) {
 // linha da conta no ranking: pontos, nome, cor, título e foto pequena
 const linhaRanking = (pts, p, t) => ({ p: pts, n: p.nome || 'Jogador', c: p.cor || null, t: t || null, f: p.mini || null });
 function perfilPublico(p, u) {
-  return { nome: p.nome || '', cor: p.cor || null, titulo: p.titulo || '', foto: p.foto || null, criado: p.criado || '', esconde: { on: !!(p.esconde && p.esconde.on), visto: !!(p.esconde && p.esconde.visto) }, id: /^\d{8}$/.test(p.id || '') ? p.id : null, email: u.email, verificado: u.verificado, provedor: u.provedor };
+  return { nome: p.nome || '', cor: p.cor || null, titulo: p.titulo || '', foto: p.foto || null, fr: p.foto ? +p.fr || 0 : 0, criado: p.criado || '', esconde: { on: !!(p.esconde && p.esconde.on), visto: !!(p.esconde && p.esconde.visto) }, id: /^\d{8}$/.test(p.id || '') ? p.id : null, email: u.email, verificado: u.verificado, provedor: u.provedor };
 }
 
 async function entrar(u, body) {
@@ -71,7 +71,7 @@ function mapaPerfil(uid, p, st) {
 async function semNomeFoto(uid) {
   const [atual, st, camp] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler('usuarios/' + uid + '/stats'), require('./_campeoes').apagaDe(uid, 'Jogador')]);
   if (!atual) return {};
-  const p = Object.assign({}, atual, { nome: 'Jogador' }); delete p.foto; delete p.mini;
+  const p = Object.assign({}, atual, { nome: 'Jogador' }); delete p.foto; delete p.mini; delete p.fr;
   return Object.assign(mapaPerfil(uid, p, st), camp);
 }
 async function mudaPerfil(u, body) {
@@ -107,7 +107,7 @@ async function mudaFoto(u, body) {
   if (!tira && (!foto || !mini)) throw falha(400, 'Não consegui usar essa imagem. Tente outra foto.');
   const [atual, st] = await Promise.all([ler(base + '/perfil'), ler(base + '/stats')]);
   if (!atual) throw falha(404, 'Conta não encontrada. Entre de novo.');
-  const p = Object.assign({}, atual, { foto, mini }); if (tira) { delete p.foto; delete p.mini }
+  const p = Object.assign({}, atual, { foto, mini, fr: body.fr === 2 ? 2 : body.fr === 1 ? 1 : 0 }); if (tira) { delete p.foto; delete p.mini; delete p.fr } // fr: 2 = foto nítida, 1 = antiga com a pequena refeita, 0 = antiga
   await gravaVarios(mapaPerfil(u.uid, p, st));
   return { perfil: perfilPublico(p, u) };
 }

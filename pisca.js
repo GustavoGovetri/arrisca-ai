@@ -40,7 +40,8 @@ const HUM={
 const RN=12,RB0=[[0,-12],[40,-2],[76,-4],[104,-24],[112,-54],[104,-82],[114,-106]],raboP=[];const suaveC=(P0,n)=>{const o=[];for(let i=0;i<n;i++){const t=i/(n-1)*(P0.length-1),k=min(P0.length-2,t|0),u=t-k,g=j=>P0[cl(j,0,P0.length-1)],a=g(k-1),b=g(k),d=g(k+1),e=g(k+2);o.push([0,1].map(m=>.5*(2*b[m]+(d[m]-a[m])*u+(2*a[m]-5*b[m]+4*d[m]-e[m])*u*u+(3*b[m]-a[m]-3*d[m]+e[m])*u*u*u)))}return o};
 const RB=suaveC(RB0,RN),RD=RB.slice(1).reduce((s,p,i)=>s+hypot(p[0]-RB[i][0],p[1]-RB[i][1]),0)/(RN-1);RB.forEach(p=>raboP.push({x:-p[0],y:p[1]-54,ox:-p[0],oy:p[1]-54}));
 const H=()=>54-P.aga*20;
-const naTela=(x,y)=>{const r=P.incl+giroD,X=x*cos(r)-y*sin(r),Y=x*sin(r)+y*cos(r);return giroD?[P.x+P.lx+X,-(H()+P.y)+Y-95*(1-cos(giroD))]:[P.x+P.lx+X,-(H()+P.y)+Y]};
+const naTela=(x,y)=>{const a=cos(P.incl),b=sin(P.incl);let X=x*a-y*b,Y=x*b+y*a;if(giroD){const g=cos(giroD),s=sin(giroD),u=Y+62;Y=X*s+u*g-62;X=X*g-u*s}return [P.x+P.lx+X,-(H()+P.y)+Y]}; // na cambalhota, gira em volta do mesmo ponto que o corpo (desenha): senão o fio se solta e parece uma perna esticada
+const FIO=()=>giroD?.2:.055; // quanto o fio segue o corpo a cada passo
 function passo(dt){tt+=dt;th+=dt;const a=A=HUM[nome](th);alvo={...base,...a};giroD=a.giro||0;frE=a.frE||0;frD=a.frD||0;
  pisca-=dt;if(pisca<0){pn=.19;pisca=Math.random()<.2?.3:1.6+Math.random()*3.2}pn=max(0,pn-dt);vag-=dt;if(vag<0){vag=.8+Math.random()*2;vagX=Math.random()<.45?0:(Math.random()-.5)*.9;vagY=(Math.random()-.5)*.4}
  if(nome==='calmo'){alvo.ox+=vagX*.5+olhX;alvo.oy+=vagY*.5+olhY;alvo.vira+=olhX*.45;alvo.cima+=olhY*.4;alvo.cz+=olhX*.05}else if(nome==='pensa'&&foco&&(foco>1||cic(th,6)>1.8)){alvo.ox=olhX;alvo.oy=olhY;alvo.vira=olhX*.42;alvo.cima=olhY*.32;alvo.cz=olhX*.07}
@@ -57,7 +58,7 @@ function passo(dt){tt+=dt;th+=dt;const a=A=HUM[nome](th);alvo={...base,...a};gir
  const ax=-(vel.x+vel.lx*.3+(nome==='corre'?dirC*60:0))*.0004-vel.incl*.055;lagV+=((ax-lagX)*190-lagV*9)*dt;lagX+=lagV*dt;
  if(nome==='campeao'){const t=th;coroa=t<.62?250*(1-(t/.62)**2):20*abs(sin((t-.62)*11))*exp(-(t-.62)*5);if(t>=.62&&!passo.c){passo.c=1;ev.push({t:'coroa'})}}else{coroa=null;passo.c=0}
  // rabo
- const sol=nome==='errou'&&th>.45;moleza=lerp(moleza,sol?0:1,1-exp(-dt*(sol?6:4)));const bal=nome==='feliz'||nome==='campeao'?16:nome==='calmo'?7:4,vb=nome==='feliz'?11:2.6;raboP.forEach((n,i)=>{const k=(i/(RN-1))**1.5,m=nome==='corre'?-dirC:-1,q=naTela(RB[i][0]*m+sin(tt*vb-i*.4)*bal*k,RB[i][1]+cos(tt*vb*.8-i*.4)*bal*.5*k);if(!i){n.x=n.ox=q[0];n.y=n.oy=q[1];return}const vx=(n.x-n.ox)*.965,vy=(n.y-n.oy)*.965;n.ox=n.x;n.oy=n.y;n.x+=vx+(q[0]*(.95+.05*moleza)-n.x)*(.055*moleza+.0012);n.y+=vy+(q[1]-n.y)*(.055*moleza)+820*dt*dt*(1-moleza*.75)});
+ const sol=nome==='errou'&&th>.45;moleza=lerp(moleza,sol?0:1,1-exp(-dt*(sol?6:4)));const bal=nome==='feliz'||nome==='campeao'?16:nome==='calmo'?7:4,vb=nome==='feliz'?11:2.6;raboP.forEach((n,i)=>{const k=(i/(RN-1))**1.5,m=nome==='corre'?-dirC:-1,q=naTela(RB[i][0]*m+sin(tt*vb-i*.4)*bal*k,RB[i][1]+cos(tt*vb*.8-i*.4)*bal*.5*k);if(!i){n.x=n.ox=q[0];n.y=n.oy=q[1];return}const vx=(n.x-n.ox)*.965,vy=(n.y-n.oy)*.965;n.ox=n.x;n.oy=n.y;n.x+=vx+(q[0]*(.95+.05*moleza)-n.x)*(FIO()*moleza+.0012);n.y+=vy+(q[1]-n.y)*(FIO()*moleza)+820*dt*dt*(1-moleza*.75)});
  for(let s=0;s<6;s++)for(let i=1;i<RN;i++){const a=raboP[i-1],b=raboP[i],dx=b.x-a.x,dy=b.y-a.y,d=hypot(dx,dy)||1e-3,f=(d-RD)/d;if(i===1){b.x-=dx*f;b.y-=dy*f}else{a.x+=dx*f*.5;a.y+=dy*f*.5;b.x-=dx*f*.5;b.y-=dy*f*.5}if(b.y>-8)b.y=-8}
 }
 const BULBO=PT(p=>{p.moveTo(-41,4);p.bezierCurveTo(-42,-16,-60,-24,-75,-47);p.arc(0,-100,92,PI-.614,.614);p.bezierCurveTo(60,-24,42,-16,41,4);p.quadraticCurveTo(0,13,-41,4);p.closePath()});

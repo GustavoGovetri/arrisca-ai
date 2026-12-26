@@ -6470,13 +6470,30 @@ function recorteHtml(){
     <p class="muted" style="margin:0;font-size:12.5px;text-align:center">Arraste a foto para posicionar e use o zoom.</p>
     <div class="row" style="justify-content:center"><button type="button" class="small primary" onclick="fotoSalvaRecorte()">Salvar foto</button><button type="button" class="small" onclick="RECORTE=null;contaRender()">Cancelar</button></div></div>`;
 }
-function recorteCorta(t,q){
-  const r=RECORTE,s=recorteEscala(),lado=REC_V/s,c=document.createElement('canvas');c.width=c.height=t;
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t,t);x.imageSmoothingQuality='high';x.drawImage(r.img,r.cx-lado/2,r.cy-lado/2,lado,lado,0,0,t,t);return c.toDataURL('image/jpeg',q);
+function recorteCorta(t,max){
+  const r=RECORTE,lado=REC_V/recorteEscala();return fotoReduz(r.img,r.cx-lado/2,r.cy-lado/2,lado,t,max);
+}
+// recorta um quadrado e reduz para t x t. Vai pela metade de cada vez (de uma vez só, o Firefox deixa serrilhado) e baixa a qualidade só até caber em max letras
+function fotoReduz(img,x,y,lado,t,max){
+  let c=img,a=lado;const poe=n=>{const d=document.createElement('canvas');d.width=d.height=n;const g=d.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,n,n);g.imageSmoothingQuality='high';g.drawImage(c,x,y,a,a,0,0,n,n);c=d;x=y=0;a=n};
+  while(a>t*2)poe(Math.round(a/2));poe(t);
+  for(let q=.9;;q-=.05){const u=c.toDataURL('image/jpeg',q);if(u.length<=max||q<.4)return u}
+}
+const FOTO_G=[256,58000],FOTO_P=[144,11800]; // grande (sala, TV, conta) e pequena (ranking, amigos): lado e tamanho máximo que o servidor aceita
+// conta com a foto do jeito antigo: a pequena tinha 56 px e ficava borrada no ranking. Refaz a partir da grande, uma vez só
+let FOTO_REFEZ=null;
+async function fotoMelhora(p){
+  const f=fotoUrl(p.foto),uid=CONTA.user&&CONTA.user.uid;if(!f||p.fr||!uid||FOTO_REFEZ===uid)return;FOTO_REFEZ=uid;
+  try{
+    const i=await new Promise((ok,erro)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=erro;m.src=f}),l=Math.min(i.naturalWidth,i.naturalHeight);
+    const mini=fotoReduz(i,(i.naturalWidth-l)/2,(i.naturalHeight-l)/2,l,FOTO_P[0],FOTO_P[1]);
+    if(!CONTA.user||CONTA.user.uid!==uid||!CONTA.perfil||CONTA.perfil.foto!==f)return;
+    const j=await contaApi('POST',{acao:'foto',foto:f,mini,fr:1});if(CONTA.user&&CONTA.user.uid===uid)CONTA.perfil=j.perfil;
+  }catch(e){console.warn('foto:',e&&e.message)}
 }
 function fotoSalvaRecorte(){
-  if(!RECORTE)return;const foto=recorteCorta(160,.85),mini=recorteCorta(56,.8);
-  return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto,mini});RECORTE=null;CONTA.perfil=j.perfil;CONTA_UI.ok='Foto salva!';if(ROOM)tituloSala();if(!MODE)render()});
+  if(!RECORTE)return;const foto=recorteCorta(...FOTO_G),mini=recorteCorta(...FOTO_P);
+  return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto,mini,fr:2});RECORTE=null;CONTA.perfil=j.perfil;CONTA_UI.ok='Foto salva!';if(ROOM)tituloSala();if(!MODE)render()});
 }
 function fotoTira(){return contaFaz(async()=>{const j=await contaApi('POST',{acao:'foto',foto:null});CONTA.perfil=j.perfil;CONTA_UI.ok='Foto tirada.';if(ROOM)tituloSala();if(!MODE)render()})}
 // campeão do mês (design/CAMPEAO-DO-MES.md): coroa ao lado do nome, e em cima da foto nas bancadas
@@ -7375,6 +7392,7 @@ function contaAplica(p){ // o nome e a cor da conta valem neste aparelho também
   if(p.nome&&p.nome!==myName()){try{localStorage.setItem('arrisca-nome',p.nome)}catch(e){}if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{nome:p.nome}).catch(()=>{});mudou=true}
   if(p.cor&&p.cor!==myColor()){try{localStorage.setItem('arrisca-cor',p.cor)}catch(e){}if(NET&&ROOM)NET.setMe(ROOM,MYDEV,{cor:p.cor}).catch(()=>{});mudou=true}
   if(!MODE)render(); // na tela inicial: mostra o nome, a cor e a foto da conta
+  fotoMelhora(p);
 }
 function contaSalvaDepois(){ // mudou nome ou cor na tela inicial: guarda na conta também
   if(!CONTA.perfil)return;clearTimeout(CONTA_T);
@@ -7454,7 +7472,7 @@ function contaHtml(){
     ${statsHtml(d)}
     <h4 class="ctsub">Editar perfil</h4>
     <form class="ctform" onsubmit="event.preventDefault();contaSalva()">
-      <label>Foto</label><div class="fotorow"><span class="avatar ctfoto${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><input type="file" id="ctfotoin" accept="image/*" hidden onchange="fotoEscolhe(this)"><button type="button" class="small" ${dis} onclick="document.getElementById('ctfotoin').click()">📷 ${fotoUrl(p.foto)?'Trocar foto':'Escolher foto'}</button>${fotoUrl(p.foto)?`<button type="button" class="small" ${dis} onclick="fotoTira()">Tirar</button>`:''}</div><small class="muted" style="margin:-2px 0 4px">Aparece junto do seu nome na sala, no chat e no ranking.</small>${recorteHtml()}
+      <label>Foto</label><div class="fotorow"><span class="avatar ctfoto${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><input type="file" id="ctfotoin" accept="image/*" hidden onchange="fotoEscolhe(this)"><button type="button" class="small" ${dis} onclick="document.getElementById('ctfotoin').click()">📷 ${fotoUrl(p.foto)?'Trocar foto':'Escolher foto'}</button>${fotoUrl(p.foto)?`<button type="button" class="small" ${dis} onclick="fotoTira()">Tirar</button>`:''}</div><small class="muted" style="margin:-2px 0 4px">${fotoUrl(p.foto)&&!(p.fr>1)?'Esta foto foi guardada em tamanho pequeno. Escolha de novo para ela aparecer nítida.':'Aparece junto do seu nome na sala, no chat e no ranking.'}</small>${recorteHtml()}
       <label for="ctnome2">Nome no jogo</label><input id="ctnome2" maxlength="16" autocomplete="nickname" value="${esc(nome)}" oninput="CONTA_UI.pnome=this.value">
       <label>Cor</label><div class="palette">${PALETA.map(([c,n])=>`<button type="button" class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="CONTA_UI.pcor='${c}';contaRender()"></button>`).join('')}</div>
       ${tituloEscolhaHtml(d,p)}

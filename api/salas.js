@@ -211,7 +211,7 @@ async function titulo(body) {
       coroa = (await require('./_campeoes').coroas()).has(u.uid);
       t = p && p.titulo ? STATS.titulo(p.titulo, st, u.uid) : null;
       const jpg = (f, max) => typeof f === 'string' && f.length <= max && /^data:image\/jpeg;base64,/.test(f) ? f : null;
-      foto = p ? jpg(p.foto, 60000) || jpg(p.mini, 12000) : null; // a de 160 px: a mini (56 px) ficava borrada no cartão da sala e na TV
+      foto = p ? jpg(p.foto, 60000) || jpg(p.mini, 12000) : null; // a grande: a mini ficava borrada no cartão da sala e na TV
     }
   }
   // junto vai a foto da conta (aparece ao lado do nome na sala)
