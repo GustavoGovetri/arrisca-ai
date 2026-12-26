@@ -24,8 +24,8 @@
     sala:()=>[['.sg-cod .lobacoes','Esta é a sala de espera. Chame a turma por aqui: mande o link, ou diga o código.',{feliz:1}],
       ...(amHost()?[['.sg-jogo','Aqui você escolhe o jogo, os temas e as regras. Toque numa linha para mudar.'],['.sg-go .primary','Quando todo mundo estiver pronto, este botão começa a partida.',{feliz:1}]]
         :[['.sg-jogo','Aqui você vê o que vai ser jogado. Quem criou a sala é que escolhe.'],['.sg-go .pronto','Quando estiver pronto para jogar, toque aqui. A partida só começa quando todo mundo confirmar.',{feliz:1}]])]};
-  let el=null,L=[],n=0,parte='',volta=null,base='';
-  function fecha(){if(!el)return;marca({[parte]:1});el.remove();el=null;document.documentElement.classList.remove('comguia');if(volta&&volta.isConnected)volta.focus({preventScroll:true})}
+  let el=null,L=[],n=0,parte='',volta=null,base='',limpa=false; // limpa: a tela já esteve sem janela por cima desde que o tutorial abriu
+  function fecha(visto=true){if(!el)return;if(visto)marca({[parte]:1});el.remove();el=null;document.documentElement.classList.remove('comguia');if(volta&&volta.isConnected)volta.focus({preventScroll:true})}
   function abre(p){
     if(el)fecha();L=PARTES[p]().filter(([q])=>!q||acha(q).length);if(!L.length)return;parte=p;n=0;volta=document.activeElement;
     el=document.createElement('div');el.id='guia';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tutorial');
@@ -33,7 +33,7 @@
     document.body.appendChild(el);document.documentElement.classList.add('comguia');
     el.querySelector('.gpula').onclick=()=>{marca({inicio:1,sala:1});fecha()};el.querySelector('.gprox').onclick=()=>{++n<L.length?mostra():fecha()};el.querySelector('.gant').onclick=()=>{if(n){n--;mostra()}};
     el.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();fecha()}else if(e.key==='Tab'){const b=[...el.querySelectorAll('button')].filter(vis),i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}};
-    base=MODE+'|'+G.phase;mostra();segue();
+    base=MODE+'|'+G.phase;limpa=false;mostra();segue();
   }
   function mostra(){
     const [q,tx,o={}]=L[n],bal=el.querySelector('.gbal'),p=bal.querySelector('p'),m=bal.querySelector('.gmais');p.textContent=tx;m.innerHTML=o.html?o.html():'';
@@ -45,7 +45,8 @@
     el.querySelector('.gprox').focus({preventScroll:true});poe();
   }
   // a cada quadro: o que está aceso pode rolar, mudar de tamanho ou sumir (o jogo começou, chegou um convite)
-  function segue(){if(!el)return;if(base!==MODE+'|'+G.phase)return fecha();requestAnimationFrame(segue);poe()}
+  // uma janela que abre depois (entrar na conta, um convite) fica com a tela: o tutorial sai e volta quando ela fechar
+  function segue(){if(!el)return;if(base!==MODE+'|'+G.phase)return fecha();if(!coberta())limpa=true;else if(limpa)return fecha(false);requestAnimationFrame(segue);poe()}
   function poe(){
     const W=innerWidth,H=innerHeight,k=el.offsetWidth/el.getBoundingClientRect().width||1,luz=el.querySelector('.gluz'),fl=el.querySelector('.gfala'),pu=el.querySelector('.gpula'),R=acha(L[n][0]).map(e=>e.getBoundingClientRect()).filter(r=>r.width);
     if(!R.length){luz.style.cssText='left:50%;top:50%;width:0;height:0;outline:0';fl.style.transform=`translate(-50%,${Math.round((H*k-fl.offsetHeight)/2)}px)`;fl.style.left='50%';pu.className='eb gpula';return}
@@ -58,16 +59,18 @@
   }
   // quem está chegando: sem nome, sem conta e sem ter vindo por um link que já leva a algum lugar
   const deLink=[...URLP.keys()].some(k=>!['net','eu','utm_source','utm_medium','utm_campaign','fbclid','gclid'].includes(k));
-  const livre=()=>!el&&!document.hidden&&(typeof SOLO_ABERTO==='undefined'||!SOLO_ABERTO)&&document.getElementById('modalfundo').style.display!=='block'&&!acha('.escfundo,.dsfluz').length&&!['convite','desafiobox','chatbox','bugbox'].some(i=>vis(document.getElementById(i)));
+  const coberta=()=>document.getElementById('modalfundo').style.display==='block'||acha('.escfundo,.dsfluz').length>0||['convite','desafiobox','chatbox','bugbox'].some(i=>vis(document.getElementById(i)));
+  const livre=()=>!el&&!document.hidden&&(typeof SOLO_ABERTO==='undefined'||!SOLO_ABERTO)&&!coberta();
   const novo=!lido().inicio&&!deLink&&!myName().trim();
   if(!novo&&!lido().inicio&&myName().trim())marca({inicio:1,sala:1}); // já jogava antes de existir tutorial
   const jaJogou=()=>Object.keys(dsfHist()).length>0;
-  let calma=0;
+  let calma=0,pintou=false;const quadro=()=>requestAnimationFrame(()=>{pintou=true});quadro(); // pintou: a página está mesmo na tela. No app novo o modo solo abre por cima, e o que está embaixo para de desenhar
   setInterval(()=>{
+    if(!pintou)return;pintou=false;quadro();
     if(el||document.body.classList.contains('tv'))return;const v=lido();
     if(!MODE&&!ENTRANDO){if(novo&&!v.inicio&&!CONTA.user&&!jaJogou()&&iniNaTela()&&livre()){if(++calma>2)abre('inicio')}else calma=0}
     else if(MODE==='online'&&G.phase==='setup'&&!v.sala&&livre()&&document.querySelector('.salagrid')&&(LOBBY[MYDEV]||{}).nome){if(++calma>2){if(contaAntiga())marca({sala:1});else abre('sala')}}else calma=0;
   },600);
   const contaAntiga=()=>!!(CONTA.resumo&&+CONTA.resumo.total>0); // quem já tem partidas na conta não precisa da explicação da sala
-  window.TUTORIAL={abre(){if(typeof infoFecha==='function')infoFecha();if(MODE==='online'&&G.phase==='setup'&&document.querySelector('.salagrid'))abre('sala');else{scrollTo(0,0);abre('inicio')}},fecha,get aberto(){return !!el}};
+  window.TUTORIAL={abre(){if(typeof infoFecha==='function')infoFecha();if(MODE==='online'&&G.phase==='setup'&&document.querySelector('.salagrid'))abre('sala');else{scrollTo(0,0);abre('inicio')}},fecha:()=>fecha(),conhece(){marca({inicio:1,sala:1});if(el)fecha()},get aberto(){return !!el}};
 })();

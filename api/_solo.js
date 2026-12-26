@@ -3,6 +3,7 @@
 // As moedas não são guardadas: saem das estrelas e dos dias, menos o que foi gasto, então nunca contam duas vezes.
 //   est  estrelas de cada fase (10 por capítulo)      dd   {dia: estrelas} da fase do dia
 //   cnt  {aparelho: [gasto, meio+, meio-, uni+, uni-, pula+, pula-]}: cada aparelho só aumenta os números dele
+//   ent  [dias em que pegou o prêmio de cada dia]: moedas e dicas saem da quantidade
 //   tem  visuais comprados    rosto  o que está em uso    viu/abriu  histórias vistas e capítulos abertos com moedas (um bit por capítulo)
 const { lerEtag, gravaSe, ler } = require('./_store');
 
@@ -21,18 +22,19 @@ function limpa(x, agora) {
   const amanha = diaDe(agora + 864e5), dd = {}, cnt = {};
   Object.keys(obj(v.dd)).filter(d => DIA.test(d) && d >= INICIO && d <= amanha).sort().slice(-MAX_DIAS).forEach(d => { const n = int(v.dd[d], 3); if (n) dd[d] = n });
   Object.keys(obj(v.cnt)).filter(k => /^[a-z0-9]{6,12}$/.test(k)).slice(0, MAX_AP).forEach(k => { const c = obj(v.cnt[k]); cnt[k] = Array.from({ length: 7 }, (_, i) => int(c[i], 99999)) });
+  const ent = [...new Set(Object.values(obj(v.ent)))].filter(d => typeof d === 'string' && DIA.test(d) && d >= INICIO && d <= amanha).sort().slice(-MAX_DIAS);
   const tem = [...new Set(Object.values(obj(v.tem)))].filter(r => typeof r === 'string' && Object.prototype.hasOwnProperty.call(VISUAIS, r));
-  return { est, dd, cnt, tem, rosto: tem.includes(v.rosto) ? v.rosto : '', viu: int(v.viu, 255), abriu: int(v.abriu, 255) };
+  return { est, dd, ent, cnt, tem, rosto: tem.includes(v.rosto) ? v.rosto : '', viu: int(v.viu, 255), abriu: int(v.abriu, 255) };
 }
 function junta(a, b) { // a: o da conta; b: o que chegou (o visual em uso é o de quem mandou)
   const maior = (p, q) => Array.from({ length: Math.max(p.length, q.length) }, (_, i) => Math.max(p[i] || 0, q[i] || 0));
-  const r = { est: maior(a.est, b.est), dd: Object.assign({}, a.dd), cnt: Object.assign({}, a.cnt), tem: [...new Set([...a.tem, ...b.tem])], rosto: b.rosto, viu: a.viu | b.viu, abriu: a.abriu | b.abriu };
+  const r = { est: maior(a.est, b.est), dd: Object.assign({}, a.dd), ent: [...new Set([...a.ent, ...b.ent])].sort(), cnt: Object.assign({}, a.cnt), tem: [...new Set([...a.tem, ...b.tem])], rosto: b.rosto, viu: a.viu | b.viu, abriu: a.abriu | b.abriu };
   Object.keys(b.dd).forEach(d => { r.dd[d] = Math.max(r.dd[d] || 0, b.dd[d]) });
   Object.keys(b.cnt).forEach(k => { if (r.cnt[k]) r.cnt[k] = maior(r.cnt[k], b.cnt[k]); else if (Object.keys(r.cnt).length < MAX_AP) r.cnt[k] = b.cnt[k] });
   return r;
 }
 // moedas ganhas até hoje, sem descontar o gasto (igual a ganhas() em solo/jogo.js, menos o prêmio dos 7 dias, que aqui só daria folga)
-const ganhas = (s, dsf) => s.est.reduce((n, e, i) => n + (e ? (i % 10 === 9 ? 5 : 1) + (e === 3 ? 1 : 0) : 0), 0) + Object.keys(s.dd).length * 2 + dsf.length * 2;
+const ganhas = (s, dsf) => s.est.reduce((n, e, i) => n + (e ? (i % 10 === 9 ? 5 : 1) + (e === 3 ? 1 : 0) : 0), 0) + Object.keys(s.dd).length * 2 + dsf.length * 2 + s.ent.length * 2; // o prêmio de cada dia dá 11 moedas a cada 7, nunca passa de 2 por dia
 const falha = (status, m) => Object.assign(new Error(m), { status });
 
 // recebe o progresso do aparelho (ou nada, só para buscar), junta com o da conta e devolve o resultado

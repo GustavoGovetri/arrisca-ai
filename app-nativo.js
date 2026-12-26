@@ -91,8 +91,8 @@
     const lido=s=>{try{const p=JSON.parse(s);return p&&p.v===1?p:null}catch(e){return null}};
     // dias seguidos: vale a fase do dia ou o Desafio; a cada 7, uma lâmpada reserva, que cobre um dia perdido (igual a seguidos() em solo/jogo.js do app)
     const seguidos=(l,hoje)=>{const tem=new Set(l);let seq=0,res=0;if(l.length)for(let t=Date.parse(l[0]);;t+=864e5){const d=new Date(t).toISOString().slice(0,10);if(d>hoje)break;if(tem.has(d)){if(++seq%7===0)res=Math.min(2,res+1)}else if(d<hoje){if(res)res--;else seq=0}}return seq};
-    const pinta=p=>{p=p||{};const antes=SOLO_AP&&SOLO_AP.k,dd=p.dd||{},hoje=diaBrasilia(),dias=[...new Set([...Object.keys(dd),...(p.dsf||[])])].sort(),seq=seguidos(dias,hoje),hj=dias.includes(hoje),k=JSON.stringify([p.est,p.nc,seq,hj,dd[hoje],!!p.cnt]);
-      SOLO_AP={est:p.est||[],nc:p.nc||1,dia:!!p.cnt,seq,hj,fez:!!dd[hoje],k,abre,junta};if(!MODE&&k!==antes)render()};
+    const pinta=p=>{p=p||{};const antes=SOLO_AP&&SOLO_AP.k,dd=p.dd||{},hoje=diaBrasilia(),dias=[...new Set([...Object.keys(dd),...(p.dsf||[])])].sort(),seq=seguidos(dias,hoje),hj=dias.includes(hoje),pr=!!p.pr&&!Object.values(p.ent||{}).includes(hoje),k=JSON.stringify([p.est,p.nc,seq,hj,dd[hoje],!!p.cnt,pr]); // pr: o prêmio de hoje ainda espera (app 1.13 em diante)
+      SOLO_AP={est:p.est||[],nc:p.nc||1,dia:!!p.cnt,seq,hj,fez:!!dd[hoje],pr,k,abre,junta};if(!MODE&&k!==antes)render()};
     // junta o progresso daqui com o da conta (api/_solo.js) e devolve ao celular. Sem conta, só conta ao modo solo os dias de Desafio.
     // O app só aceita gravar se nada mudou desde a leitura (a pessoa pode ter jogado enquanto a internet respondia).
     let indo=null;
@@ -115,7 +115,7 @@
     }
     nativo('Solo','estado').then(r=>{pinta(lido(r.progresso));junta()}).catch(()=>{});
     for(const e of ['online','offline'])addEventListener(e,()=>{if(!MODE)render()}); // sem internet, o cartão do modo solo sobe
-    C.addListener('Solo','fechou',e=>{SOLO_ABERTO=false;musAnda();junta();if(e&&e.conta)contaAbre()}); // voltou da fase: o cartão anda e a conta guarda
+    C.addListener('Solo','fechou',e=>{SOLO_ABERTO=false;musAnda();junta();if(e&&e.conta){if(window.TUTORIAL)TUTORIAL.conhece();contaAbre()}}); // voltou da fase: o cartão anda e a conta guarda. "Já tenho conta": quem já conhece o jogo não vê o tutorial
   }
 
   // ----- abertura: some assim que o jogo aparece -----
