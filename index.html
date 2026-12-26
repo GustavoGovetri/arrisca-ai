@@ -883,6 +883,41 @@ html.parado .silhmapa i{animation:none}
 .rknome .titulo{font-size:10.5px}
 .somvol{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font-size:15.5px;font-weight:600}
 .somvol input[type=range]{flex:1;min-width:0;accent-color:#FFC93C;height:28px}
+.somvols{margin:10px 0 4px;padding:6px 14px;border-radius:18px;background:rgba(255,243,222,.07)}.somvols.somoff{opacity:.5}
+.somvols .somvol{padding:10px 0}.somvols .somvol+.somvol{box-shadow:inset 0 1px 0 rgba(255,243,222,.1)}
+.somico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#FFC93C;color:#3A0612}.somico svg{width:20px;height:20px}
+.somnome{flex:none;width:62px}.somvol>b{flex:none;width:30px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.muslista{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+button.muscard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:16px;text-align:left;--eb:rgba(255,243,222,.07);--ec:#FFF3DE;--es:none}
+button.muscard.on{--eb:rgba(255,201,60,.16);--es:0 0 0 2.5px #FFC93C}
+.muscard b{font-weight:600;font-size:16px;line-height:1.1}.muscard span{font-size:12.5px;line-height:1.25;color:rgba(255,243,222,.8)}
+.muslista .todo{grid-column:1/-1}
+.cfgbox #cfgabas{margin:14px 22px 0;flex:none}.cfgbox .escmeio>.flin:first-child{margin-top:-4px}
+@media(min-width:641px){.chatbox.modal.folha.cfgbox{height:min(700px,calc(100vh - 48px))}}
+@media(max-width:640px){.chatbox.modal.folha.cfgbox{height:calc(100vh - 40px);height:min(720px,calc(100dvh - 40px))}.cfgbox #cfgabas{margin:12px 18px 0}}
+.muscard:focus-visible{outline:3px solid #FFF3DE;outline-offset:2px}
+/* tutorial do Pisca (tutorial.js) */
+#guia{position:fixed;inset:0;z-index:400;overflow:hidden;touch-action:none;font-family:'Fredoka',sans-serif;-webkit-tap-highlight-color:transparent}
+#guia .gluz{position:absolute;border-radius:22px;box-shadow:0 0 0 200vmax rgba(20,2,8,.8);outline:4px solid #FFC93C;outline-offset:0;pointer-events:none}
+#guia .gfala{position:absolute;top:0;display:flex;align-items:flex-end;gap:2px;width:min(460px,calc(100% - 20px));--mw:104px}
+#guia .gbal::before{content:'';position:absolute;left:-13px;bottom:44px;border:solid transparent;border-width:11px 16px 11px 0;border-right-color:#FFF3DE}
+#guia.meio .gfala{--mw:150px;flex-direction:column;align-items:center;gap:12px}#guia.meio .gbal{flex:none;width:100%;transform-origin:50% 0}#guia.meio .gbal::before{left:50%;bottom:auto;top:-13px;margin-left:-11px;border-width:0 11px 16px;border-color:transparent transparent #FFF3DE}
+#guia .gfala .mscot{margin-bottom:4px;pointer-events:none}
+#guia .gbal{position:relative;flex:1;min-width:0;padding:16px 16px 14px;border-radius:24px;background:#FFF3DE;color:#3A0612;transform-origin:0 80%}
+#guia .gbal p{margin:0;font-weight:500;font-size:17px;line-height:1.35;color:#3A0612;text-wrap:pretty}
+#guia .gpe{display:flex;align-items:center;gap:10px;margin-top:14px}
+#guia .gpts{flex:1;min-width:0;display:flex;justify-content:center;gap:5px}#guia .gpts i{width:7px;height:7px;border-radius:50%;background:#E2C7A8}#guia .gpts .on{background:#C8102E;width:18px;border-radius:4px}
+#guia button.gprox{height:46px;padding:0 20px;border-radius:15px;font-weight:600;font-size:16.5px;--eb:#FFC21A;--ec:#4A1230;--es:0 4px 0 #D18A00}#guia button.gprox:active{transform:translateY(3px);--es:0 1px 0 #D18A00}
+#guia button.gant{width:38px;height:42px;padding:0;display:grid;place-items:center;flex:none;border-radius:13px;--eb:rgba(58,6,18,.09);--ec:#3A0612;--es:none}#guia .gant svg{width:20px;height:20px}
+#guia button.gpula{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));height:42px;padding:0 18px;border-radius:21px;font-weight:600;font-size:15.5px;--eb:#FFF3DE;--ec:#3A0612;--es:none}#guia .gpula.esq{right:auto;left:12px}#guia .gpula.baixo{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+#guia button:focus-visible{outline:3px solid #C8102E;outline-offset:2px}#guia button.gpula:focus-visible{outline-color:#FFC93C}
+#guia .gjogos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#guia .gjogos .eb{display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 10px;border-radius:14px;text-align:left;font-size:14.5px;line-height:1.1;--eb:#C8102E;--ec:#fff;--es:0 3px 0 #8E1530}#guia .gjogos .eb[aria-pressed=true]{--eb:#3A0612;--es:0 0 0 3px #FFC21A}
+#guia .gjogos svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#guia .gjogos b{font-weight:600}
+@media(prefers-reduced-motion:no-preference){#guia{animation:guiaentra .2s ease-out}#guia .gluz{transition:left .28s,top .28s,width .28s,height .28s;animation:guialuz 1.3s ease-in-out infinite}@keyframes guiaentra{from{opacity:0}}@keyframes guialuz{50%{outline-offset:5px}}}
+@media(max-width:380px){#guia .gfala{--mw:84px}#guia .gpts{gap:4px}#guia .gpts i{width:6px;height:6px}#guia .gpts .on{width:14px}#guia .gpe{gap:7px}#guia button.gprox{padding:0 15px}#guia.meio .gfala{--mw:128px}#guia .gbal{padding:13px 13px 12px}#guia .gbal p{font-size:16px}}
+@media(max-height:480px){#guia .gfala,#guia.meio .gfala{--mw:84px;width:min(600px,calc(100% - 20px));flex-direction:row;align-items:flex-end;gap:2px}#guia .gbal,#guia.meio .gbal{flex:1;width:auto;padding:11px 14px}#guia.meio .gbal::before{left:-13px;top:auto;bottom:34px;margin:0;border-width:11px 16px 11px 0;border-color:transparent #FFF3DE transparent transparent}#guia .gpe{margin-top:8px}#guia .gjogos{grid-template-columns:repeat(4,auto);margin-top:8px}#guia .gjogos .eb{min-height:42px;padding:4px 8px;gap:6px;font-size:13px}#guia .gjogos svg{width:18px;height:18px}}
+button.tutver{width:100%;margin-top:14px;height:46px;border-radius:15px;font-weight:600;--eb:rgba(255,201,60,.16);--ec:#FFC93C;--es:none}
+.sommais{margin-top:18px;border-radius:16px;background:rgba(255,243,222,.05);padding:0 14px}.sommais summary{padding:14px 0;font-size:15.5px;font-weight:600;cursor:pointer}.sommais[open]{padding-bottom:12px}
 .somgrupo{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--suave,#f2b8c2);text-transform:uppercase;letter-spacing:.05em}
 .somlin{display:flex;align-items:center;gap:10px}
 .somlin button.flin{padding:8px 0}
@@ -890,17 +925,6 @@ html.parado .silhmapa i{animation:none}
 button.somouvir{width:36px;height:36px;flex:none;border-radius:11px;padding:0;display:flex;align-items:center;justify-content:center;--eb:rgba(255,243,222,.08);--ec:#FFF3DE;--es:none}
 .somouvir svg{width:16px;height:16px;fill:currentColor}
 button.flin:disabled{opacity:.5;cursor:not-allowed}
-.tsgrade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tscard{position:relative;border-radius:18px;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px rgba(255,243,222,.14)}
-.tscard.on{box-shadow:0 0 0 3px #FFC93C}
-button.tsesc{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 56px;border-radius:18px;text-align:left;--eb:none}
-.tsesc b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px;line-height:1;padding-right:26px}
-.tsesc span{font-size:12.5px;line-height:1.25;color:rgba(255,243,222,.85);min-height:32px}
-.tsesc:focus-visible,.tsouvir:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
-.tsok{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:#FFC93C;color:#3A0612;display:flex;align-items:center;justify-content:center}
-.tsok .bico{width:15px;height:15px;stroke-width:3.2}
-button.tsouvir{position:absolute;left:12px;bottom:12px;height:34px;padding:0 12px 0 9px;border-radius:11px;--eb:rgba(0,0,0,.28);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px}
-.tsouvir svg{width:16px;height:16px;fill:currentColor}
 .somtodos{display:flex;gap:8px;margin:14px 0 4px}
 .somtodos .eb{flex:1;height:44px;border-radius:14px;font-weight:600;--eb:rgba(255,243,222,.08);--ec:#FFF3DE;--es:none}
 .somlista.somoff{opacity:.55}
@@ -2471,7 +2495,7 @@ body.treino #scores,body.treino #sbarra{display:none!important}
 .tnav{display:grid;place-items:center;flex:none;width:var(--t);height:var(--t);box-sizing:border-box;border-radius:50%;background:var(--c) center/cover no-repeat;color:#fff;font:400 calc(var(--t)*.46)/1 'Lilita One',sans-serif}.tnav.escuro{color:#1a0e14}
 .tncab{display:flex;align-items:center;gap:12px;margin:30px 0 8px;min-height:44px}
 #panel .tncab h2{flex:1;min-width:0;margin:0;font-size:30px}
-button.tnsai{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px;--eb:rgba(24,2,10,.55);--es:inset 0 0 0 1.5px rgba(255,243,222,.2);--ec:#FFF3DE}
+button.tnsai{position:relative;z-index:1;flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px;--eb:rgba(24,2,10,.55);--es:inset 0 0 0 1.5px rgba(255,243,222,.2);--ec:#FFF3DE}
 .tnsai svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 button.tnsai:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 .tncab .badge{font-size:15px;padding:6px 14px}.tncel,.tndeit{display:none}.tndeit{font:600 16px 'Fredoka',sans-serif;color:#FFC93C}.tndeit small{font-size:14px;font-weight:500;color:#F7DCE1}
@@ -3416,7 +3440,7 @@ body:not(.tv) .pptopo{padding-left:0}
   <div id="pirpalco" class="pirpalco"></div>
   <div id="previa"></div>
   <div>
-    <div class="toolbar" role="toolbar" aria-label="Menu"><button id="dsfbtn" class="tab snd dsfbar" title="Desafio do dia" aria-label="Desafio do dia" onclick="desafioAbre()"></button><button id="efxbtn" class="tab snd" title="Visual: estilo do site e efeitos" aria-label="Visual do site" onclick="visualAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="histbtn" class="tab snd" title="Histórico: as perguntas que já saíram" aria-label="Histórico de perguntas" onclick="setTab(TAB==='hist'?'jogo':'hist')"></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="snd" class="tab snd" title="Sons e avisos" aria-label="Sons e avisos" onclick="somAbre()"></button></div>
+    <div class="toolbar" role="toolbar" aria-label="Menu"><button id="dsfbtn" class="tab snd dsfbar" title="Desafio do dia" aria-label="Desafio do dia" onclick="desafioAbre()"></button><button id="rankbtn" class="tab snd" title="Ranking da semana e do mês" aria-label="Ranking" onclick="rankingAbre()"></button><button id="contabtn" class="tab snd" title="Entrar ou criar conta" aria-label="Conta" onclick="contaAbre()"></button><button id="amigosbtn" class="tab snd" style="position:relative" title="Amigos" aria-label="Amigos" onclick="amigosAbre()"><span id="amigosn" class="chatn"></span></button><button id="histbtn" class="tab snd" title="Histórico: as perguntas que já saíram" aria-label="Histórico de perguntas" onclick="setTab(TAB==='hist'?'jogo':'hist')"></button><button id="chatbtn" class="tab snd" style="display:none;position:relative" title="Chat da sala" aria-label="Chat da sala" onclick="chatAbre()"><span id="chatn" class="chatn"></span></button><button id="cfgbtn" class="tab snd" title="Configurações: visual, música, sons e jogo" aria-label="Configurações" onclick="cfgAbre()"></button></div>
     <div id="view-jogo">
     <div class="card" id="panel"></div>
     <div class="card" id="scores" style="display:none"></div>
@@ -3497,12 +3521,12 @@ body:not(.tv) .pptopo{padding-left:0}
 <div id="duelobox" class="chatbox modal desafiobox duelobox" style="display:none"><div class="chathead"><b id="duelotit">⚔️ Duelos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="dueloFecha()">✕</button></div><div id="duelocorpo" class="histcorpo"></div></div>
 <div id="convite" class="convite" style="display:none" role="alert"></div>
 <div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
-<div id="visualbox" class="chatbox modal folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="visualtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="visualtit">Visual</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('visualbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="visualcorpo" class="escmeio"></div></div>
-<div id="sombox" class="chatbox modal sombox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="somtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="somtit">Sons e avisos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('sombox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="somcorpo" class="escmeio"></div></div>
+<div id="cfgbox" class="chatbox modal folha cfgbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cfgtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="cfgtit">Configurações</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('cfgbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cfgabas" class="abas" role="group" aria-label="Parte das configurações"></div><div id="cfgcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
 <div id="histbox" class="chatbox modal histbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="histtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="histtit">Histórico</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="setTab('jogo')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hist" class="escmeio"></div></div>
 <div id="chatbox" class="chatbox" style="display:none"><div class="chathead"><b id="chattit">💬 Chat da sala</b><div class="row"><button class="small" id="chatmudobtn" title="Pessoas da sala" aria-label="Pessoas da sala" onclick="chatMudosTroca()"></button><button class="small" aria-label="Fechar" title="Fechar" onclick="chatFecha()">✕</button></div></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><p id="chatsem" class="chatsem" style="display:none"></p><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
 <script src="pisca.js"></script>
+<script src="musica.js"></script>
 <script>
 window.ARRISCA_JS=1; // o jogo começou a rodar (o aviso de navegador antigo, logo depois deste bloco, confere isto)
 // ----- erros que acontecem sozinhos: vão agrupados para o Painel do dono (aba Erros), sem nome, conta nem aparelho -----
@@ -3578,6 +3602,7 @@ const ICO={
   amigos:TRACO('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/>'),
   hist:TRACO('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>'),
   chat:TRACO('<path d="M4 5h16v11H9l-5 4z"/>'),
+  config:TRACO('<path d="M10.3 3.6h3.4l.6 2.5 1.7 1 2.5-.8 1.7 3-1.9 1.7v2l1.9 1.7-1.7 3-2.5-.8-1.7 1-.6 2.5h-3.4l-.6-2.5-1.7-1-2.5.8-1.7-3L5.7 13v-2L3.8 9.3l1.7-3 2.5.8 1.7-1z"/><circle cx="12" cy="12" r="2.9"/>'),
   som:TRACO('<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
   mudo:TRACO('<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9l5 5M22 9l-5 5"/>'),
   jogar:'<svg class="traco" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
@@ -3611,11 +3636,9 @@ const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
 function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
 
-const TBN_SOM='<span class="tbn">Sons</span>';
 function icoBarra(){
-  const p=[['efxbtn','visual','Visual'],['rankbtn','ranking','Ranking'],['contabtn','conta','Conta'],['amigosbtn','amigos','Amigos'],['histbtn','hist','Histórico'],['chatbtn','chat','Chat']];
+  const p=[['rankbtn','ranking','Ranking'],['contabtn','conta','Conta'],['amigosbtn','amigos','Amigos'],['histbtn','hist','Histórico'],['chatbtn','chat','Chat'],['cfgbtn','config','Configurações']];
   p.forEach(([id,k,n])=>{const b=document.getElementById(id);if(b&&!b.querySelector('svg.traco')){b.insertAdjacentHTML('afterbegin',ICO[k]);b.insertAdjacentHTML('beforeend','<span class="tbn">'+n+'</span>')}});
-  const sb=document.getElementById('snd');if(sb)sb.innerHTML=ICO.som+TBN_SOM; // o ícone certo (som ou mudo) é posto depois que o SFX carrega
 }
 icoBarra();
 setTimeout(janelasIco,0);
@@ -5010,7 +5033,7 @@ function moveRow(kind,from,to){
 // acessibilidade: ordenar sem arrastar. Pelo teclado (setas no ⠿) sempre; por toque quando a opção estiver ligada
 const ORDEM_TOQUE_KEY='arrisca-ordem-toque';
 function ordemToque(){try{return localStorage.getItem(ORDEM_TOQUE_KEY)==='1'}catch(e){return false}}
-function trocaOrdemToque(){const l=!ordemToque();try{localStorage.setItem(ORDEM_TOQUE_KEY,l?'1':'0')}catch(e){}TOQUE_SEL=null;toast(l?'👆 Agora é só tocar no ⠿ de um jogador e depois no lugar para onde ele vai.':'Voltou a ordenar arrastando.');render();pintaEfx()}
+function trocaOrdemToque(){const l=!ordemToque();try{localStorage.setItem(ORDEM_TOQUE_KEY,l?'1':'0')}catch(e){}TOQUE_SEL=null;toast(l?'👆 Agora é só tocar no ⠿ de um jogador e depois no lugar para onde ele vai.':'Voltou a ordenar arrastando.');render()}
 function gripTit(){return ordemToque()?'Toque aqui e depois no lugar para onde ele vai':'Arraste para mudar a ordem'}
 var TOQUE_SEL=null;
 function gripTecla(ev,kind){
@@ -6559,7 +6582,7 @@ function menuPHtml(){
   else if(MENU_P===3)conf(lobby?'Sair da sala?':'Sair da partida?','Você sai da sala e volta para o início.','Sim, sair','menuPVai(leaveRoom)');
   else{
     const ul=!online()&&UNDO.length?UNDO[UNDO.length-1].label:'';
-    c=`<div class="esclista">${ul?item(MENU_ICO.desfaz,'Desfazer',esc(ul),'menuPVai(desfazerClick)','desfaz'):''}${!lobby&&podeNovoJogo()?item(MENU_ICO.novo,'Novo jogo',online()?'Encerra esta partida e volta para a sala.':'Encerra esta partida e volta para a escolha dos jogadores.','MENU_P=2;menuPRender()','novo'):''}${item(MENU_ICO.visual,'Visual do site','Só neste aparelho','menuPVai(visualAbre)','visual')}${item(MENU_ICO.som,'Sons e avisos','Volume, leitura em voz alta','menuPVai(somAbre)','som')}${item(MENU_ICO.como,'Como jogar','',"menuPVai(()=>infoAbre('como'))",'como')}${item(MENU_ICO.regras,'Regras','',"menuPVai(()=>infoAbre('regras'))",'regras')}${online()?item(MENU_ICO.tv,'Abrir como TV','Mostra o código para a TV entrar',"menuPVai(()=>infoAbre('tv'))",'tv'):''}${item(MENU_ICO.bug,'Reportar um problema','','menuPVai(bugAbre)','bug')}</div>`;
+    c=`<div class="esclista">${ul?item(MENU_ICO.desfaz,'Desfazer',esc(ul),'menuPVai(desfazerClick)','desfaz'):''}${!lobby&&podeNovoJogo()?item(MENU_ICO.novo,'Novo jogo',online()?'Encerra esta partida e volta para a sala.':'Encerra esta partida e volta para a escolha dos jogadores.','MENU_P=2;menuPRender()','novo'):''}${item(ICO.config,'Configurações','Visual, música, sons e avisos','menuPVai(cfgAbre)','config')}${item(MENU_ICO.como,'Como jogar','',"menuPVai(()=>infoAbre('como'))",'como')}${item(MENU_ICO.regras,'Regras','',"menuPVai(()=>infoAbre('regras'))",'regras')}${online()?item(MENU_ICO.tv,'Abrir como TV','Mostra o código para a TV entrar',"menuPVai(()=>infoAbre('tv'))",'tv'):''}${item(MENU_ICO.bug,'Reportar um problema','','menuPVai(bugAbre)','bug')}</div>`;
     if(online())pe=`<div class="escpe"><button type="button" class="eb escsair" data-f="sair" onclick="MENU_P=3;menuPRender()">${MENU_ICO.sair}Sair da sala</button></div>`;
   }
   return `<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="mptit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
@@ -6618,7 +6641,7 @@ function barraHtml(){ // barra da sala e da partida (design/JANELAS-BARRA-CRIAR.
   return (on?bt('sbsair',PT_ICO.sair,'Sair','Sair da sala','menuPSair()'):bt('sbsair',PT_ICO.casa,'Início','Início (a partida fica salva)','goHome()'))
     +`<div class="sbtit"><b${on?'':' class="sblocal"'}>${on?esc(ROOM):'Neste aparelho'}</b><span>${sub}</span></div>`
     +(on?bt('sbchat',PT_ICO.chat,'Chat','Chat da sala','chatAbre()',`<span class="chatn" id="sbchatn">${nc?(nc>9?'9+':nc):''}</span>`):'')
-    +bt('sbpc',MENU_ICO.som,'Sons','Sons e avisos','somAbre()')+bt('sbpc',MENU_ICO.visual,'Visual','Visual do site','visualAbre()')
+    +bt('sbpc',ICO.config,'Configurações','Configurações','cfgAbre()')
     +bt('sbmenu',MENU_ICO.menu,'Menu',lobby?'Menu da sala':'Menu da partida','menuPAbre()');
 }
 function barraRender(){
@@ -6688,7 +6711,7 @@ const ABA_ICO={inicio:TRACO('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a
   ranking:TRACO('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5v4h-5z"/>'),
   amigos:TRACO('<path d="M5.5 7.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>'),
   mais:TRACO('<path d="M4 7h16M4 12h16M4 17h16"/>'),
-  visual:TRACO('<path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.4-1-1.6-1-3 0-1 .8-2 2-2h2a4 4 0 0 0 4-4c0-4-4-7-9-7zM7.5 11h.01M10 7h.01M15 7.5h.01"/>'),
+  config:ICO.config,
   som:TRACO('<path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
   hist:TRACO('<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/>'),
   como:TRACO('<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'),
@@ -6727,7 +6750,7 @@ function maisRender(){
   el=document.createElement('div');el.id='maisjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)maisFecha()});
   el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="maistit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
   <div class="esccab"><div><h2 id="maistit">Mais</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="maisFecha()">${ESC_X}</button></div>
-  <div class="escmeio">${it('visual','Visual do site','Palco, Natal, Fliperama e outros','maisVai(visualAbre)')}${it('som','Sons e avisos','Volume, leitura em voz alta','maisVai(somAbre)')}${it('hist','Histórico de perguntas','O que já saiu neste aparelho',"maisVai(()=>setTab('hist'))")}${it('como','Como jogar','Regras de cada modo','maisVai(maisRegras)')}${it('tv','Abrir como TV','Tela grande para a sala','maisVai(tvAbre)')}${it('bug','Reportar um problema','Algo travou ou ficou estranho','maisVai(bugAbre)')}</div></div>`;
+  <div class="escmeio">${it('config','Configurações','Visual, música, sons e avisos','maisVai(cfgAbre)')}${it('hist','Histórico de perguntas','O que já saiu neste aparelho',"maisVai(()=>setTab('hist'))")}${it('como','Como jogar','Regras de cada modo','maisVai(maisRegras)')}${it('tv','Abrir como TV','Tela grande para a sala','maisVai(tvAbre)')}${it('bug','Reportar um problema','Algo travou ou ficou estranho','maisVai(bugAbre)')}</div></div>`;
   document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300);
   const a=el.querySelector('.maisit');if(a)a.focus({preventScroll:true});
 }
@@ -6780,7 +6803,8 @@ function comoSlide(s){
 }
 function comoHtml(){
   return `<div class="como" onpointerdown="comoToque(event)" onpointerup="comoSolta(event)"><div class="trilho" id="comotrilho" style="transform:translateX(-${COMO_I*100}%)">${COMO.map(comoSlide).join('')}</div></div>
-  <div class="comonav"><button class="small seta" onclick="comoVai(COMO_I-1,true)" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="pontos">${COMO.map((_,k)=>`<button class="ponto${k===COMO_I?' on':''}" onclick="comoVai(${k},true)" aria-label="Passo ${k+1}"></button>`).join('')}</div><button class="small seta" onclick="comoVai(COMO_I+1,true)" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>`;
+  <div class="comonav"><button class="small seta" onclick="comoVai(COMO_I-1,true)" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="pontos">${COMO.map((_,k)=>`<button class="ponto${k===COMO_I?' on':''}" onclick="comoVai(${k},true)" aria-label="Passo ${k+1}"></button>`).join('')}</div><button class="small seta" onclick="comoVai(COMO_I+1,true)" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+  <button type="button" class="eb tutver" onclick="window.TUTORIAL&&TUTORIAL.abre()">Ver o tutorial do Pisca</button>`;
 }
 function comoVai(k,manual){
   COMO_I=(k+COMO.length)%COMO.length;
@@ -7423,7 +7447,7 @@ function contaSalvaDepois(){ // mudou nome ou cor na tela inicial: guarda na con
   },1200);
 }
 // ----- janelas por cima da tela (conta, ranking, painel), com fundo escurecido -----
-const MODAIS=['contabox','rankbox','painelbox','sombox','visualbox','amigosbox','desafiobox','duelobox'];
+const MODAIS=['contabox','rankbox','painelbox','cfgbox','amigosbox','desafiobox','duelobox'];
 function modalAbre(id){
   chatFecha&&chatFecha();if(typeof fechaSalas==='function')fechaSalas();bugFecha();if(TAB==='hist')setTab('jogo');
   MODAIS.forEach(m=>{if(m!==id){const b=document.getElementById(m);if(b)b.style.display='none'}});
@@ -8367,7 +8391,6 @@ document.addEventListener('copy',e=>{const s=getSelection();if(s&&!s.isCollapsed
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(SEMCOPIA))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereVersao()});
 window.addEventListener('focus',()=>confereVersao());
-function pintaEfx(){if(document.getElementById('visualbox')&&document.getElementById('visualbox').style.display!=='none')visualRender()}
 // ----- estilos do site: cada jogador escolhe o seu (fica salvo no aparelho) -----
 const ESTILOS=[['natal','🎄','Natal','#2b8a57','#c8102e'],['palco','🎭','Palco','#e3274f','#5c0519'],['neon','🕹️','Fliperama','#ff2a8a','#26104f'],['praia','🏖️','Praia','#5cc8ef','#f2c27a'],
   ['arraia','🎉','Arraiá','#ffb347','#7a2208'],['galaxia','🪐','Galáxia','#6a3fbf','#0d0d33'],['lousa','📚','Lousa','#3c7a5d','#7a4a26']];
@@ -8375,26 +8398,21 @@ const ESTILOS=[['natal','🎄','Natal','#2b8a57','#c8102e'],['palco','🎭','Pal
 function temporadaNatal(){const d=new Date(),m=d.getMonth();return m===11?String(d.getFullYear()):(m===0&&d.getDate()<=6?String(d.getFullYear()-1):'')}
 function estiloAtual(){const e=document.documentElement.dataset.estilo;return ESTILOS.some(x=>x[0]===e)?e:'palco'}
 function corDaBarra(){const m=document.querySelector('meta[name=theme-color]');if(!m)return;const c=getComputedStyle(document.documentElement).getPropertyValue('--f2').trim();if(c)m.content=c}
-function trocaEstilo(e){if(!ESTILOS.some(x=>x[0]===e))return;document.documentElement.dataset.estilo=e;try{localStorage.setItem('arrisca-estilo',e);if(temporadaNatal())localStorage.setItem('arrisca-estilo-natal',temporadaNatal())}catch(x){}corDaBarra();SFX.tap&&SFX.tap();visualRender()}
+function trocaEstilo(e){if(!ESTILOS.some(x=>x[0]===e))return;document.documentElement.dataset.estilo=e;try{localStorage.setItem('arrisca-estilo',e);if(temporadaNatal())localStorage.setItem('arrisca-estilo-natal',temporadaNatal())}catch(x){}corDaBarra();SFX.tap&&SFX.tap();cfgRender()}
 corDaBarra();
-function visualAbre(){visualRender();modalAbre('visualbox')}
 const EST_AMOSTRA={palco:['linear-gradient(160deg,#8E1530,#22040C)','#FFC93C','#FFF3DE'],natal:['linear-gradient(160deg,#1E8A4C,#0B3A22)','#E5484D','#FFF3DE'],neon:['linear-gradient(160deg,#1B1150,#07051A)','#FF3DCB','#2EE6FF'],praia:['linear-gradient(180deg,#5BC8F5 55%,#FFE0A3 55%)','#FF7A59','#FFFFFF'],arraia:['linear-gradient(160deg,#F08C00,#9C3B00)','#FFD43B','#2F9E44'],galaxia:['linear-gradient(160deg,#4B2BB8,#120C33)','#B07CFF','#FFF3DE'],lousa:['linear-gradient(160deg,#2F5A3E,#18311F)','#FFF8E7','#FFD43B']};
 function chaveHtml(on,t,d,fn,f){return `<button type="button" class="eb flin" role="switch" aria-checked="${!!on}" data-f="${f}" onclick="${fn}"><span class="flintx"><b>${t}</b>${d?`<span>${d}</span>`:''}</span><span class="chave" aria-hidden="true"></span></button>`} // linha com chave liga/desliga (molde das janelas)
-function visualRender(){
-  const c=document.getElementById('visualcorpo');if(!c)return;const at=estiloAtual(),leve=document.documentElement.classList.contains('leve');
-  const foco=c.contains(document.activeElement)&&document.activeElement.dataset.f,top=c.scrollTop;
-  c.innerHTML=`<h4 class="ctsub">Estilo do site</h4><div class="estams">${ESTILOS.map(([k,,n,c1,c2])=>{const a=EST_AMOSTRA[k]||[`linear-gradient(160deg,${c1},${c2})`,'#FFC93C','#FFF3DE'],on=k===at;return `<button type="button" class="eb estam${on?' on':''}" aria-pressed="${on}" data-f="e-${k}" onclick="trocaEstilo('${k}')"><span class="estamc" style="background:${a[0]}"><i style="background:${a[1]}"></i><i style="background:${a[2]}"></i>${on?`<span class="estok">${BICO_OK}</span>`:''}</span><span class="estamn">${n}</span></button>`}).join('')}</div>
-    <p class="fnota">Vale só para este aparelho. Cada um escolhe o seu.</p>
-    <h4 class="ctsub">Efeitos e acessibilidade</h4>
-    ${chaveHtml(leve,'Efeitos leves','Fundo parado e menos animação. Bom para celulares simples e para o Firefox.','trocaEfeitos()','leve')}${chaveHtml(ordemToque(),'Ordenar jogadores sem arrastar','Toque num jogador e depois no lugar para onde ele vai.','trocaOrdemToque()','toque')}`;
-  c.scrollTop=top;if(foco){const x=c.querySelector(`[data-f="${foco}"]`);if(x)x.focus({preventScroll:true})}
+function cfgVisual(){
+  const at=estiloAtual();
+  return `<h4 class="ctsub">Estilo do site</h4><div class="estams">${ESTILOS.map(([k,,n,c1,c2])=>{const a=EST_AMOSTRA[k]||[`linear-gradient(160deg,${c1},${c2})`,'#FFC93C','#FFF3DE'],on=k===at;return `<button type="button" class="eb estam${on?' on':''}" aria-pressed="${on}" data-f="e-${k}" onclick="trocaEstilo('${k}')"><span class="estamc" style="background:${a[0]}"><i style="background:${a[1]}"></i><i style="background:${a[2]}"></i>${on?`<span class="estok">${BICO_OK}</span>`:''}</span><span class="estamn">${n}</span></button>`}).join('')}</div>
+    <h4 class="ctsub">Animações</h4>
+    ${chaveHtml(document.documentElement.classList.contains('leve'),'Efeitos leves','Fundo parado e menos animação. Bom para celulares simples e para o Firefox.','trocaEfeitos()','leve')}`;
 }
 function trocaEfeitos(){
   const l=!document.documentElement.classList.contains('leve');
   document.documentElement.classList.toggle('leve',l);try{localStorage.setItem(EFX_KEY,l?'leve':'cheio')}catch(e){}
-  pintaEfx();toast(l?'🍃 Efeitos leves ligados.':'✨ Todos os efeitos ligados.');
+  cfgRender();toast(l?'🍃 Efeitos leves ligados.':'✨ Todos os efeitos ligados.');
 }
-pintaEfx();
 const CV_CORES=['#ff1f4b','#1e90ff','#00d65c','#ffd000','#a64dff','#ff7a00'];
 async function conviteCarrega(){
   const cv=CONVITE;if(!cv||cv.pedido)return;cv.pedido=true;
@@ -8632,7 +8650,7 @@ function lobbyChanged(){
   if(CONTA.user&&online()&&ROOM){const k=ROOM+':'+Object.keys(LOBBY).sort().join(',');if(k!==AMIGOS.salaChave){AMIGOS.salaChave=k;clearTimeout(AMIGOS.salaT);AMIGOS.salaT=setTimeout(()=>{if(ROOM)amigosCarrega(true)},4000)}}
   const devs=Object.keys(LOBBY).sort().join(',');if(devs!==lobbyChanged.devs){lobbyChanged.devs=devs;carregaUsadasDepois()} // entrou alguém: pega o histórico da pessoa
   // alguém saiu ou voltou para a aba durante a partida: todo mundo fica sabendo
-  // (cada aviso pode ser desligado em 🔊 Sons e avisos; desligado, o som dele também não toca)
+  // (cada aviso pode ser desligado em Configurações, Sons; desligado, o som dele também não toca)
   const nomeDe=d=>{const p=(G.players||[]).find(x=>x.dev===d),l=LOBBY[d]||{};return (p&&p.name)||(l.nome||'').trim()||'Alguém'};
   if(emPartida()){
     Object.keys(ON_ANT).forEach(d=>{if(d!==MYDEV&&ON_ANT[d]&&!LOBBY[d])avisoSaida(nomeDe(d),true)}); // saiu da sala
@@ -9518,11 +9536,13 @@ if(URLP.get('sons')!==null)setTimeout(painelSons,300);
 
 // ================= sons, confete e efeitos =================
 // preferências deste aparelho: quais sons tocam, volume e quais avisos aparecem
+var MUSICA=window.MUSICA||{LISTA:[],toca(){},para(){},volume(){},longe(){}}; // sem o musica.js o jogo segue, só que sem música
 const PREF=(()=>{
   let o={};try{o=JSON.parse(localStorage.getItem('arrisca-prefs')||'{}')||{}}catch(e){}
-  return {sonsOff:new Set(Array.isArray(o.sonsOff)?o.sonsOff:[]),avisoAba:o.avisoAba!==false,avisoSaiu:o.avisoSaiu!==false,voz:o.voz===true,vol:typeof o.vol==='number'&&o.vol>=0&&o.vol<=1?o.vol:1};
+  return {sonsOff:new Set(Array.isArray(o.sonsOff)?o.sonsOff:[]),avisoAba:o.avisoAba!==false,avisoSaiu:o.avisoSaiu!==false,voz:o.voz===true,vol:typeof o.vol==='number'&&o.vol>=0&&o.vol<=1?o.vol:1,
+    mus:typeof o.mus==='number'&&o.mus>=0&&o.mus<=1?o.mus:.5,musk:MUSICA.LISTA.some(m=>m[0]===o.musk)?o.musk:'samba',musjogo:o.musjogo!==false};
 })();
-function prefSalva(){try{localStorage.setItem('arrisca-prefs',JSON.stringify({sonsOff:[...PREF.sonsOff],avisoAba:PREF.avisoAba,avisoSaiu:PREF.avisoSaiu,voz:PREF.voz,vol:PREF.vol}))}catch(e){}}
+function prefSalva(){try{localStorage.setItem('arrisca-prefs',JSON.stringify({sonsOff:[...PREF.sonsOff],avisoAba:PREF.avisoAba,avisoSaiu:PREF.avisoSaiu,voz:PREF.voz,vol:PREF.vol,mus:PREF.mus,musk:PREF.musk,musjogo:PREF.musjogo}))}catch(e){}}
 // ----- leitura da pergunta em voz alta (voz do próprio navegador, em português) -----
 const VOZ_OK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
 let VOZ=null;
@@ -9538,8 +9558,9 @@ function falaPergunta(){
   if(ehMC())t+='. As alternativas são: '+G.q[1].map((o,i)=>'ABCDEF'[i]+'. '+o).join('. ')+'.';
   falaTexto(t);
 }
-const TEMAS_SOM=[['auditorio','Auditório','Sinos, marimba e metais','#C42A5A','#5A0A22'],['aconchego','Aconchego','Madeira e kalimba','#A0622D','#4A2410'],['cristal','Cristal','Vidro e sinos leves','#4F8FD9','#1B2D5A'],['batucada','Batucada','Agogô, pandeiro e surdo','#1E8A4C','#0B3A22']];
-let TEMA_SOM='auditorio'; // vale só neste aparelho; quem nunca escolheu ouve o Auditório
+// efeitos sonoros: os da música escolhida, os de outra música ou a Batucada de antes, gravada
+const TEMAS_SOM=[['musica','Combina com a música',''],...MUSICA.LISTA,['batucada','Batucada antiga','Agogô, pandeiro e cuíca gravados']];
+let TEMA_SOM='musica'; // vale só neste aparelho
 try{const t=localStorage.getItem('arrisca-som-tema');if(TEMAS_SOM.some(x=>x[0]===t))TEMA_SOM=t}catch(e){}
 const SFX=(()=>{
   let A=null,M=null,NB=null,on=true;
@@ -9566,123 +9587,10 @@ const SFX=(()=>{
     s.connect(f);f.connect(g);g.connect(M);s.start(t);s.stop(t+d+.05);
   }
   const arp=(fs,dt,d,o)=>fs.forEach((f,i)=>tone(f,i*dt,d,o));
-  // ---- temas sintetizados: Auditório, Aconchego e Cristal (design/SONS-TEMAS.md; vieram de design/sons/laboratorio.html) ----
-  let REV=null,MUL=1,PM=1;const KS={};
-  const ganho=()=>(TEMA_SOM==='batucada'?.55:.7)*PREF.vol;
-  const leve=()=>document.documentElement.classList.contains('leve');
-  function eco(){ // impulso do eco gerado uma vez
-    if(!REV){REV=A.createConvolver();const L=Math.floor(A.sampleRate*1.8),ir=A.createBuffer(2,L,A.sampleRate);
-      for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}
-      REV.buffer=ir;const rg=A.createGain();rg.gain.value=.5;REV.connect(rg);rg.connect(M)}
-    return REV;
-  }
-  function sai(n,wet){n.connect(M);if(wet&&!leve()){const s=A.createGain();s.gain.value=wet;n.connect(s);s.connect(eco())}} // efeitos leves: sem eco
-  function env(g,t,a,d,p){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,p*MUL),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)} // nunca rampa até 0
-  function tom(f,t,d,o={}){const os=A.createOscillator(),g=A.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f*PM,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2*PM,t+(o.fd||d));
-    let n=os;if(o.lp){const fl=A.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(o.lp,t);if(o.lp2)fl.frequency.exponentialRampToValueAtTime(o.lp2,t+d);os.connect(fl);n=fl}
-    n.connect(g);env(g,t,o.a||.005,d,o.v||.2);sai(g,o.wet);os.start(t);os.stop(t+d+.1)}
-  function bell(f,t,d,o={}){f*=PM;const c=A.createOscillator(),m=A.createOscillator(),mg=A.createGain(),g=A.createGain();c.frequency.value=f;m.frequency.value=f*(o.r||3.5);
-    mg.gain.setValueAtTime(f*(o.i||2),t);mg.gain.exponentialRampToValueAtTime(f*.01,t+d);m.connect(mg);mg.connect(c.frequency);c.connect(g);env(g,t,.004,d,o.v||.18);sai(g,o.wet??.3);c.start(t);m.start(t);c.stop(t+d+.1);m.stop(t+d+.1)}
-  function mallet(f,t,o={}){tom(f,t,o.d||.35,{v:o.v||.22,wet:o.wet??.12});tom(f*4,t,.06,{v:(o.v||.22)*.25})}
-  function ruido(t,d,f1,f2,o={}){if(!NB){NB=A.createBuffer(1,A.sampleRate,A.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
-    const s=A.createBufferSource(),fl=A.createBiquadFilter(),g=A.createGain();s.buffer=NB;fl.type=o.type||'bandpass';fl.Q.value=o.q||1.4;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);
-    s.connect(fl);fl.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((o.v||.15)*MUL,t+d*(o.pk||.4));g.gain.exponentialRampToValueAtTime(.0001,t+d);sai(g,o.wet);s.start(t);s.stop(t+d+.05)}
-  function pluck(f,t,o={}){f*=PM;const sr=A.sampleRate,k=Math.round(f)+'_'+(o.d||1);let b=KS[k];
-    if(!b){const n=Math.floor(sr*(o.d||1)),N=Math.round(sr/f);b=A.createBuffer(1,n,sr);const y=b.getChannelData(0);let p=0;
-      for(let i=0;i<N;i++){p=p*.5+(Math.random()*2-1)*.5;y[i]=p}
-      for(let i=N+1;i<n;i++)y[i]=.497*(y[i-N]+y[i-N-1]); /* começa em N+1: y[-1] dava NaN e calava todo o som no Firefox */KS[k]=b}
-    const s=A.createBufferSource(),g=A.createGain(),fl=A.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp||5000;s.buffer=b;s.connect(fl);fl.connect(g);g.gain.value=(o.v||.35)*MUL;sai(g,o.wet??.15);s.start(t)}
-  function kal(f,t,o={}){pluck(f,t,{v:o.v||.32,d:o.d||.9,lp:3200,wet:o.wet});tom(f*5.4,t,.04,{v:.04})}
-  function thump(t,o={}){tom(o.f||150,t,o.d||.22,{f2:45,v:o.v||.35})}
-  function brass(fs,t,d,o={}){fs.forEach(f=>{tom(f,t,d,{type:'sawtooth',v:(o.v||.07),lp:600,lp2:2600,a:.02,wet:.2});tom(f*1.004,t,d,{type:'sawtooth',v:(o.v||.07)*.6,lp:900,a:.02})})}
-  function pad(fs,t,d,v){fs.forEach(f=>{const os=A.createOscillator(),g=A.createGain(),fl=A.createBiquadFilter();os.type='sawtooth';os.frequency.value=f*PM;os.detune.value=(Math.random()-.5)*14;fl.type='lowpass';fl.frequency.value=1400;os.connect(fl);fl.connect(g);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((v||.03)*MUL,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);sai(g,.4);os.start(t);os.stop(t+d+.1)})}
-  const PENTA=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5,1567.98,1760,2093];
-  const vari=()=>.97+Math.random()*.06;
-  const TS={
-   auditorio:{tap:t=>{tom(1400*vari(),t,.035,{type:'triangle',v:.08});ruido(t,.02,2500,3500,{v:.04})},
-    chip:t=>{tom(988,t,.06,{type:'triangle',v:.16,lp:5000});tom(1318.5,t+.06,.16,{type:'triangle',v:.16,lp:5000,wet:.15})},
-    whoosh:t=>{ruido(t,.38,350,2600,{v:.12});mallet(783.99,t+.3)},
-    flip:t=>{brass([523.25,659.25],t,.1);brass([783.99,987.77,1174.66],t+.13,.42,{v:.08})},
-    pop:t=>tom(480,t,.09,{f2:1150,fd:.06,v:.22}),
-    step:(t,i=0)=>mallet(PENTA[i%PENTA.length],t,{d:.25}),
-    correct:t=>[1046.5,1318.5,1567.98,2093].forEach((f,i)=>bell(f,t+i*.07,.6,{v:.12,r:3.5,i:1.5})),
-    wrong:t=>{tom(311,t,.18,{type:'sawtooth',v:.07,lp:900});tom(233,t+.17,.38,{type:'sawtooth',v:.07,lp:700,lp2:300});thump(t+.17,{v:.2})},
-    win:t=>{[[523.25,0],[523.25,.13],[523.25,.26],[659.25,.39],[783.99,.62],[659.25,.82],[783.99,.95]].forEach(([f,d])=>brass([f,f/2],t+d,.18,{v:.06}));brass([523.25,659.25,783.99,1046.5],t+1.12,1.1,{v:.06});[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+1.15+i*.06,1,{v:.08}));pad([261.6,329.6,392],t+1.1,1.8,.025)},
-    start:t=>{[0,.75,1.5].forEach(d=>mallet(523.25,t+d,{v:.28}));brass([523.25,659.25,783.99,1046.5],t+2.25,.9,{v:.07});[1567.98,2093,2637].forEach((f,i)=>bell(f,t+2.28+i*.05,.9,{v:.07}))},
-    tick:t=>{tom(1200,t,.03,{v:.07});ruido(t,.015,1800,2200,{v:.05})},
-    hurry:t=>{tom(1600,t,.04,{v:.1});tom(1600,t+.09,.04,{v:.08})},
-    timeup:t=>{bell(196,t,2,{r:1.41,i:3,v:.22,wet:.4});thump(t,{f:110,v:.3})},
-    myturn:t=>[783.99,1046.5,1318.5].forEach((f,i)=>bell(f,t+i*.09,.7,{v:.13})),
-    join:t=>{bell(1318.5,t,.9,{v:.14,r:3});bell(1046.5,t+.32,1.2,{v:.14,r:3})},
-    msg:t=>{tom(700,t,.06,{f2:1100,v:.12});mallet(1760,t+.05,{v:.1,d:.2})}},
-   aconchego:{tap:t=>pluck(1180*vari(),t,{v:.12,d:.12,lp:2400}),
-    chip:t=>{pluck(1318.5,t,{v:.28,d:.3,lp:3600});pluck(1567.98,t+.07,{v:.25,d:.4,lp:3600})},
-    whoosh:t=>{ruido(t,.45,250,1400,{v:.09,type:'lowpass',q:.7});kal(783.99,t+.32)},
-    flip:t=>{kal(880,t);kal(1318.5,t+.12,{d:1.2})},
-    pop:t=>kal(1046.5,t,{v:.3,d:.4}),
-    step:(t,i=0)=>kal(PENTA[i%PENTA.length]/2,t,{d:.5}),
-    correct:t=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>kal(f,t+i*.075,{d:1.1})),
-    wrong:t=>{kal(440,t,{v:.28});kal(349.23,t+.2,{v:.28,d:1.2});thump(t+.2,{f:120,v:.18})},
-    win:t=>{[523.25,659.25,783.99,1046.5,1318.5,1567.98,2093].forEach((f,i)=>kal(f,t+i*.08,{d:1.4}));[261.6,329.6,392,523.25].forEach((f,i)=>pluck(f,t+.7+i*.03,{v:.25,d:2,lp:2600}));pad([261.6,329.6,392],t+.7,2.2,.02)},
-    start:t=>{[0,.75,1.5].forEach(d=>kal(392,t+d,{v:.36}));[261.6,329.6,392,523.25,659.25].forEach((f,i)=>pluck(f,t+2.25+i*.025,{v:.28,d:1.8,lp:3000}))},
-    tick:t=>pluck(900,t,{v:.1,d:.08,lp:1800}),
-    hurry:t=>{pluck(1200,t,{v:.14,d:.08,lp:2400});pluck(1200,t+.09,{v:.12,d:.08,lp:2400})},
-    timeup:t=>{[523.25,392,261.6].forEach((f,i)=>kal(f,t+i*.18,{d:1.2}));thump(t+.36,{f:100,v:.22})},
-    myturn:t=>[783.99,1046.5,1318.5].forEach((f,i)=>kal(f,t+i*.09,{d:1})),
-    join:t=>{kal(1046.5,t);kal(783.99,t+.22,{d:1.2})},
-    msg:t=>kal(1318.5,t,{v:.22,d:.4})},
-   cristal:{tap:t=>tom(2093*vari(),t,.04,{v:.045,wet:.25}),
-    chip:t=>{bell(2637,t,.35,{v:.08,r:2.76,i:1.2});bell(3136,t+.05,.45,{v:.07,r:2.76,i:1.2})},
-    whoosh:t=>{ruido(t,.5,1500,6000,{v:.05,type:'highpass',q:.5,wet:.3});bell(1567.98,t+.35,.8,{v:.08})},
-    flip:t=>{bell(1046.5,t,.7,{v:.1});bell(1567.98,t+.14,1,{v:.1})},
-    pop:t=>bell(2093,t,.4,{v:.09,i:1}),
-    step:(t,i=0)=>bell(PENTA[i%PENTA.length]*1.5,t,.4,{v:.07,i:1}),
-    correct:t=>[1046.5,1318.5,1567.98,2093].forEach((f,i)=>bell(f,t+i*.09,1.2,{v:.09,i:1.2,wet:.45})),
-    wrong:t=>{tom(220,t,.5,{v:.12,f2:174.6,fd:.45,lp:800,wet:.3});tom(110,t,.5,{v:.08})},
-    win:t=>{for(let i=0;i<14;i++)bell(PENTA[(i*3)%PENTA.length]*(i>7?2:1),t+i*.07,1.2,{v:.06,i:1,wet:.5});pad([523.25,659.25,783.99],t+.3,2.4,.018)},
-    start:t=>{[0,.75,1.5].forEach(d=>bell(1046.5,t+d,.6,{v:.12}));[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+2.25+i*.04,1.6,{v:.08,wet:.5}))},
-    tick:t=>tom(2637,t,.025,{v:.035,wet:.2}),
-    hurry:t=>{tom(3136,t,.03,{v:.06});tom(3136,t+.09,.03,{v:.05})},
-    timeup:t=>[392,329.6,261.6].forEach((f,i)=>bell(f,t+i*.25,1.4,{v:.12,r:2,i:1.5,wet:.5})),
-    myturn:t=>{bell(1567.98,t,.9,{v:.1});bell(2093,t+.12,1.1,{v:.1})},
-    join:t=>[0,1,2,3,4].forEach(i=>bell(PENTA[5+Math.floor(Math.random()*6)],t+i*.06+Math.random()*.03,1,{v:.06,i:1,wet:.5})),
-    msg:t=>bell(1760,t,.5,{v:.08,i:1})}};
-  // os que o laboratório não tinha, com os instrumentos de cada tema; o "start" do laboratório virou conta (3, 2, 1) + start (Valendo!)
-  Object.assign(TS.auditorio,{
-    conta:t=>mallet(523.25,t,{v:.28}),
-    start:t=>{brass([523.25,659.25,783.99,1046.5],t,.9,{v:.07});[1567.98,2093,2637].forEach((f,i)=>bell(f,t+.03+i*.05,.9,{v:.07}))},
-    go:t=>{mallet(523.25,t,{v:.2});mallet(783.99,t+.08,{v:.2})},
-    turn:t=>bell(1046.5,t,.6,{v:.065}),
-    magic:t=>[1567.98,2093,2637,3136,3520].forEach((f,i)=>bell(f,t+i*.045,.5,{v:.06,i:1})),
-    final:t=>{TS.auditorio.flip(t);bell(2093,t+.6,1.6,{v:.1,wet:.4})},
-    impossivel:t=>{TS.auditorio.correct(t);brass([523.25,659.25,783.99,1046.5],t+.35,1.1,{v:.06});[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+.38+i*.06,1,{v:.08}))},
-    fora:t=>mallet(261.6,t,{v:.12,d:.2}),
-    saiu:t=>{bell(783.99,t,.7,{v:.11,r:3});bell(587.33,t+.28,1,{v:.11,r:3})}});
-  Object.assign(TS.aconchego,{
-    conta:t=>kal(392,t,{v:.36}),
-    start:t=>[261.6,329.6,392,523.25,659.25].forEach((f,i)=>pluck(f,t+i*.025,{v:.28,d:1.8,lp:3000})),
-    go:t=>{kal(523.25,t,{v:.26,d:.5});kal(783.99,t+.08,{v:.26,d:.6})},
-    turn:t=>kal(1046.5,t,{v:.16,d:.8}),
-    magic:t=>[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>kal(f,t+i*.05,{v:.2,d:.6})),
-    final:t=>{TS.aconchego.flip(t);kal(2093,t+.45,{d:1.6})},
-    impossivel:t=>{TS.aconchego.correct(t);[261.6,329.6,392,523.25].forEach((f,i)=>pluck(f,t+.35+i*.03,{v:.25,d:2,lp:2600}));pad([261.6,329.6,392],t+.35,2,.02)},
-    fora:t=>kal(261.6,t,{v:.18,d:.4}),
-    saiu:t=>{kal(783.99,t,{v:.24});kal(523.25,t+.22,{v:.24,d:1.2})}});
-  Object.assign(TS.cristal,{
-    conta:t=>bell(1046.5,t,.6,{v:.12}),
-    start:t=>[1046.5,1318.5,1567.98,2093,2637].forEach((f,i)=>bell(f,t+i*.04,1.6,{v:.08,wet:.5})),
-    go:t=>{bell(1046.5,t,.5,{v:.09,i:1});bell(1567.98,t+.08,.6,{v:.09,i:1})},
-    turn:t=>bell(1567.98,t,.8,{v:.05}),
-    magic:t=>[2093,2637,3136,3520,4186].forEach((f,i)=>bell(f,t+i*.045,.7,{v:.05,i:1,wet:.4})),
-    final:t=>{TS.cristal.flip(t);bell(3136,t+.5,1.6,{v:.08,wet:.5})},
-    impossivel:t=>{TS.cristal.correct(t);pad([523.25,659.25,783.99],t+.4,2.2,.018);[2093,2637,3136].forEach((f,i)=>bell(f,t+.45+i*.07,1.2,{v:.06,i:1,wet:.5}))},
-    fora:t=>bell(523.25,t,.4,{v:.05,i:1}),
-    saiu:t=>{bell(1567.98,t,.7,{v:.07,i:1});bell(1046.5,t+.25,1,{v:.07,i:1})}});
-  Object.values(TS).forEach(X=>Object.assign(X,{ // iguais nos três: voto = ficha mais baixa; rasteira = errou meio tom abaixo; dobro = ficha duas vezes
-    vote:t=>{MUL=.7;try{X.chip(t)}finally{MUL=1}},
-    rasteira:t=>{PM=.944;try{X.wrong(t)}finally{PM=1}thump(t+.05,{v:.3})},
-    dobro:t=>{X.chip(t);PM=1.26;try{X.chip(t+.16)}finally{PM=1}}}));
+  // ---- temas dos efeitos: um por música, com os mesmos instrumentos (musica.js); 'musica' acompanha a música escolhida ----
+  const temaDe=()=>TEMA_SOM==='musica'?PREF.musk:TEMA_SOM,TS={};
+  const ganho=()=>(TEMA_SOM==='batucada'?.55:.6)*PREF.vol;
+  function efeitos(k){if(!(k in TS)){TS[k]=null;try{TS[k]=MUSICA.efeitos(A,k,M,()=>document.documentElement.classList.contains('leve'))}catch(e){}}return TS[k]}
   // ---- sons gravados (batucada brasileira, Freesound CC0; veja sons/CREDITOS.md) ----
   const NOMES=['toque','ficha1','ficha2','passo','ganza','triangulo','agogo_agudo','agogo_grave','pandeiro','pandeiro_curto','cuica','clave','apito','batucada','tantan','surdo','chat'];
   // volume de cada um (os arquivos têm intensidades diferentes)
@@ -9706,15 +9614,17 @@ const SFX=(()=>{
   const varia=()=>.94+Math.random()*.12;
   let fichaAlt=0;
   const ficha=()=>som((fichaAlt++)%2?'ficha2':'ficha1',{rate:varia()})||(tone(1300,0,.05,{type:'square',vol:.05}),tone(1750,.05,.09,{type:'square',vol:.05}));
+  let previa=[];
   const R={
     get on(){return on},
+    ctx(){return ctx()},
     unlock(){if(on){ctx();if(TEMA_SOM==='batucada')carrega()}},
-    toggle(quieto){on=!on;try{localStorage.setItem('arrisca-som',on?'1':'0')}catch(e){}const b=document.getElementById('snd');if(b)b.innerHTML=(on?ICO.som:ICO.mudo)+TBN_SOM;if(on){const c=ctx();if(TEMA_SOM==='batucada'){carrega();som('agogo_agudo')||arp([660,990],.07,.12,{vol:.15})}else if(c)TS[TEMA_SOM].pop(c.currentTime+.02)}if(!quieto)toast(on?'🔊 Som ligado':'🔇 Som desligado')},
+    toggle(quieto){on=!on;try{localStorage.setItem('arrisca-som',on?'1':'0')}catch(e){}if(on){const c=ctx();if(TEMA_SOM==='batucada'){carrega();som('agogo_agudo')||arp([660,990],.07,.12,{vol:.15})}else if(c)R.pop()}if(!quieto)toast(on?'🔊 Som ligado':'🔇 Som desligado')},
     volume(v){PREF.vol=v;if(M)M.gain.value=ganho()},
     tema(k){if(!TEMAS_SOM.some(x=>x[0]===k))return;TEMA_SOM=k;try{localStorage.setItem('arrisca-som-tema',k)}catch(e){}if(M)M.gain.value=ganho();if(k==='batucada'&&A)carrega()},
-    trecho(k){ // prévia do tema: largada curta e acertou
-      if(!on||!ctx())return;if(k==='batucada')carrega();
-      [['conta',0],['conta',380],['start',760],['correct',1650]].forEach(([n,ms])=>setTimeout(()=>{if(!on)return;if(k==='batucada')BAT[n]();else if(TS[k])TS[k][n](A.currentTime+.02)},ms));
+    trecho(k){ // prévia do tema: contagem, largada, acertou e errou
+      if(!on||!ctx())return;if(k==='batucada')carrega();previa.forEach(clearTimeout);
+      previa=[['conta',0],['conta',380],['start',760],['correct',1800],['wrong',2800]].map(([n,ms])=>setTimeout(()=>{if(on&&TEMA_SOM===k)R[n]()},ms));
     },
     fora(){som('pandeiro_curto',{rate:.9})||tone(260,0,.14,{vol:.28,f2:880})},
     saiu(){som('surdo',{vol:.8})?som('agogo_grave',{t:.16,rate:.85,vol:.6}):tone(440,0,.28,{vol:.15,f2:220})},
@@ -9760,10 +9670,9 @@ const SFX=(()=>{
     dobro(){som('tantan',{vol:.8})||tone(300,0,.2,{vol:.2,f2:600})},
     teste(n,o){return som(n,o)}
   };
-  // a mesma chamada (SFX.tap() etc.) toca o tema escolhido; a batucada é o que já existia
-  const BAT={};
-  Object.keys(TS.auditorio).forEach(k=>{const b=R[k];if(typeof b!=='function')return;BAT[k]=b;
-    R[k]=function(...a){if(TEMA_SOM==='batucada')return b.apply(R,a);if(!on)return;const c=ctx();if(!c)return;try{TS[TEMA_SOM][k](c.currentTime+.02,...a)}catch(e){}}});
+  // a mesma chamada (SFX.tap() etc.) toca o tema escolhido; aqui em cima está a batucada, que também fica no lugar se o musica.js não carregar
+  'fora saiu tap chip conta whoosh flip pop step correct wrong go tick hurry timeup turn myturn magic join msg vote start final win impossivel rasteira dobro'.split(' ').forEach(k=>{const b=R[k];
+    R[k]=function(...a){if(!on)return;const c=ctx();if(!c)return;const T=TEMA_SOM==='batucada'?null:efeitos(temaDe());if(!T)return b.apply(R,a);try{T[k](c.currentTime+.02,...a)}catch(e){}}});
   return R;
 })();
 // cada som pode ser desligado separado; os avisos de aba e de saída levam o som junto
@@ -9775,19 +9684,34 @@ const SONS=[
 const SFX_ORIG={};
 SONS.forEach(([,l])=>l.forEach(([k,,aviso])=>{const f=SFX[k];if(typeof f!=='function')return;SFX_ORIG[k]=f;
   SFX[k]=function(){if(PREF.sonsOff.has(k)||(aviso&&!PREF[aviso]))return;return f.apply(SFX,arguments)}}));
-function somAbre(){SFX.unlock&&SFX.unlock();somRender();modalAbre('sombox')}
+// ----- música de fundo (musica.js): começa no primeiro toque na página, porque antes disso o navegador não deixa sair som -----
+let MUS_PODE=false,SOLO_ABERTO=false; // SOLO_ABERTO: no app, o modo solo está por cima do site e tem a música dele
+function musEmJogo(){const d=document.getElementById('desafiobox');return !!(TN&&TN.on)||(!!MODE&&!ENTRANDO&&!['setup','won','svfim'].includes(G.phase))||!!(DSF.st&&!DSF.st.fim&&d&&d.style.display!=='none')}
+function musAnda(){
+  if(!MUS_PODE)return;const jogo=musEmJogo(),toca=SFX.on&&PREF.mus>0&&!document.hidden&&!SOLO_ABERTO&&(PREF.musjogo||!jogo);
+  let fala=false;try{fala=VOZ_OK&&speechSynthesis.speaking}catch(e){}
+  if(!toca){MUSICA.para();return}
+  MUSICA.volume(PREF.mus);MUSICA.longe(jogo||fala);const c=SFX.ctx();if(c)MUSICA.toca(c,PREF.musk); // com pergunta na tela ou lendo em voz alta ela fica lá no fundo
+}
+setInterval(musAnda,700);document.addEventListener('visibilitychange',musAnda);
+function musVolume(v){PREF.mus=v;musAnda()}
+function musEscolhe(k){PREF.musk=k;if(!PREF.mus)PREF.mus=.5;if(!SFX.on)SFX.toggle(true);prefSalva();musAnda();cfgRender()}
+const SOM_NOTA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.3" cy="18" r="2.9" fill="currentColor"/><circle cx="17.3" cy="16" r="2.9" fill="currentColor"/></svg>';let SOM_MAIS=false;
+function somNum(i){i.nextElementSibling.textContent=i.value}
 const SOM_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-function somRender(){
-  const c=document.getElementById('somcorpo');if(!c)return;const top=c.scrollTop,fa=c.contains(document.activeElement)&&document.activeElement.dataset.f;
-  let h=`${chaveHtml(SFX.on,'Som ligado','',"SFX.toggle(true);somRender()",'somon')}
-    <label class="somvol">Volume<input type="range" min="0" max="100" step="5" value="${Math.round(PREF.vol*100)}" oninput="SFX.volume(this.value/100)" onchange="prefSalva();somTesta('chip')"></label>
-    <h4 class="ctsub">Tema de som</h4><div class="tsgrade" role="group" aria-label="Tema de som">${TEMAS_SOM.map(([k,n,d,c1,c2])=>`<div class="tscard${k===TEMA_SOM?' on':''}" style="--g1:${c1};--g2:${c2}"><button type="button" class="eb tsesc" aria-pressed="${k===TEMA_SOM}" onclick="somTema('${k}')"><b>${n}</b><span>${d}</span>${k===TEMA_SOM?`<i class="tsok">${BICO_OK}</i>`:''}</button><button type="button" class="eb tsouvir" aria-label="Ouvir o tema ${n}" onclick="somTrecho('${k}')">${SOM_PLAY}Ouvir</button></div>`).join('')}</div>
-    <p class="fnota">Vale só para este aparelho. Cada um ouve o seu tema.</p>
-    <h4 class="ctsub">Avisos na tela</h4>
-    ${chaveHtml(PREF.avisoAba,'Quando alguém sai da aba','O “fora da aba” continua aparecendo na lista. Desligando, o som desse aviso também para.',"somAviso('avisoAba')",'avaba')}
-    ${chaveHtml(PREF.avisoSaiu,'Quando alguém sai do jogo','Fechou o jogo ou perdeu a conexão (e quando volta). Desligando, o som desse aviso também para.',"somAviso('avisoSaiu')",'avsaiu')}
-    ${VOZ_OK?`<h4 class="ctsub">Leitura em voz alta</h4>${chaveHtml(PREF.voz,'Ler a pergunta sozinho','Bom para criança pequena e para quem enxerga pouco. Se todo mundo joga no mesmo lugar, deixe ligado em um aparelho só. O botão de som ao lado da pergunta lê a qualquer momento.','somVoz()','voz')}`:''}
-    <h4 class="ctsub">Quais sons tocam</h4>${SFX.on?'':'<p class="fnota">O som está desligado. Ligue lá em cima para ouvir.</p>'}<div class="somlista${SFX.on?'':' somoff'}">`;
+const chaveSom=()=>chaveHtml(SFX.on,'Som ligado','A música e os efeitos',"SFX.toggle(true);cfgRender()",'somon');
+const barraSom=(ico,t,rot,v,muda,solta)=>`<div class="somvols${SFX.on?'':' somoff'}"><label class="somvol"><span class="somico">${ico}</span><span class="somnome">${t}</span><input type="range" min="0" max="100" step="5" value="${Math.round(v*100)}" aria-label="${rot}" oninput="${muda};somNum(this)" onchange="${solta}"><b>${Math.round(v*100)}</b></label></div>`;
+const cartoesSom=(l,at,faz,f)=>l.map(([k,n,d])=>`<button type="button" class="eb muscard${k===at?' on':''}${k==='musica'?' todo':''}" aria-pressed="${k===at}" data-f="${f}-${k}" onclick="${faz}('${k}')"><b>${n}</b><span>${d}</span></button>`).join('');
+function cfgMusica(){
+  return chaveSom()+barraSom(SOM_NOTA,'Volume','Volume da música',PREF.mus,'musVolume(this.value/100)','prefSalva()')
+    +`<h4 class="ctsub">Qual música</h4><div class="muslista" role="group" aria-label="Qual música">${cartoesSom(MUSICA.LISTA,PREF.musk,'musEscolhe','m')}</div>`
+    +chaveHtml(PREF.musjogo,'Tocar durante as partidas','Com pergunta na tela ela fica baixinha. Se a turma está toda no mesmo lugar, deixe ligada em um aparelho só.',"PREF.musjogo=!PREF.musjogo;prefSalva();musAnda();cfgRender()",'musjogo');
+}
+function cfgSons(){
+  const m=MUSICA.LISTA.find(x=>x[0]===PREF.musk);
+  let h=chaveSom()+barraSom(ICO.som,'Volume','Volume dos efeitos sonoros',PREF.vol,'SFX.volume(this.value/100)',"prefSalva();somTesta('chip')")
+    +`<h4 class="ctsub">Tema dos efeitos</h4><div class="muslista" role="group" aria-label="Tema dos efeitos">${cartoesSom(TEMAS_SOM.map(x=>x[0]==='musica'&&m?[x[0],x[1],'Agora: '+m[1]]:x),TEMA_SOM,'somTema','t')}</div><p class="fnota">Toque num tema para ouvir como fica.</p>
+    <details class="sommais"${SOM_MAIS?' open':''} ontoggle="SOM_MAIS=this.open"><summary>Ligar e desligar cada som</summary>${SFX.on?'':'<p class="fnota">O som está desligado. Ligue lá em cima para ouvir.</p>'}<div class="somlista${SFX.on?'':' somoff'}">`;
   SONS.forEach(([g,l])=>{
     h+=`<div class="somgrupo">${g}</div>`;
     l.forEach(([k,t,aviso])=>{
@@ -9795,16 +9719,32 @@ function somRender(){
       h+=`<div class="somlin"><button type="button" class="eb somouvir" aria-label="Ouvir: ${t}" onclick="somTesta('${k}')">${SOM_PLAY}</button><button type="button" class="eb flin" role="switch" aria-checked="${on}" data-f="s-${k}" ${trava?'disabled':''} onclick="somLiga('${k}',${!on})"><span class="flintx"><b>${t}</b>${trava?'<span>Aviso desligado</span>':''}</span><span class="chave" aria-hidden="true"></span></button></div>`;
     });
   });
-  h+=`</div><div class="somtodos"><button type="button" class="eb" onclick="somTodos(true)">Ligar todos</button><button type="button" class="eb" onclick="somTodos(false)">Desligar todos</button></div>`;
-  c.innerHTML=h;c.scrollTop=top;
-  if(fa){const b=c.querySelector(`[data-f="${fa}"]`);if(b)b.focus({preventScroll:true})}
+  return h+`</div><div class="somtodos"><button type="button" class="eb" onclick="somTodos(true)">Ligar todos</button><button type="button" class="eb" onclick="somTodos(false)">Desligar todos</button></div></details>`;
 }
-function somVoz(){PREF.voz=!PREF.voz;prefSalva();somRender();if(PREF.voz)falaTexto('Pronto! Vou ler as perguntas em voz alta.')}
-function somTema(k){SFX.tema(k);somRender();const b=document.querySelector('.tscard.on .tsesc');if(b)b.focus({preventScroll:true});SFX.trecho(k)}
-function somTrecho(k){if(!SFX.on){toast('🔇 O som está desligado');return}SFX.trecho(k)}
-function somLiga(k,v){if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k);prefSalva();somRender();if(v)somTesta(k)}
-function somAviso(qual){PREF[qual]=!PREF[qual];prefSalva();somRender()}
-function somTodos(v){SONS.forEach(([,l])=>l.forEach(([k])=>{if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k)}));prefSalva();somRender()}
+function cfgJogo(){
+  return `<h4 class="ctsub">Avisos na tela</h4>
+    ${chaveHtml(PREF.avisoAba,'Quando alguém sai da aba','O “fora da aba” continua aparecendo na lista. Desligando, o som desse aviso também para.',"somAviso('avisoAba')",'avaba')}
+    ${chaveHtml(PREF.avisoSaiu,'Quando alguém sai do jogo','Fechou o jogo ou perdeu a conexão (e quando volta). Desligando, o som desse aviso também para.',"somAviso('avisoSaiu')",'avsaiu')}
+    <h4 class="ctsub">Para facilitar</h4>
+    ${VOZ_OK?chaveHtml(PREF.voz,'Ler a pergunta sozinho','Bom para criança pequena e para quem enxerga pouco. Se todo mundo joga no mesmo lugar, deixe ligado em um aparelho só. O botão de som ao lado da pergunta lê a qualquer momento.','somVoz()','voz'):''}
+    ${chaveHtml(ordemToque(),'Ordenar jogadores sem arrastar','Toque num jogador e depois no lugar para onde ele vai.','trocaOrdemToque();cfgRender()','toque')}
+    ${MODE?'':'<button type="button" class="eb tutver" onclick="window.TUTORIAL&&TUTORIAL.abre()">Ver o tutorial do Pisca</button>'}`;
+}
+// ----- Configurações: tudo o que cada um escolhe para o seu aparelho, separado em abas -----
+const CFG={visual:['Visual',cfgVisual],musica:['Música',cfgMusica],sons:['Sons',cfgSons],jogo:['Jogo',cfgJogo]};let CFG_ABA='visual';
+function cfgAbre(aba){SFX.unlock();if(CFG[aba])CFG_ABA=aba;cfgRender();modalAbre('cfgbox')}
+function cfgAba(k){CFG_ABA=k;cfgRender();document.getElementById('cfgcorpo').scrollTop=0}
+function cfgRender(){
+  const j=document.getElementById('cfgbox'),c=document.getElementById('cfgcorpo'),top=c.scrollTop,fa=j.contains(document.activeElement)&&document.activeElement.dataset.f;
+  document.getElementById('cfgabas').innerHTML=Object.keys(CFG).map(k=>`<button type="button" class="small${k===CFG_ABA?' on':''}" aria-pressed="${k===CFG_ABA}" data-f="a-${k}" onclick="cfgAba('${k}')">${CFG[k][0]}</button>`).join('');
+  c.innerHTML=CFG[CFG_ABA][1]()+'<p class="fnota">Vale só para este aparelho.</p>';c.scrollTop=top;
+  if(fa){const b=j.querySelector(`[data-f="${fa}"]`);if(b)b.focus({preventScroll:true})}
+}
+function somVoz(){PREF.voz=!PREF.voz;prefSalva();cfgRender();if(PREF.voz)falaTexto('Pronto! Vou ler as perguntas em voz alta.')}
+function somTema(k){SFX.tema(k);cfgRender();if(SFX.on)SFX.trecho(k);else toast('🔇 O som está desligado')}
+function somLiga(k,v){if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k);prefSalva();cfgRender();if(v)somTesta(k)}
+function somAviso(qual){PREF[qual]=!PREF[qual];prefSalva();cfgRender()}
+function somTodos(v){SONS.forEach(([,l])=>l.forEach(([k])=>{if(v)PREF.sonsOff.delete(k);else PREF.sonsOff.add(k)}));prefSalva();cfgRender()}
 function somTesta(k){
   if(!SFX.on){toast('🔇 O som está desligado');return}
   const f=SFX_ORIG[k];if(!f)return;
@@ -10257,8 +10197,7 @@ function largada(){ // quando a partida do Tabuleiro começa
 }
 function rdAbre(){if(!tabJogo()||REDUZ)return;if(rodaMeio())rdEntraMeio(document.getElementById('center'),{});rdEntraPainel(document.getElementById('panel'),{})} // a entrada da primeira vez, quando o "Valendo!" sai da frente
 // som de toque e liberação do áudio (o navegador só deixa tocar depois do primeiro toque)
-document.addEventListener('pointerdown',e=>{SFX.unlock();const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)SFX.tap()},true);
-(()=>{const b=document.getElementById('snd');if(b)b.innerHTML=(SFX.on?ICO.som:ICO.mudo)+TBN_SOM})();
+document.addEventListener('pointerdown',e=>{SFX.unlock();if(!MUS_PODE){MUS_PODE=true;setTimeout(musAnda,400)}const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)SFX.tap()},true);
 
 loadLocal();loadReports();
 render();
@@ -10284,6 +10223,7 @@ api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PE
   document.body.appendChild(w);
 })();
 </script>
+<script src="tutorial.js"></script>
 <script src="config.js"></script>
 <script type="module" src="net-firebase.js"></script>
 <script>if(NOAPP)for(const f of ['/app-trava.js','/app-nativo.js']){const s=document.createElement('script');s.src=f;document.body.appendChild(s)}</script>

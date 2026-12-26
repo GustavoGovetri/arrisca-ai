@@ -10,6 +10,7 @@
   const aberto=id=>{const e=document.getElementById(id);return !!e&&e.style.display!=='none'&&e.offsetParent!==null};
   function volta(){
     // 1) fecha o que estiver aberto por cima, uma coisa por vez
+    if(window.TUTORIAL&&TUTORIAL.aberto)return TUTORIAL.fecha();
     if(typeof RB!=='undefined'&&RB)return rbFecha(); // menu, reportar e combinado ficam por cima do chat
     if(CHAT_OPEN)return chatFecha();
     if(aberto('bugbox'))return bugFecha();
@@ -87,7 +88,7 @@
 
   // ----- modo solo: mora dentro do app (Solo.java); aqui é só o cartão do início -----
   if(C.isPluginAvailable('Solo')){
-    const abre=()=>nativo('Solo','abre'),INI='2026-12-25'; // primeiro dia da fase do dia (igual em api/_solo.js)
+    const abre=()=>{SOLO_ABERTO=true;musAnda();return nativo('Solo','abre').catch(e=>{SOLO_ABERTO=false;throw e})},INI='2026-12-25'; // primeiro dia da fase do dia (igual em api/_solo.js)
     const lido=s=>{try{const p=JSON.parse(s);return p&&p.v===1?p:null}catch(e){return null}};
     // dias seguidos: vale a fase do dia ou o Desafio; a cada 7, uma lâmpada reserva, que cobre um dia perdido (igual a seguidos() em solo/jogo.js do app)
     const seguidos=(l,hoje)=>{const tem=new Set(l);let seq=0,res=0;if(l.length)for(let t=Date.parse(l[0]);;t+=864e5){const d=new Date(t).toISOString().slice(0,10);if(d>hoje)break;if(tem.has(d)){if(++seq%7===0)res=Math.min(2,res+1)}else if(d<hoje){if(res)res--;else seq=0}}return seq};
@@ -115,7 +116,7 @@
     }
     nativo('Solo','estado').then(r=>{pinta(lido(r.progresso));junta()}).catch(()=>{});
     for(const e of ['online','offline'])addEventListener(e,()=>{if(!MODE)render()}); // sem internet, o cartão do modo solo sobe
-    C.addListener('Solo','fechou',e=>{junta();if(e&&e.conta)contaAbre()}); // voltou da fase: o cartão anda e a conta guarda
+    C.addListener('Solo','fechou',e=>{SOLO_ABERTO=false;musAnda();junta();if(e&&e.conta)contaAbre()}); // voltou da fase: o cartão anda e a conta guarda
   }
 
   // ----- abertura: some assim que o jogo aparece -----
