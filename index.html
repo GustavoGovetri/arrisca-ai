@@ -8372,7 +8372,7 @@ function conviteHtml(){
   const senha=i&&i.privada?`<label class="cvcampo">Senha da sala<input id="cvsenha" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Peça para quem te chamou" value="${esc(CV_SENHA||PENDING_SENHA||'')}"></label>`:'';
   const passos=[['Entre com seu nome','Não precisa de conta nem de app.'],[dono?'Espere '+dono+' começar':'Espere quem criou a sala começar','A sala mostra quem já chegou.'],['Responda no seu celular','Cada um joga no seu, todo mundo junto.']];
   return `${topo}<div class="cvcab"><p>${dono?dono+' chamou você para jogar':'Chamaram você para jogar'}</p><h1>${dono?'Sala de '+dono:'Sala '+c}</h1></div>${card}
-  <form class="cvform" onsubmit="event.preventDefault();conviteEntra()"><label class="cvcampo">Como a turma vai te chamar<input id="cvnome" maxlength="16" autocomplete="nickname" placeholder="Seu nome" value="${esc(cv.nome||'')}" oninput="CONVITE&&(CONVITE.nome=this.value)"></label>
+  <form class="cvform" onsubmit="event.preventDefault();conviteAceita()"><label class="cvcampo">Como a turma vai te chamar<input id="cvnome" maxlength="16" autocomplete="nickname" placeholder="Seu nome" value="${esc(cv.nome||'')}" oninput="CONVITE&&(CONVITE.nome=this.value)"></label>
   <div class="cvcores"><span>Sua cor</span><div>${cores}</div></div>${senha}
   <div class="cvpassos"><b>Primeira vez? É assim:</b>${passos.map((x,k)=>`<div><i>${k+1}</i><span><b>${x[0]}</b><small>${x[1]}</small></span></div>`).join('')}</div>
   <div class="cvpe"><button class="eb cvok">Entrar na sala</button></div></form>`;
@@ -8386,7 +8386,7 @@ function conviteRender(){
   if(f){const x=document.getElementById(f);if(x)x.focus({preventScroll:true})}
 }
 function conviteCor(k){if(!CONVITE)return;CONVITE.cor=k;try{localStorage.setItem('arrisca-cor',k)}catch(e){}conviteRender()}
-function conviteEntra(){
+function conviteAceita(){
   const cv=CONVITE;if(!cv)return;const ni=document.getElementById('cvnome'),n=((ni&&ni.value)||'').trim();
   if(!n){toast('Escolha seu nome primeiro');if(ni)ni.focus();return}
   if(cv.info&&cv.info.privada){const si=document.getElementById('cvsenha'),v=((si&&si.value)||'').trim();if(!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');if(si)si.focus();return}CV_SENHA=v}
@@ -9084,7 +9084,7 @@ function rbRender(){
   if(!RB){if(el){el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}return}
   const novo=!el,f=!novo&&el.contains(document.activeElement)&&document.activeElement.dataset.f;
   if(novo){el=document.createElement('div');el.id='rbjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)rbFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
-  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>${RB.t==='combinado'?combinadoHtml():RB.t==='idade'?idadeHtml():RB.t==='fechado'?chatFechadoHtml():RB.t==='resp'?respHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
+  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>${RB.t==='combinado'?combinadoHtml():RB.t==='idade'?idadeHtml():RB.t==='fechado'?chatFechadoHtml():RB.t==='resp'?respPedidoHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
   const a=f&&el.querySelector(`[data-f="${f}"]`)||novo&&el.querySelector('.rbac,.rbm,.rbok');if(a)a.focus({preventScroll:true});
 }
 function rbCab(t,s){const d=RB.d,f=fotoDe(d),l=LOBBY[d]||{},m=CHAT.find(x=>x.dev===d),cor=corOk(l.cor||(m&&m.c));
@@ -9200,7 +9200,7 @@ async function respLinkAbre(){
   try{const x=await contaApi('POST',{acao:'resp-ve',codigo:RESP_LINK});rbAbre({t:'resp',x,sou:false,erro:'',ocupado:false})}
   catch(e){rbAbre({t:'resp',falhou:e.message})}
 }
-function respHtml(){
+function respPedidoHtml(){
   if(RB.falhou)return `<div class="esccab"><div><h2 id="rbtit">Não deu para abrir o pedido</h2><p>${esc(RB.falhou)}</p></div></div><div class="rbpe"><button type="button" class="eb rbok" onclick="rbFecha()">Entendi</button></div>`;
   const x=RB.x,n=esc(x.nome),foto=fotoUrl(x.f);
   return `<div class="rbquem"><i style="background:${corOk(x.cor||'#b0b8c4')}${foto?` url(${foto}) center/cover`:''}">${foto?'':esc([...x.nome][0].toUpperCase())}</i><div><h2 id="rbtit">${n} quer usar o chat</h2><p>Disse que tem ${esc(x.idade)}.</p></div><button type="button" class="eb escx" aria-label="Fechar" onclick="rbFecha()">${ESC_X}</button></div>
