@@ -6,6 +6,7 @@ html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#22040c radial-gradient(120% 420px at 50% 0,#8e1530,#4a0817 55%,transparent) no-repeat;color:#3a0d18;font:400 17px/1.6 'Rubik',system-ui,sans-serif;padding:0 16px max(32px,env(safe-area-inset-bottom))}
 .topo{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#ffc93c;font:400 25px/1 'Rubik Preta',system-ui,sans-serif;text-decoration:none}
+.marca{-webkit-user-select:none;user-select:none}
 .marca img{width:34px;height:34px}
 .jogar{color:#fff3de;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
 main{max-width:760px;margin:0 auto;background:#fff3de;border-radius:22px;padding:clamp(22px,5vw,48px)}

@@ -2430,6 +2430,8 @@ button.vzbtn.sec{--eb:rgb(var(--fio)/.06);--ed:1.5px solid rgb(var(--fio)/.22);-
 @keyframes crbr{from{background-position:200% 0}to{background-position:0 0}}
 /* Pergunta e alternativas sem copiar durante o jogo (pedido dele, 08/12/2026): não dá para selecionar, copiar nem segurar o dedo para abrir o menu */
 .qtext,.opts,.piqcard,.pialts{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* O letreiro é um logo: tocar nele não pode selecionar o nome nem abrir a busca do Google (26/12/2026) */
+.homelogo,.cvmarca{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Fim da partida com pódio (design/REVISAO-GERAL.md, passo 6; tela FimPodio) */
 .fimpod{text-align:center}
 .fimpod button:focus-visible,.prfila:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
