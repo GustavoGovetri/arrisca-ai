@@ -1,5 +1,5 @@
 // Pisca, o mascote do Arrisca Aí: 2D liso, desenhado em canvas, montado em partes e animado por molas.
-// Na página ele é só um <canvas class="pk" data-p="inicio|vivo|festa|certo|errado">: quem desenha e troca a cara é o laço do fim deste arquivo.
+// Na página ele é só um <canvas class="pk" data-p="inicio|vivo|festa|certo|errado|rosto">: quem desenha e troca a cara é o laço do fim deste arquivo.
 // criaPisca(): p.humor('calmo'); p.anda(dt) devolve o que aconteceu; p.desenha(ctx) com a origem no chão e ~290 de altura.
 // navegador antigo (Android e TV sem atualizar) não tem roundRect: sem isto o Pisca não aparecia
 if(typeof Path2D==='function')for(const C of [Path2D,CanvasRenderingContext2D])if(!C.prototype.roundRect)C.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
@@ -125,7 +125,7 @@ const VIVO={pensa:'pensa',pressa:'medo',feliz:'feliz',erra:'errou'},POSE={festa:
 const op=busto=>({busto,get gorro(){return html.dataset.estilo==='natal'}});
 // área desenhada: [x, y, largura, altura] nas medidas da caixa (.mscot e .mscv têm 300x400, com o chão em 332; o rosto do círculo tem 200x200)
 const CORPO=[-60,-150,420,500],ROSTO=[10,-50,280,308];
-const cara=c=>{const t=c.dataset.p,m=c.parentElement;return t==='vivo'?VIVO[m.dataset.h]||'pensa':t==='inicio'?(m.classList.contains('feliz')?'feliz':'calmo'):POSE[t]||'calmo'};
+const cara=c=>{const t=c.dataset.p,m=c.parentElement;return t==='vivo'?VIVO[m.dataset.h]||'pensa':/^(inicio|rosto)$/.test(t)?(m.classList.contains('feliz')?'feliz':'calmo'):POSE[t]||'calmo'};
 let donos=[],antes=0,vez=0,gasto=0;
 function nasce(c,busto,t){ // a tela foi redesenhada: o Pisca que acabou de sair continua no lugar novo, sem recomeçar
   const i=donos.findIndex(e=>e.busto===busto&&!e.c.isConnected&&t-e.visto<700);
@@ -157,7 +157,7 @@ function quadro(t){
   if(gasto>7&&++vez&1)return; // aparelho lento: metade dos quadros
   const dt=Math.min(.05,(t-antes)/1000||0),ini=performance.now(),parado=html.classList.contains('parado');antes=t;let n=0;
   for(const c of document.getElementsByClassName('pk')){
-    const novo=!c.__p,e=c.__p||nasce(c,/^(certo|errado)$/.test(c.dataset.p),t),h=cara(c);e.visto=t;
+    const novo=!c.__p,e=c.__p||nasce(c,/^(certo|errado|rosto)$/.test(c.dataset.p),t),h=cara(c);e.visto=t;
     const mudou=h!==e.h;if(mudou){e.h=h;e.mudou=t;e.p.humor(h);if(h!=='errou')e.solto=[]}
     if(REDUZ){if(novo||mudou){e.p.humor(h==='feliz'?'torce':h);for(let s=0;s<2.6;s+=.05)e.p.anda(.05)}if(novo||mudou||c.offsetWidth!==e.larg){e.larg=c.offsetWidth;pinta(c,e)}continue}
     if(parado&&!novo&&c.width>1&&t-e.mudou>3500)continue; // janela sem foco: termina o que começou e para

@@ -15,9 +15,11 @@
   const PARTES={
     inicio:()=>[[null,'Oi, eu sou o Pisca! Em um minuto eu mostro como tudo funciona aqui.',{feliz:1}],
       [null,'São quatro jogos de perguntas. Toque em um para saber como se joga.',{html:jogosHtml}],
-      ['.hm-jogar','Quer jogar agora? Aqui você entra numa sala aberta, duela com um amigo ou faz o desafio do dia.',{feliz:1}],
+      ['.hm-jogar:not(.celsalas):not(.celsolo)','Quer jogar agora? Aqui você entra numa sala aberta, duela com um amigo ou faz o desafio do dia.',{feliz:1}],
       ['.hm-btn[aria-haspopup]','Aqui você cria a sua sala. Depois é só mandar o link para os amigos, e cada um joga no próprio celular.'],
+      ['.celsalas','Em Salas você cria a sua, entra com o código de um amigo ou escolhe uma que já está aberta.'],['body.inicel #abas .nvaba:nth-child(2)',DES[1]],
       ...(pc()?[COD,DES]:[DES,COD]), // na ordem em que aparecem na tela, para ela não subir e descer
+      ['.celsolo','No Modo solo estão as minhas histórias, fase por fase. Funciona até sem internet!',{feliz:1}],
       ['.solocar','Jogar sozinho tem as minhas histórias, fase por fase. Funciona até sem internet!',{feliz:1}],
       [pc()?'#rankbtn,#contabtn,#amigosbtn':'#abas','Com uma conta, seus pontos entram no Ranking e você acha os amigos para chamar.'],
       [pc()?'#cfgbtn':'#abas .nvaba:last-child',pc()?'E aqui ficam as configurações: a música, os sons e a cara do site. Pronto, agora é com você!':'Em Mais ficam o Como jogar e as configurações, com a música e os sons. Pronto, agora é com você!',{feliz:1}]],
@@ -59,7 +61,7 @@
   }
   // quem está chegando: sem nome, sem conta e sem ter vindo por um link que já leva a algum lugar
   const deLink=[...URLP.keys()].some(k=>!['net','eu','utm_source','utm_medium','utm_campaign','fbclid','gclid'].includes(k));
-  const coberta=()=>document.getElementById('modalfundo').style.display==='block'||acha('.escfundo,.dsfluz').length>0||['convite','desafiobox','chatbox','bugbox'].some(i=>vis(document.getElementById(i)));
+  const coberta=()=>document.getElementById('modalfundo').style.display==='block'||acha('.escfundo,.dsfluz,#abertura').length>0||['convite','desafiobox','chatbox','bugbox'].some(i=>vis(document.getElementById(i)));
   const livre=()=>!el&&!document.hidden&&(typeof SOLO_ABERTO==='undefined'||!SOLO_ABERTO)&&!coberta();
   const novo=!lido().inicio&&!deLink&&!myName().trim();
   if(!novo&&!lido().inicio&&myName().trim())marca({inicio:1,sala:1}); // já jogava antes de existir tutorial
