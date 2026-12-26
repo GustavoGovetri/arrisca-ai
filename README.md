@@ -26,7 +26,7 @@ A tela inicial tem o botão **Jogar** (entra numa sala aberta), **Criar sala**, 
 
 O botão 🐞 manda avisos de problema para `api/bugs.js`, que guarda em `/bugs` no Firebase (só a função escreve e ninguém de fora lê). Para ler: console do Firebase → Realtime Database → Dados → `bugs`.
 
-As fontes são a Fredoka e a Lilita One, ambas com licença SIL Open Font License (os arquivos e as licenças ficam em `fonts/`).
+A fonte é a Rubik, com licença SIL Open Font License (o arquivo e a licença ficam em `fonts/`).
 
 Se alguém fechar o navegador, é só abrir o link de novo que volta para a mesma partida.
 

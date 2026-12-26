@@ -1,17 +1,17 @@
 /* Páginas de texto (privacidade e apagar conta): palco no fundo, folha marfim para ler. Cores e fontes do jogo. */
-@font-face{font-family:'Fredoka';src:url(/fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
-@font-face{font-family:'Lilita One';src:url(/fonts/lilita-one.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Rubik';src:url(/fonts/rubik.woff2) format('woff2');font-weight:300 900;font-display:swap;size-adjust:97%}
+@font-face{font-family:'Rubik Preta';src:url(/fonts/rubik.woff2) format('woff2');font-weight:900;font-display:swap;size-adjust:88%}
 *{box-sizing:border-box}
 html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:#22040c radial-gradient(120% 420px at 50% 0,#8e1530,#4a0817 55%,transparent) no-repeat;color:#3a0d18;font:400 17px/1.6 'Fredoka',system-ui,sans-serif;padding:0 16px max(32px,env(safe-area-inset-bottom))}
+body{margin:0;background:#22040c radial-gradient(120% 420px at 50% 0,#8e1530,#4a0817 55%,transparent) no-repeat;color:#3a0d18;font:400 17px/1.6 'Rubik',system-ui,sans-serif;padding:0 16px max(32px,env(safe-area-inset-bottom))}
 .topo{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#ffc93c;font:400 25px/1 'Lilita One',system-ui,sans-serif;text-decoration:none}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#ffc93c;font:400 25px/1 'Rubik Preta',system-ui,sans-serif;text-decoration:none}
 .marca img{width:34px;height:34px}
 .jogar{color:#fff3de;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
 main{max-width:760px;margin:0 auto;background:#fff3de;border-radius:22px;padding:clamp(22px,5vw,48px)}
-h1{font:400 clamp(30px,7vw,42px)/1.1 'Lilita One',system-ui,sans-serif;color:#8e1530;margin:0 0 6px;text-wrap:balance}
+h1{font:400 clamp(30px,7vw,42px)/1.1 'Rubik Preta',system-ui,sans-serif;color:#8e1530;margin:0 0 6px;text-wrap:balance}
 .data{margin:0 0 22px;color:#7a4650;font-size:15.5px}
-h2{font:400 clamp(22px,5vw,26px)/1.2 'Lilita One',system-ui,sans-serif;color:#8e1530;margin:38px 0 8px;text-wrap:balance}
+h2{font:400 clamp(22px,5vw,26px)/1.2 'Rubik Preta',system-ui,sans-serif;color:#8e1530;margin:38px 0 8px;text-wrap:balance}
 h3{font-size:18px;font-weight:600;line-height:1.35;margin:22px 0 2px;color:#3a0d18}
 p{margin:0 0 12px}
 ul,ol{margin:0 0 12px;padding-left:22px}
@@ -24,7 +24,7 @@ a:focus-visible{outline:3px solid #b9780a;outline-offset:3px;border-radius:6px}
 .resumo{background:#ffe3ae;border-radius:16px;padding:18px 20px 11px}
 .resumo ul{margin:0}
 .tempo{color:#7a4650}
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;margin:6px 0 14px;border-radius:16px;background:linear-gradient(#ffd866,#ffb81f);box-shadow:0 4px 0 #b9780a;color:#3a0d18;font-weight:600;font-size:19px;text-decoration:none}
-.botao:active{transform:translateY(3px);box-shadow:0 1px 0 #b9780a}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;margin:6px 0 14px;border-radius:16px;background:#ffc21a;color:#3a0d18;font-weight:600;font-size:19px;text-decoration:none}
+.botao:active{transform:scale(.97)}
 @media (max-width:480px){.botao{width:100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

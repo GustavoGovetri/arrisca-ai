@@ -1,9 +1,9 @@
 // Service worker do Arrisca Aí: deixa o site instalável, guarda uma cópia para abrir sem internet
 // e mostra as notificações (convite para sala e pedido de amizade).
 // A página sempre vem da internet primeiro, para a atualização automática continuar funcionando.
-const CACHE = 'arrisca-v5'; // v5: música e tutorial
+const CACHE = 'arrisca-v6'; // v6: letra nova
 const FIXOS = ['/', '/index.html', '/config.js', '/net-firebase.js', '/pisca.js', '/musica.js', '/tutorial.js', '/app-nativo.js', '/app-trava.js',
-  '/fonts/fredoka.woff2', '/fonts/lilita-one.woff2', '/icones/icone-192.png', '/icones/badge-96.png'];
+  '/fonts/rubik.woff2', '/icones/icone-192.png', '/icones/badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FIXOS)).catch(() => {}).then(() => self.skipWaiting()));
