@@ -2469,19 +2469,10 @@ html.parado #abertura *,html.parado #abertura *::after{animation-play-state:runn
 .avatar:not(.temfoto)::before{left:0;right:0;top:0;height:100%;border-radius:50%;background:url(/icones/pisca-rosto.svg) center/100% no-repeat;animation:none}.avatar:not(.temfoto)::after{display:none}
 .avatar.vivo::before{display:none}
 :is(.avatar,.dlroda) .mscr{width:auto;aspect-ratio:auto;position:absolute;inset:0}
-.homelogo.sopl{display:flex;justify-content:center}body.inicio .homelogo.sopl{margin:4px 0 0}
-.sopl .mscfala{margin:0!important;padding:14px 26px 16px!important;text-align:center}.sopl .mscnome{font-size:clamp(38px,11.6vw,54px)}
-.sopl .mscfala::before{left:50%;top:auto;bottom:-10px;margin:0 0 0 -10px;transform:rotate(-45deg)}
 /* Início simples no celular (homeCelHtml): tudo cabe numa tela, e a sobra de altura vira respiro */
 body.inicel #regrasdet,body.inicel #panel~*,.salascod,body.inicel .sabe{display:none}
 .hmcel .hm-palco{box-sizing:border-box;min-height:calc(100vh / var(--z,1) - 124px - env(safe-area-inset-bottom));min-height:calc(100dvh / var(--z,1) - 124px - env(safe-area-inset-bottom));justify-content:space-evenly;gap:12px}
-.hmcel .perfil{flex-direction:column;gap:clamp(12px,2.6vh,22px);margin:0}
-.hmcel .avatar.grande{width:clamp(92px,21vh,184px);height:clamp(92px,21vh,184px);border-width:6px}
-.hmcel .avatar.grande i{right:-2px;bottom:-2px;width:clamp(38px,6vh,48px);height:clamp(38px,6vh,48px);border:0;box-shadow:0 0 0 4px var(--tela)}.hmcel .avatar.grande i svg{width:20px;height:20px}
-.hmcel .hm-nome{width:min(100%,340px);flex:none}.hmcel .hm-nome>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hmcel .hm-nome input{min-height:58px;text-align:center;font-size:20px}
 .hmcel .homenatal{margin:0 auto}
-.hmcel .homepal{display:grid;grid-template-columns:repeat(10,1fr);justify-items:center;gap:9px 0;box-sizing:border-box;width:min(100%,340px);margin:0 auto;padding:12px 10px;border:0;border-radius:20px;background:var(--cx)}.hmcel .homepal .swatch{width:25px;height:25px;border-width:2px}.hmcel .homepal .swatch.on{outline:3px solid var(--ac);outline-offset:2px}
 .hmfoto b{font-weight:600}.hmfoto{position:relative;overflow:hidden;cursor:pointer;display:block;justify-self:stretch;flex:1 0 100%;grid-column:1/-1;box-sizing:border-box;margin-top:4px;padding:11px 16px;border-radius:15px;background:var(--s);color:var(--si,#fff);text-align:center;font:600 16px/1.25 'Rubik',sans-serif}.hmfoto input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.hmfoto small{display:block;margin-top:3px;font:500 13px/1.3 'Rubik',sans-serif;opacity:.85}.hmfoto:focus-within{outline:3px solid var(--ac);outline-offset:2px}
 .celbts{display:grid;gap:14px;width:min(100%,340px);margin:0 auto}
 .celbts .hm-jogar{min-height:clamp(60px,9.6vh,78px);margin:0}.celbts .hm-jogar b{font-size:26px}.celbts .hm-jogar>svg{position:absolute;left:22px;width:30px;height:30px}
@@ -2490,23 +2481,27 @@ body.inicel #regrasdet,body.inicel #panel~*,.salascod,body.inicel .sabe{display:
 html:is([data-estilo="dia"],[data-estilo="feira"],[data-estilo="bloco"]) .celbts .celsolo{background:#5B3FC4!important;color:#fff!important}
 .celbts em{position:absolute;right:18px;font:600 14px 'Rubik',sans-serif}
 @media(max-width:350px){.celbts em{display:none}}
-body.cel3 .hmcel .avatar.grande{width:clamp(76px,17vh,156px);height:clamp(76px,17vh,156px)}body.cel3 .celbts{gap:11px}body.cel3 .celbts .hm-jogar{min-height:clamp(54px,8.4vh,70px)}
+body.cel3 .celbts{gap:11px}body.cel3 .celbts .hm-jogar{min-height:clamp(54px,8.4vh,70px)}
 .salascod input::placeholder{text-transform:none;letter-spacing:0;font-weight:500}
 .hmcel .muted{margin:0;text-align:center}
 .maispe{display:flex;justify-content:center;gap:26px;margin:14px 0 2px}
 body.inicel .salascod{display:flex;margin:0 18px 12px}
 @media(max-height:660px){ /* celular baixo ou deitado: tudo menor, para caber sem rolar */
-  .hmcel .hm-palco{gap:8px}.hmcel .perfil{gap:10px}.hmcel .hm-nome input{min-height:46px;padding-top:8px;padding-bottom:8px}
-  .sopl .mscfala{padding:9px 22px 11px!important}.sopl .mscnome{font-size:clamp(30px,9.4vw,36px)}.sopl .homesub{margin-top:3px!important;font-size:12px!important}
+  .hmcel .hm-palco{gap:8px}
   .celbts,body.cel3 .celbts{gap:8px}.celbts .hm-jogar{min-height:54px}body.cel3 .celbts .hm-jogar{min-height:47px}.celbts .hm-jogar b{font-size:23px}
-  .hmcel .avatar.grande,body.cel3 .hmcel .avatar.grande{width:clamp(76px,14.500vh,96px);height:clamp(76px,14.500vh,96px);border-width:5px}.hmcel .avatar.grande i{width:32px;height:32px}.hmcel .avatar.grande i svg{width:16px;height:16px}
 }
 @media(max-height:500px) and (min-width:540px){ /* deitado de verdade: em pé com o teclado aberto a tela também fica baixa, e duas colunas não cabem */
   .hmcel .hm-palco{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;justify-items:center;gap:12px 28px}
-  .hmcel .hm-palco>:is(.homelogo,.celbts){grid-column:1}.hmcel .hm-palco>.celbts{grid-row:2/span 3}.hmcel .hm-palco>.perfil{grid-column:2;grid-row:1/span 2;width:100%;align-items:center}.hmcel .hm-palco>:is(.homenatal,.homepal,.cmfaixa,.muted,.misl){grid-column:2}
-  .sopl .mscfala::before,.celbts em{display:none}
+  .hmcel .hm-palco>.celbts{grid-column:2;grid-row:1/span 4}.hmcel .hm-palco>:not(.celbts){grid-column:1}
+  .celbts em{display:none}
   .hmcel .hm-palco{min-height:calc(100vh / var(--z,1) - 150px)}
 }
+/* Janela do nome (nomeAbre): o rosto do Pisca na cor escolhida, o nome e as cores */
+.nomelin{display:flex;align-items:center;gap:16px;margin-top:4px}.nomelin .avatar.grande{flex:none;width:76px;height:76px;border-width:4px}
+.nomelin input{flex:1;min-width:0;height:58px;border-radius:18px;border:2px solid var(--ac);background:#FFF3DE;color:#2A0510;font:600 20px 'Rubik',sans-serif;padding:0 16px;box-sizing:border-box}
+.nomecores{display:flex;justify-content:space-between;gap:8px;max-width:340px;margin:20px auto 6px}.nomecores button.cvcor{width:40px;height:40px}.nomecores button.cvcor[aria-pressed=true]{--es:0 0 0 3px var(--jan),0 0 0 6px var(--ac)}
+.nomejan .escpe .escok{flex:1}.nomejan h2{text-wrap:balance}.escjan.nomejan{max-height:100%}.nomeconta{margin:-6px 0 20px;text-align:center;font-size:15px;color:var(--tx2)}.nomeconta .linkbtn{font-size:15px;padding:8px 4px}
+@media(max-height:460px) and (min-width:540px){.nomejan .esccab{padding-top:12px;padding-bottom:4px}.nomelin .avatar.grande{width:56px;height:56px}.nomelin input{height:50px}.nomecores{margin:12px auto 4px}.nomecores button.cvcor{width:34px;height:34px}.nomejan .escpe{padding-top:8px;padding-bottom:12px}.nomeconta{margin:-8px 0 8px}}
 /* Nenhum texto do jogo pode ser selecionado, nem abrir a busca do Google ao tocar (pedido dele, 26/12/2026). Ficam de fora os campos e o painel do dono */
 body{-webkit-user-select:none;user-select:none}img,a{-webkit-user-drag:none}
 input,textarea,select,#painelbox{-webkit-user-select:text;user-select:text}
@@ -3651,7 +3646,7 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
     el.classList.add('sai');if(!alvo||!el.animate){setTimeout(tira,320);return}
     // ele pula do meio da tela para o lugar dele no início
     document.body.classList.remove('inientra');h.add('abvoa','abfoi');setTimeout(function(){h.remove('abfoi')},1800);
-    var b=el.querySelector('.abp').getBoundingClientRect(),m=alvo.getBoundingClientRect(),r=alvo.classList.contains('mscr'),cx=m.left+m.width/2,cy=m.top+m.height*(r?.5:.39),s=(r?m.width/209:m.width/300)/(b.width/200),x=cx-(b.left+b.width/2),y=cy-(b.top+b.height*102/260);
+    var b=el.querySelector('.abp').getBoundingClientRect(),m=alvo.getBoundingClientRect(),cx=m.left+m.width/2,cy=m.top+m.height*.39,s=m.width/300/(b.width/200),x=cx-(b.left+b.width/2),y=cy-(b.top+b.height*102/260);
     iniEntra(document.getElementById('panel')); // o resto da tela entra em ordem; o rosto já está no lugar, esperando
     el.querySelector('.abp').animate([{transform:'none',easing:'ease-out'},{transform:'translateY(5%) scale(1.09,.88)',offset:.24,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translate('+x*.45+'px,'+(Math.min(y,0)*.6-46)+'px) scale('+(1+s)/2+') rotate(8deg)',offset:.62,easing:'ease-in'},{transform:'translate('+x+'px,'+y+'px) scale('+s+')'}],{duration:560,fill:'forwards'});
     setTimeout(function(){tira();var a=iniNaTela();if(a&&a.animate)a.animate([{transform:'scale(1.08,.9)'},{transform:'scale(.97,1.05)',offset:.45},{transform:'none'}],{duration:320,easing:'ease-out'})},560);
@@ -3876,7 +3871,7 @@ function piscaDisco(ok){return `<span class="mscdisco ${ok?'certo':'errado'}">${
 // luzinhas na borda do balão do nome, com uma faltando: o lugar de onde o Pisca fugiu
 const MSC_LAMP=(()=>{const L=[],n=[0,1,2,3,4,5,6];n.forEach(i=>L.push([13+i*74/6,0]));L.push([100,34],[100,66]);n.reverse().forEach(i=>L.push([13+i*74/6,100]));L.push([0,76],[0,24]);
   return `<span class="mscl" aria-hidden="true">${L.map(([x,y],i)=>`<i class="${i===1?'falta':i%2?'a':'b'}" style="left:${x.toFixed(1)}%;top:${y}%"></i>`).join('')}</span>`})();
-function piscaMarca(ini,so){return `<div class="homelogo mscab${so?' sopl':''}">${so?'':`<button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button>`}<div class="mscfala mscplaca">${MSC_LAMP}<div class="mscnome">Arrisca Aí</div><div class="homesub"><span${ini&&INI.txt?' class="some"':''}>o jogo de perguntas da turma</span>${ini?`<span class="papo" aria-hidden="true">${esc(INI.txt)}</span>`:''}</div></div></div>`}
+function piscaMarca(ini){return `<div class="homelogo mscab"><button type="button" class="eb mscot" aria-label="Pisca, o mascote do jogo" onclick="piscaToca(this)">${PISCA.inicio}</button><div class="mscfala mscplaca">${MSC_LAMP}<div class="mscnome">Arrisca Aí</div><div class="homesub"><span${ini&&INI.txt?' class="some"':''}>o jogo de perguntas da turma</span>${ini?`<span class="papo" aria-hidden="true">${esc(INI.txt)}</span>`:''}</div></div></div>`}
 function piscaFim(tit,sub,h='h2'){return `<div class="mscfim"><span class="mscot" aria-hidden="true">${PISCA.festa}</span><div class="mscfala"><${h} class="fimtit">${tit}</${h}>${sub?`<p class="fimsub">${sub}</p>`:''}</div></div>`}
 let PISCA_T=null;
 function piscaEntra(){const c=document.body.classList;c.add('mscentra');clearTimeout(PISCA_T);PISCA_T=setTimeout(()=>c.remove('mscentra'),1700)} // acende ou apaga uma vez, no resultado
@@ -3926,7 +3921,6 @@ function iniPatch(p,v){ // o mesmo início com um pedaço diferente (internet, c
   const foco=document.activeElement,cod=p.querySelector('#joincode'),cv=cod?cod.value:'',conta=e=>e.querySelector('.hm-palco').children.length;
   if(foco&&foco.id==='joincode'&&conta(n)!==conta(p))return false; // digitando o código e a tela mudou de forma: o redesenho inteiro devolve o cursor
   const nome=n.querySelector('#homenome'),val=nome?nome.value:'';if(p.querySelector('.hm-como[open]'))n.querySelector('.hm-como').open=true;
-  const lg=p.querySelector('.homelogo'),ln=n.querySelector('.homelogo');if(lg&&ln&&lg.className!==ln.className)lg.replaceWith(ln.cloneNode(true)); // entrou na conta e a foto chegou (ou saiu): o Pisca troca de lugar
   svFilhos(p,n);const i=document.getElementById('homenome');if(i&&i!==document.activeElement&&i.value!==val)i.value=val;
   const c=document.getElementById('joincode');if(c&&c.value!==cv)c.value=cv;return true;
 }
@@ -6437,12 +6431,12 @@ async function escEntrada(){ // privada (com senha) ou aberta: quem guarda a sen
 }
 function escArrasta(e){ // puxar a alça para baixo fecha (celular)
   const j=e.currentTarget.closest('.escjan,.folha'),y0=e.clientY;let dy=0;
-  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';DA_CONTA.includes(j.id)?contaVolta():modalFecha(j.id)}else if(dy>70)(j.closest('#rbjan')?rbFecha():j.closest('#infobox')?infoFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);j.style.transform=`translateY(${dy}px)`},fim=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(dy>70&&j.classList.contains('folha')){j.style.transform='';DA_CONTA.includes(j.id)?contaVolta():modalFecha(j.id)}else if(dy>70)(j.closest('#rbjan')?rbFecha():j.closest('#infobox')?infoFecha():j.closest('#nomebox')?nomeFecha():j.closest('#criarbox')?criarFecha():j.closest('#salasbox')?fechaSalas():j.closest('#menujan')?menuPFecha():j.closest('#maisjan')?maisFecha():escFecha());else j.style.transform=''};
   addEventListener('pointermove',mv);addEventListener('pointerup',fim);addEventListener('pointercancel',fim);
 }
 document.addEventListener('keydown',e=>{ // Esc fecha; Tab fica dentro da janela
-  const el=RB&&document.getElementById('rbjan')||ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan')||CRIAR.aberto&&document.querySelector('#criarbox .escjan');if(!el)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();RB?rbFecha():ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():INFO?infoFecha():criarFecha();return}
+  const el=NOMEJ&&document.querySelector('#nomebox .escjan')||RB&&document.getElementById('rbjan')||ESC&&document.getElementById('escjan')||MENU_P&&document.getElementById('menujan')||MAIS&&document.getElementById('maisjan')||SALAS_ABERTO&&document.querySelector('#salasbox .escjan')||INFO&&document.querySelector('#infobox .escjan')||CRIAR.aberto&&document.querySelector('#criarbox .escjan');if(!el)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();NOMEJ?nomeFecha():RB?rbFecha():ESC?escFecha():MENU_P?menuPFecha():MAIS?maisFecha():SALAS_ABERTO?fechaSalas():INFO?infoFecha():criarFecha();return}
   if(e.key!=='Tab')return;
   const f=[...el.querySelectorAll('button:not(:disabled),input,textarea,a[href]')].filter(x=>x.offsetParent!==null);if(!f.length)return;
   const a=f[0],z=f[f.length-1],at=document.activeElement;
@@ -6873,7 +6867,7 @@ const ABA_ICO={inicio:TRACO('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a
   ranking:TRACO('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5v4h-5z"/>'),
   amigos:TRACO('<path d="M5.5 7.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>'),
   mais:TRACO('<path d="M4 7h16M4 12h16M4 17h16"/>'),
-  config:ICO.config,
+  config:ICO.config,nome:ICO.conta,
   som:TRACO('<path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
   hist:TRACO('<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"/>'),
   como:TRACO('<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'),
@@ -6913,7 +6907,7 @@ function maisRender(){
   el=document.createElement('div');el.id='maisjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)maisFecha()});
   el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="maistit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
   <div class="esccab"><div><h2 id="maistit">Mais</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="maisFecha()">${ESC_X}</button></div>
-  <div class="escmeio">${it('config','Configurações','Visual, música, sons e avisos','maisVai(cfgAbre)')}${homeCel()?it('como','Como jogar','Os jogos, passo a passo',"maisVai(()=>infoAbre('como'))")+it('regras','Regras','Pontos e prêmios',"maisVai(()=>infoAbre('regras'))"):it('como','Como jogar','Regras de cada modo','maisVai(maisRegras)')+it('tv','Abrir como TV','Tela grande para a sala','maisVai(tvAbre)')}${it('bug','Reportar um problema','Algo travou ou ficou estranho','maisVai(bugAbre)')}${homeCel()?'<p class="maispe"><a class="hm-link" href="/termos/">Termos</a><a class="hm-link" href="/privacidade/">Privacidade</a></p>':''}</div></div>`;
+  <div class="escmeio">${homeCel()&&!CONTA.user?it('nome','Seu nome no jogo',esc(myName().trim())||'Escolha um nome e uma cor','maisVai(()=>nomeAbre())'):''}${it('config','Configurações','Visual, música, sons e avisos','maisVai(cfgAbre)')}${homeCel()?it('como','Como jogar','Os jogos, passo a passo',"maisVai(()=>infoAbre('como'))")+it('regras','Regras','Pontos e prêmios',"maisVai(()=>infoAbre('regras'))"):it('como','Como jogar','Regras de cada modo','maisVai(maisRegras)')+it('tv','Abrir como TV','Tela grande para a sala','maisVai(tvAbre)')}${it('bug','Reportar um problema','Algo travou ou ficou estranho','maisVai(bugAbre)')}${homeCel()?'<p class="maispe"><a class="hm-link" href="/termos/">Termos</a><a class="hm-link" href="/privacidade/">Privacidade</a></p>':''}</div></div>`;
   document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300);
   const a=el.querySelector('.maisit');if(a)a.focus({preventScroll:true});
 }
@@ -7391,13 +7385,14 @@ function homeFotoHtml(){
 function homeHtml(){
   const ok=!!NET,cor=myColor()||'#ffd23f',pc=HM_PC.matches,dsf=dsfCartaoHtml();
   if(HM_PCL.matches){setTimeout(homeSalasCarrega,0);return homePcHtml(ok,cor,dsf)}
+  const natal=natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas ${!homeCel()?'com conta até 31/12':CONTA.user?'até 31/12':'com conta'} dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:'';
+  if(homeCel()){setTimeout(homeSalasCarrega,0);return homeCelHtml(ok,natal)}
   const eu=`<div class="perfil">
-      <button class="avatar grande${minhaFoto()?' temfoto':homeCel()?' vivo':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()">${homeCel()&&!minhaFoto()?`<span class="mscot mscr">${PISCA.rosto}</span>`:''}<i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
+      <button class="avatar grande${minhaFoto()?' temfoto':''}" style="--c:${cor}${minhaFoto()?`;background:${cor} url(${minhaFoto()}) center/cover`:''}" title="Trocar a cor" onclick="HOME_COR=!HOME_COR;render()"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg></i></button>
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}${homeFotoHtml()}</div>`:''}
-    ${natalAtivo()?`<div class="homenatal">${natalEtiqHtml('',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas ${!homeCel()?'com conta até 31/12':CONTA.user?'até 31/12':'com conta'} dão um título`:'inclua o tema de Natal ao criar a sala')}</div>`:''}`;
-  if(homeCel()){setTimeout(homeSalasCarrega,0);return homeCelHtml(ok,eu)}
+    ${natal}`;
   const tv=`<button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>`;
   setTimeout(homeSalasCarrega,0);
   const solo=SOLO_AP?soloCartaoHtml():'',semNet=solo&&!navigator.onLine; // sem internet, no app: o que funciona vem primeiro
@@ -7424,17 +7419,17 @@ function homeHtml(){
   </aside>
   </div>`;
 }
-// No celular: o nome do jogo, o rosto, o nome da pessoa e dois botões; no app, mais o Modo solo (pedidos dele, 26/12/2026). O Desafio
+// No celular: o Pisca com o nome do jogo e dois botões; no app, mais o Modo solo (pedidos dele, 26/12/2026). Foto, nome e cor ficam na conta (em cima, na
+// direita); quem não tem conta escolhe o nome na janela que abre ao jogar (nomeAbre) ou no Mais. O Desafio
 // fica na aba de baixo e no Jogar; criar sala, código e salas abertas ficam em Salas; o resto, no Mais. Em telas maiores, o início é o completo.
 const celSalasTxt=()=>{const n=(HOME_SALAS.lista||[]).filter(x=>!x.jogando&&!x.privada&&x.n<x.max).length;return n?n+(n===1?' aberta':' abertas'):''};
 const celSoloTxt=()=>SOLO_AP.pr?'Prêmio':SOLO_AP.dia&&!SOLO_AP.fez?'Fase do dia':SOLO_AP.seq>1?SOLO_AP.seq+' dias':'';
-function homeCelHtml(ok,eu){
-  const rosto=!minhaFoto(); // sem foto, o Pisca mora no círculo e o letreiro é o balão dele
+function homeCelHtml(ok,natal){
   const semNet=SOLO_AP&&!navigator.onLine; // sem internet, no app: o que funciona vem primeiro
   const solo=SOLO_AP?`<button type="button" class="hm-jogar celsolo" onclick="SOLO_AP.abre()">${CEL_ICO.lamp}<b>Modo solo</b><em>${celSoloTxt()}</em></button>`:'';
   return `<div class="hm hmcel"><section class="hm-palco" aria-label="Jogar">
-    ${piscaMarca(true,rosto)}
-    ${eu}
+    ${piscaMarca(true)}
+    ${natal}
     ${campFaixaHtml()}
     <div class="celbts">${semNet?solo:''}
       <button type="button" class="hm-jogar celjogar" onclick="jogarRapido()" aria-haspopup="dialog">${ICO.jogar}<b>Jogar</b></button>
@@ -7465,7 +7460,7 @@ async function homeSalasCarrega(forca){
   const c=document.getElementById('celsalas');if(c)c.textContent=celSalasTxt();
 }
 setInterval(()=>{if(!MODE&&!ENTRANDO&&!document.hidden)homeSalasCarrega(true)},30000);
-function criarAbre(){if(!precisaNome())return;if(NET&&NET.aquece)NET.aquece();CRIAR.vazia=false;CRIAR.aberto=true;criarRender()}
+function criarAbre(){if(!precisaNome(criarAbre))return;if(NET&&NET.aquece)NET.aquece();CRIAR.vazia=false;CRIAR.aberto=true;criarRender()}
 function criarFecha(){CRIAR.aberto=false;criarRender()}
 function criarTipo(k){CRIAR.tipo=k;criarRender();const i=k==='privada'&&document.getElementById('criarsenha'),o=document.querySelector('#criarbox .criarop.on');(i||o)&&(i||o).focus({preventScroll:true})}
 const CRIAR_ICO={gente:TRACO('<path d="M8.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0M5 20a7 7 0 0 1 14 0"/>'),aberta:TRACO('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),privada:TRACO('<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>')};
@@ -7509,7 +7504,7 @@ async function semSalaVai(k){
     if(CRIAR.busca)return;if(SALAS_ERRO)return semSalaBusca();
     const livres=salasLivres(),boas=livres.filter(s=>!s.m),de=boas.length?boas:livres,livre=de[rndInt(de.length||1)]; // sorteia: ninguém escolhe para onde vai todo mundo
     if(!livre)return semSalaBusca();
-    criarFecha();if(precisaNome())enterRoom(livre.sala,false);return;
+    criarFecha();entraSala(livre.sala);return;
   }
   criarFecha();if(k==='criar')criarAbre();else if(k==='qualquer')dueloQualquer();else if(k==='duelo')dueloAbre();else if(k==='dia')desafioAbre();else if(k==='treino')tnAbre();else if(k==='local')playLocal();else if(SOLO_AP)SOLO_AP.abre();
 }
@@ -7518,11 +7513,11 @@ function criarConfirma(){
   if(priv&&!SENHA_OK.test(v)){toast('A senha tem de 4 a 20 letras ou números.');const i=document.getElementById('criarsenha');if(i)i.focus();return}
   CRIAR.aberto=false;CRIAR.senha='';criarRender();createRoom(!priv,priv?v:null);
 }
-function joinFromInput(id='joincode'){if(!precisaNome())return;const i=document.getElementById(id),v=((i||{}).value||'').trim();if(v.length<4){toast('Digite o código da sala');return}if(SALAS_ABERTO){i.value='';fechaSalas()}enterRoom(v,false)}
+function joinFromInput(id='joincode'){if(!precisaNome(()=>joinFromInput(id)))return;const i=document.getElementById(id),v=((i||{}).value||'').trim();if(v.length<4){toast('Digite o código da sala');return}if(SALAS_ABERTO){i.value='';fechaSalas()}enterRoom(v,false)}
 function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[rndInt(A.length)];return s} // 6 letras e números (sem I, O, 0 e 1 para não confundir): mais de 1 bilhão de códigos; salas antigas de 4 continuam valendo
 async function createRoom(publica,senha){
   if(!NET||CREATING)return;
-  if(!precisaNome())return;
+  if(!precisaNome(()=>createRoom(publica,senha)))return;
   // a tela muda no toque; quem confere se o código já existe é o servidor, na própria criação (uma ida a menos)
   clearTimeout(ENTRANDO_T);ENTRANDO={criando:true};render();
   for(let i=0;i<4;i++){CREATING=true;if(await enterRoom(newCode(),true,!!publica,publica?null:senha)!=='ocupado')return}
@@ -7594,12 +7589,27 @@ function anuncia(){
   ANUNCIO.timer=setTimeout(()=>{if(ROOM===sala)apiSalas('anunciar',{sala,dev:devSala()||MYDEV,chave:MYKEY}).catch(()=>{ANUNCIO.k=''})},1200);
 }
 setInterval(anuncia,20000);
-function precisaNome(){
-  const n=myName().trim();if(n)return true;
-  if(SALAS_ABERTO)fechaSalas(); // o campo do nome fica atrás da janela
-  toast('Escolha seu nome primeiro');
-  const el=document.getElementById('homenome');if(el){el.focus();el.classList.add('chama');setTimeout(()=>el.classList.remove('chama'),900)}
-  return false;
+// Quem não tem conta escolhe o nome (e a cor) na hora de jogar: a janela abre e, confirmando, segue para onde a pessoa ia. Também abre pelo Mais
+let NOMEJ=null;
+function precisaNome(depois){if(myName().trim())return true;nomeAbre(depois);return false}
+function nomeAbre(depois){if(NOMEJ)nomeFecha();NOMEJ={depois,cor:myColor()||CV_CORES[rndInt(CV_CORES.length)]};
+  const el=document.createElement('div');el.id='nomebox';el.className='escfundo entra';el.onclick=e=>{if(e.target===el)nomeFecha()};
+  el.innerHTML=`<div class="escjan nomejan" role="dialog" aria-modal="true" aria-labelledby="nometit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>
+  <div class="esccab"><div><h2 id="nometit">Como a turma vai te chamar?</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="nomeFecha()">${ESC_X}</button></div>
+  <form id="nomeform" class="escmeio" onsubmit="event.preventDefault();nomeConfirma()"><div class="nomelin"><span class="avatar grande vivo" style="--c:${NOMEJ.cor}" aria-hidden="true"><span class="mscot mscr">${PISCA.rosto}</span></span><input id="nomejogo" aria-labelledby="nometit" maxlength="16" autocomplete="nickname" enterkeyhint="go" placeholder="Seu nome" value="${esc(myName())}"></div>
+  <div class="nomecores" role="group" aria-label="Sua cor">${CV_CORES.map(k=>`<button type="button" class="eb cvcor" style="background:${k}" aria-label="${(PALETA.find(p=>p[0]===k)||[,'Cor'])[1]}" aria-pressed="${k===NOMEJ.cor}" onclick="nomeCor('${k}')"></button>`).join('')}</div></form>
+  <div class="escpe"><button type="submit" form="nomeform" class="eb escok">${depois?'Jogar':'Salvar'}</button></div>
+  ${CONTA.user?'':'<p class="nomeconta">Já tem conta? <button type="button" class="linkbtn" onclick="nomeFecha();contaAbre()">Entrar</button></p>'}</div>`;
+  document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300);setTimeout(()=>{const x=document.getElementById('nomejogo');if(x)x.focus({preventScroll:true})},60);
+}
+function nomeSobe(){const v=visualViewport,el=document.getElementById('nomebox');if(el)el.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'} // no Chrome o teclado cobre a página sem diminuir a tela: a janela fica em cima dele
+if(window.visualViewport)['resize','scroll'].forEach(e=>visualViewport.addEventListener(e,nomeSobe));
+function nomeCor(k){NOMEJ.cor=k;const b=document.getElementById('nomebox');b.querySelector('.avatar').style.setProperty('--c',k);b.querySelectorAll('.cvcor').forEach((x,i)=>x.setAttribute('aria-pressed',CV_CORES[i]===k));SFX.tap&&SFX.tap()}
+function nomeFecha(){NOMEJ=null;const el=document.getElementById('nomebox');if(!el)return;el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}
+function nomeConfirma(){
+  const i=document.getElementById('nomejogo'),n=i.value.trim(),{depois,cor}=NOMEJ;
+  if(!n||temPalavrao(n)){toast(n?'Esse nome não pode. Escolha outro.':'Escreva um nome para jogar');i.focus();i.classList.add('chama');setTimeout(()=>i.classList.remove('chama'),900);return}
+  setMyName(n);try{localStorage.setItem('arrisca-cor',cor)}catch(e){}contaSalvaDepois();nomeFecha();render();if(depois)depois();
 }
 let SALAS=null,SALAS_ABERTO=false,SALAS_TIMER=null,SALAS_ERRO='';
 async function carregaSalas(){
@@ -7650,7 +7660,7 @@ function renderSalas(){
   if(SALAS_ERRO)h+=`<p class="salaerro">Não consegui atualizar a lista agora (${esc(SALAS_ERRO)}).</p>`;
   el.innerHTML=h;
 }
-function entraSala(code){if(!precisaNome())return;fechaSalas();enterRoom(code,false)}
+function entraSala(code){if(!precisaNome(()=>entraSala(code)))return;fechaSalas();enterRoom(code,false)}
 function jogarRapido(){
   if(!NET&&!homeCel()){toast('O modo online não está disponível agora.');return}
   if(NET&&NET.aquece)NET.aquece();CRIAR.vazia=CRIAR.aberto=true;semSalaBusca();
@@ -8044,9 +8054,7 @@ function conviteEntra(id,sala,senha){
   conviteEsconde();amigosApi('POST',{acao:'dispensar',id}).catch(()=>{});
   if(amigosAberto())amigosFecha();
   if(ROOM===sala)return;
-  if(!precisaNome())return;
-  if(ROOM)leaveRoom();
-  enterRoom(sala,false,false,senha||null);
+  const vai=()=>{if(ROOM)leaveRoom();enterRoom(sala,false,false,senha||null)};if(precisaNome(vai))vai();
 }
 function amigosAbre(){AMIGOS.modo=null;AMIGOS.erro='';AMIGOS.ok='';AMIGOS.ver=null;AMIGOS.remover=null;amigosRender();modalAbre('amigosbox');amigosCarrega()}
 function amigosFecha(){modalFecha('amigosbox')}
