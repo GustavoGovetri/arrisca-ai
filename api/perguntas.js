@@ -467,13 +467,16 @@ module.exports._svSorteia = async (temas, nv, evitar) => {
     // tema com poucas perguntas de múltipla escolha nesse nível (as de resposta digitada nem sempre ganham alternativas):
     // completa com o nível seguinte, para não repetir sempre as mesmas
     // (metade das vezes ainda sai do nível certo, se houver)
-    const cands = lista.map(t => { const l = livres(t, alt); return [t, l, l.length < 30 ? livres(t, alt + 1) : []] }).filter(x => x[1].length || x[2].length);
-    for (let tent = 0; tent < 6 && cands.length; tent++) {
-      // cada tema escolhido tem a mesma chance (antes pesava pelo tamanho, e Variedades, com as alternativas prontas, quase sempre ganhava)
-      const w = cands.map(() => 1), tot = w.reduce((a, b) => a + b, 0);
-      let r = rnd(1e9) / 1e9 * tot, k = 0;
-      while (k < cands.length - 1 && r >= w[k]) { r -= w[k]; k++ }
-      const [t, l1, l2] = cands[k], l = l1.length && (!l2.length || rnd(2) === 0) ? l1 : l2, i = l[rnd(l.length)], o = DSF.opcoes(B, FX, t, i);
+    const cands = lista.map(t => [t, null, null]);
+    for (let tent = 0; tent < 6 && cands.length;) {
+      // cada tema escolhido tem a mesma chance (antes pesava pelo tamanho, e Variedades, com as alternativas prontas, quase sempre ganhava).
+      // A lista de um tema só é montada quando ele é sorteado: num servidor recém-ligado, montar as doze atrasava a pergunta em segundos
+      const k = rnd(cands.length), x = cands[k];
+      if (!x[1]) { x[1] = livres(x[0], alt); x[2] = x[1].length < 30 ? livres(x[0], alt + 1) : [] }
+      const [t, l1, l2] = x;
+      if (!l1.length && !l2.length) { cands.splice(k, 1); continue }
+      tent++;
+      const l = l1.length && (!l2.length || rnd(2) === 0) ? l1 : l2, i = l[rnd(l.length)], o = DSF.opcoes(B, FX, t, i);
       if (!o) { l.splice(l.indexOf(i), 1); if (!l1.length && !l2.length) cands.splice(k, 1); continue }
       const q = B.temas[t].items[i], ops = shuffle(o.ops.slice());
       return { qid: B.temas[t].ids[i], t, q: DSF.semLista(textoQ(q[0]), ops), o: ops, c: ops.indexOf(o.certa), nv: Math.min(4, Math.max(1, +qDiff(t, q) || 2)) };
