@@ -2,17 +2,23 @@
 // A configuração fica em config.js (window.FIREBASE_CONFIG).
 const V='10.12.2';
 const cfg=window.FIREBASE_CONFIG;
+// uma peça do Firebase: se a internet falhar na hora, tenta de novo sozinho. O endereço muda na 2ª vez porque o navegador guarda a falha;
+// menos o "app", que as outras peças procuram pelo endereço certo
+const PECAS={},traz=n=>PECAS[n]||(PECAS[n]=(async()=>{
+  for(let i=0;;i++)try{return await import(`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js${i&&n!=='app'?'?r='+i:''}`)}
+  catch(e){if(i>2)throw e;await new Promise(f=>setTimeout(f,[500,1500,4000][i]))}
+})());
 const sim=new URLSearchParams(location.search).get('net')==='local'&&!/(^|\.)(arriscaai\.com\.br|vercel\.app)$/.test(location.hostname); // o modo de teste não existe no site
 if(cfg&&cfg.databaseURL&&!sim){
   try{
-    const app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const app=await traz('app');
     const fbApp=app.initializeApp(cfg);
     carregaLogin(fbApp); // em paralelo: não atrasa o modo online
     // As salas usam um segundo "app" com login anônimo (invisível, sem conta): cada aparelho ganha uma
     // identidade própria e as regras do banco deixam cada um mexer só no que é dele (nome, presença, chat).
     // Fica separado da conta do jogador, então entrar ou sair da conta não atrapalha a sala.
     const salaApp=app.initializeApp(cfg,'sala');
-    const d=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+    const d=await traz('database');
     const db=d.getDatabase(salaApp);
     const R=p=>d.ref(db,p);
     // Só fica conectado ao banco enquanto precisa (dentro de uma sala online).
@@ -30,7 +36,7 @@ if(cfg&&cfg.databaseURL&&!sim){
     let UID=null,AU=null,CHAT_ULT=0;
     const ANON=(async()=>{
       try{
-        const a=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+        const a=await traz('auth');
         const au=a.getAuth(salaApp);AU=au;
         if(typeof au.authStateReady==='function')await au.authStateReady();
         if(!au.currentUser)await a.signInAnonymously(au);
@@ -106,7 +112,7 @@ if(cfg&&cfg.databaseURL&&!sim){
 // ----- login (contas): Google ou e-mail e senha -----
 async function carregaLogin(fbApp){
   try{
-    const a=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const a=await traz('auth');
     const auth=a.getAuth(fbApp);
     auth.languageCode='pt-BR'; // e-mails de confirmação e de nova senha em português
     const quem=u=>u&&!u.isAnonymous?{uid:u.uid,email:u.email||'',nome:u.displayName||'',verificado:!!u.emailVerified,

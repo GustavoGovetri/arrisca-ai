@@ -1,6 +1,8 @@
 // Pisca, o mascote do Arrisca Aí: 2D liso, desenhado em canvas, montado em partes e animado por molas.
 // Na página ele é só um <canvas class="pk" data-p="inicio|vivo|festa|certo|errado">: quem desenha e troca a cara é o laço do fim deste arquivo.
 // criaPisca(): p.humor('calmo'); p.anda(dt) devolve o que aconteceu; p.desenha(ctx) com a origem no chão e ~290 de altura.
+// navegador antigo (Android e TV sem atualizar) não tem roundRect: sem isto o Pisca não aparecia
+if(typeof Path2D==='function')for(const C of [Path2D,CanvasRenderingContext2D])if(!C.prototype.roundRect)C.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 function criaPisca(op={}){
 const {PI,sin,cos,max,min,abs,exp,sqrt,hypot,asin,atan2}=Math,lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>max(a,min(b,x)),sv=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const V='#3A0612',hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{a=hx(a);b=hx(b);return `rgb(${a.map((v,i)=>v+(b[i]-v)*t|0)})`};

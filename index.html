@@ -3515,8 +3515,8 @@ function erroManda(msg,pilha,arq,lin){
     if(arq&&!String(arq).startsWith(location.origin+'/'))return; // extensões do navegador e scripts de outros sites
     const onde=arq?(String(arq).slice(location.origin.length+1).split(/[?#]/)[0]||'index.html')+(lin?':'+lin:''):'';
     const k=msg+'|'+onde;if(ERR_VISTOS.has(k)||ERR_VISTOS.size>=5)return;ERR_VISTOS.add(k); // no máximo 5 por visita
-    const t=f=>{try{return f()}catch(e){return ''}},nav=/(Firefox|Edg|OPR|SamsungBrowser|Chrome|Version)\/(\d+)/.exec(navigator.userAgent);
-    const corpo={msg,onde,v:t(()=>VERSAO),fase:t(()=>G.phase),tela:innerWidth+'x'+innerHeight,nav:nav?(nav[1]==='Version'?'Safari':nav[1])+' '+nav[2]:'',
+    const t=f=>{try{return f()}catch(e){return ''}},u=navigator.userAgent,nav=/(Firefox|Edg|OPR|SamsungBrowser)\/(\d+)/.exec(u)||/(Chrome)\/(\d+)/.exec(u)||/(Version)\/(\d+)/.exec(u);
+    const corpo={msg,onde,v:t(()=>VERSAO),fase:t(()=>G.phase),tela:innerWidth+'x'+innerHeight,nav:nav?(nav[1]==='Version'?'Safari':nav[1])+' '+nav[2]+(/ArriscaAiApp/.test(u)?' (app)':/; wv\)/.test(u)?' (dentro de outro app)':''):'',
       modo:t(()=>!G.players||G.phase==='setup'?'início':svOn()?(G.pi?'pirâmide':G.tj?'todos juntos':G.qe?'quem sou eu':'sobrevivência'):'tabuleiro')};
     fetch('/api/bugs?acao=erro',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
   }catch(e){}
@@ -7378,7 +7378,7 @@ function localAuth(){
 function contaInicia(){
   if(AUTH)return;
   AUTH=URLP.get('net')==='local'?localAuth():(window.AUTH_IMPL||null);
-  if(!AUTH){CONTA.pronto=!!window.AUTH_DONE;contaPinta();if(window.AUTH_ERRO)fetch('/api/bugs',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tipo:'travou',texto:'Login não carregou: '+window.AUTH_ERRO,nome:myName()||'',info:bugInfo()})}).catch(()=>{});return}
+  if(!AUTH){CONTA.pronto=!!window.AUTH_DONE;contaPinta();if(window.AUTH_ERRO&&!/fetch|load|import/i.test(window.AUTH_ERRO))fetch('/api/bugs',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tipo:'travou',texto:'Login não carregou: '+window.AUTH_ERRO,nome:myName()||'',info:bugInfo()})}).catch(()=>{});return}
   if(AUTH.resultadoRedirect)AUTH.resultadoRedirect().then(e=>{if(e&&e.code&&!/cancel|closed/.test(e.code)){CONTA_UI.erro=contaErroTxt(e);contaAbre()}}); // voltou da página do Google
   AUTH.onChange(async u=>{
     if(u&&u.provedor!=='google.com'&&!u.verificado){ // conta de e-mail e senha sem confirmar: não fica logada
