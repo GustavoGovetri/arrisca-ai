@@ -15,8 +15,7 @@
   const PARTES={
     inicio:()=>[[null,'Oi, eu sou o Pisca! Em um minuto eu mostro como tudo funciona aqui.',{feliz:1}],
       [null,'São quatro jogos de perguntas. Toque em um para saber como se joga.',{html:jogosHtml}],
-      ['.hm-jogar:not(.celsalas):not(.celsolo)','Quer jogar agora? Aqui você entra numa sala aberta, duela com um amigo ou faz o desafio do dia.',{feliz:1}],
-      ['.hm-btn[aria-haspopup]','Aqui você cria a sua sala. Depois é só mandar o link para os amigos, e cada um joga no próprio celular.'],
+      ['.hm-jogar:not(.celsalas):not(.celsolo)',!homeCel()?'Quer jogar agora? Aqui você cria a sua sala e manda o link para os amigos, entra numa aberta ou duela com alguém.':'Quer jogar agora? Aqui você entra numa sala aberta, duela com um amigo ou faz o desafio do dia.',{feliz:1}],
       ['.celsalas','Em Salas você cria a sua, entra com o código de um amigo ou escolhe uma que já está aberta.'],['body.inicel #abas .nvaba:nth-child(2)',DES[1]],
       ...(pc()?[COD,DES]:[DES,COD]), // na ordem em que aparecem na tela, para ela não subir e descer
       ['.celsolo','No Modo solo estão as minhas histórias, fase por fase. Funciona até sem internet!',{feliz:1}],

@@ -1342,11 +1342,8 @@ body.inicio .wrap{max-width:1180px}
 .hm-jogar:active:not(:disabled){transform:translateY(4px);box-shadow:none!important}
 .hm-jogar::after{content:'';position:absolute;top:-20%;bottom:-20%;width:28%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-160%) skewX(-20deg);will-change:transform;animation:hmBrilho 4.5s ease-in-out infinite 1.2s;pointer-events:none}
 @keyframes hmBrilho{0%,70%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(470%) skewX(-20deg)}}
-.hm-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:18px!important;border:2px solid rgb(var(--fio)/.2)!important;background:rgb(var(--fio)/.05)!important;
   color:var(--tx)!important;box-shadow:none!important;font:600 16px 'Rubik',sans-serif!important;text-transform:none!important;letter-spacing:0!important}
-.hm-btn.ouro{border-color:color-mix(in srgb,var(--ac) 60%,transparent)!important;background:color-mix(in srgb,var(--ac) 8%,transparent)!important}
-.hm-btn.ouro svg{color:var(--act)}
 .hm-btn:hover:not(:disabled){background:rgb(var(--fio)/.12)!important}
 .hm .joinrow{margin-top:0}
 
@@ -1447,7 +1444,7 @@ html.parado .dsfponto{animation:none}
   .hmpc .hm-perfil .avatar.grande{width:56px;height:56px}
   .hmpc .hm-nome>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .hmpc .hm-jogar{min-height:84px;margin-top:0}
-  .hm-linha{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;align-items:stretch}
+  .hm-linha{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:stretch}
   .hm-linha .hm-btn{min-height:56px;justify-content:center}
   .hm-linha .joinrow{margin:0;display:flex;gap:8px}.hm-linha .joinrow input{flex:1;min-width:0}
   .hmpc .hm-lado{display:flex;flex-direction:column;gap:18px;min-height:0}
@@ -2646,19 +2643,6 @@ button.tnb2{height:56px;padding:0 26px;border-radius:18px;--eb:var(--cx);--es:in
   .tnm span.r{top:calc(50% + 28px);font-size:13px}.tnm.rec span.r{right:-10px;max-width:150px}.tnm.novo span.r{right:-22px}.tnm.alem b{right:-4px}.tnm em{display:none}}
 @media(min-width:641px) and (max-height:480px){.tncab{margin:0 0 30px;min-height:40px}#panel .tncab h2{font-size:24px}.tncel,.tndeit{display:inline}.tnpc,.tncab .badge.svtema,.tnpos,.tnsem{display:none}} /* deitado: a linha vira texto, para o Confirmar caber */
 @media(prefers-reduced-motion:reduce){.tnlin>i,.tnm.eu{transition:none}}
-.cmfaixa{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;box-sizing:border-box;margin:12px 0 0;padding:14px 14px 10px;border-radius:24px;text-align:left;color:var(--tx);--eb:linear-gradient(90deg,rgb(var(--acr)/.2),rgb(var(--acr)/.05) 60%,transparent),var(--cx);--es:inset 0 0 0 1.5px rgb(var(--acr)/.4);font-family:'Rubik',sans-serif}
-.cmfaixa.vaga{background:rgb(var(--som)/calc(.18*var(--sk)))}.cmfaixa.sem{display:none}
-.cmfaixa .cmav.cam{--t:50px!important}
-.cmfaixa .cmtx b{display:block;font:400 20px/1.1 'Rubik Preta',sans-serif;color:var(--act);text-wrap:balance}
-.cmfaixa .cmtx small{display:block;margin-top:4px;font-size:14px;color:var(--tx2)}
-.cmoutros,.cmver span{display:none}
-.cmver{flex:none;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:16px;color:var(--act)}.cmver svg{width:18px;height:18px;flex:none}
-@media(min-width:981px){
-  .cmfaixa{gap:18px;min-height:94px;margin-top:22px;padding:16px 22px 12px 24px}.cmfaixa+.hm-atalhos{margin-top:14px}
-  .cmfaixa .cmav.cam{--t:58px!important}.cmfaixa .cmtx b{font-size:26px}.cmfaixa .cmtx small{font-size:15px}
-  .cmoutros{display:flex;gap:26px}.cmoutros>span{display:flex;align-items:center;gap:10px}.cmoutros b{display:block;font:600 16px/1.2 'Rubik',sans-serif}.cmoutros small{font-size:14px;color:var(--tx2)}
-  .cmver{margin-left:10px}.cmver span{display:inline}
-}
 .cmjan{text-align:center}.cmjan .esccab{position:relative;padding:26px 62px 0;box-shadow:none}.cmjan .escx{position:absolute;right:20px;top:18px}
 .escjan.cmjan .esccab h2{font:400 32px/1.1 'Rubik Preta',sans-serif;color:var(--act);text-shadow:none;text-wrap:balance}
 .cmsub{margin:-6px 0 0;font-size:15.5px;color:var(--tx2)}.cmjan .podio{margin-top:26px}
@@ -3270,13 +3254,13 @@ button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;t
   .dsfc-quad span:nth-child(1)::after{animation-delay:1.71s!important}.dsfc-quad span:nth-child(2)::after{animation-delay:1.82s!important}.dsfc-quad span:nth-child(3)::after{animation-delay:1.93s!important}.dsfc-quad span:nth-child(4)::after{animation-delay:2.04s!important}.dsfc-quad span:nth-child(5)::after{animation-delay:2.15s!important}.dsfc-quad span:nth-child(6)::after{animation-delay:2.26s!important}.dsfc-quad span:nth-child(7)::after{animation-delay:2.37s!important}.dsfc-quad span:nth-child(8)::after{animation-delay:2.48s!important}.dsfc-quad span:nth-child(9)::after{animation-delay:2.59s!important}.dsfc-quad span:nth-child(10)::after{animation-delay:2.70s!important}
   body.inientra .hm .mscot{animation:inipula .62s cubic-bezier(.3,.9,.4,1) .05s both}
   body.inientra .hm .mscfala{transform-origin:0 62%;animation:dsfzum .42s cubic-bezier(.25,1.6,.45,1) .38s both}
-  body.inientra :is(.hm-palco>:not(.mscab):not(.hm-marca),.hm-lado>*,#homecamp,.hm-atalhos>*,.hm-rodape){animation:dsfentra .44s cubic-bezier(.25,1.4,.45,1) var(--dl,.5s) both}
+  body.inientra :is(.hm-palco>:not(.mscab):not(.hm-marca),.hm-lado>*,.hm-atalhos>*,.hm-rodape){animation:dsfentra .44s cubic-bezier(.25,1.4,.45,1) var(--dl,.5s) both}
   body.inientra .hm-palco>:nth-child(2){--dl:.24s}body.inientra .hm-palco>:nth-child(3){--dl:.31s}body.inientra .hm-palco>:nth-child(4){--dl:.38s}body.inientra .hm-palco>:nth-child(5){--dl:.45s}body.inientra .hm-palco>:nth-child(6){--dl:.52s}
   body.inientra .hm-lado>:nth-child(1){--dl:.34s}body.inientra .hm-lado>:nth-child(2){--dl:.46s}
   body.inientra .hm-atalhos>:nth-child(2){--dl:.56s}body.inientra .hm-atalhos>:nth-child(3){--dl:.62s}body.inientra .hm-atalhos>:nth-child(4){--dl:.68s}body.inientra .hm-rodape{--dl:.74s}
   body.inientra .dsfc-quad span{animation:dsfzum .36s cubic-bezier(.25,1.8,.45,1) both}
   body.inientra .dsfc-quad span:nth-child(1){animation-delay:0.59s}body.inientra .dsfc-quad span:nth-child(2){animation-delay:0.63s}body.inientra .dsfc-quad span:nth-child(3){animation-delay:0.67s}body.inientra .dsfc-quad span:nth-child(4){animation-delay:0.71s}body.inientra .dsfc-quad span:nth-child(5){animation-delay:0.75s}body.inientra .dsfc-quad span:nth-child(6){animation-delay:0.79s}body.inientra .dsfc-quad span:nth-child(7){animation-delay:0.83s}body.inientra .dsfc-quad span:nth-child(8){animation-delay:0.87s}body.inientra .dsfc-quad span:nth-child(9){animation-delay:0.91s}body.inientra .dsfc-quad span:nth-child(10){animation-delay:0.95s}
-  html.parado body.inientra .hm :is(.mscot,.mscfala,.hm-palco>*,.hm-lado>*,.dsfc-quad span),html.parado body.inientra :is(#homecamp,.hm-atalhos>*,.hm-rodape){animation-play-state:running!important} /* entrada de uma vez só: parada no começo, sumiria */
+  html.parado body.inientra .hm :is(.mscot,.mscfala,.hm-palco>*,.hm-lado>*,.dsfc-quad span),html.parado body.inientra :is(.hm-atalhos>*,.hm-rodape){animation-play-state:running!important} /* entrada de uma vez só: parada no começo, sumiria */
 }
 @keyframes inipula{0%{opacity:0;transform:translateY(46%) scale(.5)}35%{opacity:1}62%{transform:translateY(-9%) scale(.97,1.05)}82%{transform:translateY(1%) scale(1.05,.94)}100%{opacity:1;transform:none}}
 @keyframes iniseta{0%,100%{transform:rotate(.03deg)}50%{transform:rotate(.03deg) translateX(5px) scale(1.08)}}
@@ -3584,8 +3568,8 @@ button{background:var(--btn);color:#fff;border:0;border-radius:18px;box-shadow:n
 .dsfc{background:var(--cxd)!important;color:var(--tx);box-shadow:none!important}
 .mscfala,.ilha,#guia,.ring .sp,.pvfx,.svsign,.svtela,.tjb,.dzbox,.qsc,.pvdeg,.ppdg,.lgmeio,.pialt.errada{--vd:#7FF0B4;--vm:#FF9DB0;--lj:#FFD58A;--az:#A8D8FF}
 .mscfala::before{box-shadow:inset 3px -3px 0 var(--letb)}
-.hm-btn,.hm-btn.ouro{background:var(--s)!important;color:var(--si)!important;border:0!important}
-.hm-btn.ouro svg{color:var(--si)}.hm-btn:hover:not(:disabled){background:var(--s)!important;filter:brightness(1.08)}
+.hm-btn{background:var(--s)!important;color:var(--si)!important;border:0!important}
+.hm-btn:hover:not(:disabled){background:var(--s)!important;filter:brightness(1.08)}
 .hm-jogar{box-shadow:none!important}.hm-jogar small{color:inherit;opacity:.82}
 .hm-rodape,.hm-rodape :is(a,button,span){color:var(--tx)!important}
 body.inicio .toolbar :is(button,.snd):not(.on){background:var(--cx)!important;color:var(--tx)}
@@ -7020,9 +7004,8 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
       <label class="hm-nome"><span>Seu nome no jogo</span><input id="homenome" aria-label="Seu nome" value="${esc(myName())}" maxlength="16" placeholder="Seu nome" autocomplete="nickname" oninput="setMyName(this.value);contaSalvaDepois()" onkeydown="if(event.key==='Enter')this.blur()"></label>${natal}
     </div>
     ${HOME_COR?`<div class="palette homepal">${PALETA.map(([c,n])=>`<button class="swatch${c===cor?' on':''}" style="background:${c}" title="${n}" onclick="homeCor('${c}')"></button>`).join('')}${homeFotoHtml()}</div>`:''}
-    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>salas, duelo ou desafio</small></span></button>
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>criar sala, duelo ou desafio</small></span></button>
     <div class="hm-linha">
-      <button class="hm-btn" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">Neste aparelho</button>
       <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     </div>
@@ -7032,7 +7015,6 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
     <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
   </aside>
   </div>
-  ${campFaixaHtml()}
   <div class="hm-atalhos">${SOLO_AP?at(CEL_ICO.lamp,'Jogar sozinho','As histórias do Pisca','SOLO_AP.abre()'):''}${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
   <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/termos/">Termos</a><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
@@ -7350,8 +7332,8 @@ function dupChegou(antes,d){
   el.innerHTML=`<div class="convcard">${bolinha(c.f,c.cor||'#b0b8c4','convfoto')}<div class="convtxt"><b>${esc(c.nome)}</b> te chamou para o Desafio de hoje<small>${c.dup.n?`Terminando, vocês fazem ${c.dup.n+1} dias`:'Terminando, a sequência começa'}</small></div><div class="convbts"><button class="small primary" onclick="conviteEsconde();desafioAbre()">Jogar</button><button class="small" onclick="conviteEsconde()">Agora não</button></div></div>`;
   el.style.display='';SFX.join&&SFX.join();
 }
-// ----- campeão do mês: faixa no início na primeira semana, janela do pódio e galeria no Ranking (design/CAMPEAO-DO-MES.md) -----
-const CAMP={mes:'',d:null,t:0,nada:false}; // d: o pódio do mês que fechou; nada: já perguntou e não veio
+// ----- campeão do mês: cartão no Ranking na primeira semana, janela do pódio e galeria (design/CAMPEAO-DO-MES.md) -----
+const CAMP={mes:'',d:null,t:0}; // d: o pódio do mês que fechou
 const campNum=p=>(+p||0).toLocaleString('pt-BR'),campPts=p=>campNum(p)+(+p===1?' ponto':' pontos');
 const campDe=d=>d.l.filter(x=>x.pos===1),campNomes=l=>piLista(l.map(x=>x.n)),campTit=d=>d.nome+' foi de '+campNomes(campDe(d));
 function campMes(){const [a,m]=mesBrasilia().split('-').map(Number);return m===1?a-1+'-12':a+'-'+String(m-1).padStart(2,'0')} // o mês que acabou de fechar
@@ -7362,8 +7344,7 @@ async function campCarrega(){
   const mes=campMes();if(CAMP.mes===mes||Date.now()-CAMP.t<60000)return;
   CAMP.t=Date.now();let j=null;
   try{const r=await fetch('/api/ranking?acao=campeao&m='+mes);if(r.ok)j=await r.json()}catch(e){}
-  if(j&&j.mes===mes&&Array.isArray(j.l)&&j.l.length){CAMP.mes=mes;CAMP.d=j}else CAMP.nada=true;
-  const el=document.getElementById('homecamp');if(el)el.outerHTML=campFaixaHtml();
+  if(j&&j.mes===mes&&Array.isArray(j.l)&&j.l.length){CAMP.mes=mes;CAMP.d=j}
   if(CAMP.d&&RANK.periodo==='mes'&&RANK.dados&&document.getElementById('rankbox').style.display!=='none')rankingRender();
 }
 // a conta ficou entre os três: o pódio abre sozinho, uma vez, com o prêmio. No meio de um jogo é só um aviso
@@ -7371,13 +7352,6 @@ async function campGanhei(g){
   CAMP.meu=g;await campCarrega();
   const livre=!MODE&&!ROOM&&!INFO&&CAMP.d&&![...document.querySelectorAll('.chatbox.modal')].some(x=>x.style.display!=='none');
   if(livre)infoAbre('podio');else toast(`🏆 Você ficou em ${g.pos}º no ranking de ${g.nome.toLowerCase()} e ganhou um título!`);
-}
-function campFaixaHtml(){
-  if(!campSemana())return '';
-  const d=CAMP.mes===campMes()?CAMP.d:null;
-  if(!d){setTimeout(campCarrega,0);return `<div id="homecamp" class="cmfaixa ${CAMP.nada?'sem':'vaga'}" aria-hidden="true"></div>`} // guarda o lugar para o Jogar agora não pular
-  const g=campDe(d),o=d.l.filter(x=>x.pos>1).slice(0,2);
-  return `<button type="button" id="homecamp" class="eb cmfaixa" onclick="infoAbre('podio')" aria-haspopup="dialog"><span class="cmfotos">${g.slice(0,2).map(x=>campAv(x,58,1,1)).join('')}</span><span class="cmtx"><b>${esc(campTit(d))}</b><small>${campPts(g[0].p)} no ranking do mês</small></span><span class="cmoutros">${o.map(x=>`<span>${campAv(x,44)}<span><b>${esc(x.n)}</b><small>${x.pos}º, ${campNum(x.p)}</small></span></span>`).join('')}</span><span class="cmver"><span>Ver o pódio</span>${ICO.seta}</span></button>`;
 }
 const CAMP_LUZES=`<svg class="cmluz" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="56"/><g>${Array.from({length:22},(_,i)=>{const a=i/11*Math.PI;return `<circle cx="${(64+56*Math.sin(a)).toFixed(1)}" cy="${(64-56*Math.cos(a)).toFixed(1)}" r="3.6"/>`}).join('')}</g></svg>`;
 function campPodioHtml(){
@@ -7436,12 +7410,9 @@ function homeHtml(){
   <section class="hm-palco" aria-label="Jogar">
     ${piscaMarca(true)}
     ${eu}
-    ${semNet?`<p class="muted" role="status" style="margin:12px 0 0">Sem internet. Jogar sozinho funciona assim mesmo.</p>${solo}`:campFaixaHtml()}
-    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>salas, duelo ou desafio</small></span></button>
-    <div class="hm-sec">
-      <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
-      <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
-    </div>${semNet?'':solo}${pc?'':dsf+misFaixaHtml()}
+    ${semNet?`<p class="muted" role="status" style="margin:12px 0 0">Sem internet. Jogar sozinho funciona assim mesmo.</p>${solo}`:''}
+    <button class="hm-jogar" ${ok?'':'disabled'} onclick="jogarRapido()">${ICO.jogar}<span><b>Jogar agora</b><small>criar sala, duelo ou desafio</small></span></button>
+    <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>${semNet?'':solo}${pc?'':dsf+misFaixaHtml()}
     <button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}
@@ -7466,7 +7437,6 @@ function homeCelHtml(ok,natal){
   return `<div class="hm hmcel"><section class="hm-palco" aria-label="Jogar">
     ${piscaMarca(true)}
     ${natal}
-    ${campFaixaHtml()}
     <div class="celbts">${semNet?solo:''}
       <button type="button" class="hm-jogar celjogar" onclick="jogarRapido()" aria-haspopup="dialog">${ICO.jogar}<b>Jogar</b></button>
       <button type="button" class="hm-jogar celsalas" ${ok?'':'disabled'} onclick="abreSalas()" aria-haspopup="dialog">${CEL_ICO.porta}<b>Salas</b><em id="celsalas">${celSalasTxt()}</em></button>
