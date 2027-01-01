@@ -18,8 +18,8 @@
       ['.hm-jogar:not(.celsalas):not(.celsolo)',!homeCel()?'Quer jogar agora? Aqui você cria a sua sala e manda o link para os amigos, entra numa aberta ou duela com alguém.':'Quer jogar agora? Aqui você entra numa sala aberta, duela com um amigo ou faz o desafio do dia.',{feliz:1}],
       ['.celsalas','Em Salas você cria a sua, entra com o código de um amigo ou escolhe uma que já está aberta.'],['body.inicel #abas .nvaba:nth-child(2)',DES[1]],
       ...(pc()?[COD,DES]:[DES,COD]), // na ordem em que aparecem na tela, para ela não subir e descer
-      ['.celsolo','No Modo solo estão as minhas histórias, fase por fase. Funciona até sem internet!',{feliz:1}],
-      ['.solocar','Jogar sozinho tem as minhas histórias, fase por fase. Funciona até sem internet!',{feliz:1}],
+      ['.celsolo',SOLO_AP?'No Modo solo estão as minhas histórias, fase por fase. Funciona até sem internet!':'No Modo solo você joga o primeiro capítulo da minha história, fase por fase.',{feliz:1}],
+      ['.solocar',SOLO_AP?'Jogar sozinho tem as minhas histórias, fase por fase. Funciona até sem internet!':'Em Jogar sozinho está o primeiro capítulo da minha história, fase por fase.',{feliz:1}],
       [pc()?'#rankbtn,#contabtn,#amigosbtn':'#abas','Com uma conta, seus pontos entram no Ranking e você acha os amigos para chamar.'],
       [pc()?'#cfgbtn':'#abas .nvaba:last-child',pc()?'E aqui ficam as configurações: a música, os sons e a cara do site. Pronto, agora é com você!':'Em Mais ficam o Como jogar e as configurações, com a música e os sons. Pronto, agora é com você!',{feliz:1}]],
     sala:()=>[['.sg-cod .lobacoes','Esta é a sala de espera. Chame a turma por aqui: mande o link, ou diga o código.',{feliz:1}],

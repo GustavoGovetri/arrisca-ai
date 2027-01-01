@@ -1457,7 +1457,8 @@ html.parado .dsfponto{animation:none}
   .hm-attx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.hm-attx b{font:700 17px 'Rubik',sans-serif}.hm-attx small{font-size:14px;color:var(--tx2)}
   button.hm-at>svg.traco:last-child{width:18px;height:18px;flex:none;color:var(--tx2)}
   button.hm-at:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-  @media(max-width:1140px){button.hm-at{padding:14px 10px}button.hm-at>svg.traco:last-child{display:none}}
+  @media(max-width:1500px){.hm-atalhos{gap:12px}button.hm-at{padding:14px 12px;gap:10px}button.hm-at>svg.traco:last-child{display:none}.hm-atico{width:42px;height:42px;border-radius:14px}}
+  @media(max-width:1140px){button.hm-at{padding:12px 9px;gap:8px}.hm-atico{width:36px;height:36px;border-radius:12px}.hm-attx b{font-size:16px}.hm-attx small{font-size:13px}}
   .hm-rodape{display:flex;justify-content:center;align-items:center;gap:22px;margin:22px 0 0;font-size:13.5px;color:var(--tx2)}
   .hm-rodape .hm-link{color:var(--tx2)!important;font-size:13.5px!important}
 }
@@ -3257,7 +3258,7 @@ button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;t
   body.inientra :is(.hm-palco>:not(.mscab):not(.hm-marca),.hm-lado>*,.hm-atalhos>*,.hm-rodape){animation:dsfentra .44s cubic-bezier(.25,1.4,.45,1) var(--dl,.5s) both}
   body.inientra .hm-palco>:nth-child(2){--dl:.24s}body.inientra .hm-palco>:nth-child(3){--dl:.31s}body.inientra .hm-palco>:nth-child(4){--dl:.38s}body.inientra .hm-palco>:nth-child(5){--dl:.45s}body.inientra .hm-palco>:nth-child(6){--dl:.52s}
   body.inientra .hm-lado>:nth-child(1){--dl:.34s}body.inientra .hm-lado>:nth-child(2){--dl:.46s}
-  body.inientra .hm-atalhos>:nth-child(2){--dl:.56s}body.inientra .hm-atalhos>:nth-child(3){--dl:.62s}body.inientra .hm-atalhos>:nth-child(4){--dl:.68s}body.inientra .hm-rodape{--dl:.74s}
+  body.inientra .hm-atalhos>:nth-child(2){--dl:.56s}body.inientra .hm-atalhos>:nth-child(3){--dl:.62s}body.inientra .hm-atalhos>:nth-child(4){--dl:.68s}body.inientra .hm-atalhos>:nth-child(5){--dl:.74s}body.inientra .hm-rodape{--dl:.74s}
   body.inientra .dsfc-quad span{animation:dsfzum .36s cubic-bezier(.25,1.8,.45,1) both}
   body.inientra .dsfc-quad span:nth-child(1){animation-delay:0.59s}body.inientra .dsfc-quad span:nth-child(2){animation-delay:0.63s}body.inientra .dsfc-quad span:nth-child(3){animation-delay:0.67s}body.inientra .dsfc-quad span:nth-child(4){animation-delay:0.71s}body.inientra .dsfc-quad span:nth-child(5){animation-delay:0.75s}body.inientra .dsfc-quad span:nth-child(6){animation-delay:0.79s}body.inientra .dsfc-quad span:nth-child(7){animation-delay:0.83s}body.inientra .dsfc-quad span:nth-child(8){animation-delay:0.87s}body.inientra .dsfc-quad span:nth-child(9){animation-delay:0.91s}body.inientra .dsfc-quad span:nth-child(10){animation-delay:0.95s}
   html.parado body.inientra .hm :is(.mscot,.mscfala,.hm-palco>*,.hm-lado>*,.dsfc-quad span),html.parado body.inientra :is(.hm-atalhos>*,.hm-rodape){animation-play-state:running!important} /* entrada de uma vez só: parada no começo, sumiria */
@@ -4349,7 +4350,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?coroaNome(TITULOS[p.dev])+tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('inicel',!MODE&&!ENTRANDO&&!TV&&homeCel());document.body.classList.toggle('cel3',!!SOLO_AP);document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj||!!G.so.qe));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('inicel',!MODE&&!ENTRANDO&&!TV&&homeCel());document.body.classList.toggle('cel3',!!soloDaqui());document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj||!!G.so.qe));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 // ----- a partida do Tabuleiro (22/12/2026): no computador e na TV a pergunta fica no meio da roda e as lâmpadas de dentro são o tempo;
 // no celular e no tablet a roda fica no botão "Ver tabuleiro" e a pergunta vai num letreiro, como na Sobrevivência -----
@@ -6994,7 +6995,7 @@ const HM_PCL=matchMedia('(min-width:981px)'); // início no PC com a grade 7/5 (
 // etiqueta do Natal no início (design/NATAL-DESTAQUE.md): borda de bengala doce parada, numa linha só
 function natalEtiqHtml(cls,txt){return natalAtivo()?`<span class="${cls} natet"><span class="natetin">${TRACO('<path d="M12 2.5l1.6 3.2L12 5l-1.6.7zM12 6l-5.5 6.5h3.2L5 18h14l-4.7-5.5h3.2zM12 18v3.5"/>')}<span><b>Natal:</b> ${txt}</span></span></span>`:''}
 function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 que começam e terminam juntas, atalhos embaixo e rodapé
-  const natal=natalEtiqHtml('hm-natal',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12`:'inclua o tema ao criar a sala');
+  const SS=soloDaqui(),natal=natalEtiqHtml('hm-natal',eventoNatalAtivo()?`${EVENTO_NATAL.alvo} partidas com conta até 31/12`:'inclua o tema ao criar a sala');
   const at=(ico,t,l,f,dis)=>`<button type="button" class="eb hm-at" ${dis?'disabled':''} onclick="${f}"><span class="hm-atico">${ico}</span><span class="hm-attx"><b>${t}</b><small>${l}</small></span>${ICO.seta}</button>`;
   return `<div class="hm hmpc">
   <section class="hm-palco" aria-label="Jogar">
@@ -7015,7 +7016,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
     <div class="hm-salas"><div class="hm-tit"><b>Salas agora</b><button class="hm-link" ${ok?'':'disabled'} onclick="abreSalas()">Ver todas</button></div><div id="homesalas">${homeSalasHtml()}</div></div>
   </aside>
   </div>
-  <div class="hm-atalhos">${SOLO_AP?at(CEL_ICO.lamp,'Jogar sozinho','As histórias do Pisca','SOLO_AP.abre()'):''}${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
+  <div class="hm-atalhos">${SS?at(CEL_ICO.lamp,'Jogar sozinho',SS.demo?soloDemoTxt(SS,'A história do Pisca'):'As histórias do Pisca','soloDaqui().abre()'):''}${at(TRACO(TN_ALVO),'Treino sozinho','Vá até errar 3','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
   <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/termos/">Termos</a><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
 // janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
@@ -7381,12 +7382,29 @@ async function campManda(){
   let b=null;try{b=await imgBlob(await campImagem(d))}catch(e){}
   imgEnvia(b,'arrisca-ai-campeao-'+d.mes+'.png',t);
 }
-// cartão do modo solo (só no app): o pote com alguém espiando lá de dentro
+// no navegador, o modo solo é uma amostra: só o capítulo 1, numa página à parte (demo/, montada pelo monta_demo.js do app). O resto é só no app
+const SOLO_DEMO='arrisca-demo-solo',soloDemoLe=()=>{try{const p=JSON.parse(localStorage.getItem(SOLO_DEMO));return p&&p.v===1&&Array.isArray(p.est)?p:null}catch(e){return null}};
+const soloDaqui=()=>SOLO_AP||(NOAPP?null:{demo:true,nc:1,est:(soloDemoLe()||{est:[]}).est,abre(){location.href='/demo/'}});
+const soloDemoTxt=(s,zero)=>{const n=s.est.filter(Boolean).length;return n&&n<10?'Fase '+(n+1)+' de 10':zero};
+// as estrelas da amostra vão para a conta, e de lá para o app. Cada conta tem as suas neste navegador: as da outra ficam guardadas com a marca dela
+async function soloDemoConta(){
+  const u=CONTA.user,p=soloDemoLe();if(SOLO_AP||NOAPP||!u||!u.verificado||!p||!p.est.some(Boolean))return;
+  const dono=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.uid)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const outra=!!p.conta&&p.conta!==dono,maior=(a,b)=>Array.from({length:10},(_,i)=>Math.max(+a[i]||0,+b[i]||0));if(p.conta===dono&&p.env===p.est.join())return;
+  let g=[];try{g=JSON.parse(localStorage.getItem(SOLO_DEMO+'-'+dono))||[]}catch(e){}if(outra)localStorage.setItem(SOLO_DEMO+'-'+p.conta,JSON.stringify(p.est));
+  const r=(await contaApi('POST',{acao:'solo',solo:{est:maior(outra?[]:p.est,g),viu:outra?0:p.viu&1}})).solo,q=soloDemoLe();
+  if(!r||!q||!CONTA.user||CONTA.user.uid!==u.uid)return;
+  q.est=maior(r.est||[],outra?[]:q.est);while(q.est.length&&!q.est[q.est.length-1])q.est.pop();
+  if(outra)Object.assign(q,{viu:r.viu&1,cen:[],enc:0,cnt:{},festa:null});q.conta=dono;q.env=q.est.join();localStorage.setItem(SOLO_DEMO,JSON.stringify(q));
+  if(!MODE&&q.est.join()!==p.est.join())render();
+}
+addEventListener('pageshow',e=>{if(e.persisted&&!MODE){render();soloDemoConta().catch(()=>{})}}); // voltou da amostra pela seta do navegador
+// cartão do modo solo (no navegador, o da amostra): o pote com alguém espiando lá de dentro
 function soloCartaoHtml(){
-  const est=SOLO_AP.est,caps=SOLO_AP.nc,feitas=c=>est.slice(c*10,c*10+10).filter(Boolean).length;let c=0;while(c<caps-1&&feitas(c)>=10)c++;
-  const n=feitas(c),t=n>=10?`Capítulo ${c+1} vencido`:n||c?`Capítulo ${c+1}, fase ${n+1} de 10`:'As histórias do Pisca, fase por fase';
-  const {seq,fez,hj,pr}=SOLO_AP,dia=SOLO_AP.dia?`<em class="solodia${fez&&!pr?' ok':''}">${pr?'Prêmio de hoje esperando':seq>1&&(fez||!hj)?`${seq} dias seguidos${fez?'':', falta hoje'}`:`Fase do dia ${fez?'feita':'esperando'}`}</em>`:'';
-  return `<button type="button" class="eb solocar" onclick="SOLO_AP.abre()"><i aria-hidden="true"><svg viewBox="0 0 80 94"><path d="M15 17h50v7q10 5 10 18v36q0 14-14 14H19Q5 92 5 78V42q0-13 10-18z" fill="#8FB8FF"/><path d="M19 27h42q9 5 9 16v34q0 10-10 10H20q-10 0-10-10V43q0-11 9-16z" fill="#4B38B4"/><g class="soloolho"><ellipse cx="30" cy="54" rx="9" ry="11" fill="#fff"/><ellipse cx="50" cy="54" rx="9" ry="11" fill="#fff"/><circle cx="32" cy="55" r="5" fill="#2E0F5E"/><circle cx="52" cy="55" r="5" fill="#2E0F5E"/></g><path d="M14.500 42v22" stroke="#DCEBFF" stroke-width="5" stroke-linecap="round"/><rect x="12" y="3" width="56" height="18" rx="7" fill="#FF4B6E"/><path d="M12 13h56v1q0 7-7 7H19q-7 0-7-7z" fill="#D9305A"/></svg></i><span><b>Jogar sozinho</b><small>${t}</small><u aria-hidden="true">${Array.from({length:10},(_,i)=>`<s${i<n?' class="on"':''}></s>`).join('')}</u>${dia}</span>${ICO.seta}</button>`}
+  const S=soloDaqui(),est=S.est,caps=S.nc,feitas=c=>est.slice(c*10,c*10+10).filter(Boolean).length;let c=0;while(c<caps-1&&feitas(c)>=10)c++;
+  const n=feitas(c),t=n>=10?`Capítulo ${c+1} vencido`:n||c?`Capítulo ${c+1}, fase ${n+1} de 10`:S.demo?'A história do Pisca, capítulo 1':'As histórias do Pisca, fase por fase';
+  const {seq,fez,hj,pr}=S,dia=S.dia?`<em class="solodia${fez&&!pr?' ok':''}">${pr?'Prêmio de hoje esperando':seq>1&&(fez||!hj)?`${seq} dias seguidos${fez?'':', falta hoje'}`:`Fase do dia ${fez?'feita':'esperando'}`}</em>`:'';
+  return `<button type="button" class="eb solocar" onclick="soloDaqui().abre()"><i aria-hidden="true"><svg viewBox="0 0 80 94"><path d="M15 17h50v7q10 5 10 18v36q0 14-14 14H19Q5 92 5 78V42q0-13 10-18z" fill="#8FB8FF"/><path d="M19 27h42q9 5 9 16v34q0 10-10 10H20q-10 0-10-10V43q0-11 9-16z" fill="#4B38B4"/><g class="soloolho"><ellipse cx="30" cy="54" rx="9" ry="11" fill="#fff"/><ellipse cx="50" cy="54" rx="9" ry="11" fill="#fff"/><circle cx="32" cy="55" r="5" fill="#2E0F5E"/><circle cx="52" cy="55" r="5" fill="#2E0F5E"/></g><path d="M14.500 42v22" stroke="#DCEBFF" stroke-width="5" stroke-linecap="round"/><rect x="12" y="3" width="56" height="18" rx="7" fill="#FF4B6E"/><path d="M12 13h56v1q0 7-7 7H19q-7 0-7-7z" fill="#D9305A"/></svg></i><span><b>Jogar sozinho</b><small>${t}</small><u aria-hidden="true">${Array.from({length:10},(_,i)=>`<s${i<n?' class="on"':''}></s>`).join('')}</u>${dia}</span>${ICO.seta}</button>`}
 // no lápis do rosto: além da cor, a foto (quem não tem conta não tem foto)
 function homeFotoHtml(){
   if(!CONTA.user||!CONTA.perfil)return '';const f=minhaFoto();
@@ -7405,7 +7423,7 @@ function homeHtml(){
     ${natal}`;
   const tv=`<button type="button" class="hm-tv" ${ok?'':'disabled'} onclick="tvAbre()">${ICO.tv}<span><b>Abrir como TV</b><small>A TV mostra o jogo em tela grande e cada um joga pelo celular.</small></span></button>`;
   setTimeout(homeSalasCarrega,0);
-  const solo=SOLO_AP?soloCartaoHtml():'',semNet=solo&&!navigator.onLine; // sem internet, no app: o que funciona vem primeiro
+  const solo=soloDaqui()?soloCartaoHtml():'',semNet=SOLO_AP&&!navigator.onLine; // sem internet, no app: o que funciona vem primeiro
   return `<div class="hm">
   <section class="hm-palco" aria-label="Jogar">
     ${piscaMarca(true)}
@@ -7426,14 +7444,14 @@ function homeHtml(){
   </aside>
   </div>`;
 }
-// No celular: o Pisca com o nome do jogo e dois botões; no app, mais o Modo solo (pedidos dele, 26/12/2026). Foto, nome e cor ficam na conta (em cima, na
+// No celular: o Pisca com o nome do jogo, Jogar, Salas e o Modo solo (no navegador, a amostra com o capítulo 1); no app, mais o Treino (pedidos dele, 26/12/2026 e 01/01/2027). Foto, nome e cor ficam na conta (em cima, na
 // direita); quem não tem conta escolhe o nome na janela que abre ao jogar (nomeAbre) ou no Mais. O Desafio
 // fica na aba de baixo e no Jogar; criar sala, código e salas abertas ficam em Salas; o resto, no Mais. Em telas maiores, o início é o completo.
 const celSalasTxt=()=>{const n=(HOME_SALAS.lista||[]).filter(x=>!x.jogando&&!x.privada&&x.n<x.max).length;return n?n+(n===1?' aberta':' abertas'):''};
-const celSoloTxt=()=>SOLO_AP.pr?'Prêmio':SOLO_AP.dia&&!SOLO_AP.fez?'Fase do dia':SOLO_AP.seq>1?SOLO_AP.seq+' dias':'';
+const celSoloTxt=()=>!SOLO_AP?soloDemoTxt(soloDaqui(),'Capítulo 1'):SOLO_AP.pr?'Prêmio':SOLO_AP.dia&&!SOLO_AP.fez?'Fase do dia':SOLO_AP.seq>1?SOLO_AP.seq+' dias':'';
 function homeCelHtml(ok,natal){
   const semNet=SOLO_AP&&!navigator.onLine; // sem internet, no app: o que funciona vem primeiro
-  const solo=SOLO_AP?`<button type="button" class="hm-jogar celsolo" onclick="SOLO_AP.abre()">${CEL_ICO.lamp}<b>Modo solo</b><em>${celSoloTxt()}</em></button>`:'';
+  const solo=soloDaqui()?`<button type="button" class="hm-jogar celsolo" onclick="soloDaqui().abre()">${CEL_ICO.lamp}<b>Modo solo</b><em>${celSoloTxt()}</em></button>`:'';
   return `<div class="hm hmcel"><section class="hm-palco" aria-label="Jogar">
     ${piscaMarca(true)}
     ${natal}
@@ -7783,7 +7801,7 @@ function contaInicia(){
       try{const de=nomeDono(),meu=!de||de===u.uid; // o nome que está aqui é de outra conta: a conta nova não nasce com ele
         const j=await contaApi('POST',{acao:'entrar',nome:meu?myName():'',cor:meu?myColor():'',app:await appVersao()});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null;if(j.alpha)setTimeout(()=>toast('Você ganhou o título 🧪 Alpha Tester. Obrigado por testar o app!'),2600);if(j.podio)setTimeout(()=>campGanhei(j.podio),j.alpha?6000:1800)}
       catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
-      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre).then(respLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>{if(SOLO_AP)SOLO_AP.junta()});
+      contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre).then(respLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>SOLO_AP?SOLO_AP.junta():soloDemoConta()).catch(e=>console.warn(e));
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
       if(CONTA_UI.esperando){CONTA_UI.esperando=false;toast('✔ Você entrou'+(CONTA.perfil?' como '+CONTA.perfil.nome:'')+'!')}
     }

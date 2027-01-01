@@ -47,7 +47,7 @@ async function sincroniza(uid, body) {
   const dsf = Object.keys(hist).filter(d => DIA.test(d) && d >= INICIO && d <= hoje).sort(); // dias em que terminou o Desafio: também valem moeda e contam nos dias seguidos
   const mis = Object.keys(feitas).filter(d => DIA.test(d) && d <= hoje).sort(); // dias em que fechou as três missões (_missoes.js)
   for (let i = 0; i < 6; i++) {
-    const atual = await lerEtag(cam), tinha = limpa(atual.v, agora), r = veio ? junta(tinha, veio) : tinha;
+    const atual = await lerEtag(cam), tinha = limpa(atual.v, agora), r = veio ? junta(tinha, veio) : tinha; if (veio && typeof body.solo.rosto !== 'string') r.rosto = tinha.rosto; // a amostra do site não tem visuais: fica o da conta
     // visual novo que nem com todas as moedas ganhas daria para comprar não entra
     const pode = ganhas(r, dsf, mis, camp); r.tem = r.tem.filter(x => tinha.tem.includes(x) || VISUAIS[x] <= pode); if (!r.tem.includes(r.rosto)) r.rosto = '';
     if (JSON.stringify(r) === JSON.stringify(tinha)) return { solo: r, dsf, mis, camp, tem: !!atual.v };
