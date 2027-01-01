@@ -1286,6 +1286,8 @@ html[data-estilo="natal"] .ring svg.lampadas.k2 .lamp{stroke:var(--ac)}
 #bugbtn.bugflut:hover,#bugbtn.bugflut:focus-visible{background:var(--ac);color:var(--acs);filter:none}
 .bugflut:active{transform:translateY(2px);box-shadow:none}
 @media(max-width:520px){.bugflut{top:12px;left:8px;height:38px;min-width:38px;border-width:2px;box-shadow:none}.bugflut span{width:34px;font-size:22px}.bugflut:hover em{max-width:0;opacity:0;padding:0}}
+#prepx{display:none}
+@media(max-width:980px){body.prep:not(.nasala):not(.tv) #prepx{display:flex;position:absolute;z-index:5;top:12px;right:10px}body.prep .prepini{display:none}}
 /* ===== celular: menos margem em volta e cartões de conta/ranking que cabem ===== */
 .hcard{overflow:hidden}
 @media(max-width:520px){
@@ -2361,11 +2363,12 @@ button.escsair{flex:1;height:52px;border-radius:18px;--eb:rgba(176,18,58,.15);--
 .infotv small{font-size:13px;font-weight:600;color:var(--tx2)}
 .infotv b{font-family:'Rubik Preta',sans-serif;font-weight:400;font-size:44px;letter-spacing:5px;line-height:1.1;color:var(--act)}
 .infopassos{margin:16px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.45}
-@media(max-width:980px){body.partidatab .sbarra,body.fimtab .sbarra{display:none!important}}
+@media(max-width:980px){body.partidatab .sbarra,body.fimtab .sbarra{display:none!important}
+  button.sbsair{order:9}.sbsair>svg:not(.sbx){display:none}.sbarra .sbtit,.ptopo .pttit{align-items:flex-start;text-align:left;padding-left:6px}} /* no celular, sair é o X no canto direito, igual às janelas */
 @media(min-width:981px){
   body.nasala .sbarra{gap:12px;padding:0 0 16px;border-bottom:1px solid rgb(var(--fio)/.08)}
   button.sbbt{height:48px;padding:0 16px;border-radius:18px;--eb:rgb(var(--fio)/.07)}
-  button.sbsair{padding:0 16px 0 12px;--eb:none;--es:inset 0 0 0 1.5px rgb(var(--fio)/.2)}
+  .sbx{display:none}button.sbsair{padding:0 16px 0 12px;--eb:none;--es:inset 0 0 0 1.5px rgb(var(--fio)/.2)}
   .sbtx,button.sbpc{display:inline-flex}
   .sbtit{flex:0 1 auto;align-items:flex-start;text-align:left;margin:0 auto 0 6px}
   .sbtit b{font-size:24px}.sbtit b.sblocal{font-size:18px}.sbtit span{font-size:13.5px}
@@ -3654,6 +3657,7 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
   }
 })()</script>
 <div id="fundo" aria-hidden="true"></div>
+<button id="prepx" class="eb escx" aria-label="Sair para o início" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button id="bugbtn" class="bugflut" title="Reportar um problema no site" aria-label="Reportar um problema no site" onclick="bugAbre()"><span>!</span><em>Reportar problema</em></button>
 <div class="wrap">
   <div id="sbarra" class="sbarra" role="toolbar" aria-label="Sala"></div>
@@ -4477,7 +4481,7 @@ function renderPanel(){
   if(svOn()){el.innerHTML=svHtml();qeDepois();return}
   if(G.phase==='setup'){
     const total=Q?G.selThemes.reduce((s,k)=>s+QNj(k,G.selThemes),0):0;
-    let h=`<div class="prepgrid"><div class="pcol"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Novo jogo</h2><button class="small" onclick="goHome()">${ICON_CASA}Início</button></div><div class="setup-row"><label style="flex:none">Jogadores:</label><select aria-label="Número de jogadores" onchange="G.count=+this.value;G.pickColor=null;render()">${[2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===G.count?'selected':''}>${n}</option>`).join('')}</select></div>`;
+    let h=`<div class="prepgrid"><div class="pcol"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Novo jogo</h2><button class="small prepini" onclick="goHome()">${ICON_CASA}Início</button></div><div class="setup-row"><label style="flex:none">Jogadores:</label><select aria-label="Número de jogadores" onchange="G.count=+this.value;G.pickColor=null;render()">${[2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===G.count?'selected':''}>${n}</option>`).join('')}</select></div>`;
     padPlayers();
     h+=`<div class="gentetit"><h2 style="margin-top:12px">Na ordem de jogar</h2><button type="button" class="linkbtn" onclick="shuffleSetup()">Sortear a ordem</button></div><div class="plist">`;const tL=G.equipes?timesLocal():[];
     for(let i=0;i<G.count;i++){
@@ -6798,11 +6802,12 @@ function verTab(on){
 addEventListener('keydown',e=>{if(e.key==='Escape'&&VERTAB){e.preventDefault();verTab(false)}});
 function menuPSair(){MENU_P=3;menuPRender()}
 function naSala(){return !!MODE&&!ENTRANDO&&!TV&&(online()||!!G.phase&&G.phase!=='setup'&&Array.isArray(G.players))}
+const SAIR_X=ESC_X.replace('<svg','<svg class="sbx"');
 function barraHtml(){ // barra da sala e da partida (design/JANELAS-BARRA-CRIAR.md, parte 2)
   const on=online(),lobby=on&&(!G.phase||G.phase==='setup'),n=lobby?lobbyOrder().length:(G.players||[]).length,nc=on?chatNaoLidas():0;
   const sub=lobby?`Sala de espera · ${n} pessoa${n===1?'':'s'}`:G.phase==='won'?'Fim de jogo':svOn()?(G.pi?'Pirâmide':G.tj?'Todos juntos':G.qe?'Quem sou eu?':'Sobrevivência'):'Rodada '+G.round;
   const bt=(cls,ico,t,rot,faz,extra='')=>`<button type="button" class="eb sbbt ${cls}" aria-label="${rot}" onclick="${faz}">${ico}<span class="sbtx">${t}</span>${extra}</button>`;
-  return (on?bt('sbsair',PT_ICO.sair,'Sair','Sair da sala','menuPSair()'):bt('sbsair',PT_ICO.casa,'Início','Início (a partida fica salva)','goHome()'))
+  return (on?bt('sbsair',SAIR_X+PT_ICO.sair,'Sair','Sair da sala','menuPSair()'):bt('sbsair',SAIR_X+PT_ICO.casa,'Início','Início (a partida fica salva)','goHome()'))
     +`<div class="sbtit"><b${on?'':' class="sblocal"'}>${on?esc(ROOM):'Neste aparelho'}</b><span>${sub}</span></div>`
     +(on?bt('sbchat',PT_ICO.chat,'Chat','Chat da sala','chatAbre()',`<span class="chatn" id="sbchatn">${nc?(nc>9?'9+':nc):''}</span>`):'')
     +bt('sbpc',ICO.config,'Configurações','Configurações','cfgAbre()')
@@ -6815,8 +6820,8 @@ function barraRender(){
 }
 function ptopoHtml(){
   const n=online()?chatNaoLidas():0;
-  const sair=online()?`<button type="button" class="eb ptbt" aria-label="Sair da partida" onclick="menuPSair()">${PT_ICO.sair}</button>`:`<button type="button" class="eb ptbt" aria-label="Início (a partida fica salva)" onclick="goHome()">${PT_ICO.casa}</button>`;
-  return `<div class="ptopo">${sair}<div class="pttit"><span>${online()?'Sala '+esc(ROOM):'Neste aparelho'}</span><b>${G.phase==='won'?'Fim de jogo':'Rodada '+G.round}</b></div>${partidaTab()?`<button type="button" class="eb ptbt" id="vertabbtn" aria-label="Ver tabuleiro" title="Ver tabuleiro" onclick="verTab(true)">${PT_ICO.tab}</button>`:''}${online()?`<button type="button" class="eb ptbt" aria-label="Chat da sala" onclick="chatAbre()">${PT_ICO.chat}<span class="chatn" id="ptchatn">${n?(n>9?'9+':n):''}</span></button>`:''}<button type="button" class="eb ptbt" id="menupbtn2" aria-label="Menu da partida" aria-haspopup="dialog" onclick="menuPAbre()">${MENU_ICO.menu}</button></div>`;
+  const sair=online()?`<button type="button" class="eb ptbt" aria-label="Sair da partida" onclick="menuPSair()">${SAIR_X}</button>`:`<button type="button" class="eb ptbt" aria-label="Sair para o início (a partida fica salva)" onclick="goHome()">${SAIR_X}</button>`;
+  return `<div class="ptopo"><div class="pttit"><span>${online()?'Sala '+esc(ROOM):'Neste aparelho'}</span><b>${G.phase==='won'?'Fim de jogo':'Rodada '+G.round}</b></div>${partidaTab()?`<button type="button" class="eb ptbt" id="vertabbtn" aria-label="Ver tabuleiro" title="Ver tabuleiro" onclick="verTab(true)">${PT_ICO.tab}</button>`:''}${online()?`<button type="button" class="eb ptbt" aria-label="Chat da sala" onclick="chatAbre()">${PT_ICO.chat}<span class="chatn" id="ptchatn">${n?(n>9?'9+':n):''}</span></button>`:''}<button type="button" class="eb ptbt" id="menupbtn2" aria-label="Menu da partida" aria-haspopup="dialog" onclick="menuPAbre()">${MENU_ICO.menu}</button>${sair}</div>`;
 }
 function trilhaHtml(){ // o caminho até o fim em linha reta, com quem está onde e o trecho que a ficha vale; tocar abre o tabuleiro
   const F=FINAL||1,x=n=>Math.max(0,Math.min(100,n/F*100)),alvo=targetPos(),cur=G.players[G.cur],l=G.players.map((p,i)=>({i,p,x:x(p.pos||0)})).sort((a,b)=>a.x-b.x);
@@ -7315,7 +7320,7 @@ async function dupLembra(id){
   try{await amigosApi('POST',{acao:'lembrar',id});dupMandados(id);toast(`Aviso mandado para ${a.nome}.`)}catch(e){toast(e.message)}
   dupPinta();
 }
-function dupPinta(){document.querySelectorAll('.dupbl').forEach(e=>{e.outerHTML=dupBlocoHtml()});if(INFO==='dupla')infoRender()}
+function dupPinta(){document.querySelectorAll('.dupbl:not(.widbl)').forEach(e=>{e.outerHTML=dupBlocoHtml()});if(INFO==='dupla')infoRender()}
 // a lista de amigos chegou: mostra o que mudou
 function dupChegou(antes,d){
   const v=antes&&!MODE&&!document.hidden&&document.getElementById('desafiobox').style.display==='none'?d.amigos.find(x=>x.dup&&x.dup.hoje&&x.dup.n>1&&antes.amigos.some(y=>y.id===x.id&&y.dup&&y.dup.ele===false)):null;
