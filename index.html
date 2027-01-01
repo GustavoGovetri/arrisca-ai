@@ -791,7 +791,7 @@ input.chama{animation:chama .9s}
 button.olho,button.olho:hover:not(:disabled),button.olho:active:not(:disabled){transform:translateY(-50%)} /* sem isso o botão descia ao passar o mouse */
 .ctbanner{display:flex;align-items:center;gap:14px;padding:14px;margin:0 0 14px;border-radius:24px;background:color-mix(in srgb,var(--c) 26%,#2B0510)}
 button.ctcart{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 12px;border-radius:16px;--eb:var(--ac);--ec:var(--acs);font-weight:700;font-size:13.5px}.ctcart svg{width:22px;height:22px}
-.ctquem .titulo{margin:5px 0 1px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ctquem .titulo{margin:5px 0 1px;max-width:100%;white-space:normal;text-wrap:balance;border-radius:13px}
 button.ctlinha{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;margin-top:8px;border-radius:18px;text-align:left;font-size:16px;--eb:rgb(var(--fio)/.07)}
 .ctlinha b{flex:1;font-weight:600}.ctlinha>svg{flex:none;width:18px;height:18px;opacity:.7;transition:transform .15s}.ctlinha[aria-expanded=true]>svg{transform:rotate(90deg)}.ctlinha .titulo{font-size:13px;padding:3px 10px;margin:0}.ctnada{color:var(--tx2);font-size:15px}
 .ctcor{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 3px var(--tx)}
@@ -885,7 +885,7 @@ html.parado .silhmapa i{animation:none}
 .nivchip.on:hover:not(:disabled){background:var(--btn-h)}
 .nivchip small{opacity:.8;font-weight:600;font-size:11px}
 .rknome .titulo{font-size:10.5px}
-@media(max-width:640px){.rknome .titulo{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:4px 0 0;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:640px){.rknome .titulo{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:4px 0 0;padding:1px 6px;letter-spacing:0;white-space:normal;text-wrap:balance;border-radius:10px}}
 .somvol{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font-size:15.5px;font-weight:600}
 .somvol input[type=range]{flex:1;min-width:0;accent-color:var(--ac);height:28px}
 .somvols{margin:10px 0 4px;padding:6px 14px;border-radius:20px;background:rgb(var(--fio)/.07)}.somvols.somoff{opacity:.5}
@@ -2524,6 +2524,11 @@ input,textarea,select,#painelbox{-webkit-user-select:text;user-select:text}
 /* na foto: tamanhos em % da própria foto, para servir em qualquer bancada */
 .cmcoroa{position:absolute;top:-32%;right:-17%;width:62%;height:62%;transform:rotate(20deg);filter:drop-shadow(0 2px 1px rgba(0,0,0,.45));pointer-events:none}
 .cmcoroa path{fill:var(--ac);stroke:var(--acs);stroke-width:1.6;stroke-linejoin:round}
+/* moldura do campeão do mês: a foto ganha uma volta de lâmpadas acesas enquanto a coroa for dele. Girar meio passo troca as acesas pelas apagadas */
+.rk:has(.cmnome) .rkav,.amg:has(.cmnome) .swatch,.lob:has(.cmnome)>.swatch,.tvj:has(.cmnome) .pawn,.pijl:has(.cmnome) .piav,.ctbanner:has(.cmnome) .ctav{position:relative}
+.svfoto:has(.cmcoroa)::after,.rdav:has(.cmcoroa)::after,.cmav:has(.cmcoroa)::after,.rk:has(.cmnome) .rkav::after,.amg:has(.cmnome) .swatch::after,.lob:has(.cmnome)>.swatch::after,.tvj:has(.cmnome) .pawn::after,.pijl:has(.cmnome) .piav::after,.ctbanner:has(.cmnome) .ctav::after{content:'';display:block;opacity:1;width:auto;height:auto;position:absolute;inset:calc(-11% - 4px);border-radius:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='none' stroke='%238A4B00' stroke-width='9.6'/><circle cx='50' cy='50' r='45' fill='none' stroke='%23E89A00' stroke-width='7'/><circle cx='50.0' cy='5.0' r='3.4' fill='%23FFC21A'/><circle cx='67.2' cy='8.4' r='4' fill='%23FFF8DC'/><circle cx='81.8' cy='18.2' r='3.4' fill='%23FFC21A'/><circle cx='91.6' cy='32.8' r='4' fill='%23FFF8DC'/><circle cx='95.0' cy='50.0' r='3.4' fill='%23FFC21A'/><circle cx='91.6' cy='67.2' r='4' fill='%23FFF8DC'/><circle cx='81.8' cy='81.8' r='3.4' fill='%23FFC21A'/><circle cx='67.2' cy='91.6' r='4' fill='%23FFF8DC'/><circle cx='50.0' cy='95.0' r='3.4' fill='%23FFC21A'/><circle cx='32.8' cy='91.6' r='4' fill='%23FFF8DC'/><circle cx='18.2' cy='81.8' r='3.4' fill='%23FFC21A'/><circle cx='8.4' cy='67.2' r='4' fill='%23FFF8DC'/><circle cx='5.0' cy='50.0' r='3.4' fill='%23FFC21A'/><circle cx='8.4' cy='32.8' r='4' fill='%23FFF8DC'/><circle cx='18.2' cy='18.2' r='3.4' fill='%23FFC21A'/><circle cx='32.8' cy='8.4' r='4' fill='%23FFF8DC'/></svg>") center/100% 100% no-repeat;pointer-events:none;animation:cmvolta 1.1s steps(1) infinite}
+@keyframes cmvolta{50%{transform:rotate(22.5deg)}}.cmcoroa{z-index:1}.cmesp .cmav::after{content:none}.rk:has(.cmnome) .rkav{margin:0 4px}.amg:has(.cmnome) .swatch,.lob:has(.cmnome)>.swatch{border-color:#8A4B00}.cmav.cam{box-shadow:none}
+@media(prefers-reduced-motion:reduce){.svfoto:has(.cmcoroa)::after,.rdav:has(.cmcoroa)::after,.cmav:has(.cmcoroa)::after,.rk:has(.cmnome) .rkav::after,.amg:has(.cmnome) .swatch::after,.lob:has(.cmnome)>.swatch::after,.tvj:has(.cmnome) .pawn::after,.pijl:has(.cmnome) .piav::after,.ctbanner:has(.cmnome) .ctav::after{animation:none}}
 .svfoto{position:relative}.svfoto:has(.cmcoroa)+.svolho,.rdav:has(.cmcoroa)+.svolho{left:auto;right:calc(50% + 14px)}
 .cmav{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--t);height:var(--t);border-radius:50%;color:#1a0e14;font:400 calc(var(--t)*.46)/1 'Rubik Preta',sans-serif}
 .cmav.cam{box-shadow:0 0 0 3px var(--ac)}
@@ -3717,7 +3722,7 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
         <li>Cada um joga no próprio celular. No Tabuleiro, são 30 segundos para digitar a resposta; se não for igual à oficial, a turma vota se vale.</li>
         <li>Quem cria a sala escolhe o jogo, os temas e as outras opções, e se a sala é aberta ou privada (com senha).</li>
         <li>Desfazer uma jogada ou tirar alguém que sumiu também é por votação.</li>
-        <li>Com conta, as partidas online valem pontos no ranking 🏆 (fácil 1, médio 2, difícil 3, impossível 5 e vitória +10), conquistas, títulos e amigos 👥. Quem fecha o mês na frente é o campeão do mês: aparece no início do site, usa a coroa o mês seguinte inteiro e fica para sempre com o título daquele mês. O 2º e o 3º também ganham título. O ranking da semana é só pela disputa: vai de segunda a domingo e não para na virada do mês.</li>
+        <li>Com conta, as partidas online valem pontos no ranking 🏆 (fácil 1, médio 2, difícil 3, impossível 5 e vitória +10), conquistas, títulos e amigos 👥. Quem fecha o mês na frente é o campeão do mês: aparece no início do site, usa a coroa e a moldura de luzes na foto o mês seguinte inteiro e fica para sempre com o título daquele mês. O 2º e o 3º também ganham título. O ranking da semana é só pela disputa: vai de segunda a domingo e não para na virada do mês.</li>
         <li><b>👪 Turma:</b> perguntas que você mesmo escreve em Conta → Perguntas (ex.: "Em que cidade a vó nasceu?"). Quem criou a sala liga o tema e elas caem no jogo como as outras. Só em sala privada, e não valem ranking.</li>
         <li><b>Modo TV:</b> na TV (ou num computador ligado nela), abra o site, digite o código da sala e toque em <b>Abrir como TV</b>. Ela mostra o jogo, a pergunta, o tempo e o placar em tela grande, e na sala de espera um QR code para o pessoal entrar. A TV não conta como jogador.</li>
       </ul>
@@ -7377,14 +7382,14 @@ function campPodioHtml(){
   const l=d.l.slice(0,3),g=campDe(d),v=d.l.find(x=>x.pos>1);
   const sub=g.length>1?`Terminaram iguais, com ${campPts(g[0].p)}`:v?`${campPts(g[0].p)}, ${campNum(g[0].p-v.p)} na frente de ${esc(v.n)}`:campPts(g[0].p);
   const col=i=>{const x=l[i],um=x.pos===1;return `<div class="pdcol p${um?1:i+1}">${um?`<span class="cmesp">${CAMP_LUZES}${campAv(x,88,1)}</span>`:campAv(x,58)}<b class="pdnome">${esc(x.n)}</b><span class="pdcasa">${campPts(x.p)}</span><div class="pdbloco"><span>${x.pos}º</span></div></div>`};
-  const [,m]=d.mes.split('-').map(Number),de=campNomeMes(m),em=campNomeMes(m%12+1),eu=CAMP.meu&&CAMP.meu.mes===d.mes&&CAMP.meu.pos;
-  const pr=eu?`<p class="cmpr eu"><b>${eu===1?'O campeão é você!':`Você ficou em ${eu}º!`}</b> ${eu===1?`A coroa é sua até o fim de ${em}, e o título Campeão de ${de} é seu para sempre.`:`O título ${eu}º lugar de ${de} é seu para sempre.`} Para usar, abra Conta e toque em Título.</p>`:`<p class="cmpr">Prêmio: a coroa até o fim de ${em} e o título Campeão de ${de} para sempre. O 2º e o 3º também ganharam título.</p>`;
+  const [ano,m]=d.mes.split('-').map(Number),de=campNomeMes(m)+' de '+ano,em=campNomeMes(m%12+1),eu=CAMP.meu&&CAMP.meu.mes===d.mes&&CAMP.meu.pos;
+  const pr=eu?`<p class="cmpr eu"><b>${eu===1?'O campeão é você!':`Você ficou em ${eu}º!`}</b> ${eu===1?`A coroa e a moldura de luzes na foto são suas até o fim de ${em}, e o título Campeão de ${de} é seu para sempre.`:`O título ${eu}º lugar de ${de} é seu para sempre.`} Para usar, abra Conta e toque em Título.</p>`:`<p class="cmpr">Prêmio: a coroa e a moldura de luzes na foto até o fim de ${em}, e o título Campeão de ${de} para sempre. O 2º e o 3º também ganharam título.</p>`;
   return `<p class="cmsub">${sub}</p><div class="podio">${(l.length>2?[1,0,2]:l.length>1?[1,0]:[0]).map(col).join('')}</div>${pr}<button type="button" class="eb escok" onclick="campManda()">Mandar para o grupo</button><button type="button" class="hm-link cmtodos" onclick="infoFecha();RANK.periodo='campeoes';rankingAbre()">Ver todos os campeões</button>`;
 }
 function campGaleriaHtml(d){
   const a=d.atual,q=a.dias<1?'Fecha hoje, à meia-noite.':a.dias===1?'Fecha amanhã, à meia-noite.':`Fecha em ${a.dias} dias.`;
   let h=`<div class="cmagora">${a.l.length?campAv(a.l[0],42):''}<span><b>${a.nome} ainda está em jogo</b><small>${a.l.length?`${esc(campNomes(a.l))} na frente com ${campPts(a.l[0].p)}.`:'Ninguém pontuou ainda.'} ${q}</small></span></div>`;
-  if(!d.meses.length)return h+vazioHtml('O primeiro campeão sai no dia 1º','Quem tiver mais pontos no fim do mês entra aqui, usa a coroa o mês seguinte inteiro e ganha o título do mês.');
+  if(!d.meses.length)return h+vazioHtml('O primeiro campeão sai no dia 1º','Quem tiver mais pontos no fim do mês entra aqui, usa a coroa e a moldura de luzes o mês seguinte inteiro e ganha o título do mês.');
   let ano='';
   d.meses.forEach(m=>{
     const g=campDe(m),o=m.l.filter(x=>x.pos>1).slice(0,2),y=m.mes.slice(0,4);
@@ -7893,7 +7898,7 @@ function contaHtml(){
   const cor=CONTA_UI.pcor||p.cor||myColor()||'#ffd000';
   const google=u.provedor==='google.com';
   const tit=titLista(d).find(x=>x.nv&&x.id===p.titulo);
-  const topo=`<div class="ctbanner" style="--c:${cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}</b>${tit?`<span class="titulo tn${tit.nv}">${esc(tit.t)}</span>`:''}${p.id?`<small class="ctid">ID ${fmtId(p.id)}${NOAPP?'':` <button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','ID copiado')">copiar</button>`}</small>`:''}</div>${p.id&&d?`<button type="button" class="eb ctcart" onclick="cartaoAbre()">${ICO.compartilhar}Cartão</button>`:''}</div>
+  const topo=`<div class="ctbanner" style="--c:${cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}${coroaNome({k:((d&&d.eventos)||[]).some(e=>e.id==='ev-camp'+campMes()&&e.nv===11)})}</b>${tit?`<span class="titulo tn${tit.nv}">${esc(tit.t)}</span>`:''}${p.id?`<small class="ctid">ID ${fmtId(p.id)}${NOAPP?'':` <button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','ID copiado')">copiar</button>`}</small>`:''}</div>${p.id&&d?`<button type="button" class="eb ctcart" onclick="cartaoAbre()">${ICO.compartilhar}Cartão</button>`:''}</div>
     <div class="abas ctabas cinco">${[['perfil','Perfil'],['part','Partidas'],['conq','Conquistas'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" aria-pressed="${CONTA_UI.tab===k}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
   if(CONTA_UI.tab==='conq')return topo+conquistasHtml(d);
   if(CONTA_UI.tab==='part')return topo+partidasHtml(d);
@@ -8029,7 +8034,7 @@ function rkQuando(d){
   const [a,m,dia]=diaBrasilia().split('-').map(Number),n=new Date(Date.UTC(a,m,0)).getUTCDate()-dia,mes=campNomeMes(m),u=campSemana()&&CAMP.mes===campMes()&&CAMP.d;
   if(campSemana()&&!u)campCarrega(); // quando chegar, campCarrega desenha o ranking de novo
   return (u?`<button type="button" class="eb cmagora rkult" onclick="rankingFecha();infoAbre('podio')">${campAv(campDe(u)[0],42,1)}<span><b>${esc(campTit(u))}</b><small>${campPts(campDe(u)[0].p)}. Ver o pódio</small></span>${ICO.seta}</button>`:'')
-    +`<div class="rkpremio"><svg viewBox="0 0 24 24" aria-hidden="true">${COROA_D}</svg><span><b>${esc(d.texto)}, ${n<1?'fecha hoje à meia-noite':n===1?'fecha amanhã à meia-noite':`faltam ${n} dias`}</b><small>O 1º lugar usa a coroa em ${campNomeMes(m%12+1)} e fica para sempre com o título Campeão de ${mes}. O 2º e o 3º também ganham título.</small></span></div>`;
+    +`<div class="rkpremio"><svg viewBox="0 0 24 24" aria-hidden="true">${COROA_D}</svg><span><b>${esc(d.texto)}, ${n<1?'fecha hoje à meia-noite':n===1?'fecha amanhã à meia-noite':`faltam ${n} dias`}</b><small>O 1º lugar ganha a coroa e a moldura de luzes na foto por um mês, e fica para sempre com o título Campeão de ${mes} de ${a}. O 2º e o 3º também ganham título.</small></span></div>`;
 }
 function rankingHtml(){
   const d=RANK.dados;

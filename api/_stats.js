@@ -29,8 +29,8 @@ const EVENTOS = [
 const MES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const PODIO = { 1: ['🏆', 'Campeão de ', 11], 2: ['🥈', '2º lugar de ', 10], 3: ['🥉', '3º lugar de ', 10] };
 const podioLista = s => Object.entries(s.camp).sort((a, b) => b[0].localeCompare(a[0])).map(([m, pos]) => {
-  const [e, t, nv] = PODIO[pos], nome = MES_NOME[+m.slice(5) - 1];
-  return { id: 'ev-camp' + m, e, ti: t + nome, n: 'Ranking de ' + nome, d: 'Terminou ' + nome + ' de ' + m.slice(0, 4) + ' em ' + pos + 'º no ranking', mes: m, alvo: 1, prog: 1, ok: true, nv };
+  const [e, t, nv] = PODIO[pos], nome = MES_NOME[+m.slice(5) - 1] + ' de ' + m.slice(0, 4);
+  return { id: 'ev-camp' + m, e, ti: t + nome, n: 'Ranking de ' + nome, d: 'Terminou ' + nome + ' em ' + pos + 'º no ranking', mes: m, alvo: 1, prog: 1, ok: true, nv };
 });
 const n5 = a => Array.from({ length: 5 }, (_, i) => Math.max(0, Math.floor(+((a || [])[i]) || 0)));
 function normaliza(s) {
