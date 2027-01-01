@@ -13,7 +13,7 @@ const mesAntes = id => { const [a, m] = id.split('-').map(Number); return m === 
 const agora = () => ST.periodo(Date.now() - FOLGA);
 
 const fotoMini = f => typeof f === 'string' && f.length <= 12000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(f) ? f : null;
-const tituloOk = t => t && typeof t === 'object' && typeof t.x === 'string' ? { x: t.x.slice(0, 40), n: Math.max(1, Math.min(8, +t.n || 1)) } : null;
+const tituloOk = t => t && typeof t === 'object' && typeof t.x === 'string' ? { x: t.x.slice(0, 40), n: Math.max(1, Math.min(11, +t.n || 1)) } : null;
 // ranking de um período em ordem, com a posição (empate fica na mesma)
 function linhas(dados) {
   const l = Object.entries(dados || {}).filter(([, v]) => v && +v.p > 0)
@@ -45,6 +45,13 @@ const lista = v => Object.values((v && v.l) || {}).filter(x => x && +x.p > 0);
 // contas que usam a coroa agora; se o banco falhar, ninguém fica sem entrar na sala por causa dela
 const coroas = () => ultimo().then(u => new Set(u.l.filter(x => x.pos === 1 && x.uid).map(x => x.uid)), () => new Set());
 
+// o prêmio de quem ficou entre os três: devolve { mes, nome, pos } se a conta está no pódio do último mês fechado e ainda não recebeu
+async function premio(uid) {
+  const u = await ultimo(), x = u.l.find(y => y.uid === uid);
+  if (!x || !(x.pos >= 1 && x.pos <= 3) || await ler('usuarios/' + uid + '/stats/camp/' + u.mes)) return null;
+  return { mes: u.mes, nome: nomeMes(u.mes), pos: x.pos };
+}
+
 const publica = (x, comFoto) => x.uid ? { pos: x.pos, p: x.p, n: x.n, c: x.c || null, f: comFoto ? fotoMini(x.f) : null } : { pos: x.pos, p: x.p, n: 'Conta apagada', c: null, f: null };
 async function doMes() {
   const u = await ultimo();
@@ -72,4 +79,4 @@ async function apagaDe(uid, nome) {
   return mapa;
 }
 
-module.exports = { linhas, nomeMes, coroas, doMes, galeria, apagaDe };
+module.exports = { linhas, nomeMes, coroas, premio, doMes, galeria, apagaDe };

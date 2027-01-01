@@ -25,6 +25,13 @@ const EVENTOS = [
   { id: 'natal2026', mes: '2026-12', e: '🎄', ti: 'Natal 2026', n: 'Evento de Natal 2026', d: 'Jogue 5 partidas online com conta em dezembro de 2026', alvo: 5 },
   { id: 'alpha', e: '🧪', ti: 'Alpha Tester', n: 'Teste fechado do app', d: 'Usou o app antes de ele ser lançado', alvo: 1, nv: 9 } // dado por api/_app.js
 ];
+// pódio do mês (api/_campeoes.js): cada mês em que a conta ficou entre os três primeiros dá um título para sempre
+const MES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const PODIO = { 1: ['🏆', 'Campeão de ', 11], 2: ['🥈', '2º lugar de ', 10], 3: ['🥉', '3º lugar de ', 10] };
+const podioLista = s => Object.entries(s.camp).sort((a, b) => b[0].localeCompare(a[0])).map(([m, pos]) => {
+  const [e, t, nv] = PODIO[pos], nome = MES_NOME[+m.slice(5) - 1];
+  return { id: 'ev-camp' + m, e, ti: t + nome, n: 'Ranking de ' + nome, d: 'Terminou ' + nome + ' de ' + m.slice(0, 4) + ' em ' + pos + 'º no ranking', mes: m, alvo: 1, prog: 1, ok: true, nv };
+});
 const n5 = a => Array.from({ length: 5 }, (_, i) => Math.max(0, Math.floor(+((a || [])[i]) || 0)));
 function normaliza(s) {
   s = s && typeof s === 'object' ? s : {};
@@ -35,7 +42,8 @@ function normaliza(s) {
     p: Math.max(0, +s.p || 0), a: n5(s.a), e: n5(s.e), v: Math.max(0, +s.v || 0), np: Math.max(0, +s.np || 0), mi: Math.max(0, Math.floor(+s.mi || 0)), du: Math.max(0, Math.floor(+s.du || 0)),
     seq: Math.max(0, +s.seq || 0), maxSeq: Math.max(0, +s.maxSeq || 0), tema,
     sem: per(s.sem), mes: per(s.mes), dia: { id: String((s.dia && s.dia.id) || ''), n: Math.max(0, +(s.dia && s.dia.n) || 0), v: Math.max(0, +(s.dia && s.dia.v) || 0) }, // v: vitórias do dia
-    ev: Object.fromEntries(EVENTOS.map(e => [e.id, Math.max(0, Math.floor(+(s.ev && s.ev[e.id]) || 0))]).filter(([, n]) => n > 0))
+    ev: Object.fromEntries(EVENTOS.map(e => [e.id, Math.max(0, Math.floor(+(s.ev && s.ev[e.id]) || 0))]).filter(([, n]) => n > 0)),
+    camp: Object.fromEntries(Object.entries(s.camp || {}).filter(([m, p]) => /^\d{4}-(0[1-9]|1[0-2])$/.test(m) && PODIO[p]).map(([m, p]) => [m, +p])) // {mês: 1, 2 ou 3}
   };
 }
 const soma = a => a.reduce((x, y) => x + y, 0);
@@ -84,7 +92,7 @@ function novaPartida(s, agora = Date.now()) {
 }
 function eventosLista(s) {
   s = normaliza(s);
-  return EVENTOS.map(e => ({ id: 'ev-' + e.id, e: e.e, ti: e.ti, n: e.n, d: e.d, mes: e.mes, alvo: e.alvo, prog: Math.min(e.alvo, s.ev[e.id] || 0), ok: (s.ev[e.id] || 0) >= e.alvo, nv: e.nv || 8 }));
+  return podioLista(s).concat(EVENTOS.map(e => ({ id: 'ev-' + e.id, e: e.e, ti: e.ti, n: e.n, d: e.d, mes: e.mes, alvo: e.alvo, prog: Math.min(e.alvo, s.ev[e.id] || 0), ok: (s.ev[e.id] || 0) >= e.alvo, nv: e.nv || 8 })));
 }
 
 // zera o que é da semana, do mês e do dia quando eles viram
@@ -126,6 +134,7 @@ function titulo(id, s, uid) {
   if (id === 'dono') return uid && require('./_auth').ehAdmin({ uid }) ? Object.assign({}, TITULO_DONO) : null;
   const ev = EVENTOS.find(e => 'ev-' + e.id === id);
   if (ev) return (normaliza(s).ev[ev.id] || 0) >= ev.alvo ? { id, x: ev.e + ' ' + ev.ti, n: ev.nv || 8 } : null;
+  if (/^ev-camp/.test(id)) { const t = podioLista(normaliza(s)).find(x => x.id === id); return t ? { id, x: t.e + ' ' + t.ti, n: t.nv } : null }
   const c = CONQ.find(x => x.id === id);
   if (!c) return null;
   const nivel = c.alvos.filter(a => c.v(normaliza(s)) >= a).length;

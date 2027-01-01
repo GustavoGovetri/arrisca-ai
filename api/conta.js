@@ -62,7 +62,16 @@ async function entrar(u, body, req) {
   let ganhou = false;
   try { ganhou = await APP.marca(u.uid, req, body.app, uid => poeStat(uid, 'ev', s => Object.assign({}, s.ev, { alpha: 1 }))) } catch (e) { console.warn('app:', e.message) }
   if (ganhou && !p.titulo) { p = Object.assign({}, p, { titulo: 'ev-alpha' }); await gravaVarios(mapaPerfil(u.uid, p, await ler('usuarios/' + u.uid + '/stats'))) } // quem já usa um título continua com o seu
-  return Object.assign({ perfil: perfilPublico(p, u), admin: ehAdmin(u), idade: await IDADE.estado(u.uid) }, ganhou ? { alpha: true } : {});
+  // ficou entre os três do mês que fechou: ganha o título (o de campeão já entra em uso em quem não escolheu nenhum)
+  let podio = null;
+  try {
+    podio = await require('./_campeoes').premio(u.uid);
+    if (podio) {
+      await poeStat(u.uid, 'camp', s => Object.assign({}, s.camp, { [podio.mes]: podio.pos }));
+      if (!p.titulo) { p = Object.assign({}, p, { titulo: 'ev-camp' + podio.mes }); await gravaVarios(mapaPerfil(u.uid, p, await ler('usuarios/' + u.uid + '/stats'))) }
+    }
+  } catch (e) { console.warn('campeao:', e.message) }
+  return Object.assign({ perfil: perfilPublico(p, u), admin: ehAdmin(u), idade: await IDADE.estado(u.uid) }, ganhou ? { alpha: true } : {}, podio ? { podio } : {});
 }
 
 // perfil novo e, junto, a linha da conta no ranking da semana e do mês atuais (nome, cor, título e foto aparecem lá)
