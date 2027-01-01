@@ -1,5 +1,5 @@
 // Contas do Arrisca Aí (função da Vercel). Toda chamada precisa do login: "Authorization: Bearer <ID token>".
-//   POST {acao:'entrar', nome, cor}      → devolve o perfil (cria na primeira vez) e se a conta é do dono
+//   POST {acao:'entrar', nome, cor, app} → devolve o perfil (cria na primeira vez) e se a conta é do dono
 //   GET  ?acao=eu                        → perfil, estatísticas, conquistas e histórico
 //   POST {acao:'perfil', nome, cor}      → muda nome e cor (no ranking também)
 //   POST {acao:'resposta', sala, jogo, dev, tk, ok, fim, modo, nj} → registra uma resposta de partida online
@@ -23,6 +23,7 @@ const PES = require('./_pessoas');
 const IDADE = require('./_idade');
 const { freia } = require('./_limite');
 const MIS = require('./_missoes');
+const APP = require('./_app');
 const temaOk = t => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(ST.TEMAS, t) || t === 'N'); // N: Natal
 
 const LIMITE_LISTA = 300, LIMITE_DIA = 400, HIST = 40, MAX_PARTIDAS = 100;
@@ -48,7 +49,7 @@ function perfilPublico(p, u) {
   return { nome: p.nome || '', cor: p.cor || null, titulo: p.titulo || '', foto: p.foto || null, fr: p.foto ? +p.fr || 0 : 0, criado: p.criado || '', esconde: { on: !!(p.esconde && p.esconde.on), visto: !!(p.esconde && p.esconde.visto) }, id: /^\d{8}$/.test(p.id || '') ? p.id : null, email: u.email, verificado: u.verificado, provedor: u.provedor };
 }
 
-async function entrar(u, body) {
+async function entrar(u, body, req) {
   const caminho = 'usuarios/' + u.uid + '/perfil';
   let p = await ler(caminho);
   if (!p || typeof p !== 'object') {
@@ -58,7 +59,10 @@ async function entrar(u, body) {
   }
   // ID público de 8 números (para os amigos acharem a conta sem ver o e-mail)
   if (!/^\d{8}$/.test(p.id || '')) p.id = await require('./amigos.js').garanteId(u.uid, p);
-  return { perfil: perfilPublico(p, u), admin: ehAdmin(u), idade: await IDADE.estado(u.uid) };
+  let ganhou = false;
+  try { ganhou = await APP.marca(u.uid, req, body.app, uid => poeStat(uid, 'ev', s => Object.assign({}, s.ev, { alpha: 1 }))) } catch (e) { console.warn('app:', e.message) }
+  if (ganhou && !p.titulo) { p = Object.assign({}, p, { titulo: 'ev-alpha' }); await gravaVarios(mapaPerfil(u.uid, p, await ler('usuarios/' + u.uid + '/stats'))) } // quem já usa um título continua com o seu
+  return Object.assign({ perfil: perfilPublico(p, u), admin: ehAdmin(u), idade: await IDADE.estado(u.uid) }, ganhou ? { alpha: true } : {});
 }
 
 // perfil novo e, junto, a linha da conta no ranking da semana e do mês atuais (nome, cor, título e foto aparecem lá)
@@ -411,7 +415,7 @@ async function desafio(u, body, get) {
 async function apagar(u) {
   const base = 'usuarios/' + u.uid;
   const rk = await ler(base + '/rk'), cuida = Object.keys((await ler(base + '/cuida')) || {});
-  const mapa = Object.assign(await require('./amigos.js').apagaDe(u.uid), await require('./_campeoes').apagaDe(u.uid), await require('./_treino').apagaDe(u.uid), await IDADE.apagaDe(u.uid), { [base]: null }); // some da lista dos amigos e libera o ID
+  const mapa = Object.assign(await require('./amigos.js').apagaDe(u.uid), await require('./_campeoes').apagaDe(u.uid), await require('./_treino').apagaDe(u.uid), await IDADE.apagaDe(u.uid), { [base]: null, ['noapp/' + u.uid]: null }); // some da lista dos amigos e libera o ID
   Object.keys(rk || {}).forEach(k => { const m = /^(semana|mes)_([-A-Za-z0-9]+)$/.exec(k); if (m) mapa['ranking/' + m[1] + '/' + m[2] + '/' + u.uid] = null });
   await gravaVarios(mapa);
   for (const x of cuida) await IDADE.naSala(x).catch(e => console.warn('chat do menor:', e.message)); // sem responsável, o chat fecha na sala em que a criança está
@@ -424,8 +428,8 @@ function lista(obj) {
 }
 async function painel() {
   const aberto = v => !!v && !v.resolvido;
-  const [bugs, reportes, erros, pessoas] = await Promise.all([DEV ? bugsDev() : ultimos('bugs', LIMITE_LISTA, aberto), ultimos('reportes', LIMITE_LISTA, aberto), ler('erros'), PES.painel()]);
-  return { pessoas, bugs: lista(bugs), reportes: lista(reportes), erros: listaErros(erros) };
+  const [bugs, reportes, erros, pessoas, app] = await Promise.all([DEV ? bugsDev() : ultimos('bugs', LIMITE_LISTA, aberto), ultimos('reportes', LIMITE_LISTA, aberto), ler('erros'), PES.painel(), APP.lista()]);
+  return { app, pessoas, bugs: lista(bugs), reportes: lista(reportes), erros: listaErros(erros) };
 }
 // erros automáticos (api/_erros.js): os mais recentes primeiro
 function listaErros(obj) {
@@ -466,7 +470,7 @@ module.exports = async (req, res) => {
     let r;
     if (get && acao === 'eu') r = await eu(u);
     else if (get && acao === 'painel') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo vê o painel.'); r = await painel() }
-    else if (!get && acao === 'entrar') r = await entrar(u, body);
+    else if (!get && acao === 'entrar') r = await entrar(u, body, req);
     else if (!get && acao === 'perfil') r = await mudaPerfil(u, body);
     else if (!get && acao === 'foto') r = await mudaFoto(u, body);
     else if (!get && acao === 'privacidade') r = await privacidade(u, body);

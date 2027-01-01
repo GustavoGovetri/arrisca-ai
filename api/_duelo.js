@@ -140,7 +140,7 @@ async function termina(u, id, d, eu, aux) {
     mapa['duelos/' + id + '/ate'] = agora + PRAZO;
     mapa['usuarios/' + d.para + '/duelos/' + id] = { com: d.de, quando: agora, vez: true };
     await gravaVarios(mapa);
-    await aux.notifica(u.uid, d.para, 'd', nome => ({ titulo: '⚔️ Duelo!', corpo: nome + ' te desafiou e acertou ' + ac + ' de ' + N + '. Consegue superar?', url: '/?duelo=' + id, tag: 'duelo-' + id }), PRAZO / 1000);
+    await aux.notifica(u.uid, d.para, 'd', nome => ({ titulo: '⚔️ Duelo!', corpo: nome + ' te desafiou e já jogou. Agora é a sua vez!', url: '/?duelo=' + id, tag: 'duelo-' + id }), PRAZO / 1000);
   } else {
     mapa['usuarios/' + d.para + '/duelos/' + id + '/vez'] = null;
     mapa['usuarios/' + d.de + '/duelos/' + id + '/novo'] = true;
@@ -197,7 +197,7 @@ async function ver(u, q, aux) {
     expirou: agora > prazo(d, u.uid) && !(eu.fim && ele.fim), recusado: !!d.recusado,
     meu: Object.assign({ i: eu.r.length, fim: !!eu.fim }, placar(eu)), dele: { fim: !!ele.fim }
   };
-  if (ele.fim) Object.assign(out.dele, placar(ele)); // a marca a bater aparece antes de jogar
+  if (eu.fim && ele.fim) Object.assign(out.dele, placar(ele)); // quanto o outro acertou só aparece depois de jogar
   if (eu.fim) out.itens = d.itens.map((x, k) => ({ t: x.t, q: x.q, o: x.o, nv: x.nv, c: x.c, eu: eu.r[k] || null, ele: ele.fim ? ele.r[k] || null : null }));
   if (eu.fim && ele.fim) {
     out.resultado = compara(eu, ele);
@@ -221,7 +221,7 @@ async function lista(u, aux) {
     else if (expirou) estado = 'expirou';
     else if (!eu.fim) estado = eu.r.length || eu.ini ? 'continuar' : 'jogar';
     else estado = 'esperando';
-    const o = { id, estado, quando: +x.quando || 0, ate: prazo(d, u.uid), papel: d.de === u.uid ? 'de' : 'para', novo: !!x.novo, qq: !!d.qq, com: await outroDe(d, u.uid, aux), meu: placar(eu), dele: ele.fim ? placar(ele) : null };
+    const o = { id, estado, quando: +x.quando || 0, ate: prazo(d, u.uid), papel: d.de === u.uid ? 'de' : 'para', novo: !!x.novo, qq: !!d.qq, com: await outroDe(d, u.uid, aux), meu: placar(eu), dele: ele.fim && eu.fim ? placar(ele) : null };
     if (estado === 'fim') o.resultado = compara(eu, ele);
     return o;
   }));

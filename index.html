@@ -395,6 +395,7 @@ button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
 .bitem{padding:10px 12px;border-radius:16px;background:rgb(var(--fio)/.05);border:1px solid rgb(var(--fio)/.08)}
 .bitem .bq{font-weight:600;overflow-wrap:anywhere}.bitem .ba{margin-top:3px;color:var(--vd);overflow-wrap:anywhere}.bitem .ba .muted{color:var(--tx2)}
 .bpe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.bacoes{margin-left:auto;display:flex;gap:6px}
+.titulo.tn9{background:linear-gradient(180deg,#8a6bff,#4f2fd6);color:#fff}
 .titulo.tn8{background:linear-gradient(180deg,#2fbf5b,#147a36);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45);box-shadow:0 1px 0 var(--k),0 0 0 1px #ffd23f inset,0 0 10px rgba(61,220,132,.45)}
 .natet{display:inline-flex;max-width:100%;box-sizing:border-box;padding:3px;border-radius:999px;background:repeating-linear-gradient(-45deg,#FFF6EA 0 6px,#E31B3B 6px 12px);box-shadow:0 4px 14px rgba(227,27,59,.35)}
 .natetin{display:inline-flex;align-items:center;gap:8px;min-width:0;padding:7px 16px 7px 12px;border-radius:999px;background:#7A0A1F;color:#FFD9DF;font-size:15px;line-height:1.2}
@@ -3598,7 +3599,7 @@ body.nasala .sbarra{background:var(--cx);border-radius:20px;padding:6px 10px}
 .rdtema{color:#FFF;background:var(--t)}.rdtemas.muitos .rdtema{box-shadow:none}
 .rdav.escuro,.trpeca.escuro,.ficha.escuro,.pw>span.escuro,.rdpts i.escuro{color:#2A0410!important}
 .rdtit p b{color:inherit}
-body.tabjogo #panel .answer,.rdresp{background:var(--cx)}
+body.tabjogo #panel .answer,.rdresp{background:var(--cx);color:var(--tx)}body.tabjogo #panel .answer .muted{color:var(--act)}
 #desafiobox.chatbox.modal{background:var(--cxd)!important}
 #modalfundo,.escfundo,.avisofundo{background:rgb(var(--som)/.62)}
 .rei b{text-shadow:none!important}
@@ -6625,7 +6626,7 @@ function turnTitle(p,semFoto){const fd=respDe(p),f=!semFoto&&online()&&fotoDe(fd
 function waitHtml(role,acao){const p=role==='reader'?G.players[readerIdx()]:G.players[G.cur];return `<p class="wait">⏳ Aguardando ${nmVez(p)} ${acao}…</p>`}
 function waitThemeHtml(){const p=G.players[G.cur];return p.pos===FINAL?`<p class="wait">⏳ ${Array.isArray(p.membros)?'Os outros times escolhem o tema da pergunta final do '+nm(p):'Os outros jogadores escolhem o tema da pergunta final de '+nm(p)}.</p>`:waitHtml('cur','escolher o tema')}
 // ----- títulos das conquistas ao lado do nome -----
-const NIVEIS_TIT=['Bronze','Prata','Ouro','Platina','Diamante','Grão-mestre','Exclusivo do dono','Exclusivo de evento'];
+const NIVEIS_TIT=['Bronze','Prata','Ouro','Platina','Diamante','Grão-mestre','Exclusivo do dono','Exclusivo de evento','Só de quem testou o app'];
 function limpaTitulos(t){const o={};Object.entries(t||{}).slice(0,40).forEach(([d,x])=>{if(!sId(d)||!x||typeof x!=='object')return;const v={};if(typeof x.x==='string'){v.x=x.x.slice(0,40);v.n=Math.max(1,Math.min(8,+x.n||1))}const f=fotoUrl(x.f);if(f)v.f=f;if(x.k)v.k=1;if(v.x||v.f||v.k)o[d]=v});return o}
 // ----- foto da conta: aparece junto do nome (sala, placar, chat, ranking, conta e tela inicial) -----
 const FOTO_OK=/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -7730,6 +7731,8 @@ async function contaApi(metodo,dados,tk){
   if(j&&j.mis)misVeio(j.mis);
   return j;
 }
+// no app: a versão instalada, para o Painel
+async function appVersao(){if(!NOAPP||!window.Capacitor)return;try{return (await Promise.race([Capacitor.nativePromise('App','getInfo',{}),new Promise(r=>setTimeout(r,900,{}))])).version}catch(e){}}
 // login de mentira para os testes locais (?net=local)
 function localAuth(){
   const K='netsim:auth',KL='netsim:auth-logado',subs=[];
@@ -7776,7 +7779,7 @@ function contaInicia(){
     CONTA.user=u;CONTA.saiu=!u;CONTA.admin=false;if(u)dsfDono(u.uid);if(!u||u.uid!==antes){CONTA.idade=null;CONTA.perfil=null;CONTA.dados=null;CONTA.resumo=null;CONTA_HIST.ok=false;BAR.lista=null;BAR.ed=null;BAR.erro=''}
     if(u){
       try{const de=nomeDono(),meu=!de||de===u.uid; // o nome que está aqui é de outra conta: a conta nova não nasce com ele
-        const j=await contaApi('POST',{acao:'entrar',nome:meu?myName():'',cor:meu?myColor():''});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null}
+        const j=await contaApi('POST',{acao:'entrar',nome:meu?myName():'',cor:meu?myColor():'',app:await appVersao()});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null;if(j.alpha)setTimeout(()=>toast('Você ganhou o título 🧪 Alpha Tester. Obrigado por testar o app!'),2600)}
       catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
       contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre).then(respLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>{if(SOLO_AP)SOLO_AP.junta()});
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
@@ -7924,7 +7927,7 @@ function conquistasHtml(d){
   const legenda=NIV_CONQ.map(([n,c],i)=>`<span class="cqleg" style="--m:${c}"><i></i>${n}</span>`).join('');
   const ev=(d.eventos||[]).filter(e=>e.ok||e.mes===mesBrasilia()||(e.id===EVENTO_NATAL.id&&eventoNatalAtivo())).map(e=>`<div class="conq evento${e.ok?' ok':''}" title="${esc(e.d)}"><span class="cqe">${e.e}</span><b>${esc(e.n)}</b><em class="cqniv">${e.ok?'Conseguiu!':'Evento'}</em>
     ${e.ok?'<small>🎉 Título garantido para sempre.</small>':`<i class="cqbar"><em style="width:${Math.round(100*e.prog/e.alvo)}%"></em></i><small>${e.prog} de ${e.alvo} partidas</small>`}
-    <small class="cqd">${esc(e.d)}</small><small class="cqtit">${e.ok?'Título liberado:':'Libera o título'} <span class="titulo tn8${e.ok?'':' bloq'}">${esc(e.e+' '+e.ti)}</span></small></div>`).join('');
+    <small class="cqd">${esc(e.d)}</small><small class="cqtit">${e.ok?'Título liberado:':'Libera o título'} <span class="titulo tn${e.nv||8}${e.ok?'':' bloq'}">${esc(e.e+' '+e.ti)}</span></small></div>`).join('');
   return `<p class="ctdica" style="text-align:center"><b>${feitas}</b> de ${total} medalhas</p><div class="cqlegenda">${legenda}</div><div class="conqs">${ev}${l.map(c=>{
     const nv=c.nivel||0,prox=nv<6?c.alvos[nv]:null,ant=nv?c.alvos[nv-1]:0,pc=prox?Math.max(0,Math.min(100,Math.round(100*(c.prog-ant)/(prox-ant)))):100;
     const cor=nv?NIV_CONQ[nv-1][1]:null;
@@ -8275,7 +8278,7 @@ function dueloHtml(){
 }
 function dueloLinha(x){
   const nome=esc(x.com.nome);let sub,bt='';
-  if(x.estado==='jogar'&&x.papel==='para'){sub=`Acertou ${x.dele.ac} de 10. Sua vez!`;bt=`<button class="small primary" onclick="dueloEntra('${x.id}')">Jogar</button><button class="small" title="${x.qq?'Desistir do duelo':'Recusar o duelo'}" aria-label="${x.qq?'Desistir do duelo':'Recusar o duelo'}" onclick="dueloApaga('${x.id}')">✕</button>`}
+  if(x.estado==='jogar'&&x.papel==='para'){sub=x.qq?'Já jogou. Sua vez!':'Te desafiou. Sua vez!';bt=`<button class="small primary" onclick="dueloEntra('${x.id}')">Jogar</button><button class="small" title="${x.qq?'Desistir do duelo':'Recusar o duelo'}" aria-label="${x.qq?'Desistir do duelo':'Recusar o duelo'}" onclick="dueloApaga('${x.id}')">✕</button>`}
   else if(x.estado==='jogar'||x.estado==='continuar'){sub=x.estado==='jogar'?'Você ainda não jogou':'Você parou no meio';bt=`<button class="small primary" onclick="dueloEntra('${x.id}')">${x.estado==='jogar'?'Jogar':'Continuar'}</button>`}
   else if(x.estado==='esperando'){sub=x.com.nome==='Alguém'?`Você acertou ${x.meu.ac}. Esperando alguém aparecer`:`Você acertou ${x.meu.ac}. Falta ${nome} jogar`;bt=`<button class="small" onclick="dueloEntra('${x.id}')">Ver</button>`}
   else if(x.estado==='fim'){sub=`<span class="dlr ${x.resultado}">${x.resultado==='venceu'?'Você venceu':x.resultado==='perdeu'?'Você perdeu':'Empate'}</span> · ${x.meu.ac} × ${x.dele.ac}`;bt=`<button class="small${x.novo?' primary':''}" onclick="dueloEntra('${x.id}')">${x.novo?'Ver resultado':'Ver'}</button>`}
@@ -8304,7 +8307,7 @@ function dueloNovoHtml(msg){
 function dueloTemasTxt(d){return (d.temas||[]).filter(k=>T[k]).map(k=>ic(k)+' '+esc(T[k].n)).join(' · ')}
 function dueloAntesHtml(msg){
   const d=DUELO.d,nome=esc(d.com.nome),meio=d.meu.i>0;
-  const alvo=d.papel==='para'&&d.dele.fim?`<div class="dsfnota">${d.dele.ac}<small>/10</small></div><p class="dsffrase">${nome} acertou ${d.dele.ac} de 10 em ${segTxt(d.dele.ms)}. Consegue superar?</p>`:d.com.nome==='Alguém'?`<p class="dsffrase">${meio?'Falta terminar o seu lado':'Ninguém esperando agora: você joga primeiro'}</p>`:`<p class="dsffrase">Você contra ${nome}</p>`;
+  const alvo=d.papel==='para'&&d.dele.fim?`<p class="dsffrase">${nome} já jogou. O placar aparece quando você terminar.</p>`:d.com.nome==='Alguém'?`<p class="dsffrase">${meio?'Falta terminar o seu lado':'Ninguém esperando agora: você joga primeiro'}</p>`:`<p class="dsffrase">Você contra ${nome}</p>`;
   return `<div class="dsffim">${alvo}<p class="dltemas">${d.qq?'Uma pergunta de cada tema':dueloTemasTxt(d)}</p><p class="muted dlregra">${meio?`Você parou na pergunta ${d.meu.i+1}. `:d.com.nome==='Alguém'?'Quem chegar depois responde as mesmas perguntas, e o resultado aparece para os dois. ':''}São 10 perguntas, com 15 segundos cada. O tempo começa quando a pergunta aparece.</p>${msg}
   <div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloPergunta()">${DUELO.ocupado?'Carregando…':meio?'Continuar':'Começar'}</button>${d.papel==='para'&&!meio&&!d.qq?`<button onclick="dueloApaga('${d.id}',true)">Recusar</button>`:`<button onclick="dueloLista()">Depois</button>`}</div></div>`;
 }
@@ -8544,12 +8547,12 @@ function contaEsqueci(){
 }
 function contaReenvia(){return contaFaz(async()=>{await AUTH.reenviar();CONTA_UI.ok='Mandamos o link de novo para '+CONTA.user.email+'.'})}
 function contaJaConfirmei(){return contaFaz(async()=>{const u=await AUTH.recarrega();if(u){CONTA.user=u;await AUTH.token(true)}if(!(u&&u.verificado))throw new Error('Ainda não aparece como confirmado. Clique no link do e-mail e tente de novo.');CONTA_UI.ok='E-mail confirmado. ✔'})}
-// ----- títulos: os das conquistas (a cor acompanha o nível), os de evento e o do dono. nv: 0 falta ganhar, 1 a 6 bronze a grão-mestre, 7 e 8 especiais -----
+// ----- títulos: os das conquistas (a cor acompanha o nível), os de evento e o do dono. nv: 0 falta ganhar, 1 a 6 bronze a grão-mestre, 7 a 9 especiais -----
 const TITS={q:'',f:'todos',ocupado:false},titPuro=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function titLista(d){
   if(!d||!Array.isArray(d.conquistas))return [];
   const l=d.conquistas.filter(c=>c.ti).map(c=>({id:c.id,t:c.e+' '+c.ti,nome:c.ti,d:c.d,nv:c.nivel||0,prog:+c.prog||0,alvo:c.alvos[0]}));
-  (d.eventos||[]).forEach(e=>{if(e.ok||e.mes===mesBrasilia())l.push({id:e.id,t:e.e+' '+e.ti,nome:e.ti,d:e.d,nv:e.ok?8:0,prog:+e.prog||0,alvo:e.alvo})});
+  (d.eventos||[]).forEach(e=>{if(e.ok||e.mes===mesBrasilia())l.push({id:e.id,t:e.e+' '+e.ti,nome:e.ti,d:e.d,nv:e.ok?e.nv||8:0,prog:+e.prog||0,alvo:e.alvo})});
   if(CONTA.admin)l.push({id:'dono',t:'👑 Dono do Jogo',nome:'Dono do Jogo',d:'Só quem fez o jogo tem',nv:7});
   return l.sort((a,b)=>b.nv-a.nv||(a.nv?0:b.prog/b.alvo-a.prog/a.alvo)||a.nome.localeCompare(b.nome,'pt-BR'));
 }
@@ -8586,7 +8589,7 @@ function contaSalva(){
   return contaFaz(async()=>{await contaMuda({nome});CONTA_UI.pnome=null;CONTA_UI.ok='Nome salvo.'});
 }
 // ----- cartão do perfil: uma imagem com foto, título e números, para mandar com o link de amigo -----
-const TIT_COR=[null,['#f0b07a','#c9783c'],['#f4f6fa','#b9c1cf'],['#ffe76a','#ffc21a'],['#c9fff5','#6fd9c8'],['#d6e6ff','#7fa8ff'],['#ff6ad5','#8795e8'],['#ff5a5a','#c1121f'],['#2fbf5b','#147a36']];
+const TIT_COR=[null,['#f0b07a','#c9783c'],['#f4f6fa','#b9c1cf'],['#ffe76a','#ffc21a'],['#c9fff5','#6fd9c8'],['#d6e6ff','#7fa8ff'],['#ff6ad5','#8795e8'],['#ff5a5a','#c1121f'],['#2fbf5b','#147a36'],['#8a6bff','#4f2fd6']];
 let CARTAO={url:'',blob:null};
 async function cartaoImagem(){
   const p=CONTA.perfil,s=CONTA.dados.stats,cor=/^#[0-9a-f]{6}$/i.test(p.cor||'')?p.cor:'#FFC93C',{c,x}=await imgBase('#8E1530','#4A0817',.5,'#22040C');
@@ -8663,17 +8666,24 @@ async function painelRevisao(){
 }
 function painelHtml(){
   const d=PAINEL.dados,abertos=k=>d?(d[k]||[]).filter(x=>!x.resolvido).length:0;
-  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['erros','Erros',d&&d.erros&&d.erros.length]];
+  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['erros','Erros',d&&d.erros&&d.erros.length],['app','App',d&&d.app&&d.app.total]];
   let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px">${abas.map(([k,t,n])=>`<button class="small${PAINEL.aba===k?' on':''}" aria-pressed="${PAINEL.aba===k}" onclick="PAINEL.aba='${k}';painelRender()">${t}${Number.isFinite(n)?` (${n})`:''}</button>`).join('')}</div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
   if(PAINEL.erro)return h+`<div class="contaerro">${esc(PAINEL.erro)}</div>`;
   if(!d)return h+carregandoHtml();
   if(PAINEL.aba==='erros')return h+errosPainelHtml(d.erros||[]);
+  if(PAINEL.aba==='app')return h+appPainelHtml(d.app||{total:0,hoje:0,l:[]});
   const lista=(d[PAINEL.aba]||[]).filter(x=>PAINEL.resolvidos||!x.resolvido);
   const idd=PAINEL.aba==='pessoas'?`<form class="pidade" onsubmit="event.preventDefault();idadeCorrige()"><label for="pidade">Alguém marcou a idade errada? Digite o ID da conta para mudar para 18 anos ou mais.</label><div class="row"><input id="pidade" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"><button class="small">Mudar para 18 ou mais</button></div></form>`:'';
   if(!lista.length)return h+idd+`<p class="pvazio">${PAINEL.aba==='pessoas'?'Ninguém reportado em aberto. 🎉':PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
   return h+idd+lista.map(PAINEL.aba==='pessoas'?pessoaItemHtml:PAINEL.aba==='bugs'?bugItemHtml:repItemHtml).join('');
 }
 function painelBtn(lista,x){const id=String(x._id||'').replace(/[^-A-Za-z0-9_]/g,'');return `<div class="row"><button class="small" onclick="painelResolve('${lista}','${id}',${!x.resolvido})">${x.resolvido?'↩ Reabrir':'✔ Resolvido'}</button></div>`}
+// contas que abriram o app (api/_app.js)
+function appPainelHtml(a){
+  const dia=x=>x?x.split('-').reverse().slice(0,2).join('/'):'';
+  return `<p class="ptexto">A Play Store não mostra quem baixou. Aqui aparece quem abriu o app e entrou na conta, a partir de 01/01/2027.</p>${a.total?`<p class="ptexto"><b>${a.total} ${a.total===1?'conta':'contas'}</b>, ${a.hoje} hoje.</p>`:'<p class="pvazio">Ninguém ainda.</p>'}`
+    +a.l.map(x=>`<div class="pitem"><div class="phead"><b>${esc(x.nome)}</b>${x.id?`<span>ID ${fmtId(x.id)}</span>`:''}${x.v?`<span>versão ${esc(x.v)}</span>`:''}</div><div class="ptexto">Última vez em ${dia(x.ult)}, primeira em ${dia(x.de)}</div></div>`).join('');
+}
 // pessoa reportada na sala (api/_pessoas.js). Apagar e bloquear pedem um segundo toque
 function pessoaItemHtml(x){
   const id=String(x._id||'').replace(/[^0-9a-z]/g,''),dis=PAINEL.ocupado?'disabled':'',b=(tipo,t,dois,desfaz)=>{const k=id+tipo;return `<button class="small" ${dis} onclick="castigo('${id}','${tipo}',${!!desfaz},${!!dois})">${dois&&PAINEL.certeza===k?'Toque de novo: '+t.toLowerCase():t}</button>`};

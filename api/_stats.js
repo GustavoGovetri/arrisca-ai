@@ -22,7 +22,8 @@ function periodo(ts = Date.now()) {
 
 // eventos com título exclusivo: a contagem só vale no mês do evento, e o título fica para sempre
 const EVENTOS = [
-  { id: 'natal2026', mes: '2026-12', e: '🎄', ti: 'Natal 2026', n: 'Evento de Natal 2026', d: 'Jogue 5 partidas online com conta em dezembro de 2026', alvo: 5 }
+  { id: 'natal2026', mes: '2026-12', e: '🎄', ti: 'Natal 2026', n: 'Evento de Natal 2026', d: 'Jogue 5 partidas online com conta em dezembro de 2026', alvo: 5 },
+  { id: 'alpha', e: '🧪', ti: 'Alpha Tester', n: 'Teste fechado do app', d: 'Usou o app antes de ele ser lançado', alvo: 1, nv: 9 } // dado por api/_app.js
 ];
 const n5 = a => Array.from({ length: 5 }, (_, i) => Math.max(0, Math.floor(+((a || [])[i]) || 0)));
 function normaliza(s) {
@@ -70,7 +71,7 @@ function conquistasLista(s, tem) {
 function novas(s, tem) {
   tem = tem || {};
   const out = [];
-  EVENTOS.forEach(e => { if ((s.ev[e.id] || 0) >= e.alvo && !tem['ev-' + e.id]) out.push({ id: 'ev-' + e.id, e: e.e, n: e.e + ' ' + e.ti, nivel: 8 }) });
+  EVENTOS.forEach(e => { if ((s.ev[e.id] || 0) >= e.alvo && !tem['ev-' + e.id]) out.push({ id: 'ev-' + e.id, e: e.e, n: e.e + ' ' + e.ti, nivel: e.nv || 8 }) });
   CONQ.forEach(c => { const v = c.v(s); c.alvos.forEach((a, t) => { const id = c.id + '-' + (t + 1); if (v >= a && !tem[id]) out.push({ id, e: c.e, n: c.n + ' · ' + NIVEIS_CONQ[t], nivel: t + 1 }) }) });
   return out;
 }
@@ -83,7 +84,7 @@ function novaPartida(s, agora = Date.now()) {
 }
 function eventosLista(s) {
   s = normaliza(s);
-  return EVENTOS.map(e => ({ id: 'ev-' + e.id, e: e.e, ti: e.ti, n: e.n, d: e.d, mes: e.mes, alvo: e.alvo, prog: Math.min(e.alvo, s.ev[e.id] || 0), ok: (s.ev[e.id] || 0) >= e.alvo }));
+  return EVENTOS.map(e => ({ id: 'ev-' + e.id, e: e.e, ti: e.ti, n: e.n, d: e.d, mes: e.mes, alvo: e.alvo, prog: Math.min(e.alvo, s.ev[e.id] || 0), ok: (s.ev[e.id] || 0) >= e.alvo, nv: e.nv || 8 }));
 }
 
 // zera o que é da semana, do mês e do dia quando eles viram
@@ -124,7 +125,7 @@ const TITULO_DONO = { id: 'dono', x: '👑 Dono do Jogo', n: 7 }; // só a conta
 function titulo(id, s, uid) {
   if (id === 'dono') return uid && require('./_auth').ehAdmin({ uid }) ? Object.assign({}, TITULO_DONO) : null;
   const ev = EVENTOS.find(e => 'ev-' + e.id === id);
-  if (ev) return (normaliza(s).ev[ev.id] || 0) >= ev.alvo ? { id, x: ev.e + ' ' + ev.ti, n: 8 } : null;
+  if (ev) return (normaliza(s).ev[ev.id] || 0) >= ev.alvo ? { id, x: ev.e + ' ' + ev.ti, n: ev.nv || 8 } : null;
   const c = CONQ.find(x => x.id === id);
   if (!c) return null;
   const nivel = c.alvos.filter(a => c.v(normaliza(s)) >= a).length;
