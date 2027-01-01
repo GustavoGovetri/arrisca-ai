@@ -1453,7 +1453,7 @@ html.parado .dsfponto{animation:none}
   .hmpc .hm-lado{display:flex;flex-direction:column;gap:18px;min-height:0}
   .hmpc .hm-salas{flex:1;display:flex;flex-direction:column;min-height:0}
   .hmpc #homesalas{flex:1;overflow:auto;min-height:0}
-  .hm-atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+  .hm-atalhos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;margin-top:26px}
   button.hm-at{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:24px;--eb:var(--cx);--es:inset 0 0 0 1px rgb(var(--fio)/.07);text-align:left;min-width:0}
   .hm-atico{width:46px;height:46px;border-radius:16px;flex:none;background:rgb(var(--acr)/.14);color:var(--act);display:flex;align-items:center;justify-content:center}
   .hm-atico svg.traco{width:24px;height:24px}
@@ -2487,6 +2487,9 @@ body.inicel #regrasdet,body.inicel #panel~*,.salascod,body.inicel .sabe{display:
 .celbts .celsalas{background:var(--s)!important;color:var(--si)!important}.celbts .celsalas::after{display:none}.celbts .celsalas>svg{animation:none!important}
 .celbts .celsolo{background:#B9A5FF!important;color:#1E1258!important}.celbts .celsolo::after{display:none}.celbts .celsolo>svg{animation:none!important}
 html:is([data-estilo="dia"],[data-estilo="feira"],[data-estilo="bloco"]) .celbts .celsolo{background:#5B3FC4!important;color:#fff!important}
+.celbts .celtreino{background:#4FD3C4!important;color:#0B2A3A!important}.celbts .celtreino::after{display:none}.celbts .celtreino>svg{animation:none!important}
+html:is([data-estilo="dia"],[data-estilo="feira"],[data-estilo="bloco"]) .celbts .celtreino{background:#0B7A70!important;color:#fff!important}
+@media(max-height:700px){.celbts:has(.celtreino){gap:9px}.celbts:has(.celtreino) .hm-jogar{min-height:54px}}
 .celbts em{position:absolute;right:18px;font:600 14px 'Rubik',sans-serif}
 @media(max-width:350px){.celbts em{display:none}}
 body.cel3 .celbts{gap:11px}body.cel3 .celbts .hm-jogar{min-height:clamp(54px,8.4vh,70px)}
@@ -2501,7 +2504,7 @@ body.inicel .salascod{display:flex;margin:0 18px 12px}
 @media(max-height:500px) and (min-width:540px){ /* deitado de verdade: em pé com o teclado aberto a tela também fica baixa, e duas colunas não cabem */
   .hmcel .hm-palco{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;justify-items:center;gap:12px 28px}
   .hmcel .hm-palco>.celbts{grid-column:2;grid-row:1/span 4}.hmcel .hm-palco>:not(.celbts){grid-column:1}
-  .celbts em{display:none}
+  .celbts em{display:none}.celbts .hm-jogar>svg{left:14px;width:24px;height:24px}.celbts .hm-jogar b{font-size:20px;padding-left:22px}
   .hmcel .hm-palco{min-height:calc(100vh / var(--z,1) - 150px)}
 }
 /* Janela do nome (nomeAbre): o rosto do Pisca na cor escolhida, o nome e as cores */
@@ -7030,7 +7033,7 @@ function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 qu
   </aside>
   </div>
   ${campFaixaHtml()}
-  <div class="hm-atalhos">${SOLO_AP?at(TRACO(TN_ALVO),'Jogar sozinho','As histórias do Pisca','SOLO_AP.abre()'):at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
+  <div class="hm-atalhos">${SOLO_AP?at(CEL_ICO.lamp,'Jogar sozinho','As histórias do Pisca','SOLO_AP.abre()'):''}${at(TRACO(TN_ALVO),'Treino sozinho','Até errar 3 no seu tema','tnAbre()')}${at(ICO.tv,'Abrir como TV','Jogo na tela grande','tvAbre()',!ok)}${at(TRACO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>'),'Como jogar','Os jogos, passo a passo',"infoAbre('como')")}${at(TRACO('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),'Regras','Pontos e prêmios',"infoAbre('regras')")}</div>
   <p class="hm-rodape"><button type="button" class="hm-link" onclick="bugAbre()">Reportar um problema</button><span aria-hidden="true">·</span><a class="hm-link" href="/termos/">Termos</a><span aria-hidden="true">·</span><a class="hm-link" href="/privacidade/">Privacidade</a><span aria-hidden="true">·</span><span>${esc(location.host)}</span></p>`;
 }
 // janela de Como jogar e Regras (atalhos do início no PC), no molde das janelas de escolha
@@ -7404,7 +7407,7 @@ async function campManda(){
   let b=null;try{b=await imgBlob(await campImagem(d))}catch(e){}
   imgEnvia(b,'arrisca-ai-campeao-'+d.mes+'.png',t);
 }
-// cartão do modo solo (só no app, onde ele entra no lugar do Treino sozinho): o pote com alguém espiando lá de dentro
+// cartão do modo solo (só no app): o pote com alguém espiando lá de dentro
 function soloCartaoHtml(){
   const est=SOLO_AP.est,caps=SOLO_AP.nc,feitas=c=>est.slice(c*10,c*10+10).filter(Boolean).length;let c=0;while(c<caps-1&&feitas(c)>=10)c++;
   const n=feitas(c),t=n>=10?`Capítulo ${c+1} vencido`:n||c?`Capítulo ${c+1}, fase ${n+1} de 10`:'As histórias do Pisca, fase por fase';
@@ -7439,7 +7442,7 @@ function homeHtml(){
       <button class="hm-btn ouro" ${ok?'':'disabled'} onclick="criarAbre()" aria-haspopup="dialog">${ICO.mais}Criar sala</button>
       <button class="hm-btn" onclick="playLocal()">${ICO.celular}Neste aparelho</button>
     </div>${semNet?'':solo}${pc?'':dsf+misFaixaHtml()}
-    ${SOLO_AP?'':`<button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>`}
+    <button type="button" class="eb tnentra" onclick="tnAbre()"><i>${TRACO(TN_ALVO)}</i><span><b>Treino sozinho</b><small>Escolha um tema e vá até errar 3</small></span>${ICO.seta}</button>
     <div class="joinrow"><input id="joincode" aria-label="Código da sala" maxlength="6" placeholder="Código da sala" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')joinFromInput()"><button ${ok?'':'disabled'} onclick="joinFromInput()">Entrar</button></div>
     ${pc?tv:''}
     ${ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
@@ -7467,7 +7470,8 @@ function homeCelHtml(ok,natal){
     <div class="celbts">${semNet?solo:''}
       <button type="button" class="hm-jogar celjogar" onclick="jogarRapido()" aria-haspopup="dialog">${ICO.jogar}<b>Jogar</b></button>
       <button type="button" class="hm-jogar celsalas" ${ok?'':'disabled'} onclick="abreSalas()" aria-haspopup="dialog">${CEL_ICO.porta}<b>Salas</b><em id="celsalas">${celSalasTxt()}</em></button>
-      ${semNet?'':solo}
+      ${semNet?'':solo}${SOLO_AP?`
+      <button type="button" class="hm-jogar celtreino" ${semNet?'disabled':''} onclick="tnAbre()" aria-haspopup="dialog">${TRACO(TN_ALVO)}<b>Treino</b></button>`:''}
     </div>
     ${misFaixaHtml()}
     ${semNet?'<p class="muted" role="status">Sem internet. O Modo solo funciona assim mesmo.</p>':ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
@@ -7527,7 +7531,7 @@ function semSalaHtml(){
   ${op('qualquer',ICO.duelo,'Duelo com qualquer pessoa',CONTA.user?'10 perguntas contra quem aparecer':'10 perguntas contra quem aparecer. Precisa de conta, é grátis')}
   ${op('duelo',ICO.amigos,'Duelar com um amigo',du?`${du} ${du===1?'duelo esperando':'duelos esperando'} você`:'As mesmas 10 perguntas, cada um na sua hora',du)}
   ${dsfFeito(st)?op('dia',ICO.desafio,'Desafio do dia',`Você já fez o de hoje: ${dsfAcertos(st)} de ${st.itens.length}`):op('dia',ICO.desafio,'Desafio do dia',st&&st.resp.length?`Continuar da pergunta ${st.resp.length+1}`:'10 perguntas, iguais para todo mundo')}
-  ${homeCel()?(SOLO_AP?'':op('treino',TRACO(TN_ALVO),'Treino sozinho','Escolha um tema e vá até errar 3'))+op('local',ICO.celular,'Neste aparelho','Todo mundo joga passando o celular'):SOLO_AP?op('solo',TRACO(TN_ALVO),'Jogar sozinho','As histórias do Pisca, fase por fase'):''}</div></div>`;
+  ${op('treino',TRACO(TN_ALVO),'Treino sozinho','Escolha um tema e vá até errar 3')}${homeCel()?op('local',ICO.celular,'Neste aparelho','Todo mundo joga passando o celular'):SOLO_AP?op('solo',CEL_ICO.lamp,'Jogar sozinho','As histórias do Pisca, fase por fase'):''}</div></div>`;
 }
 async function semSalaBusca(){ // procura as salas com a janela já aberta, sem deixar a pessoa esperando
   CRIAR.busca=true;criarRender();await carregaSalas();CRIAR.busca=false;if(CRIAR.aberto&&CRIAR.vazia)criarRender();

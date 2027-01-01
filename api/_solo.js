@@ -9,7 +9,7 @@
 //   tem  visuais comprados    rosto  o que está em uso    viu/abriu  histórias vistas e capítulos abertos com moedas (um bit por capítulo)
 const { lerEtag, gravaSe, ler } = require('./_store');
 
-const INICIO = '2026-12-25', MAX_FASES = 40, MAX_DIAS = 4000, MAX_AP = 60;
+const INICIO = '2026-12-25', MAX_FASES = 120, MAX_DIAS = 4000, MAX_AP = 60;
 const VISUAIS = { raio: 40, nariz: 40, topete: 60, olhos: 80, faisca: 120 }; // os que se compram com moedas; igual a VISUAIS em solo/jogo.js do app
 const PODIO = [0, 30, 20, 10]; // moedas do 1º, 2º e 3º do mês; igual a PODIO em solo/jogo.js do app
 const DIA = /^\d{4}-\d{2}-\d{2}$/;
@@ -27,7 +27,7 @@ function limpa(x, agora) {
   Object.keys(obj(v.cnt)).filter(k => /^[a-z0-9]{6,12}$/.test(k)).slice(0, MAX_AP).forEach(k => { const c = obj(v.cnt[k]); cnt[k] = Array.from({ length: 7 }, (_, i) => int(c[i], 99999)) });
   const ent = [...new Set(Object.values(obj(v.ent)))].filter(d => typeof d === 'string' && DIA.test(d) && d >= INICIO && d <= amanha).sort().slice(-MAX_DIAS);
   const tem = [...new Set(Object.values(obj(v.tem)))].filter(r => typeof r === 'string' && Object.prototype.hasOwnProperty.call(VISUAIS, r));
-  return { est, dd, ent, cnt, tem, rosto: tem.includes(v.rosto) ? v.rosto : '', viu: int(v.viu, 255), abriu: int(v.abriu, 255) };
+  return { est, dd, ent, cnt, tem, rosto: tem.includes(v.rosto) ? v.rosto : '', viu: int(v.viu, 4095), abriu: int(v.abriu, 4095) };
 }
 function junta(a, b) { // a: o da conta; b: o que chegou (o visual em uso é o de quem mandou)
   const maior = (p, q) => Array.from({ length: Math.max(p.length, q.length) }, (_, i) => Math.max(p[i] || 0, q[i] || 0));
