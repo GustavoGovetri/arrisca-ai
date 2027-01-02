@@ -406,7 +406,6 @@ button.tnatal,button.tnatal:hover:not(:disabled),button.tnatal:active:not(:disab
 .natetin b{color:#FFF6EA}
 .homenatal{margin:12px auto 0;text-align:center;max-width:100%}
 @media (max-width:400px){.natetin{font-size:12.5px;padding:6px 11px 6px 9px;gap:5px}.natetin svg{width:15px;height:15px}}
-.conq.evento{--m:#3ddc84;border-color:#3ddc84}
 .qtext .falabtn{margin-left:8px;vertical-align:middle;font-size:15px;min-height:0;height:30px;padding:0 9px;line-height:1;border-radius:999px}
 .mudorow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgb(var(--fio)/.08)}
 .mudorow .cn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -765,7 +764,6 @@ input.chama{animation:chama .9s}
 @media(max-width:600px){.chatbox.modal,.chatbox.modal.largo{left:6px;right:6px;bottom:6px;top:auto;transform:none;width:auto;max-height:90vh;animation:pin .25s ease-out}.chatbox.modal.largo{height:86vh}}
 .chatbox.modal .chathead{justify-content:center;position:relative}
 .chatbox.modal .chathead>button,.chatbox.modal .chathead>.row{position:absolute;right:10px}
-.chatbox.modal.painelbox .chathead{justify-content:space-between;gap:8px}.chatbox.modal.painelbox .chathead>.row{position:static;flex:none} /* painel do dono: três botões não cabem com o título no meio (celular) */
 .ctvant{display:flex;gap:8px;padding:4px 0 14px}
 .ctvant div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.25}
 .ctvant span{width:44px;height:44px;border-radius:16px;background:rgb(var(--acr)/.14);color:var(--act);display:flex;align-items:center;justify-content:center}
@@ -859,7 +857,7 @@ html.parado .silhmapa i{animation:none}
 .titulo.tn4{background:linear-gradient(180deg,#c9fff5,#6fd9c8)}
 .titulo.tn5{background:linear-gradient(180deg,#d6e6ff,#7fa8ff);color:#0d1b44}
 .titulo.tn6{background:linear-gradient(90deg,#ff6ad5,#c774e8,#ad8cff,#8795e8,#94d0ff);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
-.cqtit{display:block;margin-top:4px}.titulo.bloq{filter:grayscale(1);opacity:.6}
+.titulo.bloq{filter:grayscale(1);opacity:.6}
 .titulo.tn7{background:linear-gradient(180deg,#ff5a5a,#c1121f);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45);box-shadow:0 1px 0 var(--k),0 0 10px rgba(255,60,60,.55)}
 .expbtn{margin-left:4px;padding:1px 6px!important;font-size:12px;min-width:0!important;height:auto!important;vertical-align:middle;background:rgb(var(--som)/calc(.25*var(--sk)));border-width:2px;box-shadow:none}
 .expbtn.conf{background:#F0555E}
@@ -971,26 +969,9 @@ button.flin:disabled{opacity:.5;cursor:not-allowed}
 .convbts{display:flex;flex-direction:column;gap:6px;flex:none}
 @media (max-width:420px){.amg{flex-wrap:wrap}.amgbts{width:100%;justify-content:flex-end}.amg.clica .amgbts:empty{display:none}}
 .amgchamado{display:flex;align-items:center;gap:4px;font-weight:700;color:var(--vd)}.amgchamado svg.traco{width:15px;height:15px}
-.conqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.conq{background:rgb(var(--som)/calc(.22*var(--sk)));border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
-.conq .cqe{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgb(var(--som)/calc(.3*var(--sk)));border:3px solid rgb(var(--fio)/.15);filter:grayscale(1) opacity(.5)}
-.conq.ok .cqe{filter:none;border-color:var(--m);box-shadow:0 0 14px color-mix(in srgb,var(--m) 60%,transparent);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--m) 55%,#fff),color-mix(in srgb,var(--m) 70%,#2a0410))}
-.conq.ok{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--m) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--m) 22%,transparent),rgb(var(--som)/calc(.2*var(--sk))))}
-.conq.gm .cqe{background:conic-gradient(#ff3fb4,#a64dff,#40c4ff,#00d65c,var(--ac),#ff3fb4);animation:giraCor 6s linear infinite}
 @keyframes giraCor{to{filter:hue-rotate(360deg)}}
-.conq b{font-size:13.5px;line-height:1.2;margin-top:2px}
-.cqniv{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.3px;color:var(--m,#c9b);text-transform:uppercase}
-.conq:not(.ok) .cqniv{color:rgba(255,255,255,.55)}
-.cqpts{display:flex;gap:4px;margin:2px 0}
-.cqpts i{width:10px;height:10px;border-radius:50%;background:rgb(var(--som)/calc(.4*var(--sk)));border:1.5px solid rgb(var(--fio)/.18)}
-.cqpts i.on{background:var(--m);border-color:var(--k)}
-.conq small{font-size:11.5px;opacity:.85;line-height:1.25}
-.conq .cqd{opacity:.65;font-size:11px}
 .cqbar{display:block;width:100%;height:7px;border-radius:6px;background:rgb(var(--som)/calc(.35*var(--sk)));overflow:hidden;margin-top:3px}
 .cqbar em{display:block;height:100%;border-radius:6px;background:var(--ac)}
-.cqlegenda{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:4px 0 2px;font-size:11.5px;opacity:.9}
-.cqleg{display:inline-flex;align-items:center;gap:4px}
-.cqleg i{width:10px;height:10px;border-radius:50%;background:var(--m);border:1.5px solid transparent}
 .rkper{text-align:center;margin:12px 0 10px;font-size:14px;color:var(--tx2)}
 .rklista{display:flex;flex-direction:column;gap:2px}
 .rk{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px}
@@ -3583,7 +3564,6 @@ body.inicio .toolbar .dsfbar{background:var(--cx)!important;box-shadow:inset 0 0
 .ctbanner{--tx:#FFF3DE;--tx2:#F7DCE1;--act:#FFC93C;--ac:#FFC93C;--acs:#3A0612;color:var(--tx)}
 html:is([data-estilo="dia"],[data-estilo="feira"],[data-estilo="bloco"]){color-scheme:light}
 .modal,.modal *{scrollbar-color:rgb(var(--fio)/.28) transparent;scrollbar-width:thin}
-.cqniv{color:color-mix(in srgb,var(--m,#CC99BB) 45%,var(--tx))}.conq:not(.ok) .cqniv{color:var(--tx2)}
 .bola,.cmav,.amgav{box-shadow:none}
 .ring::before{background:var(--jan);box-shadow:none}.ring::after{background:repeating-conic-gradient(from 0deg,rgb(var(--acr)/.07) 0deg 6deg,transparent 6deg 18deg)}
 .sp{box-shadow:none}.sp.start{background:var(--let);box-shadow:inset 0 0 0 .5cqw #FFC93C}.sp.final{box-shadow:none}.sp .lb,.sp .lb .ics{text-shadow:none;filter:none}.sp.final{color:#3A0612}
@@ -3731,13 +3711,48 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
   #desafiobox .dsfquem.antes+.piconfirma{margin-top:14px!important;flex:none}
 }
 /* letra miúda: nada abaixo de 12 px no que é para ler */
-button.nvaba,.ctstats small,.tchip small,.conq small,.cqlegenda,.titulo,.tntit em,.pidica small,.ppdg em,.pvdeg i,.rknome .titulo,.nivchip small,.conq .cqd,.lob .lobamgtx,.you,.host,.off,.fora,.lname .pronto,.lname .espera,.pinivel small,.pilvbox small{font-size:12px}
+button.nvaba,.ctstats small,.tchip small,.titulo,.tntit em,.pidica small,.ppdg em,.pvdeg i,.rknome .titulo,.nivchip small,.lob .lobamgtx,.you,.host,.off,.fora,.lname .pronto,.lname .espera,.pinivel small,.pilvbox small{font-size:12px}
 .dlbts{justify-content:center;gap:10px;margin-top:18px;flex-wrap:nowrap}.dlbts button{flex:1;max-width:240px;min-height:52px;font-size:17px;border-radius:18px}
 .dlpis{--mw:112px;margin:0 auto 2px}.dlok .bico,.dlerr .bico{width:14px;height:14px;vertical-align:-2px}
 #chatmudobtn.on,#chatmudobtn.on:hover:not(:disabled){background:var(--ac);color:var(--acs)}
 .pifim .svlugar{min-width:24px}@media(max-width:420px){.pifim .svfimpl{gap:8px;padding:8px 10px}}@media(max-width:379px){.pifim .svfimpl .you{display:none}}
 @media(max-width:420px){.mscfim{gap:14px;--mw:clamp(84px,27vw,112px)}.mscfim .mscfala{padding:13px 16px 15px}#panel .mscfim .fimtit,#panel .fimpod .mscfim .fimtit{font-size:clamp(23px,7.2vw,30px);overflow-wrap:break-word}}
 body.tv .svfm:not(.pifim) :is(.podio,.pdresto,.svultima){zoom:1.45}
+/* ===================== Revisão do design, terceira parte (01/01/2027) ===================== */
+/* Conquistas: uma linha para cada, com o que falta para a próxima medalha */
+.cqtopo{margin:2px 0 14px}.cqtopo p{margin:0 0 8px;font-size:15px;color:var(--tx2)}.cqtopo p b{font:400 26px/1 'Rubik Preta',sans-serif;color:var(--tx)}.cqtopo .cqbar{height:10px;margin:0}
+.cqls{display:grid;gap:8px}.cql{display:flex;gap:13px;padding:12px 14px 13px 12px;border-radius:20px;background:rgb(var(--fio)/.06)}
+.cql .cqe{flex:none;width:52px;height:52px;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;font-size:25px;line-height:1;background:rgb(var(--fio)/.08);filter:grayscale(1) opacity(.55)}
+.cql.ok .cqe{filter:none;background:color-mix(in srgb,var(--m) 34%,transparent);box-shadow:inset 0 0 0 3.5px var(--m)}
+.cqt{flex:1;min-width:0}.cqt p{display:flex;align-items:baseline;gap:10px;margin:0 0 2px}.cqt b{flex:1;min-width:0;font:600 16.5px/1.2 'Rubik',sans-serif;color:var(--tx)}
+.cqt p em{flex:none;font:600 14px 'Rubik',sans-serif;color:color-mix(in srgb,var(--m) 55%,var(--tx))}
+.cqt small{display:block;font-size:14px;line-height:1.35;color:var(--tx2)}.cqt .cqbar{margin:9px 0 5px;height:8px}.cqt .cqf{font-size:13px}
+/* Conta: cinco abas numa linha só */
+.ctabas.cinco svg.traco{display:none}
+@media(max-width:560px){.chatbox .abas.ctabas.cinco{display:flex;gap:2px}
+  .chatbox .ctabas.cinco>button.small,.chatbox .ctabas.cinco>button.small:not(.on){display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;font-size:12px!important;text-align:center}.ctabas.cinco svg.traco{display:block;width:21px;height:21px}}
+/* Ranking: a segunda escolha (todos ou amigos) fica menor que a primeira */
+#rankcorpo .abas+.abas{width:max-content;margin:10px auto 14px;padding:0;background:none}
+#rankcorpo .abas+.abas>button.small,#rankcorpo .abas+.abas>button.small:not(.on){flex:none;min-height:40px;padding:0 18px;border-radius:20px!important;font-size:14.5px!important}
+#rankcorpo .abas+.abas>button.small.on{background:rgb(var(--fio)/.14)!important;color:var(--tx)!important}
+/* texto de apoio em peso normal: o que é negrito é o nome */
+.criartx span,.flintx span,.muscard span{font-weight:400}.muscard span{font-size:13px;color:var(--tx2)}
+.saladet,.salajogo,.salajogo span{white-space:normal}
+/* Tabuleiro: tema que sobra sozinho na última linha ocupa a linha toda */
+.opts.optsgrade>button:last-child:nth-child(odd){grid-column:1/-1}
+/* esperando os outros: as alternativas que não escolhi continuam dando para ler */
+:is(#panel,#desafiobox,#duelobox) .pialt:disabled:not(.sel):not(.certa):not(.errada):not(.apaga){opacity:.72}
+.rkmed.m2,.rkmed.m3{color:#2B1205!important}
+/* Treino */
+button.tnt:not(:has(small)){min-height:60px}.tndica{margin:0 0 12px;text-align:left}
+.tnplaca{display:flex;align-items:center;justify-content:center;gap:14px}.tnplaca .mscot{--mw:118px}
+@media(max-width:760px){.tnplaca{gap:10px;margin-top:-4px}.tnplaca .mscot{--mw:96px}body.treino .tnpos{padding-left:88px}.tnm.meu span.r{top:auto;bottom:27px}}
+/* Painel do dono */
+#painelbox .chatcab{padding:14px 14px 10px 18px;align-items:center;gap:8px}#painelbox .chatcab h2{flex:1;margin:0;font:400 22px/1.15 'Rubik Preta',sans-serif;color:var(--tx)}
+button.painelrev{flex:none;height:44px;padding:0 16px;border-radius:22px;--eb:rgb(var(--fio)/.1);--es:none;--ec:var(--tx);font:600 15px 'Rubik',sans-serif}button.painelrev.so{width:44px;padding:0;display:grid;place-items:center}.painelrev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.comonav button.seta{min-width:44px;height:44px}
+/* as regras moram na janela Regras (início e Menu) */
+#view-jogo>.card:has(>#regrasdet){display:none}
 </style>
 </head>
 <body>
@@ -3823,8 +3838,8 @@ body.tv .svfm:not(.pifim) :is(.podio,.pdresto,.svultima){zoom:1.45}
         <li>Cada um joga no próprio celular. No Tabuleiro, são 30 segundos para digitar a resposta; se não for igual à oficial, a turma vota se vale.</li>
         <li>Quem cria a sala escolhe o jogo, os temas e as outras opções, e se a sala é aberta ou privada (com senha).</li>
         <li>Desfazer uma jogada ou tirar alguém que sumiu também é por votação.</li>
-        <li>Com conta, as partidas online valem pontos no ranking 🏆 (fácil 1, médio 2, difícil 3, impossível 5 e vitória +10), conquistas, títulos e amigos 👥. Quem fecha o mês na frente é o campeão do mês: aparece no início do site, usa a coroa e a moldura de luzes na foto o mês seguinte inteiro e fica para sempre com o título daquele mês. O 2º e o 3º também ganham título. O ranking da semana é só pela disputa: vai de segunda a domingo e não para na virada do mês.</li>
-        <li><b>👪 Turma:</b> perguntas que você mesmo escreve em Conta → Perguntas (ex.: "Em que cidade a vó nasceu?"). Quem criou a sala liga o tema e elas caem no jogo como as outras. Só em sala privada, e não valem ranking.</li>
+        <li>Com conta, as partidas online valem pontos no ranking (fácil 1, médio 2, difícil 3, impossível 5 e vitória +10), conquistas, títulos e amigos. Quem fecha o mês na frente é o campeão do mês: usa a coroa e a moldura de luzes na foto o mês seguinte inteiro e fica para sempre com o título daquele mês. O 2º e o 3º também ganham título. O ranking da semana é só pela disputa: vai de segunda a domingo e não para na virada do mês.</li>
+        <li><b>Turma:</b> perguntas que você mesmo escreve em Conta → Perguntas (ex.: "Em que cidade a vó nasceu?"). Quem criou a sala liga o tema e elas caem no jogo como as outras. Só em sala privada, e não valem ranking.</li>
         <li><b>Modo TV:</b> na TV (ou num computador ligado nela), abra o site, digite o código da sala e toque em <b>Abrir como TV</b>. Ela mostra o jogo, a pergunta, o tempo e o placar em tela grande, e na sala de espera um QR code para o pessoal entrar. A TV não conta como jogador.</li>
       </ul>
       <h4 class="regsub">Num aparelho só</h4>
@@ -3833,10 +3848,10 @@ body.tv .svfm:not(.pifim) :is(.podio,.pdresto,.svultima){zoom:1.45}
       </ul>
       <h4 class="regsub">Extras</h4>
       <ul>
-        <li><b>📅 Desafio do dia:</b> 10 perguntas de múltipla escolha, as mesmas para todo mundo, com 20 segundos para cada uma. Mantenha a sequência e mande o resultado no grupo. Em <b>Dias anteriores</b> dá para jogar os que já passaram (não contam para a sequência). Com conta, vale em qualquer aparelho.</li>
-        <li><b>🎯 Treino sozinho:</b> escolha um tema e responda até errar 3. São 20 segundos por pergunta, e elas vão ficando difíceis. Com conta, você disputa o recorde de cada tema. Não vale ranking.</li>
-        <li><b>⚔️ Duelo:</b> em Amigos, desafie um amigo para 10 perguntas de múltipla escolha, 15 segundos cada, nos temas que você escolher. Você joga primeiro e ele tem 3 dias para responder as mesmas. Empatou nos acertos, ganha quem foi mais rápido. Não vale ranking.</li>
-        <li><b>🎄 Natal:</b> em dezembro tem tema de Natal, e quem jogar 5 partidas online com conta ganha o título <span class="titulo tn8">🎄 Natal 2026</span>.</li>
+        <li><b>Desafio do dia:</b> 10 perguntas de múltipla escolha, as mesmas para todo mundo, com 20 segundos para cada uma. Mantenha a sequência e mande o resultado no grupo. Em <b>Dias anteriores</b> dá para jogar os que já passaram (não contam para a sequência). Com conta, vale em qualquer aparelho.</li>
+        <li><b>Treino sozinho:</b> escolha um tema e responda até errar 3. São 20 segundos por pergunta, e elas vão ficando difíceis. Com conta, você disputa o recorde de cada tema. Não vale ranking.</li>
+        <li><b>Duelo:</b> em Jogar agora, desafie um amigo ou qualquer pessoa para 10 perguntas de múltipla escolha, 15 segundos cada, nos temas que você escolher. Com um amigo, você joga primeiro e ele tem 3 dias para responder as mesmas. Empatou nos acertos, ganha quem foi mais rápido. Não vale ranking.</li>
+        <li><b>Natal:</b> em dezembro tem tema de Natal, e quem jogar 5 partidas online com conta ganha o título <span class="titulo tn8">🎄 Natal 2026</span>.</li>
         <li>As perguntas que já saíram não voltam a cair. Quando um tema acaba, o jogo pergunta se pode repetir.</li>
         <li>Pergunta errada? Use Reportar pergunta. Problema no site? Use o botão <b>!</b> no canto da tela.</li>
       </ul></details>
@@ -3859,7 +3874,7 @@ body.tv .svfm:not(.pifim) :is(.podio,.pdresto,.svultima){zoom:1.45}
 <div id="amigosbox" class="chatbox modal amigosbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="amigostit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><button type="button" class="eb escx" id="amigosvolta" style="display:none" aria-label="Voltar para Amigos" onclick="amigoVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div><h2 id="amigostit">Amigos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="amigosFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="amigoscorpo" class="escmeio"></div></div>
 <div id="duelobox" class="chatbox modal folha desafiobox duelobox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="duelotit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="duelotit">Duelos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="dueloFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="duelocorpo" class="escmeio"></div></div>
 <div id="convite" class="convite" style="display:none" role="alert"></div>
-<div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
+<div id="painelbox" class="chatbox modal folha largo painelbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="paineltit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab chatcab"><h2 id="paineltit">Painel</h2><button type="button" class="eb painelrev" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">Revisão</button><button type="button" class="eb painelrev so" aria-label="Atualizar" title="Atualizar" onclick="painelCarrega()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3.5V8h-4.5"/></svg></button><button type="button" class="eb escx" aria-label="Fechar" onclick="painelFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="painelcorpo" class="escmeio"></div></div>
 <div id="cfgbox" class="chatbox modal folha cfgbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cfgtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="cfgtit">Configurações</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('cfgbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cfgabas" class="abas" role="group" aria-label="Parte das configurações"></div><div id="cfgcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox modal folha bugbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="bugtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="bugtit">Reportar um problema</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="bugFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="bugcorpo" class="escmeio"></div></div>
 <div id="titsbox" class="chatbox modal folha titsbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="titstit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="titstit">Títulos</h2><p>Aparece ao lado do seu nome no jogo.</p></div><button type="button" class="eb escx" aria-label="Voltar para a conta" onclick="contaVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="titfiltro"><input id="titbusca" type="search" autocomplete="off" placeholder="Procurar um título" aria-label="Procurar um título" oninput="TITS.q=this.value;titPinta()"><div id="titchips" role="group" aria-label="Raridade"></div></div><div id="titlista" class="escmeio"></div></div>
@@ -3971,17 +3986,15 @@ const ICO={
 };
 const ICI=k=>`<span class="ein">${ICO[k]}</span>`; // ícone de traço no meio do texto, do tamanho da letra
 // títulos das janelas: ícone de traço no lugar do emoji
-const JANELA_ICO={painelbox:'ferramenta'};
 const tiraEmoji=t=>String(t||'').replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D\s]+/u,'');
 function tituloSet(el,ico,txt){if(!el)return;el.innerHTML=(ICO[ico]||'')+'<span>'+esc(tiraEmoji(txt))+'</span>'}
-function janelasIco(){for(const id in JANELA_ICO){const b=document.querySelector('#'+id+' .chathead b');if(b&&!b.querySelector('svg.traco'))tituloSet(b,JANELA_ICO[id],b.textContent)}}
+
 
 function icoBarra(){
   const p=[['rankbtn','ranking','Ranking'],['contabtn','conta','Conta'],['amigosbtn','amigos','Amigos'],['chatbtn','chat','Chat'],['cfgbtn','config','Configurações']];
   p.forEach(([id,k,n])=>{const b=document.getElementById(id);if(b&&!b.querySelector('svg.traco')){b.insertAdjacentHTML('afterbegin',ICO[k]);b.insertAdjacentHTML('beforeend','<span class="tbn">'+n+'</span>')}});
 }
 icoBarra();
-setTimeout(janelasIco,0);
 // ----- Pisca, o mascote (design/mascote/): a lâmpada que caiu do letreiro -----
 // Quem desenha é o pisca.js, num <canvas>; a cara sai do data-p e, no 'vivo', do data-h de quem está em volta.
 const PISCA=Object.fromEntries(['vivo','inicio','festa','certo','errado','rosto'].map(k=>[k,`<canvas class="pk" data-p="${k}" width="1" height="1" aria-hidden="true"></canvas>`]));
@@ -4464,7 +4477,7 @@ function renderScores(){
     <div class="nm">${esc(p.name)}${online()?coroaNome(TITULOS[p.dev])+tituloChip(TITULOS[p.dev]):''}${expulsarBtn(p)}${p.estrelas?` <span class="estrelas" title="Impossíveis acertadas">${ICI('estrela')}${p.estrelas>1?p.estrelas:''}</span>`:''}${plTag(p)}<div class="muted">${p.pos===0?'Início':p.pos===FINAL?'Última casa':'Casa '+p.pos}${p.forced?' · repete '+T[p.forced].n:''}</div>${Array.isArray(p.membros)?`<div class="eqmemb">${p.membros.map((m,j)=>`<span class="${j===(p.vez||0)%p.membros.length?'vez':''}">${esc(m.name)}${online()&&m.dev===MYDEV?' (você)':''}</span>`).join(' · ')}</div>`:''}</div>
     ${ed?'':`<div class="chips">${fichasArr().map(v=>`<div class="chip${p.used.includes(v)?' used':''}" style="background:${p.color}">${v}</div>`).join('')}</div>`}</div>`).join('')+'</div>'+(ed&&G.pickColor!=null&&G.players[G.pickColor]?`<div class="pal-wrap"><span class="muted">Cor de <b>${esc(G.players[G.pickColor].name)}</b>:</span>${paletaHtml(G.players[G.pickColor].color,`gameColor(${G.pickColor},'#C')`,G.players.map(x=>x.color))}</div>`:'');
 }
-function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('inicel',!MODE&&!ENTRANDO&&!TV&&homeCel());document.body.classList.toggle('cel3',!!soloDaqui());document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj||!!G.so.qe));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);if(MODE)comoPara();else comoAnda();syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
+function render(){if(TN&&TN.on){if(!MODE&&!ENTRANDO){tnRender();return}tnFecha()}setTimeout(contaRegistra,0);barraRender();document.body.classList.toggle('inicio',!MODE||!!ENTRANDO);document.body.classList.toggle('inicel',!MODE&&!ENTRANDO&&!TV&&homeCel());document.body.classList.toggle('cel3',!!soloDaqui());document.body.classList.toggle('salaespera',MODE==='online'&&!ENTRANDO&&G.phase==='setup');document.body.classList.toggle('sobrev',svOn()&&!ENTRANDO);document.body.classList.toggle('svsolo',svOn()&&!ENTRANDO&&!G.so.pi&&(G.phase!=='svfim'||!!G.so.tj||!!G.so.qe));document.body.classList.toggle('tv',TV&&online());document.body.classList.toggle('partidatab',partidaTab());document.body.classList.toggle('tabjogo',tabJogo());document.body.classList.toggle('rodameio',rodaMeio());document.body.classList.toggle('fimtab',fimTab());try{ajustaEscala()}catch(e){/* antes de o script terminar de carregar */}document.body.classList.toggle('prep',!!MODE&&!ENTRANDO&&G.phase==='setup'&&(MODE!=='online'||amHost()));if(G.desfazer)setTimeout(confereDesfazer,0);syncBoard();renderBoard();rodaLampDepois();renderScores();piCorpo();piPalco();document.body.classList.toggle('salaprevia',salaPrevia());previaRender();renderPanel();escRender();menuPRender();if(VERTAB&&!partidaTab())verTab(false);maisRender();contaTopoRender();fx();onlineTimer();svRelogio();setTimeout(svConta,0);chatVis();garanteResposta();if(online()&&G.resp&&G.phase==='question')setTimeout(julgar,0);if(online()&&G.phase==='theme'&&G.vt)setTimeout(vtConfere,0);if(MODE==='online'){netPush();anuncia();if(document.hidden)abaTitulo()}else saveGame();if(G.phase==='theme')setTimeout(preSorteia,0);else if(G.phase==='result')setTimeout(preProximo,300)}
 
 // ----- a partida do Tabuleiro (22/12/2026): no computador e na TV a pergunta fica no meio da roda e as lâmpadas de dentro são o tempo;
 // no celular e no tablet a roda fica no botão "Ver tabuleiro" e a pergunta vai num letreiro, como na Sobrevivência -----
@@ -6148,7 +6161,7 @@ function qeHtml(){
   const sug=l.length?l.map((n,i)=>`<button type="button" role="option" aria-selected="${n===QE_SEL}" class="qsnm${n===QE_SEL?' on':''}" onmousedown="event.preventDefault()" onclick="qeEscolhe(${i})"><span>${marca(n)}</span></button>`).join(''):`<span class="qsdica">${q.length<2?'Escreva duas letras e escolha na lista.':QE_NOMES?'Nenhum nome assim na lista. Tente outro jeito.':'Carregando os nomes…'}</span>`;
   return cab+palco+`<div class="qsa" data-rig="campo"><input id="qein" class="qsin" maxlength="60" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${QE_ULT&&QE_ULT.qid===so.qid&&QE_ULT.p?esc(QE_ULT.p)+' não. Tente outro':'Escreva um nome'}" aria-label="Seu palpite" aria-controls="qesug" oninput="qeDigita(this.value)" onkeydown="qeTecla(event)" onfocus="setTimeout(qeRola,0)" onblur="setTimeout(qeRola,120)">
   <div class="qss" id="qesug" role="listbox" aria-label="Nomes">${sug}</div>
-  <div class="svacao">${qeBotoesHtml(QE_SEL,'Escolha na lista')}</div></div>`;
+  <div class="svacao">${qeBotoesHtml(QE_SEL,'Confirmar')}</div></div>`;
 }
 function qePremios(ord){ // até três prêmios, para quem mais se destacou em cada coisa
   const l=[],max=(f,min)=>{const x=Math.max(...ord.map(f));return x>=min?ord.filter(p=>f(p)===x):[]};
@@ -7084,26 +7097,23 @@ const COMO=[
   {i:ICO.conta,t:'Descubra quem é',d:'No Quem sou eu?, alguém está atrás da cortina e dá cinco pistas, da mais difícil para a mais fácil. Quem descobre antes ganha mais pontos.'},
   {i:TRACO('<path d="M8 3l4 6 4-6M12 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>'),t:'Ganhe títulos',d:'Com conta, as partidas online valem pontos no ranking e conquistas. Coloque sua foto, mostre um título ao lado do nome e jogue um duelo com um amigo ou com qualquer pessoa.'}
 ];
-let COMO_I=0,COMO_T=null,COMO_TOQUE=null;
+let COMO_I=0,COMO_TOQUE=null;
 function comoSlide(s){
   const ico=s.i==='fichas'?`<div class="mini-fichas">${[1,2,3].map((n,k)=>`<span class="tok mini${k===2?' sel':''}" style="background:${['#3da5ff','#55e08a','#ff4d6d'][k]}">${n}</span>`).join('')}</div>`:`<div class="comoico">${s.i}</div>`;
   return `<div class="slide">${ico}<b>${s.t}</b><p>${s.d}</p></div>`;
 }
 function comoHtml(){
   return `<div class="como" onpointerdown="comoToque(event)" onpointerup="comoSolta(event)"><div class="trilho" id="comotrilho" style="transform:translateX(-${COMO_I*100}%)">${COMO.map(comoSlide).join('')}</div></div>
-  <div class="comonav"><button class="small seta" onclick="comoVai(COMO_I-1,true)" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="pontos">${COMO.map((_,k)=>`<button class="ponto${k===COMO_I?' on':''}" onclick="comoVai(${k},true)" aria-label="Passo ${k+1}"></button>`).join('')}</div><button class="small seta" onclick="comoVai(COMO_I+1,true)" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+  <div class="comonav"><button class="small seta" onclick="comoVai(COMO_I-1)" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="pontos">${COMO.map((_,k)=>`<button class="ponto${k===COMO_I?' on':''}" onclick="comoVai(${k})" aria-label="Passo ${k+1}"></button>`).join('')}</div><button class="small seta" onclick="comoVai(COMO_I+1)" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
   <button type="button" class="eb tutver" onclick="window.TUTORIAL&&TUTORIAL.abre()">Ver o tutorial do Pisca</button>`;
 }
-function comoVai(k,manual){
+function comoVai(k){
   COMO_I=(k+COMO.length)%COMO.length;
   const t=document.getElementById('comotrilho');if(t)t.style.transform=`translateX(-${COMO_I*100}%)`;
   document.querySelectorAll('.comonav .ponto').forEach((p,j)=>p.classList.toggle('on',j===COMO_I));
-  if(manual){comoPara();COMO_T=setTimeout(()=>{COMO_T=null;comoAnda()},12000)}
 }
-function comoAnda(){if(COMO_T)return;COMO_T=setInterval(()=>{if(!document.hidden&&!MODE)comoVai(COMO_I+1)},6000)}
-function comoPara(){clearInterval(COMO_T);clearTimeout(COMO_T);COMO_T=null}
 function comoToque(e){COMO_TOQUE=e.clientX}
-function comoSolta(e){if(COMO_TOQUE==null)return;const dx=e.clientX-COMO_TOQUE;COMO_TOQUE=null;if(Math.abs(dx)>40)comoVai(COMO_I+(dx<0?1:-1),true)}
+function comoSolta(e){if(COMO_TOQUE==null)return;const dx=e.clientX-COMO_TOQUE;COMO_TOQUE=null;if(Math.abs(dx)>40)comoVai(COMO_I+(dx<0?1:-1))}
 let HOME_COR=false;
 function homeCor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}HOME_COR=false;contaSalvaDepois();render()}
 // o cartão do Desafio muda de lugar: no celular logo depois de Criar sala (e a TV desce), no PC no topo da coluna da direita
@@ -7182,9 +7192,10 @@ function tnTemasHtml(){
   const d=TN.lista,rec=d&&d.rec||{},meu=d&&d.conta?d.meu:null;
   const linha=k=>{
     const r=rec[k],m=meu?+meu[k]||0:tnMelAqui(k);
-    return `<button type="button" class="eb tnt${k==='TODOS'?' todos':''}${r&&r.eu?' dono':''}" onclick="tnComeca('${k}')"><span class="tntd" style="--c:${k==='TODOS'?'#B88A00':T[k].c}">${k==='TODOS'?TN_TODOS:ic(k)}</span><span class="tntx"><b>${tnNome(k)}</b><small>${r?r.eu?'O recorde é seu':`Recorde: ${esc(r.n)}, ${r.p}`:d?'Ninguém treinou ainda':TN.listaErro?'Sem o recorde agora':'…'}</small></span>${m?`<span class="tnte">${m}<small>seu melhor</small></span>`:''}</button>`};
+    return `<button type="button" class="eb tnt${k==='TODOS'?' todos':''}${r&&r.eu?' dono':''}" onclick="tnComeca('${k}')"><span class="tntd" style="--c:${k==='TODOS'?'#B88A00':T[k].c}">${k==='TODOS'?TN_TODOS:ic(k)}</span><span class="tntx"><b>${tnNome(k)}</b>${r?`<small>${r.eu?'O recorde é seu':`Recorde: ${esc(r.n)}, ${r.p}`}</small>`:''}</span>${m?`<span class="tnte">${m}<small>seu melhor</small></span>`:''}</button>`};
   const l=['TODOS',...temasEscolha().filter(k=>k!=='F')];
-  return `<div class="tnl${l.length%2?' impar':''}">${l.map(linha).join('')}</div>${CONTA.user?'':'<p class="tnaviso">Sem conta dá para treinar, mas o recorde é só de quem tem. <button type="button" class="hm-link" onclick="infoFecha();contaAbre()">Entrar</button></p>'}`;
+  const sem=d&&l.filter(k=>!rec[k]).length,dica=TN.listaErro?'Não consegui trazer os recordes agora.':!sem?'':sem===l.length?'Ninguém treinou ainda. O primeiro recorde pode ser o seu.':'Tema sem recorde: ninguém treinou ainda, o primeiro é seu.';
+  return `${dica?`<p class="tnaviso tndica">${dica}</p>`:''}<div class="tnl${l.length%2?' impar':''}">${l.map(linha).join('')}</div>${CONTA.user?'':'<p class="tnaviso">Sem conta dá para treinar, mas o recorde é só de quem tem. <button type="button" class="hm-link" onclick="infoFecha();contaAbre()">Entrar</button></p>'}`;
 }
 function tnPara(){clearInterval(TN.tick);TN.tick=null}
 function tnFecha(){tnPara();TN.on=false;TN.k++;document.body.classList.remove('treino')}
@@ -7212,7 +7223,7 @@ function tnPasso(){
   if(!TN.on||TN.fase!=='pergunta'){tnPara();return}
   const s=Math.min(20,Math.ceil(tnResta()/1000)),el=document.getElementById('svseg');
   if(el)el.textContent=s;svLampadas(s,tnAcesas());
-  if(s!==TN.ult){if(TN.ult!==null&&s>0&&s<=5)SFX.hurry&&SFX.hurry();TN.ult=s}
+  if(s!==TN.ult){if(s===5){const m=document.querySelector('.svpalco>.mscv');if(m)m.dataset.h='pressa'}if(TN.ult!==null&&s>0&&s<=5)SFX.hurry&&SFX.hurry();TN.ult=s}
   if(!tnResta())tnResponde(-1);
 }
 function tnEscolhe(k){if(TN.fase!=='pergunta')return;TN.sel=k;SFX.tap&&SFX.tap();render()}
@@ -7270,7 +7281,7 @@ function tnAjusta(){ // onde os rótulos se encostam, some o menos importante
   const eu=g('.eu b'),rn=g('.rec b'),pal=g('.eu b small'),ml=g('.meu .r');
   if(bate(eu,rn)&&pal)pal.style.display='none';
   if(bate(eu,rn))rn.style.visibility='hidden';
-  if(bate(ml,g('.rec .r')))ml.style.visibility='hidden';
+  if(bate(ml,g('.rec .r'))||bate(ml,rn)||bate(ml,eu))ml.style.visibility='hidden';
 }
 function tnHtml(){
   const sai=`<button type="button" class="eb tnsai" aria-label="Sair do treino" title="Sair do treino" onclick="tnSai()">${ESC_X}</button>`;
@@ -7280,25 +7291,26 @@ function tnHtml(){
   const cab=`<div class="tncab">${sai}<h2>${TN.tema==='TODOS'?`<span class="tnpc">${tnNome('TODOS')}</span><span class="tncel">${esc(tq.n)}</span>`:tnNome(TN.tema)}</h2>${TN.tema==='TODOS'?`<span class="badge svtema" style="background:${tq.c}">${ic(q.t)}<span>${esc(tq.n)}</span></span>`:''}<span class="tndeit">${tnCertas(TN.ac)}${TN.rec?` <small>recorde: ${TN.rec.p}</small>`:''}</span><span class="badge" style="background:${LVCOLOR[q.nv]}">${LEVELS[q.nv]}</span>${tnVidas()}</div>${tnLinha()}`;
   if(r){
     const pe=r.ok?`<p class="msg svmsg">Acertou!</p>`:`<button type="button" class="piconfirma" ${TN.fase==='busca'?'disabled':''} onclick="tnProxima()">${r.fim?'Ver como foi':'Próxima pergunta'}</button>`;
-    return cab+svLetreiro(q.q,`<div class="svdisc">${piscaRosto(r.ok)}</div>`,r.ok?' certo':' errado',SV_LAMP.length,q.t)+altsHtml(q.o,{certa:r.c,minha:r.tempo?-1:r.o,fn:'tnEscolhe'})
+    return cab+svPalco(svLetreiro(q.q,`<div class="svdisc">${r.ok?BICO_OK:BICO_X}</div>`,r.ok?' certo':' errado',SV_LAMP.length,q.t),r.ok?'feliz':'erra')+altsHtml(q.o,{certa:r.c,minha:r.tempo?-1:r.o,fn:'tnEscolhe'})
       +`<div class="svacao">${r.tempo?'<p class="msg svmsg"><b class="sverr">O tempo acabou.</b></p>':''}${pe}</div>`;
   }
   const s=Math.min(20,Math.ceil(tnResta()/1000)),env=TN.fase!=='pergunta',sel=env?(TN.enviou<0?null:TN.enviou):TN.sel;
   const pe=TN.fase==='falhou'?`<p class="msg svmsg">Não consegui conferir: ${esc(TN.erro)}</p><button type="button" class="piconfirma" onclick="tnResponde(TN.enviou)">Tentar de novo</button>`:env&&sel==null?'<p class="msg svmsg"><span class="dots">Conferindo</span></p>':confirmaHtml(q.o,sel,'tnConfirma',env);
-  return cab+svLetreiro(q.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${s}</div>`,s<=5?' pouco':'',tnAcesas(),q.t)+altsHtml(q.o,{sel,fn:'tnEscolhe',trava:env})+`<div class="svacao">${pe}</div>`;
+  return cab+svPalco(svLetreiro(q.q,`<div class="svdisc" id="svseg" role="timer" aria-label="Segundos para responder">${s}</div>`,s<=5?' pouco':'',tnAcesas(),q.t),!env&&s<=5?'pressa':'pensa',env?'e':sel)+altsHtml(q.o,{sel,fn:'tnEscolhe',trava:env})+`<div class="svacao">${pe}</div>`;
 }
 function tnFimHtml(sai){
   const d=tnFimDados(),l=TN.quadro||[],em=tnEm(TN.tema);
-  const semConta=TN.conta?'':`<p class="tnaviso">${CONTA.user?'Confirme seu e-mail (em Conta) para entrar nos recordes.':'Sem conta, o seu melhor fica só neste aparelho. <button type="button" class="hm-link" onclick="tnSai();contaAbre()">Entrar</button>'}</p>`;
-  return `<div class="tncab">${sai}</div><div class="tnfim"><div class="tnres"><div class="tnnum">${TN.ac}</div><h2>${d.tit}</h2>${d.sub?`<p>${d.sub}</p>`:''}</div>
-  <div class="tncx"><h3>Quem foi mais longe em ${em}</h3>${l.length?l.map(x=>`<div class="tnrk${x.eu?' eu':''}${x.pos>5?' longe':''}"><i>${x.pos}</i>${tnAv(x.n,x.c,x.f)}<b>${esc(x.n)}</b><em>${x.p}</em></div>`).join(''):'<p class="tnaviso">Ninguém entrou na lista ainda.</p>'}${semConta}</div>
-  <div class="tncx"><h3>${TN.erradas.length===3?'As 3 que você errou':'As que você errou'}</h3>${TN.erradas.map(x=>`<div class="tner"><p>${esc(x.q)}</p><small>${x.o==null?'O tempo acabou.':'Você: '+esc(x.o)+'.'} Certa: <b>${esc(x.c)}</b></small></div>`).join('')}</div>
-  <div class="tnbts"><button type="button" class="piconfirma" onclick="tnComeca(TN.tema)">Jogar de novo</button><button type="button" class="eb tnb2" onclick="tnTroca()">Outro tema</button><button type="button" class="eb tnb2" onclick="tnManda()">Mandar para o grupo</button></div></div>`;
+  const entra='<button type="button" class="hm-link" onclick="tnSai();contaAbre()">Entrar</button>';
+  const aviso=TN.conta?l.length?'':'Ninguém entrou na lista ainda.':CONTA.user?'Confirme seu e-mail (em Conta) para entrar nos recordes.':l.length?`Sem conta, o seu melhor fica só neste aparelho. ${entra}`:`Ninguém entrou na lista ainda. Com conta, o recorde pode ser seu. ${entra}`;
+  return `<div class="tncab">${sai}</div><div class="tnfim"><div class="tnres"><div class="tnplaca"><span class="mscot" aria-hidden="true">${d.novo||d.melhor&&TN.mel?PISCA.festa:TN.ac?PISCA.certo:PISCA.errado}</span><div class="tnnum">${TN.ac}</div></div><h2>${d.tit}</h2>${d.sub?`<p>${d.sub}</p>`:''}</div>
+  <div class="tnbts"><button type="button" class="piconfirma" onclick="tnComeca(TN.tema)">Jogar de novo</button><button type="button" class="eb tnb2" onclick="tnTroca()">Outro tema</button><button type="button" class="eb tnb2" onclick="tnManda()">Mandar para o grupo</button></div>
+  <div class="tncx"><h3>Quem foi mais longe em ${em}</h3>${l.map(x=>`<div class="tnrk${x.eu?' eu':''}${x.pos>5?' longe':''}"><i>${x.pos}</i>${tnAv(x.n,x.c,x.f)}<b>${esc(x.n)}</b><em>${x.p}</em></div>`).join('')}${aviso?`<p class="tnaviso">${aviso}</p>`:''}</div>
+  <div class="tncx"><h3>${TN.erradas.length===3?'As 3 que você errou':'As que você errou'}</h3>${TN.erradas.map(x=>`<div class="tner"><p>${esc(x.q)}</p><small>${x.o==null?'O tempo acabou.':'Você: '+esc(x.o)+'.'} Certa: <b>${esc(x.c)}</b></small></div>`).join('')}</div></div>`;
 }
 function tnCorpo(){const el=document.getElementById('panel'),h=tnHtml(),mudou=el.__h!==h;el.style.display='';el.innerHTML=h;if(mudou)tnAjusta()} // o painel já pula quando nada mudou
 function tnRender(){ // a tela inteira é do treino: tira as marcas das outras telas (render() repõe quando ele fecha)
   const c=document.body.classList;['inicio','salaespera','tv','partidatab','tabjogo','rodameio','fimtab','prep','salaprevia'].forEach(x=>c.remove(x));['nasala','sobrev','svsolo','treino'].forEach(x=>c.add(x));
-  comoPara();try{ajustaEscala()}catch(e){}
+  try{ajustaEscala()}catch(e){}
   tnCorpo();
 }
 async function tnImagem(){
@@ -7635,7 +7647,7 @@ function semSalaHtml(){
   <div class="esccab"><div><h2 id="criartit">O que vamos jogar?</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="criarFecha()">${ESC_X}</button></div>
   <div class="escmeio criarform semsala">
   ${sala?op(sala[0],CRIAR_ICO.gente,sala[1],sala[2],!CRIAR.busca&&!SALAS_ERRO&&l.length):''}
-  ${op('criar',ICO.mais,'Criar sala',sala?'Aberta ou só para os amigos':'Ninguém esperando agora. Crie a sua e chame os amigos')}
+  ${op('criar',ICO.mais,'Criar sala',sala?'Aberta ou só para os amigos':'Ninguém esperando agora. Chame os amigos',!sala)}
   ${op('qualquer',ICO.duelo,'Duelo com qualquer pessoa',CONTA.user?'10 perguntas contra quem aparecer':'10 perguntas contra quem aparecer. Precisa de conta, é grátis')}
   ${op('duelo',ICO.amigos,'Duelar com um amigo',du?`${du} ${du===1?'duelo esperando':'duelos esperando'} você`:'As mesmas 10 perguntas, cada um na sua hora',du)}
   ${dsfFeito(st)?op('dia',ICO.desafio,'Desafio do dia',`Você já fez o de hoje: ${dsfAcertos(st)} de ${st.itens.length}`):op('dia',ICO.desafio,'Desafio do dia',st&&st.resp.length?`Continuar da pergunta ${st.resp.length+1}`:'10 perguntas, iguais para todo mundo')}
@@ -8011,7 +8023,7 @@ function contaHtml(){
   const google=u.provedor==='google.com';
   const tit=titLista(d).find(x=>x.nv&&x.id===p.titulo);
   const topo=`<div class="ctbanner" style="--c:${cor}"><span class="avatar ctav${fotoUrl(p.foto)?' temfoto':''}" style="--c:${cor}${fotoUrl(p.foto)?`;background:${cor} url(${p.foto}) center/cover`:''}"></span><div class="ctquem"><b>${esc(p.nome||u.nome||'Jogador')}${coroaNome({k:((d&&d.eventos)||[]).some(e=>e.id==='ev-camp'+campMes()&&e.nv===11)})}</b>${tit?`<span class="titulo tn${tit.nv}">${esc(tit.t)}</span>`:''}${p.id?`<small class="ctid">ID ${fmtId(p.id)}${NOAPP?'':` <button type="button" class="linkbtn" onclick="copia('${idAm(p.id)}','ID copiado')">copiar</button>`}</small>`:''}</div>${p.id&&d?`<button type="button" class="eb ctcart" onclick="cartaoAbre()">${ICO.compartilhar}Cartão</button>`:''}</div>
-    <div class="abas ctabas cinco">${[['perfil','Perfil'],['part','Partidas'],['conq','Conquistas'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" aria-pressed="${CONTA_UI.tab===k}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${l}</button>`).join('')}</div>`;
+    <div class="abas ctabas cinco">${[['perfil','Perfil'],['part','Partidas'],['conq','Conquistas'],['perg','Perguntas'],['priv','Privacidade']].map(([k,l])=>`<button class="small${CONTA_UI.tab===k?' on':''}" aria-pressed="${CONTA_UI.tab===k}" onclick="CONTA_UI.tab='${k}';CONTA_UI.erro='';CONTA_UI.ok='';contaRender()">${CONTA_ICO[k]}${l}</button>`).join('')}</div>`;
   if(CONTA_UI.tab==='conq')return topo+conquistasHtml(d);
   if(CONTA_UI.tab==='part')return topo+partidasHtml(d);
   if(CONTA_UI.tab==='perg')return topo+baralhoHtml();
@@ -8061,21 +8073,13 @@ function statsHtml(d,outro){
   return h;
 }
 const NIV_CONQ=[['Bronze','#cd7f32'],['Prata','#c9d1d9'],['Ouro','#ffd000'],['Platina','#7fe7ff'],['Diamante','#4d8dff'],['Grão-mestre','#ff3fb4']];
-function conquistasHtml(d){
+function conquistasHtml(d){ // uma linha por conquista; a mais perto de subir de medalha vem primeiro, as completas no fim
   if(!d)return carregandoHtml();
-  const l=d.conquistas||[],total=l.length*6,feitas=l.reduce((x,c)=>x+(c.nivel||0),0);
-  const legenda=NIV_CONQ.map(([n,c],i)=>`<span class="cqleg" style="--m:${c}"><i></i>${n}</span>`).join('');
-  const ev=(d.eventos||[]).filter(e=>e.ok||e.mes===mesBrasilia()||(e.id===EVENTO_NATAL.id&&eventoNatalAtivo())).map(e=>`<div class="conq evento${e.ok?' ok':''}" title="${esc(e.d)}"><span class="cqe">${e.e}</span><b>${esc(e.n)}</b><em class="cqniv">${e.ok?'Conseguiu!':'Evento'}</em>
-    ${e.ok?'<small>🎉 Título garantido para sempre.</small>':`<i class="cqbar"><em style="width:${Math.round(100*e.prog/e.alvo)}%"></em></i><small>${e.prog} de ${e.alvo} partidas</small>`}
-    <small class="cqd">${esc(e.d)}</small><small class="cqtit">${e.ok?'Título liberado:':'Libera o título'} <span class="titulo tn${e.nv||8}${e.ok?'':' bloq'}">${esc(e.e+' '+e.ti)}</span></small></div>`).join('');
-  return `<p class="ctdica" style="text-align:center"><b>${feitas}</b> de ${total} medalhas</p><div class="cqlegenda">${legenda}</div><div class="conqs">${ev}${l.map(c=>{
-    const nv=c.nivel||0,prox=nv<6?c.alvos[nv]:null,ant=nv?c.alvos[nv-1]:0,pc=prox?Math.max(0,Math.min(100,Math.round(100*(c.prog-ant)/(prox-ant)))):100;
-    const cor=nv?NIV_CONQ[nv-1][1]:null;
-    return `<div class="conq${nv?' ok':''}${nv===6?' gm':''}" style="${cor?'--m:'+cor:''}" title="${esc(c.d)}">
-      <span class="cqe">${c.e}</span><b>${esc(c.n)}</b><em class="cqniv">${nv?NIV_CONQ[nv-1][0]:'Sem medalha'}</em>
-      <span class="cqpts">${NIV_CONQ.map(([n,cc],t)=>`<i class="${t<nv?'on':''}" style="--m:${cc}" title="${n}: ${c.alvos[t]}"></i>`).join('')}</span>
-      ${prox?`<i class="cqbar"><em style="width:${pc}%"></em></i><small>${Number(c.prog).toLocaleString('pt-BR')} de ${prox.toLocaleString('pt-BR')} para <b>${NIV_CONQ[nv][0]}</b></small>`:`<small>👑 Nível máximo!</small>`}
-      <small class="cqd">${esc(c.d)}</small>${c.ti?`<small class="cqtit">${nv?'Título liberado:':'Libera o título'} <span class="titulo tn${nv||1}${nv?'':' bloq'}">${esc(c.e+' '+c.ti)}</span></small>`:''}</div>`}).join('')}</div>`;
+  const num=n=>Number(n||0).toLocaleString('pt-BR'),lin=(c,e,nome,nivel,txt,pc,resto)=>`<div class="cql${c}"><span class="cqe" aria-hidden="true">${e}</span><div class="cqt"><p><b>${esc(nome)}</b><em>${nivel}</em></p><small>${esc(txt)}</small>${pc==null?'':`<i class="cqbar"><em style="width:${pc}%"></em></i>`}<small class="cqf">${resto}</small></div></div>`;
+  const l=(d.conquistas||[]).map(c=>{const nv=c.nivel||0,prox=nv<6?c.alvos[nv]:null,ant=nv?c.alvos[nv-1]:0;return {c,nv,prox,pc:prox?Math.max(0,Math.min(100,Math.round(100*(c.prog-ant)/(prox-ant)))):null}}).sort((a,b)=>(b.pc==null?-1:b.pc)-(a.pc==null?-1:a.pc));
+  const total=l.length*6,feitas=l.reduce((x,c)=>x+c.nv,0);
+  const ev=(d.eventos||[]).filter(e=>e.ok||e.mes===mesBrasilia()||(e.id===EVENTO_NATAL.id&&eventoNatalAtivo())).map(e=>`<div style="--m:#3DDC84">${lin(e.ok?' ok':'',e.e,e.n,e.ok?'Conseguiu':'Evento',e.d,e.ok?null:Math.round(100*e.prog/e.alvo),e.ok?`O título ${esc(e.ti)} é seu para sempre`:`${num(e.prog)} de ${num(e.alvo)} partidas para o título ${esc(e.ti)}`)}</div>`).join('');
+  return `<div class="cqtopo"><p><b>${feitas}</b> de ${total} medalhas</p><i class="cqbar"><em style="width:${total?Math.round(100*feitas/total):0}%"></em></i></div><div class="cqls">${ev}${l.map(({c,nv,prox,pc})=>`<div style="--m:${nv?NIV_CONQ[nv-1][1]:'#B9A2A8'}">${lin((nv?' ok':'')+(nv===6?' gm':''),c.e,c.n,nv?NIV_CONQ[nv-1][0]:'',c.d,pc,prox?`${num(c.prog)} de ${num(prox)} para ${NIV_CONQ[nv][0]}${!nv&&c.ti?`, que libera o título ${esc(c.ti)}`:''}`:'Medalha máxima')}</div>`).join('')}</div>`;
 }
 // últimas partidas online da conta (o servidor manda as 40 últimas)
 const PT_TR=d=>TRACO(`<path d="${d}"/>`),PT_VIDA=PT_TR('M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z');
@@ -8113,6 +8117,7 @@ function contaAbre(tab){
   contaRender();modalAbre('contabox');
   if(CONTA.user)contaResumo().then(contaRender);
 }
+const CONTA_ICO={perfil:ICO.conta,part:ICO.relogio,conq:ICO.ranking,perg:TRACO(SALA_ICO.qe),priv:TRACO(SALA_ICO.cadeado)};
 function contaFecha(){modalFecha('contabox')}
 // ----- ranking -----
 const RANK={periodo:'mes',escopo:'todos',dados:null,erro:''};
@@ -8146,7 +8151,7 @@ function rkQuando(d){
   const [a,m,dia]=diaBrasilia().split('-').map(Number),n=new Date(Date.UTC(a,m,0)).getUTCDate()-dia,mes=campNomeMes(m),u=campSemana()&&CAMP.mes===campMes()&&CAMP.d;
   if(campSemana()&&!u)campCarrega(); // quando chegar, campCarrega desenha o ranking de novo
   return (u?`<button type="button" class="eb cmagora rkult" onclick="rankingFecha();infoAbre('podio')">${campAv(campDe(u)[0],42,1)}<span><b>${esc(campTit(u))}</b><small>${campPts(campDe(u)[0].p)}. Ver o pódio</small></span>${ICO.seta}</button>`:'')
-    +`<div class="rkpremio"><svg viewBox="0 0 24 24" aria-hidden="true">${COROA_D}</svg><span><b>${esc(d.texto)}, ${n<1?'fecha hoje à meia-noite':n===1?'fecha amanhã à meia-noite':`faltam ${n} dias`}</b><small>O 1º lugar ganha a coroa e a moldura de luzes na foto por um mês, e fica para sempre com o título Campeão de ${mes} de ${a}. O 2º e o 3º também ganham título.</small></span></div>`;
+    +`<div class="rkpremio"><svg viewBox="0 0 24 24" aria-hidden="true">${COROA_D}</svg><span><b>${esc(d.texto)}, ${n<1?'fecha hoje à meia-noite':n===1?'fecha amanhã à meia-noite':`faltam ${n} dias`}</b><small>Quem ficar em 1º ganha coroa e moldura de luzes por um mês, e o título de campeão para sempre. O 2º e o 3º também ganham título.</small></span></div>`;
 }
 function rankingHtml(){
   const d=RANK.dados;
