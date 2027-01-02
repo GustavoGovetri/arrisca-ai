@@ -353,7 +353,7 @@ html:is(:not([data-estilo]),[data-estilo="palco"]) #desafiobox .pialts{--cx:rgba
 .dsfsec.on{background:rgba(168,230,198,.16)}
 .dsfrevl{margin-top:10px;text-align:left}
 .dsfprev{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}.dsfprev small{font-size:12.5px;color:var(--tx2)}
-.dsfprev img{width:164px;height:205px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:rgb(var(--som)/calc(.2*var(--sk)))}
+.dsfprev img.link{width:300px;height:158px}.dsfprev img:not(.link){width:164px;height:205px}.dsfprev img{border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:rgb(var(--som)/calc(.2*var(--sk)))}
 .dsfprox{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:var(--tx2);margin:14px 0 0}.dsfprox svg.traco{width:16px;height:16px}
 .dsftopo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;opacity:.95;margin-bottom:8px;flex-wrap:wrap}
 .dsfquad{display:flex;gap:4px}.dq{width:16px;height:16px;border-radius:4px;background:rgb(var(--fio)/.14);border:2px solid rgb(var(--som)/calc(.25*var(--sk)))}
@@ -5140,17 +5140,19 @@ const imgBlob=c=>new Promise(r=>{
   let foi=false;const p=b=>{if(!foi){foi=true;r(b)}};c.toBlob(p,'image/png');
   setTimeout(()=>{if(foi)return;try{const s=atob(c.toDataURL('image/png').split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);p(new Blob([a],{type:'image/png'}))}catch(e){}},600);
 });
+const mandaArq=f=>!!(f&&navigator.canShare&&navigator.canShare({files:[f]})),imgArq=(blob,nome)=>blob&&typeof File==='function'?new File([blob],nome,{type:'image/png'}):null;
 async function imgCopia(blob,texto){ // computador que não abre a janela de mandar (Firefox): a imagem e o texto vão juntos para colar na conversa
   if(NOAPP||!blob||typeof ClipboardItem!=='function'||!(navigator.clipboard&&navigator.clipboard.write)||!matchMedia('(hover:hover) and (pointer:fine)').matches)return false;
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob,'text/plain':new Blob([texto],{type:'text/plain'})})])}catch(e){return false}
   const c=/Mac/.test(navigator.platform)?'Cmd':'Ctrl';toast(`Imagem copiada. ${c}+V cola a imagem; ${c}+Shift+V cola o texto com o link.`,8000);return true;
 }
-async function imgEnvia(blob,nome,texto){ // manda a imagem com o texto; no computador que não manda arquivo, copia os dois; no celular que não manda, só o texto (baixar fica no ícone do canto)
-  const f=blob&&typeof File==='function'?new File([blob],nome,{type:'image/png'}):null;
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
-  if(await imgCopia(blob,texto))return;
+async function imgEnvia(blob,nome,texto,comFoto){ // comFoto: o texto com um link que já leva a foto (Desafio), para onde não dá para mandar arquivo.
+  // manda a imagem com o texto; no computador que não manda arquivo, copia os dois; no celular que não manda, só o texto (baixar fica no ícone do canto)
+  const f=imgArq(blob,nome);
+  if(mandaArq(f)){try{await navigator.share({files:[f],text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(comFoto)texto=comFoto;else if(await imgCopia(blob,texto))return;
   if(navigator.share){try{await navigator.share({text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
-  copyText(texto,'Resultado copiado. É só colar na conversa!');
+  copyText(texto,comFoto?'Resultado copiado. Cole na conversa e espere a foto aparecer antes de enviar.':'Resultado copiado. É só colar na conversa!',comFoto?8000:0);
 }
 async function dsfBaixa(){const st=DSF.st;if(!st)return;try{const d=await dsfImgPronta(st);if(!d.url)throw 0;const a=document.createElement('a');a.href=d.url;a.download='arrisca-ai-desafio-'+st.n+'.png';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Não consegui fazer a imagem agora.')}}
 let DSF_IMG={k:'',url:'',blob:null};
@@ -5160,14 +5162,18 @@ async function dsfImgPronta(st){
   const blob=await imgBlob(await dsfImagem(st));if(DSF_IMG.url)URL.revokeObjectURL(DSF_IMG.url);
   DSF_IMG={k,blob,url:blob?URL.createObjectURL(blob):''};return DSF_IMG;
 }
-function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('dsfprevimg'))return;dsfImgPronta(st).then(d=>{const i=document.getElementById('dsfprevimg');if(i&&d.url&&DSF.st===st)i.src=d.url}).catch(()=>{})}
+function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('dsfprevimg'))return;dsfImgPronta(st).then(d=>{const i=document.getElementById('dsfprevimg'),k=dsfCodigo(st);if(!i||!d.url||DSF.st!==st)return;
+  if(k&&!mandaArq(imgArq(d.blob,'a.png'))){i.width=300;i.height=158;i.classList.add('link');i.onerror=()=>{i.onerror=null;i.width=164;i.height=205;i.classList.remove('link');i.src=d.url};i.src='/api/resultado?r='+k+'&img=1'} // aqui vai pelo link: mostra a foto do link
+  else i.src=d.url}).catch(()=>{})}
 async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'arrisca-ai-partida.png',t)}
-function dsfTexto(){
+// 43-rr: o dia e os dez acertos e erros, em base 36. Com isso no link, a prévia do WhatsApp mostra a foto do placar (api/resultado.js)
+const dsfCodigo=st=>st.itens.length===10?st.n+'-'+parseInt(st.itens.map((_,j)=>(r=>r.o===r.c?1:0)(st.resp[j]||{})).join(''),2).toString(36):'';
+function dsfTexto(cod){
   const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
-  if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio`;
-  return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio`;
+  if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
+  return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
 }
-async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t)}
+async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}const k=dsfCodigo(st);imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t,k&&dsfTexto(k))}
 function desafioRender(){ // na mesma pergunta só troca o que mudou, para o Pisca e as alternativas não entrarem de novo
   const el=document.getElementById('desafiocorpo');if(!el)return;
   const st=DSF.st,k=DSF.tela||DSF.carregando||DSF.erro||!st||st.fim||dsfAntes(st)?'':st.dia+':'+DSF.ver;
@@ -9330,7 +9336,7 @@ function shuffleLobby(){const a=lobbyOrder();for(let i=a.length-1;i>0;i--){const
 function linkSala(){const s=!G.publica&&senhaDe(ROOM);return location.origin+location.pathname+'?sala='+ROOM+(s?'&s='+s:'')}
 function textoSala(){const s=!G.publica&&senhaDe(ROOM);return `Bora jogar Arrisca Aí? 🎲\nEntra na minha sala por aqui: ${linkSala()}\nSe preferir, digite o código ${ROOM} na tela inicial do site${s?` e a senha ${s}`:''}.`}
 function shareRoom(){const t=textoSala();if(navigator.share)navigator.share({title:'Arrisca Aí',text:t}).catch(()=>{});else copyText(t)}
-function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg||'📋 Convite copiado com o link. É só colar na conversa!'),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
+function copyText(t,msg,ms){try{navigator.clipboard.writeText(t).then(()=>toast(msg||'📋 Convite copiado com o link. É só colar na conversa!',ms),()=>prompt('Copie:',t))}catch(e){prompt('Copie:',t)}}
 function lobbyPlayers(){ // no modo equipes, as peças são os times (cada um com os seus membros)
   const pessoas=lobbyPessoas();if(!G.equipes)return pessoas;
   const t=timesLobby();return montaTimes(pessoas,x=>t[x.dev]);
