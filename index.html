@@ -5140,9 +5140,10 @@ const imgBlob=c=>new Promise(r=>{
   let foi=false;const p=b=>{if(!foi){foi=true;r(b)}};c.toBlob(p,'image/png');
   setTimeout(()=>{if(foi)return;try{const s=atob(c.toDataURL('image/png').split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);p(new Blob([a],{type:'image/png'}))}catch(e){}},600);
 });
+const noPC=()=>!NOAPP&&matchMedia('(hover:hover) and (pointer:fine)').matches; // computador, com mouse
 const mandaArq=f=>!!(f&&navigator.canShare&&navigator.canShare({files:[f]})),imgArq=(blob,nome)=>blob&&typeof File==='function'?new File([blob],nome,{type:'image/png'}):null;
 async function imgCopia(blob,texto){ // computador que não abre a janela de mandar (Firefox): a imagem e o texto vão juntos para colar na conversa
-  if(NOAPP||!blob||typeof ClipboardItem!=='function'||!(navigator.clipboard&&navigator.clipboard.write)||!matchMedia('(hover:hover) and (pointer:fine)').matches)return false;
+  if(!blob||typeof ClipboardItem!=='function'||!(navigator.clipboard&&navigator.clipboard.write)||!noPC())return false;
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob,'text/plain':new Blob([texto],{type:'text/plain'})})])}catch(e){return false}
   const c=/Mac/.test(navigator.platform)?'Cmd':'Ctrl';toast(`Imagem copiada. ${c}+V cola a imagem; ${c}+Shift+V cola o texto com o link.`,8000);return true;
 }
@@ -5152,7 +5153,7 @@ async function imgEnvia(blob,nome,texto,comFoto){ // comFoto: o texto com um lin
   if(mandaArq(f)){try{await navigator.share({files:[f],text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
   if(comFoto)texto=comFoto;else if(await imgCopia(blob,texto))return;
   if(navigator.share){try{await navigator.share({text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
-  copyText(texto,comFoto?'Resultado copiado. Cole na conversa e espere a foto aparecer antes de enviar.':'Resultado copiado. É só colar na conversa!',comFoto?8000:0);
+  copyText(texto,comFoto?DSF_COPIADO:'Resultado copiado. É só colar na conversa!',comFoto?8000:0);
 }
 async function dsfBaixa(){const st=DSF.st;if(!st)return;try{const d=await dsfImgPronta(st);if(!d.url)throw 0;const a=document.createElement('a');a.href=d.url;a.download='arrisca-ai-desafio-'+st.n+'.png';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Não consegui fazer a imagem agora.')}}
 let DSF_IMG={k:'',url:'',blob:null};
@@ -5163,7 +5164,7 @@ async function dsfImgPronta(st){
   DSF_IMG={k,blob,url:blob?URL.createObjectURL(blob):''};return DSF_IMG;
 }
 function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('dsfprevimg'))return;dsfImgPronta(st).then(d=>{const i=document.getElementById('dsfprevimg'),k=dsfCodigo(st);if(!i||!d.url||DSF.st!==st)return;
-  if(k&&!mandaArq(imgArq(d.blob,'a.png'))){i.width=300;i.height=158;i.classList.add('link');i.onerror=()=>{i.onerror=null;i.width=164;i.height=205;i.classList.remove('link');i.src=d.url};i.src='/api/resultado?r='+k+'&img=1'} // aqui vai pelo link: mostra a foto do link
+  if(k&&(noPC()||!mandaArq(imgArq(d.blob,'a.png')))){i.width=300;i.height=158;i.classList.add('link');i.onerror=()=>{i.onerror=null;i.width=164;i.height=205;i.classList.remove('link');i.src=d.url};i.src='/api/resultado?r='+k+'&img=1'} // aqui vai pelo link: mostra a foto do link
   else i.src=d.url}).catch(()=>{})}
 async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'arrisca-ai-partida.png',t)}
 // 43-rr: o dia e os dez acertos e erros, em base 36. Com isso no link, a prévia do WhatsApp mostra a foto do placar (api/resultado.js)
@@ -5173,7 +5174,9 @@ function dsfTexto(cod){
   if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
   return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
 }
-async function dsfCompartilha(){const st=DSF.st;if(!st)return;const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}const k=dsfCodigo(st);imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t,k&&dsfTexto(k))}
+const DSF_COPIADO='Resultado copiado. Cole na conversa e espere a foto aparecer antes de enviar.';
+async function dsfCompartilha(){const st=DSF.st;if(!st)return;const c=dsfCodigo(st);if(c&&noPC())return copyText(dsfTexto(c),DSF_COPIADO,8000); // no computador é sempre igual: cola uma vez, e a foto vem pelo link
+  const t=dsfTexto();let d=null;try{d=await dsfImgPronta(st)}catch(e){}imgEnvia(d&&d.blob,'arrisca-ai-desafio-'+st.n+'.png',t,c&&dsfTexto(c))}
 function desafioRender(){ // na mesma pergunta só troca o que mudou, para o Pisca e as alternativas não entrarem de novo
   const el=document.getElementById('desafiocorpo');if(!el)return;
   const st=DSF.st,k=DSF.tela||DSF.carregando||DSF.erro||!st||st.fim||dsfAntes(st)?'':st.dia+':'+DSF.ver;
