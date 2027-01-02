@@ -347,7 +347,7 @@ html:is(:not([data-estilo]),[data-estilo="palco"]) #desafiobox .pialts{--cx:rgba
 .dsfseqc>svg.traco{width:44px;height:44px;padding:11px;box-sizing:border-box;border-radius:14px;background:rgba(255,181,71,.16);color:var(--lj);flex:none}
 .dsfseqc div{display:flex;flex-direction:column;line-height:1.25}.dsfseqc b{font-size:17px}.dsfseqc small{font-size:13.5px;color:var(--tx2)}
 .dsfshare{all:unset;box-sizing:border-box;width:100%;height:60px;margin-top:16px;border-radius:19px;background:#2FD07F;color:#0B2A1C;box-shadow:none;font:700 19px 'Rubik',sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
-.dsfshare svg.traco{width:22px;height:22px}.dsfshare:focus-visible,.dsfsec:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.dsfshare:hover:not(:disabled){background:#2FD07F;filter:brightness(1.07);transform:none}.dsfshare svg.traco{width:22px;height:22px}.dsfshare:focus-visible,.dsfsec:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .dsfsecs{display:flex;gap:10px;margin-top:12px}
 .dsfsec{all:unset;box-sizing:border-box;flex:1;height:50px;border-radius:18px;border:1.5px solid rgba(168,230,198,.35);background:rgb(var(--fio)/.07);color:var(--tx);font:600 16px 'Rubik',sans-serif;text-align:center;cursor:pointer}
 .dsfsec.on{background:rgba(168,230,198,.16)}
@@ -3113,7 +3113,7 @@ html[data-estilo="natal"] .tjres .mscdisco{margin-top:20px}html[data-estilo="nat
 #desafiobox .pialt.sel{box-shadow:none}
 #desafiobox .pialt.certa{background:#2FD07F;border-color:#2FD07F;color:#04291A;box-shadow:none}#desafiobox .pialt.certa :is(small,.bico){color:#04291A}#desafiobox .pialt.certa .pil{background:#04291A;color:#2FD07F}
 #desafiobox .pialt.errada{background:#C42347;border-color:#C42347;box-shadow:none}#desafiobox .pialt.errada :is(small,.bico){color:var(--tx)}#desafiobox .pialt.errada .pil{background:var(--jan2);color:#fff}
-#desafiobox .piconfirma,.dsfshare{transition:transform .14s cubic-bezier(.3,1.8,.5,1)}#desafiobox .piconfirma:active:not(:disabled),.dsfshare:active{transform:translateY(4px);transition-duration:.04s}
+#desafiobox .piconfirma,.dsfshare{transition:transform .14s cubic-bezier(.3,1.8,.5,1)}#desafiobox .piconfirma:active:not(:disabled),.dsfshare:active:not(:disabled){transform:translateY(4px);transition-duration:.04s}
 .dsfpe{margin-top:auto;flex:none}
 .dsfpe>.piconfirma{margin-top:18px!important;margin-bottom:5px!important}
 .dsfpe.fl{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));z-index:2;margin:auto -16px calc(-22px - env(safe-area-inset-bottom));padding-top:18px;overflow:hidden;overflow:clip}
@@ -4328,7 +4328,7 @@ function restoreLocalGame(){
   if(ok&&!PENDING_ROOM)toast('♻ Partida retomada de onde parou'); // chegando por link de sala, o jogo deste aparelho não aparece
 }
 const TOAST_RUIM=/^(⚠|🚫|🔇|Não |Sem |Falta|Precisa|Escreva|Escolha|Digite|Deixe|Calma|No máximo|O ID|O modo online|A senha|A mensagem|A partida já|Quem criou a sala não|Você não|Conte|Resposta não)/u; // o que não deu certo ou falta fazer não sai em verde
-function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=String(msg).replace(/^[\p{Extended_Pictographic}\u2190-\u21ff\ufe0f\u200d\s]+/u,'');t.classList.toggle('ruim',TOAST_RUIM.test(msg));t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4000)}
+function toast(msg,ms){const t=document.getElementById('toast');if(!t)return;t.textContent=String(msg).replace(/^[\p{Extended_Pictographic}\u2190-\u21ff\ufe0f\u200d\s]+/u,'');t.classList.toggle('ruim',TOAST_RUIM.test(msg));t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||4000)}
 function undoBtn(){
   if(!UNDO.length)return '';
   const l=UNDO[UNDO.length-1].label;
@@ -5058,7 +5058,7 @@ setInterval(()=>{const e=document.getElementById('dsfconta');if(e)e.textContent=
 // ----- imagens de resultado para o grupo (design/telas/Compartilhar.dc.html): 1080 × 1350 desenhadas aqui no canvas -----
 const IMG_D={estrela:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z',fogo:'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1 2.6 2 3 0-3-.5-5.5.5-8z',lanterna:'M9 3h6l-1 4h-4zM8 7h8l-1 13a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM12 11v4',ok:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18'};
 let IMG_SIMB=null;
-function imgSimbolo(){return IMG_SIMB||(IMG_SIMB=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{IMG_SIMB=null;r(null)};i.src='/icones/simbolo.svg?v=3'}))}
+function imgSimbolo(){return IMG_SIMB||(IMG_SIMB=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{IMG_SIMB=null;r(null)};i.src='/icones/simbolo.svg?v=4'}))}
 function imgRR(x,X,Y,w,h,r,rb){rb=rb==null?r:rb;x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,rb);x.arcTo(X,Y+h,X,Y,rb);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function imgTraco(x,d,cx,cy,t,cor,lw){x.save();x.translate(cx-t/2,cy-t/2);x.scale(t/24,t/24);x.strokeStyle=cor;x.lineWidth=lw||2.2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(d));x.restore()}
 function imgCorta(x,t,w){if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
@@ -5136,9 +5136,15 @@ async function fimImagem(venc){
   return c;
 }
 const imgBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
-async function imgEnvia(blob,nome,texto){ // manda a imagem com o texto; onde não dá para mandar arquivo, só o texto (baixar fica no ícone do canto)
+async function imgCopia(blob,texto){ // computador que não abre a janela de mandar (Firefox): a imagem e o texto vão juntos para colar na conversa
+  if(NOAPP||!blob||typeof ClipboardItem!=='function'||!(navigator.clipboard&&navigator.clipboard.write)||!matchMedia('(hover:hover) and (pointer:fine)').matches)return false;
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob,'text/plain':new Blob([texto],{type:'text/plain'})})])}catch(e){return false}
+  const c=/Mac/.test(navigator.platform)?'Cmd':'Ctrl';toast(`Imagem copiada. ${c}+V cola a imagem; ${c}+Shift+V cola o texto com o link.`,8000);return true;
+}
+async function imgEnvia(blob,nome,texto){ // manda a imagem com o texto; no computador que não manda arquivo, copia os dois; no celular que não manda, só o texto (baixar fica no ícone do canto)
   const f=blob&&typeof File==='function'?new File([blob],nome,{type:'image/png'}):null;
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(await imgCopia(blob,texto))return;
   if(navigator.share){try{await navigator.share({text:texto});return}catch(e){if(e&&e.name==='AbortError')return}}
   copyText(texto,'Resultado copiado. É só colar na conversa!');
 }
