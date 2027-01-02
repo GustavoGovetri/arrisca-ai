@@ -82,7 +82,7 @@ async function reporta(sala, quem, body, chave) {
     alvo: { dev: alvo, uid, nome, id: (perfil && perfil.id) || null, foto: motivo === 'nome' ? fotoMini(perfil && perfil.mini) : null },
     de: { dev: quem, uid: eu }
   });
-  await avisaDono(MOTIVOS[motivo], 'na sala ' + sala, agora).catch(e => console.warn('aviso do reporte:', e.message));
+  await avisaDono('srv/avisodenuncia', reportado(MOTIVOS[motivo], 'na sala ' + sala), agora).catch(e => console.warn('aviso do reporte:', e.message));
   return { ok: true };
 }
 // num duelo com desconhecido só aparece o nome: é a única coisa que dá para reportar
@@ -91,14 +91,15 @@ async function reportaNome(eu, alvo) {
   if (!perfil) return;
   const id = 'd' + quando.slice(0, 10).replace(/-/g, '') + crypto.createHash('sha256').update(['duelo', eu, alvo].join('|')).digest('hex').slice(0, 16);
   await grava('PUT', 'denuncias/' + id, { motivo: 'nome', quando, sala: 'duelo', alvo: { uid: alvo, nome: txt(perfil.nome || 'Jogador', 16), id: perfil.id || null }, de: { uid: eu } });
-  await avisaDono(MOTIVOS.nome, 'num duelo', agora).catch(e => console.warn('aviso do reporte:', e.message));
+  await avisaDono('srv/avisodenuncia', reportado(MOTIVOS.nome, 'num duelo'), agora).catch(e => console.warn('aviso do reporte:', e.message));
 }
-// aviso no aparelho do dono: no máximo um a cada 10 minutos
-async function avisaDono(motivo, onde, agora) {
+const reportado = (motivo, onde) => ({ titulo: 'Alguém foi reportado', corpo: motivo + ', ' + onde + '. Toque para ver no Painel.', url: '/?painel=pessoas', tag: 'reporte' });
+// aviso no aparelho do dono: no máximo um de cada tipo a cada 10 minutos (no: onde fica anotado o último)
+async function avisaDono(no, aviso, agora) {
   const PUSH = require('./_push');
-  if (!PUSH.ligado() || agora - (+(await ler('srv/avisodenuncia')) || 0) < 600e3) return;
-  await grava('PUT', 'srv/avisodenuncia', agora);
-  await Promise.all(require('./_auth').DONOS.map(uid => PUSH.avisa(uid, { titulo: 'Alguém foi reportado', corpo: motivo + ', ' + onde + '. Toque para ver no Painel.', url: '/?painel=pessoas', tag: 'reporte' }, 86400)));
+  if (!PUSH.ligado() || agora - (+(await ler(no)) || 0) < 600e3) return;
+  await grava('PUT', no, agora);
+  await Promise.all(require('./_auth').DONOS.map(uid => PUSH.avisa(uid, aviso, 86400)));
 }
 
 // ---------------------------------------------------------------- Painel do dono
@@ -171,4 +172,4 @@ async function limpa(agora = Date.now()) {
   return { reportes, castigos: Object.keys(mapa).length - reportes };
 }
 
-module.exports = { MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, reportaNome, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };
+module.exports = { avisaDono, MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, reportaNome, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };

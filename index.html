@@ -2172,7 +2172,7 @@ button.rbnao{width:100%;height:46px;font-weight:600;font-size:16px;--ec:var(--tx
 .rbsou{margin-top:18px}.rbsou .flintx span{font-size:14px;font-weight:400;line-height:1.35;color:var(--tx2)}.ctcuida{margin:2px 0 12px;text-align:right}.pidade{margin:0 0 14px;font-size:14px;line-height:1.4}.pidade label{display:block;margin-bottom:6px}.pidade input{width:130px}
 /* Painel: aba Pessoas */
 #painelcorpo .abas button{padding:0 9px;min-width:0;flex:1 1 auto;font-size:14px!important;white-space:normal;line-height:1.25;min-height:50px}
-@media(max-width:420px){#painelcorpo .abas button{padding:0 2px;font-size:13px!important}}
+@media(max-width:520px){#painelcorpo .abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#painelcorpo .abas button{min-height:44px}} /* seis abas não cabem numa linha no celular */
 .pmsgs{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .pmsgs li{padding:8px 12px;border-radius:12px;background:rgb(var(--som)/calc(.28*var(--sk)));font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .pmsgs li.esta{box-shadow:inset 0 0 0 1.5px rgb(var(--acr)/.55)}
@@ -4181,8 +4181,10 @@ async function api(acao,body){
   if(acao==='sortear'&&body&&body.t==='F'&&body.sala)body=Object.assign({},body,{dev:MYDEV,chave:MYKEY}); // perguntas da turma: só para quem está na sala
   else if(acao==='dica'&&body&&online())body=Object.assign({},body,{dev:MYDEV,chave:MYKEY}); // na sala, a dica é de quem está na vez
   else if(acao==='sortear'&&body&&body.t==='F'&&AUTH&&CONTA.user){try{body=Object.assign({},body,{conta:await AUTH.token()})}catch(e){}}
+  const h={'content-type':'application/json'};
+  if(acao==='desafioResp'&&AUTH&&CONTA.user){try{const tk=await AUTH.token();if(tk)h.authorization='Bearer '+tk}catch(e){}}
   API_N++;
-  const r=await fetch('/api/perguntas?acao='+acao,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});
+  const r=await fetch('/api/perguntas?acao='+acao,body?{method:'POST',headers:h,body:JSON.stringify(body)}:{});
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok)throw new Error((j&&j.erro)||('Erro '+r.status));
   return j;
@@ -4908,6 +4910,7 @@ function diaAntes(d){return new Date(Date.parse(d+'T12:00:00Z')-864e5).toISOStri
 function dataCurta(d){return d.slice(8,10)+'/'+d.slice(5,7)}
 function dsfLe(){try{const o=JSON.parse(localStorage.getItem(DSF_KEY)||'null');if(o&&typeof o.dia==='string'&&Array.isArray(o.itens)&&o.itens.length&&Array.isArray(o.resp))return o}catch(e){}return null}
 function dsfSalva(){const st=DSF.st;if(st&&st.arq){const a=dsfArq();a[st.dia]={resp:st.resp,fim:!!st.fim,ini:st.ini};dsfArqSalva(a);return}try{localStorage.setItem(DSF_KEY,JSON.stringify(st))}catch(e){}}
+function dsfChave(st){if(!st.ap){st.ap=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(DSF_KEY,JSON.stringify(st))}catch(e){}}return st.ap} // de quem são as respostas de hoje, para quem joga sem conta
 function dsfHist(){let h={};try{h=JSON.parse(localStorage.getItem(DSF_HIST)||'{}')||{}}catch(e){}return h&&typeof h==='object'?h:{}}
 function dsfHistSalva(h){const k=Object.keys(h).sort();k.slice(0,Math.max(0,k.length-400)).forEach(x=>delete h[x]);try{localStorage.setItem(DSF_HIST,JSON.stringify(h))}catch(e){}if(WID_AP)WID_AP.manda()}
 function dsfAcertos(st){return st.resp.filter(r=>r&&r.o===r.c).length}
@@ -4955,7 +4958,7 @@ function dsfCartaoCompartilha(){const st=dsfDeHoje();if(!st)return;DSF.st=st;dsf
 // com conta, o desafio vale em qualquer aparelho: junta o que está na conta com o que está aqui
 async function dsfEnvia(){
   if(!CONTA.user)return;const st=dsfLe(),d={acao:'desafio',hist:dsfHist()};
-  if(st){d.dia=st.dia;d.resp=st.resp.map(r=>[r.o,r.c]);d.fim=!!st.fim}
+  if(st){d.dia=st.dia;d.resp=st.resp.map(r=>[r.o,r.c]);d.fim=!!st.fim;d.ap=st.ap}
   await contaApi('POST',d).catch(e=>console.warn('desafio na conta:',e.message));
 }
 async function dsfConta(){
@@ -5007,7 +5010,8 @@ async function dsfEscolhe(k,denovo){ // denovo: já tinha confirmado a tempo e a
   if(!denovo&&dsfComTempo(st)){DSF.parou=dsfResta(st);if(!DSF.parou)k=4}
   DSF.esperando=k;DSF.falhou=null;desafioRender();
   try{
-    const r=await api('desafioResp',{dia:st.dia,i,o:k});
+    const r=await api('desafioResp',{dia:st.dia,i,o:k,ap:st.arq?undefined:dsfChave(st)});
+    if(Number.isInteger(r.o))k=r.o; // já tinha respondido esta em outro aparelho: vale a primeira
     st.resp[i]={o:k,c:+r.c};dsfSalva();if(!st.arq)dsfEnvia();
     if(k===+r.c){SFX.correct&&SFX.correct();vib(30)}else{SFX.wrong&&SFX.wrong();vib([60,40,60])}
   }catch(e){DSF.falhou={dia:st.dia,i,k};desafioRender();return} // a resposta fica travada (o tempo parou nela) até conseguir mandar
@@ -7173,7 +7177,7 @@ function infoRender(){
 }
 // ----- Treino sozinho (design/TREINO-SOZINHO.md): escolhe um tema e joga até errar 3, atrás do recorde -----
 // O servidor (api/_treino.js) sorteia, conta os 20 s e guarda o recorde; aqui fica só a tela. Enquanto TN.on, a tela é do treino (render e renderPanel passam por ele).
-var TN={on:false,k:0,fase:'',lista:null,listaErro:'',tema:'',id:'',q:null,r:null,sel:null,ac:0,er:0,mel:0,rec:null,conta:false,erradas:[],quadro:null,ate:0,tick:null,ult:null,erro:'',texto:''};
+var TN={on:false,k:0,fase:'',lista:null,listaErro:'',tema:'',id:'',q:null,r:null,sel:null,ac:0,er:0,mel:0,rec:null,conta:false,erradas:[],quadro:null,ate:0,tick:null,ult:null,erro:'',texto:'',sin:0};
 const TN_TODOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>';
 const TN_ALVO='<path d="M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5M12 12l8-8M16.5 4.5v3h3"/>';
 const tnNome=t=>t==='TODOS'?'Todos os temas':(T[t]||{n:''}).n,tnEm=t=>t==='TODOS'?'todos os temas':tnNome(t),tnCertas=n=>n+(n===1?' certa':' certas');
@@ -7221,25 +7225,27 @@ async function tnComeca(t){
   }catch(e){if(k!==TN.k)return;tnSai();toast('Não consegui começar o treino: '+e.message)}
 }
 function tnMostra(q){
-  tnPara();TN.q=q;TN.r=null;TN.sel=null;TN.erro='';TN.fase='pergunta';TN.ult=null;TN.ate=Date.now()+q.resta;
+  tnPara();TN.q=q;TN.r=null;TN.sel=null;TN.erro='';TN.fase='pergunta';TN.ult=null;TN.sin=0;TN.ate=Date.now()+q.resta;
   tnSalva(g=>{g.vistas=[...(g.vistas||[]),q.id].slice(-200)});
   render();TN.tick=setInterval(tnPasso,200);
 }
 const tnResta=()=>Math.max(0,TN.ate-Date.now()),tnAcesas=()=>Math.ceil(Math.min(1,tnResta()/20000)*SV_LAMP.length);
 function tnPasso(){
   if(!TN.on||TN.fase!=='pergunta'){tnPara();return}
+  if(FORA)TN.sin|=2;
   const s=Math.min(20,Math.ceil(tnResta()/1000)),el=document.getElementById('svseg');
   if(el)el.textContent=s;svLampadas(s,tnAcesas());
   if(s!==TN.ult){if(s===5){const m=document.querySelector('.svpalco>.mscv');if(m)m.dataset.h='pressa'}if(TN.ult!==null&&s>0&&s<=5)SFX.hurry&&SFX.hurry();TN.ult=s}
   if(!tnResta())tnResponde(-1);
 }
-function tnEscolhe(k){if(TN.fase!=='pergunta')return;TN.sel=k;SFX.tap&&SFX.tap();render()}
-function tnConfirma(){if(TN.sel!=null)tnResponde(TN.sel)}
+function tnToque(){const e=window.event;if(e&&e.isTrusted===false)TN.sin|=1} // vai junto com a resposta, para a conferência dos recordes
+function tnEscolhe(k){if(TN.fase!=='pergunta')return;tnToque();TN.sel=k;SFX.tap&&SFX.tap();render()}
+function tnConfirma(){if(TN.sel!=null){tnToque();tnResponde(TN.sel)}}
 async function tnResponde(o){
   if(TN.fase!=='pergunta'&&TN.fase!=='falhou')return;
   tnPara();const k=TN.k,q=TN.q;TN.fase='envia';TN.enviou=o;TN.erro='';render();
   try{
-    const r=await tnApi('treino',{op:'responde',id:TN.id,i:q.i,o});if(k!==TN.k)return;
+    const r=await tnApi('treino',{op:'responde',id:TN.id,i:q.i,o,s:TN.sin});if(k!==TN.k)return;
     TN.r=Object.assign({o},r);TN.fase='resposta';TN.ac=r.ac;TN.er=r.er;TN.quadro=r.quadro||null;
     if(!r.ok)TN.erradas.push({q:q.q,o:o<0||r.tempo?null:q.o[o],c:q.o[r.c]});
     if(!TN.conta&&r.ac>tnMelAqui(TN.tema))tnSalva(g=>{g.mel=Object.assign({},g.mel,{[TN.tema]:r.ac})});
@@ -7258,6 +7264,7 @@ async function tnProxima(){
 // no fim: bateu o recorde, bateu o próprio melhor, ou quanto faltou
 function tnFimDados(){
   const l=TN.quadro||[],eu=l.find(x=>x.eu),n=TN.ac,em=tnEm(TN.tema),outro=l.find(x=>!x.eu),dono=l[0];
+  if(TN.r&&TN.r.conf)return {melhor:true,tit:`${n===1?'certa':'certas'} em ${em}!`,sub:'Um resultado desses passa por uma conferência antes de entrar nos recordes.'};
   if(eu&&eu.pos===1&&n>TN.mel&&eu.p===n){
     const antes=TN.rec&&TN.rec.eu?`O recorde já era seu, com ${TN.mel}.`:outro?`Era de ${esc(outro.n)}, com ${outro.p}.${TN.mel?` O seu melhor era ${TN.mel}.`:''}`:'Agora é ver quem passa.';
     return {novo:true,tit:outro||TN.mel?`Novo recorde em ${em}!`:`Primeiro recorde em ${em}!`,sub:antes};
@@ -8586,7 +8593,7 @@ function notifLinkAbre(){
 function painelLinkAbre(){ // aviso de reporte (só o dono recebe)
   if(URLP.get('painel')===null||!CONTA.admin||painelLinkAbre.feito)return;painelLinkAbre.feito=true;
   try{const u=new URL(location.href);u.searchParams.delete('painel');history.replaceState(null,'',u.pathname+u.search)}catch(e){}
-  PAINEL.aba='pessoas';painelAbre();
+  PAINEL.aba=URLP.get('painel')==='recordes'?'recordes':'pessoas';painelAbre();
 }
 // tocou na notificação com o jogo já aberto
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
@@ -8595,7 +8602,7 @@ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=
 function avisoAbre(url){
   let u;try{u=new URL(url,location.origin)}catch(x){return}if(u.origin!==location.origin)return;
   const sala=sSala(u.searchParams.get('sala')||'');
-  if(u.searchParams.get('painel')){if(CONTA.admin){PAINEL.aba='pessoas';painelAbre()}return}
+  if(u.searchParams.get('painel')){if(CONTA.admin){PAINEL.aba=u.searchParams.get('painel')==='recordes'?'recordes':'pessoas';painelAbre()}return}
   if(u.searchParams.has('desafio')){if(!MODE&&!ENTRANDO)desafioAbre();return}
   const du=u.searchParams.get('duelo');if(DUELO_RE.test(du||'')){if(CONTA.user)dueloEntra(du);return}
   if(sala&&sala===ROOM)return;
@@ -8818,7 +8825,7 @@ function quandoTxt(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleStrin
 function painelAbre(){painelRender();modalAbre('painelbox');painelCarrega()}
 function painelFecha(){modalFecha('painelbox')}
 function painelRender(){const el=document.getElementById('painelcorpo');if(el)el.innerHTML=painelHtml()}
-async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();try{const j=await contaApi('GET',{acao:'painel'});if(!PAINEL.viu&&j.pessoas&&j.pessoas.some(x=>!x.resolvido))PAINEL.aba='pessoas';PAINEL.viu=true;PAINEL.dados=j}catch(e){PAINEL.erro=e.message}painelRender()}
+async function painelCarrega(){PAINEL.erro='';PAINEL.dados=null;painelRender();try{const j=await contaApi('GET',{acao:'painel'});if(!PAINEL.viu&&PAINEL.aba==='bugs')PAINEL.aba=(j.pessoas||[]).some(x=>!x.resolvido)?'pessoas':j.recordes&&j.recordes.espera.length?'recordes':'bugs';PAINEL.viu=true;PAINEL.dados=j}catch(e){PAINEL.erro=e.message}painelRender()}
 // manda os reportes abertos para o repositório de perguntas, para o Claude revisar (a Vercel também faz isso uma vez por dia)
 async function painelRevisao(){
   const b=document.getElementById('revisaobtn');if(b){b.disabled=true;b.textContent='Enviando…'}
@@ -8830,11 +8837,12 @@ async function painelRevisao(){
 }
 function painelHtml(){
   const d=PAINEL.dados,abertos=k=>d?(d[k]||[]).filter(x=>!x.resolvido).length:0;
-  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['erros','Erros',d&&d.erros&&d.erros.length],['app','App',d&&d.app&&d.app.total]];
+  const abas=[['pessoas','Pessoas',d&&abertos('pessoas')],['bugs','Bugs',d&&abertos('bugs')],['reportes','Perguntas',d&&abertos('reportes')],['erros','Erros',d&&d.erros&&d.erros.length],['app','App',d&&d.app&&d.app.total],['recordes','Recordes',d&&d.recordes&&d.recordes.espera.length]];
   let h=`<div class="pfiltro"><div class="abas" style="margin:0;flex:1 1 260px">${abas.map(([k,t,n])=>`<button class="small${PAINEL.aba===k?' on':''}" aria-pressed="${PAINEL.aba===k}" onclick="PAINEL.aba='${k}';painelRender()">${t}${Number.isFinite(n)?` (${n})`:''}</button>`).join('')}</div><label><input type="checkbox" ${PAINEL.resolvidos?'checked':''} onchange="PAINEL.resolvidos=this.checked;painelRender()"> Mostrar resolvidos</label></div>`;
   if(PAINEL.erro)return h+`<div class="contaerro">${esc(PAINEL.erro)}</div>`;
   if(!d)return h+carregandoHtml();
   if(PAINEL.aba==='erros')return h+errosPainelHtml(d.erros||[]);
+  if(PAINEL.aba==='recordes')return h+recPainelHtml(d.recordes||{alto:30,espera:[],quadro:[]});
   if(PAINEL.aba==='app')return h+appPainelHtml(d.app||{total:0,hoje:0,l:[]});
   const lista=(d[PAINEL.aba]||[]).filter(x=>PAINEL.resolvidos||!x.resolvido);
   const idd=PAINEL.aba==='pessoas'?`<form class="pidade" onsubmit="event.preventDefault();idadeCorrige()"><label for="pidade">Alguém marcou a idade errada? Digite o ID da conta para mudar para 18 anos ou mais.</label><div class="row"><input id="pidade" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"><button class="small">Mudar para 18 ou mais</button></div></form>`:'';
@@ -8847,6 +8855,26 @@ function appPainelHtml(a){
   const dia=x=>x?x.split('-').reverse().slice(0,2).join('/'):'';
   return `<p class="ptexto">A Play Store não mostra quem baixou. Aqui aparece quem abriu o app e entrou na conta, a partir de 01/01/2027.</p>${a.total?`<p class="ptexto"><b>${a.total} ${a.total===1?'conta':'contas'}</b>, ${a.hoje} hoje.</p>`:'<p class="pvazio">Ninguém ainda.</p>'}`
     +a.l.map(x=>`<div class="pitem"><div class="phead"><b>${esc(x.nome)}</b>${x.id?`<span>ID ${fmtId(x.id)}</span>`:''}${x.v?`<span>versão ${esc(x.v)}</span>`:''}</div><div class="ptexto">Última vez em ${dia(x.ult)}, primeira em ${dia(x.de)}</div></div>`).join('');
+}
+// recordes do Treino que esperam conferência e o primeiro de cada tema (api/_treino.js). Tirar pede um segundo toque
+const REC_MOT={alto:n=>`passou de ${n} certas`,rapido:()=>'respostas rápidas demais',igual:()=>'quase o mesmo tempo em todas as respostas',programa:()=>'cliques feitos por um programa'};
+function recPainelHtml(r){
+  const seg=ms=>(ms/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s',vz=n=>n===1?'1 pergunta':n+' perguntas';
+  const bt=(x,quadro)=>{const id=String(x._id||'').replace(/[^-A-Za-z0-9_]/g,''),k='rec'+(quadro?'q':'')+id,dis=PAINEL.ocupado?'disabled':'';
+    return `<div class="row">${quadro?'':`<button class="small primary" ${dis} onclick="recDecide('${id}',true)">Vale</button>`}<button class="small" ${dis} onclick="recDecide('${id}',false,${!!quadro})">${PAINEL.certeza===k?'Toque de novo: tirar':'Tirar'}</button></div>`};
+  const cab=x=>`<div class="phead"><b>${tnCertas(x.ac)} em ${esc(tnEm(x.t))}</b><span>${esc(x.n)}</span><span>${quandoTxt(x.q)}</span></div>`;
+  const det=x=>x.antigo?'<div class="ptexto">Feito antes de o jogo medir o tempo das respostas.</div>'
+    :`<div class="ptexto">Por que está aqui: ${(x.mot||[]).map(m=>REC_MOT[m]?REC_MOT[m](r.alto):'').filter(Boolean).join(', ')||'fora do comum'}.</div>
+  <div class="ptexto">Tempo por resposta: ${seg(x.med)} em geral, de ${seg(x.min)} a ${seg(x.max)}.</div>${x.n4?`<div class="ptexto">No nível impossível: ${x.d4} certas de ${x.n4}.</div>`:''}${x.fora?`<div class="ptexto">Saiu da página em ${vz(x.fora)}.</div>`:''}${x.prog?`<div class="ptexto">Clique feito por programa em ${vz(x.prog)}.</div>`:''}${x.fim?'':'<div class="ptexto muted">O treino ainda não acabou, ou a pessoa saiu no meio.</div>'}`;
+  return `<p class="ptexto">Recorde do Treino fora do comum fica aqui e não aparece para ninguém até você decidir.</p>${r.espera.length?r.espera.map(x=>`<div class="pitem">${cab(x)}${det(x)}${bt(x)}</div>`).join(''):'<p class="pvazio">Nenhum recorde para conferir.</p>'}`
+    +(r.quadro.length?`<p class="ptexto"><b>Recordes que todo mundo vê</b></p>${r.quadro.map(x=>`<div class="pitem">${cab(x)}${x.conferido?'<div class="ptexto">Conferido por você.</div>':''}${bt(x,true)}</div>`).join('')}`:'');
+}
+async function recDecide(id,vale,quadro){
+  const k='rec'+(quadro?'q':'')+id;
+  if(!vale&&PAINEL.certeza!==k){PAINEL.certeza=k;painelRender();setTimeout(()=>{if(PAINEL.certeza===k){PAINEL.certeza='';painelRender()}},4000);return}
+  PAINEL.certeza='';PAINEL.ocupado=true;painelRender();
+  try{const j=await contaApi('POST',{acao:'recorde',id,vale,quadro});if(PAINEL.dados)PAINEL.dados.recordes=j.recordes;toast(vale?'O recorde entrou no quadro.':'Recorde tirado.')}catch(e){toast('Não consegui: '+e.message)}
+  PAINEL.ocupado=false;painelRender();
 }
 // pessoa reportada na sala (api/_pessoas.js). Apagar e bloquear pedem um segundo toque
 function pessoaItemHtml(x){

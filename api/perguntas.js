@@ -404,7 +404,7 @@ async function dicaDaSala(tk, body) {
 const qualDica = (tk, body) => crypto.createHmac('sha256', chaveTk()).update('dica|' + (tk.m === 'o' ? tk.s + '|' + tk.t + '|' + tk.i : body.tk)).digest().readUInt32BE(0);
 
 // ---------------------------------------------------------------- rotas
-async function handle(acao, body) {
+async function handle(acao, body, req) {
   const B = await banco();
   if (acao === 'aquece') return { ok: true, v: B.v }; // só carrega o banco na memória
   if (acao === 'meta') {
@@ -420,7 +420,8 @@ async function handle(acao, body) {
   if (acao === 'desafioResp') { // a certa de uma pergunta do desafio, depois que a pessoa escolheu
     const d = await desafioDoDia(B, body.dia), x = d.itens[+body.i];
     if (!x) throw Object.assign(new Error('Pergunta inválida'), { status: 400 });
-    return { c: x.c };
+    const DR = require('./_dsfresp');
+    return DR.exige(d.dia, require('./_stats').periodo().dia) ? { c: x.c, o: await DR.responde(d.dia, d.itens.indexOf(x), body, req) } : { c: x.c };
   }
   if (body.t === 'F') return turma(acao, body);
   const t = body.t;
@@ -476,7 +477,7 @@ module.exports = async (req, res) => {
     let body = req.body || {};
     if (typeof body === 'string') { try { body = JSON.parse(body) } catch (e) { body = {} } }
     freia(req, 'p-' + (FREIO[acao] ? acao : 'outra'), FREIO[acao] || 60, 600e3);
-    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : acao === 'missoes' ? await require('./_missoes').ver(await require('./_treino').quemE(req)) : await handle(acao, body);
+    const out = acao === 'treino' || acao === 'treinos' ? await require('./_treino').rota(acao, body, req) : acao === 'missoes' ? await require('./_missoes').ver(await require('./_treino').quemE(req)) : await handle(acao, body, req);
     res.setHeader('Cache-Control', acao === 'meta' || acao === 'nomes' ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
     res.status(200).json(out);
   } catch (e) {

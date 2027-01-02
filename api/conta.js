@@ -14,6 +14,7 @@
 //   POST {acao:'idade-corrige', id}      → (só o dono) a pessoa marcou a idade errada
 //   GET  ?acao=painel                    → (só o dono) bugs, perguntas reportadas, pessoas reportadas e erros
 //   POST {acao:'resolver', lista, id, resolvido} → (só o dono) marca um aviso como resolvido
+//   POST {acao:'recorde', id, vale, quadro} → (só o dono) aceita ou tira um recorde do Treino (_treino.js)
 //   POST {acao:'castigo', id, tipo:'chat'|'nome'|'fora', desfaz} → (só o dono) pune quem foi reportado (_pessoas.js)
 const { quemE, ehAdmin } = require('./_auth');
 const { limpa: semPalavrao, tem: temPalavrao } = require('./_palavrao');
@@ -23,6 +24,7 @@ const PES = require('./_pessoas');
 const IDADE = require('./_idade');
 const { freia } = require('./_limite');
 const MIS = require('./_missoes');
+const DR = require('./_dsfresp');
 const APP = require('./_app');
 const temaOk = t => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(ST.TEMAS, t) || t === 'N'); // N: Natal
 
@@ -382,6 +384,7 @@ async function usadas(u, body, get) {
 // desafio do dia na conta, para valer em qualquer aparelho: o progresso de hoje (e de ontem, para quem
 // começou antes da meia-noite) e quantas acertou em cada dia, para a sequência. Sem ranking. Do aparelho vale só a
 // alternativa escolhida: a certa vem do desafio guardado do dia (desafio2/<dia>). Resposta já dada não muda: fica a que chegou primeiro.
+// As de hoje vêm de _dsfresp.js, que guarda cada uma na hora em que ela é dada.
 const DIA_OK = /^\d{4}-\d{2}-\d{2}$/;
 const parDe = s => String(s || '').match(/[0-4][0-3]/g) || []; // escolhida e certa; escolhida 4 = acabou o tempo
 async function desafio(u, body, get) {
@@ -397,9 +400,11 @@ async function desafio(u, body, get) {
   const plano = (d === hoje || d === ontem) && Array.isArray(body.resp) ? await ler('desafio2/' + d) : null;
   const certas = plano && Array.isArray(plano.itens) ? plano.itens.map(x => x && x.c) : [];
   if (plano && body.resp.length <= certas.length) {
-    const novas = body.resp.map((r, i) => Array.isArray(r) && r.length === 2 && [0, 1, 2, 3, 4].includes(r[0]) && [0, 1, 2, 3].includes(certas[i]) ? '' + r[0] + certas[i] : null);
+    const ja = parDe(dias[d] && dias[d].r).length, hojeMesmo = DR.exige(d, hoje), dadas = hojeMesmo ? await DR.feitas(d, u.uid, body.ap, certas.length) : null, ate = dadas ? dadas.findIndex((o, i) => i >= ja && o === null) : 0;
+    const resp = dadas ? dadas.slice(0, ate < 0 ? certas.length : ate).map((o, i) => [i < ja ? 0 : o, 0]) : body.resp; // até ja, fica o que a conta tem
+    const novas = resp.map((r, i) => Array.isArray(r) && r.length === 2 && [0, 1, 2, 3, 4].includes(r[0]) && [0, 1, 2, 3].includes(certas[i]) ? '' + r[0] + certas[i] : null);
     if (novas.every(Boolean)) {
-      const ant = parDe(dias[d] && dias[d].r), r = ant.concat(novas.slice(ant.length)), fim = !!(dias[d] && dias[d].fim) || body.fim === true;
+      const ant = parDe(dias[d] && dias[d].r), r = ant.concat(novas.slice(ant.length)), fim = !!(dias[d] && dias[d].fim) || (body.fim === true && (!hojeMesmo || r.length >= certas.length));
       if (r.length !== ant.length || fim !== !!(dias[d] && dias[d].fim)) {
         dias[d] = { r: r.join(''), fim };
         mapa[base + '/dias/' + d] = dias[d];
@@ -411,7 +416,7 @@ async function desafio(u, body, get) {
   // dias jogados em outro aparelho, antes de entrar na conta
   if (body.hist && typeof body.hist === 'object') Object.entries(body.hist).slice(-400).forEach(([k, v]) => {
     const n = Math.floor(+v);
-    if (!DIA_OK.test(k) || k > hoje || k < '2026-11-21' || !(n >= 0 && n <= 10) || k in hist) return; // o desafio começou em 21/11/2026 e tem 10 perguntas
+    if (!DIA_OK.test(k) || k > hoje || k < '2026-11-21' || !(n >= 0 && n <= 10) || k in hist || DR.exige(k, hoje)) return; // o desafio começou em 21/11/2026 e tem 10 perguntas
     hist[k] = n; mapa[base + '/hist/' + k] = n;
   });
   Object.keys(dias).forEach(k => { if (k < ontem) { delete dias[k]; mapa[base + '/dias/' + k] = null } }); // só hoje e ontem
@@ -437,8 +442,8 @@ function lista(obj) {
 }
 async function painel() {
   const aberto = v => !!v && !v.resolvido;
-  const [bugs, reportes, erros, pessoas, app] = await Promise.all([DEV ? bugsDev() : ultimos('bugs', LIMITE_LISTA, aberto), ultimos('reportes', LIMITE_LISTA, aberto), ler('erros'), PES.painel(), APP.lista()]);
-  return { app, pessoas, bugs: lista(bugs), reportes: lista(reportes), erros: listaErros(erros) };
+  const [bugs, reportes, erros, pessoas, app, recordes] = await Promise.all([DEV ? bugsDev() : ultimos('bugs', LIMITE_LISTA, aberto), ultimos('reportes', LIMITE_LISTA, aberto), ler('erros'), PES.painel(), APP.lista(), require('./_treino').painel()]);
+  return { app, recordes, pessoas, bugs: lista(bugs), reportes: lista(reportes), erros: listaErros(erros) };
 }
 // erros automáticos (api/_erros.js): os mais recentes primeiro
 function listaErros(obj) {
@@ -499,6 +504,7 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'apagar') { await apagar(u); r = { ok: true } }
     else if (!get && acao === 'revisao') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await require('./_revisao').revisa(); try { r.backup = await require('./_backup').copia() } catch (e) { r.backup = { erro: e.message } } }
     else if (!get && acao === 'resolver') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = await resolver(body) }
+    else if (!get && acao === 'recorde') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); r = { recordes: await require('./_treino').decide(body) } }
     else if (!get && acao === 'castigo') { if (!ehAdmin(u)) throw falha(403, 'Só o dono do jogo pode fazer isso.'); await PES.castiga(body); r = { pessoas: await PES.painel() } }
     else throw falha(400, 'Ação desconhecida.');
     res.status(200).json(r);
