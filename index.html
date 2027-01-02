@@ -9811,7 +9811,7 @@ const RB_MOTIVOS=[['ofensa','Xingamento ou ofensa'],['ameaca','Ameaça ou perseg
 let RB=null,RB_VOLTA=null,CHAT_AVISO=null,SEM_CHAT=0; // RB: a janela aberta {t:'combinado'|'menu'|'reporta',d,msg}; CHAT_AVISO: linha no chat depois de silenciar, bloquear ou reportar
 function rbNome(d){const m=[...CHAT].reverse().find(x=>x.dev===d);return ((LOBBY[d]&&LOBBY[d].nome)||(m&&m.n)||BLOQ.get(d)||'').trim()||'Jogador'}
 function rbAbre(o){RB_VOLTA=document.activeElement;RB=o;rbRender()}
-function rbFecha(){RB=null;rbRender();if(RB_VOLTA&&RB_VOLTA.isConnected)RB_VOLTA.focus({preventScroll:true})}
+function rbFecha(){if(RB&&RB.presa)return;RB=null;rbRender();if(RB_VOLTA&&RB_VOLTA.isConnected)RB_VOLTA.focus({preventScroll:true})}
 function rbMenu(d,id){if(!sId(d)||d===MYDEV)return;const m=id&&CHAT.find(x=>x.id===id);rbAbre({t:'menu',d,nome:rbNome(d),msg:m?m.id:'',txt:m?m.t:''})}
 function rbBotao(d,id){return `<button type="button" class="eb cmais" aria-label="Opções de ${esc(rbNome(d))}" title="Opções" onclick="rbMenu('${d}','${String(id||'').replace(/[^-\w]/g,'')}')">${RB_ICO.pontos}</button>`}
 function rbRender(){
@@ -9819,7 +9819,7 @@ function rbRender(){
   if(!RB){if(el){el.remove();if(![...document.querySelectorAll('.escfundo')].some(x=>x.getClientRects().length))document.documentElement.classList.remove('escaberta')}return}
   const novo=!el,f=!novo&&el.contains(document.activeElement)&&document.activeElement.dataset.f;
   if(novo){el=document.createElement('div');el.id='rbjan';el.className='escfundo entra';el.addEventListener('click',e=>{if(e.target===el)rbFecha()});document.body.appendChild(el);document.documentElement.classList.add('escaberta');setTimeout(()=>el.classList.remove('entra'),300)}
-  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>${RB.t==='combinado'?combinadoHtml():RB.t==='idade'?idadeHtml():RB.t==='fechado'?chatFechadoHtml():RB.t==='resp'?respPedidoHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
+  el.innerHTML=`<div class="escjan" role="dialog" aria-modal="true" aria-labelledby="rbtit">${RB.presa?'':'<div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div>'}${RB.html?RB.html():RB.t==='combinado'?combinadoHtml():RB.t==='idade'?idadeHtml():RB.t==='fechado'?chatFechadoHtml():RB.t==='resp'?respPedidoHtml():RB.t==='menu'?rbMenuHtml():rbReportaHtml()}</div>`;
   const a=f&&el.querySelector(`[data-f="${f}"]`)||novo&&el.querySelector('.rbac,.rbm,.rbok');if(a)a.focus({preventScroll:true});
 }
 function rbCab(t,s){const d=RB.d,f=fotoDe(d),l=LOBBY[d]||{},m=CHAT.find(x=>x.dev===d),cor=corOk(l.cor||(m&&m.c));

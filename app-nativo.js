@@ -11,6 +11,7 @@
   function volta(){
     // 1) fecha o que estiver aberto por cima, uma coisa por vez
     if(window.TUTORIAL&&TUTORIAL.aberto)return TUTORIAL.fecha();
+    if(typeof RB!=='undefined'&&RB&&RB.presa)return nativo('App','minimizeApp').catch(()=>{});
     if(typeof RB!=='undefined'&&RB)return rbFecha(); // menu, reportar e combinado ficam por cima do chat
     if(CHAT_OPEN)return chatFecha();
     if(aberto('bugbox'))return bugFecha();
@@ -170,6 +171,28 @@
     WID_AP.manda();ve().catch(()=>{});
     C.addListener('Widget','voltou',()=>setTimeout(()=>ve().catch(()=>{}),700));
   }
+
+  // ----- versão nova na Play Store -----
+  // nova: a que já está na loja para todo mundo (só mudar DEPOIS de o Google aprovar). Quem tem uma mais velha vê o aviso, uma vez por dia.
+  // minima: abaixo dela não dá para jogar sem atualizar. Só subir alguns dias depois de a nova chegar à loja:
+  // a Play Store demora a mostrar a atualização em alguns celulares, e quem ainda não a vê ficaria preso.
+  const LOJA={nova:'1.16',minima:'1.0',diz:'Ela traz a história inteira do Pisca, com 12 capítulos.'};
+  const velha=(a,b)=>{const x=String(a).split('.'),y=b.split('.');for(let i=0;i<3;i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d<0}return false};
+  const livre=()=>MODE==null&&!ROOM&&!CONVITE&&!RB&&!ESC&&!INFO&&!NOMEJ&&!MAIS&&!SALAS_ABERTO&&!CRIAR.aberto&&!(window.TUTORIAL&&TUTORIAL.aberto)&&!document.hidden&&!document.documentElement.classList.contains('escaberta')&&document.getElementById('modalfundo').style.display!=='block';
+  (async()=>{
+    const v=await appVersao();if(!/^\d/.test(v||'')||!velha(v,LOJA.nova))return;
+    const presa=velha(v,LOJA.minima),K='arrisca-versao-aviso',hoje=()=>LOJA.nova+'|'+new Date().toDateString();
+    const abre=()=>{
+      if(!presa)try{if(localStorage.getItem(K)===hoje())return true}catch(e){}
+      if(!livre())return false;
+      try{localStorage.setItem(K,hoje())}catch(e){}
+      rbAbre({t:'versao',presa,html:()=>`<div class="esccab"><div><h2 id="rbtit">${presa?'Atualize para continuar':'Tem versão nova do app'}</h2><p>${presa?'Esta versão ficou antiga.':LOJA.diz}</p></div></div>
+  <div class="escmeio"><p class="rbnota">A atualização é pela Play Store, e o seu progresso continua.${presa?' Se a loja não mostrar o botão Atualizar, tente de novo mais tarde.':''}</p></div>
+  <div class="rbpe"><button type="button" class="eb rbok" data-f="ok" onclick="${presa?'':'rbFecha();'}location.href='https://play.google.com/store/apps/details?id=br.com.arriscaai.app'">Atualizar</button>${presa?'':'<button type="button" class="eb rbnao" onclick="rbFecha()">Agora não</button>'}</div>`});
+      return true;
+    };
+    setTimeout(()=>{if(abre())return;const t=setInterval(()=>{if(abre())clearInterval(t)},3000)},2500);
+  })();
 
   // ----- abertura: some assim que o jogo aparece -----
   requestAnimationFrame(()=>setTimeout(()=>nativo('SplashScreen','hide',{fadeOutDuration:200}).catch(()=>{}),60));
