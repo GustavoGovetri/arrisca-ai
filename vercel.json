@@ -40,11 +40,24 @@
           "value": "(?<r>\\d{1,4}[.-][0-9a-z]{1,2})"
         }
       ],
-      "destination": "/api/resultado?r=:r",
+      "destination": "/d/:r",
       "statusCode": 302
     }
   ],
+  "functions": {
+    "api/resultado.js": {
+      "includeFiles": "index.html"
+    }
+  },
   "rewrites": [
+    {
+      "source": "/d/:r(\\d{1,4}[.-][0-9a-z]{1,2}).png",
+      "destination": "/api/resultado?img=:r"
+    },
+    {
+      "source": "/d/:r(\\d{1,4}[.-][0-9a-z]{1,2})",
+      "destination": "/api/resultado?r=:r"
+    },
     {
       "source": "/__/auth/:path*",
       "destination": "https://arrisca-ai.firebaseapp.com/__/auth/:path*"

@@ -1,14 +1,14 @@
-// Foto do link do resultado do Desafio: /?desafio=43.rr (número do dia e, em base 36, os 10 acertos e erros).
-// O vercel.json manda esse link para cá. Com r: a página com o título e o endereço da foto, que leva a pessoa para o jogo por script.
-// Nada de separar robô de pessoa pelo nome nem de <meta refresh>: o WhatsApp ia parar na página do jogo e mostrava a foto de sempre.
-// Com img: a foto, montada com as peças do _resultado_desenho.js.
+// Link do resultado do Desafio: /d/43-rr (número do dia e, em base 36, os 10 acertos e erros). O vercel.json traz para cá.
+// Responde o próprio jogo com o título e a foto do resultado, sem desvio e sem "?": com eles o WhatsApp mostrava a foto de sempre do site.
+// /d/43-rr.png é a foto, montada com as peças do _resultado_desenho.js.
+const fs = require('fs'), path = require('path');
 const zlib = require('zlib');
 const { mapa, dados } = require('./_resultado_desenho.js');
 const SITE = 'https://arriscaai.com.br', L = 1200, A = 630, INICIO = Date.parse('2026-11-21T12:00:00Z');
-let PECAS = null;
+let PECAS = null, PAGINA = null;
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 
-function le(r) { // '43.rr' → { n: 43, certas: [true, …] }; só dias que já existem
+function le(r) { // '43-rr' → { n: 43, certas: [true, …] }; só dias que já existem
   const m = /^(\d{1,4})[.-]([0-9a-z]{1,2})$/.exec(String(r || '')); if (!m) return null;
   const n = +m[1], v = parseInt(m[2], 36), hoje = Math.floor((Date.now() - INICIO) / 864e5) + 2;
   return n >= 1 && n <= hoje && v < 1024 ? { n, certas: [...v.toString(2).padStart(10, '0')].map(b => b === '1') } : null;
@@ -35,14 +35,22 @@ function foto({ n, certas }) {
   const cab = Buffer.alloc(13); cab.writeUInt32BE(L, 0); cab.writeUInt32BE(A, 4); cab[8] = 8; cab[9] = 2;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), parte('IHDR', cab), parte('IDAT', zlib.deflateSync(t, { level: 9 })), parte('IEND', Buffer.alloc(0))]);
 }
-function pagina(r, d) {
-  const q = d.certas.filter(Boolean).length, tit = `${q} de 10 no Desafio do dia nº ${d.n}`, desc = 'Dez perguntas por dia, as mesmas para todo mundo. Toque e tente também.', img = `${SITE}/api/resultado?img=${r}`;
-  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${tit}</title><meta name="description" content="${desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="Arrisca Aí"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="${tit}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${img}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="${L}"><meta property="og:image:height" content="${A}"><meta name="twitter:card" content="summary_large_image"><style>body{margin:0;background:#103A2A}a{display:block;padding:40vh 20px 0;text-align:center;font:700 20px sans-serif;color:#FFC93C}</style></head><body><script>location.replace("/?desafio")</script><noscript><a href="/?desafio">Jogar o Desafio do dia</a></noscript></body></html>`;
+function pagina(r, d) { // o próprio jogo, com o título e a foto do resultado; a primeira linha troca o endereço por /?desafio, que abre o Desafio
+  const q = d.certas.filter(Boolean).length, troca = (t, nome, v) => t.replace(new RegExp('(<meta property="' + nome + '" content=")[^"]*'), (_, a) => a + v);
+  let t = PAGINA = PAGINA || fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  t = troca(t, 'og:title', `${q} de 10 no Desafio do dia nº ${d.n}`);
+  t = troca(t, 'og:description', 'Dez perguntas por dia, as mesmas para todo mundo. Toque e tente também.');
+  t = troca(t, 'og:image', `${SITE}/d/${r}.png`);
+  t = troca(t, 'og:image:alt', 'O placar do Desafio do dia');
+  return t.replace('<meta property="og:type"', () => `<meta property="og:url" content="${SITE}/d/${r}">\n<meta property="og:type"`)
+    .replace('<meta name="viewport"', () => '<script>history.replaceState(null,"","/?desafio")</script>\n<meta name="viewport"');
 }
 module.exports = (req, res) => {
   const q = req.query || {}, r = String(q.img || q.r || ''), d = le(r);
-  if (!d) { res.statusCode = 302; res.setHeader('Location', '/?desafio'); return res.end(); }
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000');
+  const jogo = () => { res.statusCode = 302; res.setHeader('Location', '/?desafio'); res.end(); };
+  if (!d) return jogo();
+  let corpo; try { corpo = q.img ? foto(d) : pagina(r, d); } catch (e) { console.error('resultado:', e && e.message); return jogo(); }
+  res.setHeader('Cache-Control', q.img ? 'public, max-age=86400, s-maxage=31536000' : 'public, max-age=0, s-maxage=86400');
   res.setHeader('Content-Type', q.img ? 'image/png' : 'text/html; charset=utf-8');
-  res.statusCode = 200; res.end(q.img ? foto(d) : pagina(r, d));
+  res.statusCode = 200; res.end(corpo);
 };

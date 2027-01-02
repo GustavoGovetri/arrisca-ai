@@ -3866,8 +3866,8 @@ button.painelrev{flex:none;height:44px;padding:0 16px;border-radius:22px;--eb:rg
 <div id="titsbox" class="chatbox modal folha titsbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="titstit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="titstit">Títulos</h2><p>Aparece ao lado do seu nome no jogo.</p></div><button type="button" class="eb escx" aria-label="Voltar para a conta" onclick="contaVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="titfiltro"><input id="titbusca" type="search" autocomplete="off" placeholder="Procurar um título" aria-label="Procurar um título" oninput="TITS.q=this.value;titPinta()"><div id="titchips" role="group" aria-label="Raridade"></div></div><div id="titlista" class="escmeio"></div></div>
 <div id="cartbox" class="chatbox modal folha cartbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="carttit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="carttit">Seu cartão</h2><p>Mande para os amigos te adicionarem.</p></div><button type="button" class="eb escx" aria-label="Voltar para a conta" onclick="contaVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cartcorpo" class="escmeio"></div></div>
 <div id="chatbox" class="chatbox" style="display:none"><div class="esccab chatcab"><div><h2 id="chattit">Chat da sala</h2></div><button type="button" class="eb escx" id="chatmudobtn" title="Pessoas da sala" aria-label="Pessoas da sala" onclick="chatMudosTroca()"></button><button type="button" class="eb escx" aria-label="Fechar" onclick="chatFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="chatabas" class="abas chatabas" role="group" aria-label="Com quem conversar" style="display:none"></div><div id="chatlist" class="chatlist"></div><p id="chatsem" class="chatsem" style="display:none"></p><div class="chatreac" id="chatreac"></div><form class="chatform" onsubmit="chatEnvia(event)"><input id="chatin" aria-label="Mensagem para a sala" maxlength="200" placeholder="Escreva uma mensagem" autocomplete="off" enterkeyhint="send"><button class="primary">Enviar</button></form></div>
-<script src="pisca.js"></script>
-<script src="musica.js"></script>
+<script src="/pisca.js"></script>
+<script src="/musica.js"></script>
 <script>
 window.ARRISCA_JS=1; // o jogo começou a rodar (o aviso de navegador antigo, logo depois deste bloco, confere isto)
 // ----- erros que acontecem sozinhos: vão agrupados para o Painel do dono (aba Erros), sem nome, conta nem aparelho -----
@@ -5167,12 +5167,12 @@ function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('
   if(k&&(noPC()||!mandaArq(imgArq(d.blob,'a.png')))){i.width=300;i.height=158;i.classList.add('link');i.onerror=()=>{i.onerror=null;i.width=164;i.height=205;i.classList.remove('link');i.src=d.url};i.src='/api/resultado?img='+k} // aqui vai pelo link: mostra a foto do link
   else i.src=d.url}).catch(()=>{})}
 async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'arrisca-ai-partida.png',t)}
-// 43.rr: o dia e os dez acertos e erros, em base 36. Com isso no link, a prévia do WhatsApp mostra a foto do placar (api/resultado.js)
-const dsfCodigo=st=>st.itens.length===10?st.n+'.'+parseInt(st.itens.map((_,j)=>(r=>r.o===r.c?1:0)(st.resp[j]||{})).join(''),2).toString(36):'';
+// 43-rr: o dia e os dez acertos e erros, em base 36. O link /d/43-rr abre o jogo, e a prévia dele no WhatsApp é a foto do placar (api/resultado.js)
+const dsfCodigo=st=>st.itens.length===10?st.n+'-'+parseInt(st.itens.map((_,j)=>(r=>r.o===r.c?1:0)(st.resp[j]||{})).join(''),2).toString(36):'';
 function dsfTexto(cod){
-  const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
-  if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
-  return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
+  const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq(),link=location.origin+(cod?'/d/'+cod:'/?desafio');
+  if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${link}`;
+  return `Desafio do dia #${st.n} do Arrisca Aí 🎯\n${g} ${ac}/${st.itens.length}${seq>1?`\n🔥 ${seq} dias seguidos`:''}\nTenta também: ${link}`;
 }
 const DSF_COPIADO='Resultado copiado. Cole na conversa e espere a foto aparecer antes de enviar.';
 async function dsfCompartilha(){const st=DSF.st;if(!st)return;const c=dsfCodigo(st);if(c&&noPC())return copyText(dsfTexto(c),DSF_COPIADO,8000); // no computador é sempre igual: cola uma vez, e a foto vem pelo link
@@ -10834,9 +10834,9 @@ window.ARRISCA_PRONTO=1; // chegou até aqui: o jogo abriu todo (o aviso logo ab
   document.body.appendChild(w);
 })();
 </script>
-<script src="tutorial.js"></script>
-<script src="config.js"></script>
-<script type="module" src="net-firebase.js"></script>
+<script src="/tutorial.js"></script>
+<script src="/config.js"></script>
+<script type="module" src="/net-firebase.js"></script>
 <script>if(NOAPP)for(const f of ['/app-trava.js','/app-nativo.js']){const s=document.createElement('script');s.src=f;document.body.appendChild(s)}</script>
 </body>
 </html>
