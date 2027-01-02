@@ -55,7 +55,7 @@ window.ARRISCA_ERRO='';window.addEventListener('error',function(ev){if(ev&&ev.me
       var vai=function(h){location.replace('https://'+VAI+location.pathname+location.search+'#migra='+(h||'n')+'&c='+cod)};
       var avisos=new Promise(function(ok){
         setTimeout(ok,1500);
-        if(!('serviceWorker' in navigator))return ok();
+        if(!navigator.serviceWorker)return ok();
         navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager?r.pushManager.getSubscription():null})
           .then(function(s){if(!s)return;d._avisos='1';n++;return s.unsubscribe()}).then(ok,ok);
       });
@@ -3875,10 +3875,11 @@ const ERR_VISTOS=new Set();
 function erroManda(msg,pilha,arq,lin){
   try{
     msg=String(msg||'').replace(/^Uncaught /,'').slice(0,300); // o Chrome põe "Uncaught" na frente; assim o mesmo erro junta em todos os navegadores
-    if(!msg||/^Script error\.?$|ResizeObserver loop|Failed to fetch|NetworkError|Load failed|AbortError|aborted/i.test(msg))return; // rede caindo não é bug
-    if(!arq){const m=new RegExp(location.origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/([^\\s):?#]*)[^\\s):]*:(\\d+):\\d+').exec(String(pilha||''));if(m){arq=location.origin+'/'+m[1];lin=m[2]}else if(pilha&&/:\d+:\d+/.test(pilha))return} // pilha toda de fora: não é nosso
-    if(arq&&!String(arq).startsWith(location.origin+'/'))return; // extensões do navegador e scripts de outros sites
-    const onde=arq?(String(arq).slice(location.origin.length+1).split(/[?#]/)[0]||'index.html')+(lin?':'+lin:''):'';
+    if(!msg||/^Script error\.?$|ResizeObserver loop|Failed to fetch|NetworkError|Load failed|AbortError|aborted|__firefox__/i.test(msg))return; // rede caindo não é bug, e __firefox__ é do próprio navegador do iPhone
+    const abriu=window.ARRISCA_PRONTO; // enquanto o jogo não abriu todo, conta tudo: o erro pode vir de um pedaço do navegador e mesmo assim parar o jogo
+    if(!arq){const m=new RegExp(location.origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/([^\\s):?#]*)[^\\s):]*:(\\d+):\\d+').exec(String(pilha||''));if(m){arq=location.origin+'/'+m[1];lin=m[2]}else if(abriu&&pilha&&/:\d+:\d+/.test(pilha))return} // pilha toda de fora: não é nosso
+    if(abriu&&arq&&!String(arq).startsWith(location.origin+'/'))return; // extensões do navegador e scripts de outros sites
+    const onde=(arq?(String(arq).startsWith(location.origin+'/')?String(arq).slice(location.origin.length+1).split(/[?#]/)[0]||'index.html':'do navegador')+(lin?':'+lin:''):'')+(abriu?'':' (abrindo)');
     const k=msg+'|'+onde;if(ERR_VISTOS.has(k)||ERR_VISTOS.size>=5)return;ERR_VISTOS.add(k); // no máximo 5 por visita
     const t=f=>{try{return f()}catch(e){return ''}},u=navigator.userAgent,nav=/(Firefox|Edg|OPR|SamsungBrowser)\/(\d+)/.exec(u)||/(Chrome)\/(\d+)/.exec(u)||/(Version)\/(\d+)/.exec(u);
     const corpo={msg,onde,v:t(()=>VERSAO),fase:t(()=>G.phase),tela:innerWidth+'x'+innerHeight,nav:nav?(nav[1]==='Version'?'Safari':nav[1])+' '+nav[2]+(/ArriscaAiApp/.test(u)?' (app)':/; wv\)/.test(u)?' (dentro de outro app)':''):'',
@@ -6099,7 +6100,7 @@ function qeRola(){ // no celular, com o teclado aberto, o botão de confirmar te
   if(f>0)scrollBy(0,f);
 }
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(document.body.classList.contains('qedig'))qeRola()});
-QE_CEL.addEventListener('change',()=>{if(svOn()&&G.so.qe){forcePanel();render()}});
+try{QE_CEL.addEventListener('change',()=>{if(svOn()&&G.so.qe){forcePanel();render()}})}catch(e){}
 // o palco: a cortina guarda a resposta, e as lâmpadas em volta são o tempo da pista
 var qeLamp=(()=>{const m={};return cel=>m[cel]||(m[cel]=(()=>{
   const h=cel?18:12,v=cel?2:9,b=cel?6:11,l=[];
@@ -7104,10 +7105,11 @@ let HOME_COR=false;
 function homeCor(c){try{localStorage.setItem('arrisca-cor',c)}catch(e){}HOME_COR=false;contaSalvaDepois();render()}
 // o cartão do Desafio muda de lugar: no celular logo depois de Criar sala (e a TV desce), no PC no topo da coluna da direita
 const HM_PC=matchMedia('(min-width:900px)');
+const mqMuda=(m,f)=>m.addEventListener?m.addEventListener('change',f):m.addListener(f); // Safari antigo só tem o addListener
 const HM_CEL=matchMedia('(max-width:599px),(max-height:500px) and (max-width:980px)'),homeCel=()=>HM_CEL.matches; // celular: o início simples (homeCelHtml)
-HM_CEL.addEventListener('change',()=>{if(!MODE)render()});
+mqMuda(HM_CEL,()=>{if(!MODE)render()});
 const HM_PCL=matchMedia('(min-width:981px)'); // início no PC com a grade 7/5 (design/INICIO-PC.md)
-[HM_PC,HM_PCL].forEach(m=>(f=>m.addEventListener?m.addEventListener('change',f):m.addListener(f))(()=>{if(!MODE||ENTRANDO)render()}));
+[HM_PC,HM_PCL].forEach(m=>mqMuda(m,()=>{if(!MODE||ENTRANDO)render()}));
 // etiqueta do Natal no início (design/NATAL-DESTAQUE.md): borda de bengala doce parada, numa linha só
 function natalEtiqHtml(cls,txt){return natalAtivo()?`<span class="${cls} natet"><span class="natetin">${TRACO('<path d="M12 2.5l1.6 3.2L12 5l-1.6.7zM12 6l-5.5 6.5h3.2L5 18h14l-4.7-5.5h3.2zM12 18v3.5"/>')}<span><b>Natal:</b> ${txt}</span></span></span>`:''}
 function homePcHtml(ok,cor,dsf){ // PC (a partir de 981 px): duas colunas 7/5 que começam e terminam juntas, atalhos embaixo e rodapé
@@ -8489,11 +8491,11 @@ function amigoLinkAbre(){
 // ----- notificações (convite para sala e pedido de amizade). O botão de instalar o app saiu: o app vai ser lançado pela Play Store -----
 var APP={prompt:null,ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
   instalado:()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,iosAjuda:false};
-if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e))});
+if(navigator.serviceWorker)addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e))});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(MODE==null)render()});
 addEventListener('appinstalled',()=>{APP.prompt=null;toast('📲 Pronto! O Arrisca Aí está na sua tela inicial.');if(MODE==null)render()});
 // notificações: cada aparelho liga as suas (fica na conta, só o servidor vê)
-var NOTIF={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,ligado:false,ocupado:false,chave:undefined};
+var NOTIF={ok:!!navigator.serviceWorker&&'PushManager' in window&&'Notification' in window,ligado:false,ocupado:false,chave:undefined};
 // quem recebe: o navegador (Web Push) ou, no app, o Android (o app-nativo.js troca este objeto)
 var NOTIF_AP={
   negado:()=>Notification.permission==='denied',
@@ -8568,7 +8570,7 @@ function painelLinkAbre(){ // aviso de reporte (só o dono recebe)
   PAINEL.aba='pessoas';painelAbre();
 }
 // tocou na notificação com o jogo já aberto
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
   const d=e.data||{};if(d.tipo==='abrir'&&typeof d.url==='string')avisoAbre(d.url);
 });
 function avisoAbre(url){
@@ -10130,7 +10132,7 @@ function prefSalva(){try{localStorage.setItem('arrisca-prefs',JSON.stringify({so
 // ----- leitura da pergunta em voz alta (voz do próprio navegador, em português) -----
 const VOZ_OK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
 let VOZ=null;
-function vozEscolhe(){if(!VOZ_OK)return;const v=speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang||''));const br=v.filter(x=>/^pt[-_]BR/i.test(x.lang));const boa=l=>l.find(x=>/natural|online|google|luciana|francisca|felipe/i.test(x.name))||l[0];VOZ=boa(br)||boa(v)||null}
+function vozEscolhe(){if(!VOZ_OK)return;try{const v=speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang||''));const br=v.filter(x=>/^pt[-_]BR/i.test(x.lang));const boa=l=>l.find(x=>/natural|online|google|luciana|francisca|felipe/i.test(x.name))||l[0];VOZ=boa(br)||boa(v)||null}catch(e){VOZ=null}} // em alguns navegadores de iPhone perguntar as vozes dá erro, e isso parava o jogo no meio da abertura
 if(VOZ_OK){vozEscolhe();try{speechSynthesis.addEventListener('voiceschanged',vozEscolhe)}catch(e){}}
 function falaTexto(t){
   if(!VOZ_OK||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=(VOZ&&VOZ.lang)||'pt-BR';if(VOZ)u.voice=VOZ;u.rate=.95;u.volume=Math.max(.2,PREF.vol);speechSynthesis.speak(u)}catch(e){}
@@ -10789,21 +10791,26 @@ render();
 api('meta').then(d=>{Q=d;restoreLocalGame();if(G.players&&G.phase!=='setup'&&!PENDING_ROOM)MODE='local';render();loadResolvidos();QREADY=true;tryAutoJoin()}).catch(()=>{
   document.getElementById('panel').innerHTML='<h2>Ops</h2><p class="msg">Não consegui falar com o servidor de perguntas. Verifique a internet e recarregue a página.</p>';
 });
+window.ARRISCA_PRONTO=1; // chegou até aqui: o jogo abriu todo (o aviso logo abaixo e o erroManda conferem isto)
 </script>
 <script>
-// Navegador antigo demais (ex.: o de algumas TVs): o jogo não chegou a rodar. Em vez da página vazia, um aviso.
+// Navegador antigo demais (ex.: o de algumas TVs): o jogo não chegou a rodar. Ou rodou e parou no meio, e aí nada funciona
+// direito. Em vez da página vazia ou quebrada, um aviso.
 // Escrito do jeito antigo de propósito (var, function, sem crase), para rodar em qualquer navegador.
 (function(){
-  if(window.ARRISCA_JS)return;
+  if(window.ARRISCA_PRONTO)return;
+  var meio=!!window.ARRISCA_JS,casa=(location.host||'arriscaai.com.br');
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var w=document.createElement('div');
   w.id='navvelho';w.setAttribute('role','alert');
   w.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;padding:24px;background:#22040c;color:#fff3de;font-family:Rubik,Arial,sans-serif;text-align:center;overflow:auto';
   w.innerHTML='<div style="max-width:720px">'+
     '<div style="width:64px;height:64px;line-height:64px;margin:0 auto 18px;border-radius:50%;background:#ffc93c;color:#22040c;font-size:40px;font-weight:bold">!</div>'+
-    '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">Este navegador é antigo demais para o Arrisca Aí</h1>'+
-    '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(location.host||'arriscaai.com.br')+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
-    '<p style="margin:0 0 22px;font-size:18px;line-height:1.5;color:#f2b8c2">Na TV, também dá para espelhar a tela do celular ou do computador.</p>'+
+    '<h1 style="margin:0 0 14px;font-size:30px;line-height:1.25;color:#ffc93c">'+(meio?'O jogo não abriu direito':'Este navegador é antigo demais para o Arrisca Aí')+'</h1>'+(meio?
+    '<p style="margin:0 0 22px;font-size:20px;line-height:1.5">Tente abrir de novo. Se continuar assim, abra <b>'+esc(casa)+'</b> em outro navegador.</p>'+
+    '<button type="button" onclick="location.reload()" style="margin:0 0 24px;min-height:56px;padding:0 34px;border:0;border-radius:20px;background:#ffc93c;color:#22040c;font:700 20px Rubik,Arial,sans-serif;cursor:pointer">Abrir de novo</button>':
+    '<p style="margin:0 0 12px;font-size:20px;line-height:1.5">Abra <b>'+esc(casa)+'</b> num celular, num computador ou num aparelho Android ligado na TV, com o navegador atualizado.</p>'+
+    '<p style="margin:0 0 22px;font-size:18px;line-height:1.5;color:#f2b8c2">Na TV, também dá para espelhar a tela do celular ou do computador.</p>')+
     '<p style="margin:0;font-size:12px;line-height:1.4;color:#f2b8c2;opacity:.7;word-wrap:break-word">'+esc(navigator.userAgent||'')+(window.ARRISCA_ERRO?'<br>'+esc(window.ARRISCA_ERRO):'')+'</p></div>';
   document.body.appendChild(w);
 })();
