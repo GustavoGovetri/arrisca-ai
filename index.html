@@ -2465,9 +2465,6 @@ body.inicel #regrasdet,body.inicel #panel~*,.salascod,body.inicel .sabe{display:
 .celbts .celsalas{background:var(--s)!important;color:var(--si)!important}.celbts .celsalas::after{display:none}.celbts .celsalas>svg{animation:none!important}
 .celbts .celsolo{background:#B9A5FF!important;color:#1E1258!important}.celbts .celsolo::after{display:none}.celbts .celsolo>svg{animation:none!important}
 html:is([data-estilo="dia"],[data-estilo="feira"],[data-estilo="bloco"]) .celbts .celsolo{background:#5B3FC4!important;color:#fff!important}
-.celbts .celtreino{background:#4FD3C4!important;color:#0B2A3A!important}.celbts .celtreino::after{display:none}.celbts .celtreino>svg{animation:none!important}
-html:is([data-estilo="dia"],[data-estilo="feira"],[data-estilo="bloco"]) .celbts .celtreino{background:#0B7A70!important;color:#fff!important}
-@media(max-height:700px){.celbts:has(.celtreino){gap:9px}.celbts:has(.celtreino) .hm-jogar{min-height:54px}}
 .celbts em{position:absolute;right:18px;font:600 14px 'Rubik',sans-serif}
 @media(max-width:350px){.celbts em{display:none}}
 body.cel3 .celbts{gap:11px}body.cel3 .celbts .hm-jogar{min-height:clamp(54px,8.4vh,70px)}
@@ -3613,17 +3610,6 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
   .hmcel .mscfala::before{left:50%;top:-8px;margin:0 0 0 -9px;transform:rotate(135deg)}
   .hmcel .mscfala .mscnome{font-size:clamp(38px,11.4vw,58px)}
   body.inientra .hm.hmcel .mscfala{transform-origin:50% 0}
-}
-@media(max-width:980px) and (min-height:690px) and (max-height:779px) and (orientation:portrait){ /* no app são quatro botões: só cabe em pé com mais altura */
-  body.inicio .hmcel .hm-palco:has(.celtreino) .homelogo.mscab{flex-direction:row;align-items:flex-end;gap:18px;margin:0 0 -6px;--mw:clamp(100px,28vw,150px)}
-  .hmcel .hm-palco:has(.celtreino) .mscfala{text-align:left;padding:13px 16px 15px;margin-bottom:10px}
-  .hmcel .hm-palco:has(.celtreino) .mscfala::before{left:-11px;top:50%;margin:-10px 0 0;transform:rotate(45deg)}
-  .hmcel .hm-palco:has(.celtreino) .mscfala .mscnome{font-size:clamp(32px,9.4vw,60px)}
-  body.inientra .hm.hmcel .hm-palco:has(.celtreino) .mscfala{transform-origin:0 62%}
-}
-@media(max-width:980px) and (min-height:780px) and (orientation:portrait){
-  body.inicio .hmcel .hm-palco:has(.celtreino) .homelogo.mscab{--mw:clamp(104px,calc(34vh / var(--z,1) - 148px),200px)}
-  body.inicio .hmcel .hm-palco:has(.celtreino):has(.homenatal) .homelogo.mscab{--mw:clamp(96px,calc(34vh / var(--z,1) - 174px),180px)}
 }
 /* Sala: quem está nela no começo, nome e cor na própria linha e o Começar sempre à vista */
 .sg-cod .muted{margin:0 0 12px;font-size:15px}
@@ -7590,8 +7576,7 @@ function homeCelHtml(ok,natal){
     <div class="celbts">${semNet?solo:''}
       <button type="button" class="hm-jogar celjogar" onclick="jogarRapido()" aria-haspopup="dialog">${ICO.jogar}<b>Jogar</b></button>
       <button type="button" class="hm-jogar celsalas" ${ok?'':'disabled'} onclick="abreSalas()" aria-haspopup="dialog">${CEL_ICO.porta}<b>Salas</b><em id="celsalas">${celSalasTxt()}</em></button>
-      ${semNet?'':solo}${SOLO_AP?`
-      <button type="button" class="hm-jogar celtreino" ${semNet?'disabled':''} onclick="tnAbre()" aria-haspopup="dialog">${TRACO(TN_ALVO)}<b>Treino</b></button>`:''}
+      ${semNet?'':solo}
     </div>
     ${misFaixaHtml()}
     ${semNet?'<p class="muted" role="status">Sem internet. O Modo solo funciona assim mesmo.</p>':ok?'':`<p class="muted">${NETREADY?'O modo online não está disponível agora.':'Conectando o modo online…'}</p>`}
