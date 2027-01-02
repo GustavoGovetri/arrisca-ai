@@ -37,16 +37,11 @@
         {
           "type": "query",
           "key": "desafio",
-          "value": "(?<r>\\d{1,4}-[0-9a-z]{1,2})"
-        },
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|Discordbot|Slackbot|LinkedInBot).*"
+          "value": "(?<r>\\d{1,4}[.-][0-9a-z]{1,2})"
         }
       ],
       "destination": "/api/resultado?r=:r",
-      "permanent": false
+      "statusCode": 302
     }
   ],
   "rewrites": [

@@ -5164,11 +5164,11 @@ async function dsfImgPronta(st){
   DSF_IMG={k,blob,url:blob?URL.createObjectURL(blob):''};return DSF_IMG;
 }
 function dsfPrevia(){const st=DSF.st;if(!st||!st.fim||!document.getElementById('dsfprevimg'))return;dsfImgPronta(st).then(d=>{const i=document.getElementById('dsfprevimg'),k=dsfCodigo(st);if(!i||!d.url||DSF.st!==st)return;
-  if(k&&(noPC()||!mandaArq(imgArq(d.blob,'a.png')))){i.width=300;i.height=158;i.classList.add('link');i.onerror=()=>{i.onerror=null;i.width=164;i.height=205;i.classList.remove('link');i.src=d.url};i.src='/api/resultado?r='+k+'&img=1'} // aqui vai pelo link: mostra a foto do link
+  if(k&&(noPC()||!mandaArq(imgArq(d.blob,'a.png')))){i.width=300;i.height=158;i.classList.add('link');i.onerror=()=>{i.onerror=null;i.width=164;i.height=205;i.classList.remove('link');i.src=d.url};i.src='/api/resultado?img='+k} // aqui vai pelo link: mostra a foto do link
   else i.src=d.url}).catch(()=>{})}
 async function fimCompartilha(){const venc=G.players&&G.players[G.cur],t=resumoTexto();let b=null;try{if(venc)b=await imgBlob(await fimImagem(venc))}catch(e){}imgEnvia(b,'arrisca-ai-partida.png',t)}
-// 43-rr: o dia e os dez acertos e erros, em base 36. Com isso no link, a prévia do WhatsApp mostra a foto do placar (api/resultado.js)
-const dsfCodigo=st=>st.itens.length===10?st.n+'-'+parseInt(st.itens.map((_,j)=>(r=>r.o===r.c?1:0)(st.resp[j]||{})).join(''),2).toString(36):'';
+// 43.rr: o dia e os dez acertos e erros, em base 36. Com isso no link, a prévia do WhatsApp mostra a foto do placar (api/resultado.js)
+const dsfCodigo=st=>st.itens.length===10?st.n+'.'+parseInt(st.itens.map((_,j)=>(r=>r.o===r.c?1:0)(st.resp[j]||{})).join(''),2).toString(36):'';
 function dsfTexto(cod){
   const st=DSF.st,ac=dsfAcertos(st),g=st.resp.map(r=>r.o===r.c?'🟩':'🟥').join(''),{seq}=dsfSeq();
   if(st.arq)return `Desafio do dia #${st.n} do Arrisca Aí (de ${dataCurta(st.dia)}) 🎯\n${g} ${ac}/${st.itens.length}\nTenta também: ${location.origin}/?desafio${cod?'='+cod:''}`;
