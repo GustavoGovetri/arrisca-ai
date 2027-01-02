@@ -489,7 +489,7 @@ module.exports = async (req, res) => {
     else if (!get && acao === 'perfil') r = await mudaPerfil(u, body);
     else if (!get && acao === 'foto') r = await mudaFoto(u, body);
     else if (!get && acao === 'privacidade') r = await privacidade(u, body);
-    else if (acao === 'idade') r = { idade: await (get ? IDADE.estado(u.uid) : IDADE.diz(u.uid, body.f)) };
+    else if (acao === 'idade') r = { idade: await (get ? IDADE.estado(u.uid) : IDADE.diz(u.uid, body.f, body.menor)) };
     else if (!get && acao === 'resp-pede') r = await IDADE.pede(u.uid);
     else if (!get && acao === 'resp-ve') r = await IDADE.ve(u.uid, body.codigo);
     else if (!get && acao === 'resp-libera') r = { idade: await IDADE.libera(u.uid, body.codigo, body.sou) };

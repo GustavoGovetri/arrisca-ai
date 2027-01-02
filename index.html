@@ -6855,10 +6855,10 @@ let TIT_FILA=Promise.resolve(),TIT_ERROS=0;
 function tituloSala(){return TIT_FILA=TIT_FILA.then(tituloSalaJa,tituloSalaJa)}
 async function tituloSalaJa(){
   if(!ROOM||!NET||MODE!=='online')return;
-  const sala=ROOM;
+  const sala=ROOM;lojaVe();
   try{
     const token=CONTA.user&&AUTH?await AUTH.token():null;
-    const r=await servidorSala('titulo',{sala,token,idade:idadeAqui()||undefined});
+    const r=await servidorSala('titulo',{sala,token,idade:idadeAqui()||undefined,loja:LOJA_IDADE||undefined});
     TIT_ERROS=0;if(ROOM!==sala)return;
     if(NET.espelhaTitulo)NET.espelhaTitulo(ROOM,MYDEV,r.titulo||null);
     SEM_CHAT=+r.semChat||0;if(r.idade&&CONTA.user)CONTA.idade=Object.assign({},CONTA.idade,r.idade);
@@ -7892,7 +7892,7 @@ async function contaApi(metodo,dados,tk){
   const get=metodo==='GET';
   const r=await fetch('/api/conta'+(get?'?acao='+encodeURIComponent(dados.acao):''),{method:metodo,headers:Object.assign({authorization:'Bearer '+tk},get?{}:{'content-type':'application/json'}),body:get?undefined:JSON.stringify(dados)});
   let j=null;try{j=await r.json()}catch(e){}
-  if(!r.ok)throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{bloqueada:!!(j&&j.bloqueada)});
+  if(!r.ok)throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{status:r.status,bloqueada:!!(j&&j.bloqueada)});
   if(j&&j.mis)misVeio(j.mis);
   return j;
 }
@@ -9878,7 +9878,16 @@ async function rbEnvia(){
 const IDADE_K='arrisca-idade'+(EU_TESTE?'-'+EU_TESTE:''),IDADES=[['c','Menos de 13'],['j','De 13 a 17'],['a','18 ou mais']];
 function idadeAqui(){try{const v=localStorage.getItem(IDADE_K);return IDADES.some(x=>x[0]===v)?v:null}catch(e){return null}}
 function idadeQual(){return CONTA.user?(CONTA.idade&&CONTA.idade.f)||null:idadeAqui()} // null: ainda não disse
-function chatLivre(){return CONTA.user?!!(CONTA.idade&&CONTA.idade.chat):idadeAqui()==='a'}
+// só no app da Play Store: a faixa da conta Google deste celular. Ela só fecha o chat, nunca abre (um celular de adulto pode estar com uma criança)
+let LOJA_PEDE=null,LOJA_IDADE=null,LOJA_VER=false; // LOJA_PEDE: a pergunta à loja (app-nativo.js), uma vez por abertura do app; LOJA_IDADE: 'c' ou 'j' (menor de 18); LOJA_VER: a Play Store pede para confirmar a idade
+function lojaVe(){const f=LOJA_PEDE;if(!f)return;LOJA_PEDE=null;f().then(r=>{if(r&&r.st==='erro')LOJA_PEDE=f;lojaIdade(r)}).catch(()=>{})} // falhou (sem internet): tenta na próxima sala
+function lojaIdade(r){
+  const m=r&&r.st==='ok'&&Number.isInteger(r.max)?r.max:null,f=m==null||m>17?null:m<13?'c':'j';LOJA_VER=!!r&&r.st==='verificar';
+  if(f===LOJA_IDADE)return;LOJA_IDADE=f;
+  if(ROOM)tituloSala();if(CHAT_OPEN&&!chatLivre())chatFecha();chatBadge();chatPinta();
+}
+function lojaFecha(){return !!LOJA_IDADE&&idadeQual()==='a'} // disse que é adulto, mas o celular é de alguém com menos de 18
+function chatLivre(){return !lojaFecha()&&(CONTA.user?!!(CONTA.idade&&CONTA.idade.chat):idadeAqui()==='a')}
 function chatMenor(){return !!idadeQual()&&!chatLivre()}
 function chatTrancado(){
   rbAbre(idadeQual()?{t:'fechado'}:{t:'idade',f:'',erro:'',ocupado:false});
@@ -9894,7 +9903,7 @@ async function idadeConfere(){
 function idadeHtml(){
   return `<div class="esccab"><div><h2 id="rbtit">Quantos anos você tem?</h2><p>Perguntamos só uma vez, antes de abrir o chat.</p></div></div>
   <div class="escmeio"><div class="rbmot" role="radiogroup" aria-labelledby="rbtit">${IDADES.map(([k,t])=>`<button type="button" class="eb rbm${RB.f===k?' on':''}" role="radio" aria-checked="${RB.f===k}" data-f="${k}" onclick="RB.f='${k}';RB.erro='';rbRender()"><i></i>${t}</button>`).join('')}</div>
-  <p class="rbnota">O jogo guarda só essa resposta, sem a data de nascimento. Os outros jogadores não veem. <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <p class="rbnota">O jogo guarda só essa resposta, sem a data de nascimento. Os outros jogadores não veem. <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p>${LOJA_VER?'<p class="rbnota">A Play Store ainda não confirmou a idade da conta Google deste celular. Abra a Play Store para resolver.</p>':''}${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
   <div class="rbpe"><button type="button" class="eb rbok" data-f="ok" ${RB.ocupado?'disabled':''} onclick="idadeDiz()">${RB.ocupado?'Guardando…':'Continuar'}</button><button type="button" class="eb rbnao" onclick="rbFecha()">Agora não</button></div>`;
 }
 async function idadeDiz(){
@@ -9909,7 +9918,20 @@ async function idadeDiz(){
   if(RB!==r)return;
   if(chatLivre()){RB=null;rbRender();if(ROOM)chatAbre()}else{RB={t:'fechado'};rbRender()}
 }
+async function idadeMenor(){ // a conta (ou o aparelho) dizia 18 ou mais, a Play Store diz que não, e a pessoa confirmou
+  const r=RB;if(!r||r.t!=='fechado'||r.ocupado||!LOJA_IDADE)return;
+  if(CONTA.user){
+    r.ocupado=true;r.erro='';rbRender();
+    try{CONTA.idade=(await contaApi('POST',{acao:'idade',f:LOJA_IDADE,menor:true})).idade}catch(e){r.erro=e.status&&e.status<500?e.message:'Não consegui guardar. Confira a internet e tente de novo.'}
+    r.ocupado=false;
+  }else try{localStorage.setItem(IDADE_K,LOJA_IDADE)}catch(e){}
+  if(ROOM)tituloSala();chatBadge();if(RB===r)rbRender();
+}
 function chatFechadoHtml(){
+  if(lojaFecha())return `<div class="esccab"><div><h2 id="rbtit">O chat está fechado</h2><p>A Play Store informa que a conta Google deste celular é de alguém com menos de 18 anos.</p></div></div>
+  <div class="escmeio"><ul class="rbregras">${['Tem menos de 18 anos? Corrija aqui embaixo. Depois, a mãe, o pai ou o responsável pode liberar o chat.','Tem 18 ou mais? Use o chat no seu celular.'].map(t=>`<li>${ICO.ok}<span>${t}</span></li>`).join('')}</ul>
+  <p class="rbnota">O resto do jogo funciona igual. Se a idade da conta Google estiver errada, corrija na própria conta. O jogo não guarda o que a Play Store informa.</p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <div class="rbpe"><button type="button" class="eb rbok" ${RB.ocupado?'disabled':''} onclick="idadeMenor()">${RB.ocupado?'Guardando…':'Tenho menos de 18 anos'}</button><button type="button" class="eb rbnao" onclick="rbFecha()">Agora não</button></div>`;
   const c=CONTA.user,p=(c&&CONTA.idade&&CONTA.idade.resp)||null,crianca=idadeQual()==='c',b=(t,f)=>`<button type="button" class="eb rbok" ${RB.ocupado?'disabled':''} onclick="${f}">${t}</button>`;
   return `<div class="esccab"><div><h2 id="rbtit">O chat está fechado</h2><p>${p?esc(p.nome)+' cuida da sua conta e fechou o chat.':'Quem tem menos de 18 anos só usa o chat quando a mãe, o pai ou o responsável libera.'}</p></div></div>
   <div class="escmeio"><ul class="rbregras">${(p?['Para abrir de novo, fale com '+p.nome+'.']:c?['Mande o link para a sua mãe, o seu pai ou o seu responsável.','Essa pessoa abre o link, entra na conta dela e libera.']:[crianca?'Peça para um adulto da sua família criar uma conta com você.':'Entre na sua conta ou crie uma.','Depois, toque no chat de novo e mande o pedido para o responsável.']).map(t=>`<li>${ICO.ok}<span>${esc(t)}</span></li>`).join('')}</ul>

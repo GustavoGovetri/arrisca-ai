@@ -226,7 +226,7 @@ async function titulo(body) {
   const v = naLista && (t || foto || coroa) ? Object.assign({}, t ? { x: t.x, n: t.n } : {}, foto ? { f: foto } : {}, coroa ? { k: 1 } : {}) : null; // k: campeão do mês (coroa). Só para quem está na lista de jogadores
   // qual conta está neste aparelho (fechado para o público): só ela pode somar os pontos das respostas dele
   // sem chat por castigo do dono ou por ser menor sem a liberação do responsável (_idade.js): as regras do banco conferem em srv/semchat, e a tela diz o motivo
-  const [semChat, idade] = await Promise.all([PES.semChatAgora(q.dev, uid), IDADE.pode(uid, body.idade)]).catch(() => [null, null]); // não deu para ler: a marca da sala fica como está
+  const [semChat, idade] = await Promise.all([PES.semChatAgora(q.dev, uid), IDADE.pode(uid, body.idade, body.loja)]).catch(() => [null, null]); // não deu para ler: a marca da sala fica como está
   await ST.gravaVarios(Object.assign({ ['salas/' + code + '/titulos/' + q.dev]: v, ['srv/contas/' + code + '/' + q.dev]: uid },
     uid ? { ['srv/contasant/' + code + '/' + q.dev]: null } : antes ? { ['srv/contasant/' + code + '/' + q.dev]: antes } : {}, // saiu da conta no meio: o bloqueio e o reporte ainda sabem quem era
     idade ? { ['srv/semchat/' + code + '/' + q.dev]: idade.chat ? semChat || null : FECHADO() } : {}));

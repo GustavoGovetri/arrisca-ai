@@ -4,6 +4,8 @@
 //   usuarios/<resp>/cuida/<menor>  quando começou a cuidar
 //   srv/respcod/<código>           {uid, ate}: o link que o menor manda para o responsável; usuarios/<menor>/respcod guarda o último
 // Quem joga sem conta diz a faixa em cada aparelho; menor sem conta fica sem chat, porque não há conta para o responsável liberar.
+// No app da Play Store (1.20 em diante), a loja informa a faixa da conta Google do celular. Ela só fecha o chat, nunca abre: um celular de adulto pode estar com uma criança.
+// Vale para aquele celular, enquanto a pessoa está na sala. Não fica guardada.
 // Quem barra a mensagem é a regra do banco, por srv/semchat/<sala>/<aparelho> (salas.js, ação titulo).
 const crypto = require('crypto');
 const { ler, grava, gravaVarios } = require('./_store');
@@ -14,11 +16,12 @@ const falha = (status, m) => Object.assign(new Error(m), { status });
 const faixa = x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(FAIXAS, x) ? x : null;
 const nomeDe = p => (p && p.nome) || 'Jogador';
 
-// f: a faixa (null: ainda não disse); chat: pode usar o chat. Sem conta vale o que o aparelho disse
-async function pode(uid, dita) {
-  if (!uid) { const f = faixa(dita); return { f, chat: f === 'a' } }
+// f: a faixa (null: ainda não disse); chat: pode usar o chat. Sem conta vale o que o aparelho disse. loja: a faixa que a Play Store informou
+async function pode(uid, dita, loja) {
+  const menor = loja === 'c' || loja === 'j';
+  if (!uid) { const f = faixa(dita); return { f, chat: f === 'a' && !menor } }
   const [i, r] = await Promise.all([ler('usuarios/' + uid + '/idade'), ler('usuarios/' + uid + '/resp')]), f = faixa(i && i.f);
-  return { f, chat: f === 'a' || !!(f && r && r.chat === true) };
+  return { f, chat: (f === 'a' && !menor) || !!(f && r && r.chat === true) };
 }
 // o que a tela da conta mostra: a faixa, o responsável e de quem esta conta cuida
 async function estado(uid) {
@@ -29,10 +32,13 @@ async function estado(uid) {
   }));
   return Object.assign(eu, { resp: r && r.uid && eu.f !== 'a' ? { nome: nomeDe(await ler('usuarios/' + r.uid + '/perfil')) } : null, cuida: lista.filter(Boolean).sort((a, b) => a.nome.localeCompare(b.nome)) });
 }
-async function diz(uid, f) {
+// menor: a conta dizia 18 ou mais e a pessoa corrigiu para menos. O contrário só o dono faz (corrige)
+async function diz(uid, f, menor) {
   if (!faixa(f)) throw falha(400, 'Escolha a sua idade.');
-  const atual = await ler('usuarios/' + uid + '/idade');
-  if (!faixa(atual && atual.f)) await grava('PUT', 'usuarios/' + uid + '/idade', { f, quando: Date.now() });
+  const atual = faixa(((await ler('usuarios/' + uid + '/idade')) || {}).f), desce = menor === true && atual === 'a' && f !== 'a';
+  if (desce && Object.keys((await ler('usuarios/' + uid + '/cuida')) || {}).length) throw falha(409, 'Esta conta cuida do chat de outra pessoa, então tem que ser de um adulto.');
+  if (!atual || desce) await grava('PUT', 'usuarios/' + uid + '/idade', { f, quando: Date.now() });
+  if (desce) await naSala(uid);
   return estado(uid);
 }
 

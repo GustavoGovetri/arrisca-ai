@@ -156,6 +156,9 @@
     C.addListener('Solo','fechou',e=>{SOLO_ABERTO=false;musAnda();junta();if(e&&e.conta){if(window.TUTORIAL)TUTORIAL.conhece();contaAbre()}}); // voltou da fase: o cartão anda e a conta guarda. "Já tenho conta": quem já conhece o jogo não vê o tutorial
   }
 
+  // ----- faixa de idade que a Play Store informa (Idade.java, app 1.20 em diante): só fecha o chat de menor, nunca abre. Quem pede é a sala, onde o chat existe -----
+  if(C.isPluginAvailable('Idade'))LOJA_PEDE=()=>nativo('Idade','ve');
+
   // ----- widget da tela inicial (WidgetDesafio.java, app 1.16 em diante): daqui vão os dias do Desafio; quem conta o dia de hoje é o próprio widget -----
   if(C.isPluginAvailable('Widget')){
     let foi='';
