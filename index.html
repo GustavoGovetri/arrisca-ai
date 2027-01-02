@@ -153,12 +153,12 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .card{background:#1d2029;border-radius:16px;padding:18px;margin-bottom:16px;border:1px solid #2a2e3a}
 .card h2{margin:0 0 12px;font-size:18px}
 button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:#2e3342;color:#fff;font-weight:600;transition:transform .05s,background .15s}
-button:hover:not(:disabled){background:#3a4054}
+@media(hover:hover){button:hover:not(:disabled){background:#3a4054}}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.35;cursor:not-allowed}
-.primary{background:#ffb02e;color:#1a1a1a}.primary:hover:not(:disabled){background:#ffc24f}
-.ok{background:#2e9e5b}.ok:hover:not(:disabled){background:#37b56a}
-.bad{background:#c73e3e}.bad:hover:not(:disabled){background:#dd4d4d}
+.primary{background:#ffb02e;color:#1a1a1a}@media(hover:hover){.primary:hover:not(:disabled){background:#ffc24f}}
+.ok{background:#2e9e5b}@media(hover:hover){.ok:hover:not(:disabled){background:#37b56a}}
+.bad{background:#c73e3e}@media(hover:hover){.bad:hover:not(:disabled){background:#dd4d4d}}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .badge{display:inline-block;padding:4px 10px;border-radius:24px;font-size:12px;font-weight:700;color:#fff}
 .confirma{background:var(--ac)!important;color:var(--acs)!important}
@@ -220,7 +220,7 @@ body.arrastando{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .small{padding:6px 10px;font-size:13px}
 .bigcount{font-size:28px;font-weight:900;margin:6px 0 2px}
 .note2{background:#203225;color:var(--vd);padding:8px 10px;border-radius:8px;font-size:13px;margin-top:8px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2e9e5b;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2e9e5b;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:transform .22s cubic-bezier(.23,1,.32,1),opacity .18s;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .opts.optsgrade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .opts.optsgrade button{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -371,7 +371,7 @@ html:is(:not([data-estilo]),[data-estilo="palco"]) #desafiobox .pialts{--cx:rgba
 .tnatal{--tnf:repeating-linear-gradient(135deg,rgba(15,90,51,.35) 0 22px,rgba(12,76,43,.35) 22px 44px);--tns:none;position:relative;overflow:hidden;width:100%;margin:2px 0 10px;display:flex;align-items:center;gap:14px;padding:16px 16px 14px;border-radius:18px;border:2px dashed rgba(255,243,222,.3);color:#FFF3DE;text-align:left;font-family:'Rubik',sans-serif;font-weight:400}
 .tnatal.on{--tnf:repeating-linear-gradient(135deg,#0F5A33 0 22px,#0C4C2B 22px 44px);--tns:0 0 0 4px rgba(255,201,60,.18),0 10px 26px rgba(0,0,0,.35);border:3px solid #FFC93C}
 button.tnatal,button.tnatal:hover:not(:disabled),button.tnatal:active:not(:disabled){background:var(--tnf);box-shadow:var(--tns);transform:none;transition:none} /* sem animação: a regra de 0 repinturas continua */
-button.tnatal:hover:not(:disabled){filter:brightness(1.08)}
+@media(hover:hover){button.tnatal:hover:not(:disabled){filter:brightness(1.08)}}
 .tnatal:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 .tnluz{position:absolute;left:12px;right:12px;top:6px;display:flex;justify-content:space-between}
 .tnluz i{width:7px;height:7px;border-radius:50%;background:var(--l);box-shadow:0 0 6px var(--l);opacity:.35}
@@ -438,10 +438,10 @@ button.small .ic{width:15px;height:15px;margin-right:5px}
 .modo b{font-size:15px}
 .modo small{font-weight:500;color:var(--tx2);font-size:12.5px;line-height:1.35}
 .modo.on,.modo.on:hover:not(:disabled){opacity:1;border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset;background:#2c2a22}
-.modo:hover:not(:disabled){opacity:.9}
+@media(hover:hover){.modo:hover:not(:disabled){opacity:.9}}
 .modo:disabled{cursor:default}
 .dobro{display:block;width:100%;margin-top:10px;background:#3a2012;border:1px solid #ff7a2e;color:#ffd0a8;text-align:left;font-weight:700}
-.dobro:hover:not(:disabled){background:#4a2816}
+@media(hover:hover){.dobro:hover:not(:disabled){background:#4a2816}}
 .dobro.on,.dobro.on:hover:not(:disabled){background:#ff6a1a;color:#1a1a1a;border-color:#ff6a1a;animation:dobroPulse 1s ease-in-out infinite alternate}
 div.dobro{padding:10px 14px;border-radius:10px}
 @keyframes dobroPulse{to{box-shadow:0 0 18px 2px rgba(255,106,26,.6)}}
@@ -515,16 +515,16 @@ details ul{color:var(--tx)}
 button{font-family:inherit;font-weight:600;background:var(--btn);color:#fff;border:3px solid transparent;border-radius:16px;
   box-shadow:none;
   transition:transform .12s cubic-bezier(.3,.7,.4,1.6),box-shadow .1s,background .15s,filter .15s}
-button:hover:not(:disabled){background:var(--btn-h);transform:translateY(-2px)}
+@media(hover:hover){button:hover:not(:disabled){background:var(--btn-h);transform:translateY(-2px)}}
 button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
 button:disabled{opacity:.45}
 .primary{background:var(--ac);color:var(--acs);position:relative;overflow:hidden}
-.primary:hover:not(:disabled){background:var(--ac)}
+@media(hover:hover){.primary:hover:not(:disabled){background:var(--ac)}}
 .primary::after{content:'';position:absolute;top:-10%;bottom:-10%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:brilhoBtn 3.4s ease-in-out infinite;pointer-events:none}
 .primary:disabled::after{display:none}
 @keyframes brilhoBtn{0%,62%{left:-60%}100%{left:135%}}
-.ok{background:#36C669}.ok:hover:not(:disabled){background:#45D579}
-.bad{background:#F0555E}.bad:hover:not(:disabled){background:#F66870}
+.ok{background:#36C669}@media(hover:hover){.ok:hover:not(:disabled){background:#45D579}}
+.bad{background:#F0555E}@media(hover:hover){.bad:hover:not(:disabled){background:#F66870}}
 .small{border-width:2.5px;border-radius:12px;box-shadow:none}
 button.big{font-family:'Rubik Preta',sans-serif;font-weight:400;font-size:21px;letter-spacing:.3px;padding:16px 18px;border-radius:20px;text-shadow:none}
 button.big.primary{text-shadow:none}
@@ -536,7 +536,7 @@ button.big.primary small{color:#5a3a00}
 .tab,.snd{background:var(--tab)}
 .tab.on{background:var(--btn-h);box-shadow:inset 0 0 0 2px var(--ac)}
 .chatreac button{border:0;box-shadow:none;background:none}
-.chatreac button:hover:not(:disabled){background:rgb(var(--fio)/.1)}
+@media(hover:hover){.chatreac button:hover:not(:disabled){background:rgb(var(--fio)/.1)}}
 
 /* campos claros */
 input:not([type=checkbox]):not([type=radio]),select,textarea{color-scheme:light}
@@ -569,7 +569,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--ac);outline-offs
 .tok{width:52px;height:52px;border:3px solid transparent;font-family:'Rubik Preta',sans-serif;font-weight:400;font-size:23px;color:#fff;
   text-shadow:none;
   box-shadow:inset 0 0 0 5px rgba(255,255,255,.28),inset 0 0 0 7px rgba(0,0,0,.15)}
-.tok:hover:not(:disabled){transform:translateY(-3px) rotate(-8deg)}
+@media(hover:hover){.tok:hover:not(:disabled){transform:translateY(-3px) rotate(-8deg)}}
 .tok.sel{outline:4px solid var(--ac);outline-offset:3px}
 .tokens{gap:10px}
 
@@ -698,29 +698,29 @@ input.chama{animation:chama .9s}
   background:radial-gradient(circle at 28% 55%,var(--k) 0 16%,#fff 17% 34%,transparent 35%),radial-gradient(circle at 72% 55%,var(--k) 0 16%,#fff 17% 34%,transparent 35%);animation:pisca2 4.5s infinite}
 .avatar::after{content:'';position:absolute;left:36%;right:36%;top:66%;height:12%;border-radius:0 0 50% 50%/0 0 100% 100%;background:var(--k);opacity:.75}
 .avatar.grande{width:76px;height:76px;border-width:4px;cursor:pointer;animation:boia 3s ease-in-out infinite}
-.avatar.grande:hover:not(:disabled){background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),var(--c);transform:translateY(-2px) rotate(-6deg)}
+@media(hover:hover){.avatar.grande:hover:not(:disabled){background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),var(--c);transform:translateY(-2px) rotate(-6deg)}}
 .avatar.grande i{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#fff7f0;color:var(--acs);border:3px solid transparent;font-style:normal;font-size:13px;line-height:20px;text-align:center}
 .avatar.mini{width:26px;height:26px;border-width:2.5px;box-shadow:none}
 @keyframes boia{50%{transform:translateY(-4px)}}
 .homepal{margin:0 0 12px}@media (min-width:600px){.homepal{display:grid;grid-template-columns:repeat(10,1fr);justify-items:center;gap:12px 0;padding:14px 10px}}
 .hbtns{display:grid;gap:10px;margin-bottom:12px}
 .pilula{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 8px;border-radius:40px;background:linear-gradient(180deg,var(--btn-h),var(--tab))}
-.pilula:hover:not(:disabled){background:#BB224B}
+@media(hover:hover){.pilula:hover:not(:disabled){background:#BB224B}}
 .pilula .ico{flex:none;width:42px;height:42px;border-radius:50%;background:rgb(var(--som)/calc(.55*var(--sk)));border:3px solid transparent;display:flex;align-items:center;justify-content:center}
 .pilula .ico svg{width:24px;height:24px;fill:#fff;stroke:#fff}
 .pilula b{display:block;font-family:'Rubik Preta',sans-serif;font-weight:400;font-size:21px;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
 .pilula small{display:block;font-size:13px;font-weight:500;opacity:.9}
 .pilula.amarela{background:var(--ac);color:var(--acs)}
-.pilula.amarela:hover:not(:disabled){background:var(--ac)}
+@media(hover:hover){.pilula.amarela:hover:not(:disabled){background:var(--ac)}}
 .pilula.amarela .ico{background:#2a1600}.pilula.amarela .ico svg{fill:var(--ac);stroke:var(--ac)}
 .pilula.laranja{background:#F68222;color:#2a1000}
-.pilula.laranja:hover:not(:disabled){background:#FF9139}
+@media(hover:hover){.pilula.laranja:hover:not(:disabled){background:#FF9139}}
 .pilula.laranja .ico{background:#2a1000}.pilula.laranja .ico svg{fill:#ffa24d;stroke:#ffa24d}
 .pilula.roxa{background:#7749E2}
 .pilula.verde{background:#2AB761;color:#062b12}
-.pilula.verde:hover:not(:disabled){background:#3AC670}
+@media(hover:hover){.pilula.verde:hover:not(:disabled){background:#3AC670}}
 .pilula.verde .ico{background:#062b12}.pilula.verde .ico svg{fill:var(--vd);stroke:var(--vd)}
-.pilula.roxa:hover:not(:disabled){background:#8557EE}
+@media(hover:hover){.pilula.roxa:hover:not(:disabled){background:#8557EE}}
 .hbtns .pilula{animation:btnIn .5s cubic-bezier(.2,.9,.3,1.4) both}
 .hbtns .pilula:nth-child(2){animation-delay:.07s}.hbtns .pilula:nth-child(3){animation-delay:.14s}.hbtns .pilula:nth-child(4){animation-delay:.21s}.hbtns .pilula:nth-child(5){animation-delay:.28s}
 .pilula.amarela{position:relative;overflow:hidden}
@@ -739,7 +739,7 @@ input.chama{animation:chama .9s}
 .pontos{display:flex;gap:7px}
 .ponto{width:13px;height:13px;padding:0;border-radius:50%;border:2.5px solid transparent;background:rgb(var(--fio)/.35);box-shadow:none}
 .ponto.on{background:var(--ac);transform:scale(1.25)}
-.ponto:hover:not(:disabled){background:#fff;transform:scale(1.15)}
+@media(hover:hover){.ponto:hover:not(:disabled){background:#fff;transform:scale(1.15)}}
 /* lista de salas */
 .salaspe button{width:100%}
 .visib{display:flex;gap:6px;margin:6px 0 2px}
@@ -747,7 +747,7 @@ input.chama{animation:chama .9s}
 .visib button.on{opacity:1;background:var(--ac);color:var(--acs)}
 /* opção não escolhida fica neutra (contorno claro): vermelho só para sair e apagar (design/REVISAO-GERAL.md, item 4) */
 .visib button:not(.on),.visib button:not(.on):hover:not(:disabled){background:rgb(var(--fio)/.06);border-color:rgb(var(--fio)/.2);box-shadow:none;color:var(--tx2);text-shadow:none;opacity:1}
-.visib button:not(.on):hover:not(:disabled){background:rgb(var(--fio)/.12)}
+@media(hover:hover){.visib button:not(.on):hover:not(:disabled){background:rgb(var(--fio)/.12)}}
 
 /* reportar bug */
 .bugbox{height:auto;max-height:86vh}
@@ -881,8 +881,8 @@ html.parado .silhmapa i{animation:none}
 .tfoto{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;vertical-align:-.12em;margin-right:6px;border:2px solid transparent;box-shadow:0 0 0 2px var(--c)}
 .nivchip{padding:6px 10px;border-radius:999px;font-size:13px;background:rgb(var(--som)/calc(.25*var(--sk)));border:2px solid transparent;box-shadow:none;display:inline-flex;align-items:center;gap:6px}
 .nivchip.on{background:var(--btn);border-color:var(--ac)}
-.nivchip:hover:not(:disabled):not(.on){background:rgb(var(--fio)/.12)}
-.nivchip.on:hover:not(:disabled){background:var(--btn-h)}
+@media(hover:hover){.nivchip:hover:not(:disabled):not(.on){background:rgb(var(--fio)/.12)}}
+@media(hover:hover){.nivchip.on:hover:not(:disabled){background:var(--btn-h)}}
 .nivchip small{opacity:.8;font-weight:600;font-size:11px}
 .rknome .titulo{font-size:10.5px}
 @media(max-width:640px){.rknome .titulo{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:4px 0 0;padding:1px 6px;letter-spacing:0;white-space:normal;text-wrap:balance;border-radius:10px}}
@@ -951,7 +951,7 @@ button.flin:disabled{opacity:.5;cursor:not-allowed}
 .appbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}
 .appios{margin-top:10px;padding:10px 12px;border-radius:16px;border:3px solid transparent;background:var(--ladrilho);font-size:14px;line-height:1.4;text-align:center}
 .amg{display:flex;align-items:center;gap:10px;background:rgb(var(--som)/calc(.22*var(--sk)));border-radius:16px;padding:8px 10px;margin-bottom:6px}
-.amg.clica{cursor:pointer}.amg.clica:hover{background:rgb(var(--fio)/.07)}
+.amg.clica{cursor:pointer}@media(hover:hover){.amg.clica:hover{background:rgb(var(--fio)/.07)}}
 .amg.achado{border:2px dashed rgb(var(--fio)/.35);margin-top:8px}
 .amg .swatch{width:34px;height:34px}
 .amgtxt{flex:1;min-width:0}
@@ -1012,7 +1012,7 @@ button.flin:disabled{opacity:.5;cursor:not-allowed}
 .containtro{font-size:15px;line-height:1.45;margin:0 0 14px;text-align:center}
 .ctpriv{margin:18px 0 0}.ctpriv a{color:inherit;display:inline-block;padding:10px;text-underline-offset:3px}
 .btgoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f1f1f;padding:12px 14px;font-size:16px}
-.btgoogle:hover:not(:disabled){background:#f1f1f1}
+@media(hover:hover){.btgoogle:hover:not(:disabled){background:#f1f1f1}}
 .btgoogle svg{width:20px;height:20px;flex:none}
 .ou{display:flex;align-items:center;gap:10px;margin:14px 0 12px;font-size:13px;opacity:.85}
 .ou:before,.ou:after{content:'';flex:1;border-top:2px dashed rgb(var(--fio)/.2)}
@@ -1288,7 +1288,7 @@ html[data-estilo="natal"] .ring svg.lampadas.k2 .lamp{stroke:var(--ac)}
 .bugflut:hover em,.bugflut:focus-visible em{max-width:200px;opacity:1;padding-right:calc(14px * var(--z,1))}
 #bugbtn.bugflut:hover,#bugbtn.bugflut:focus-visible{background:var(--ac);color:var(--acs);filter:none}
 .bugflut:active{transform:translateY(2px);box-shadow:none}
-@media(max-width:520px){.bugflut{top:12px;left:8px;height:38px;min-width:38px;border-width:2px;box-shadow:none}.bugflut span{width:34px;font-size:22px}.bugflut:hover em{max-width:0;opacity:0;padding:0}}
+@media(max-width:520px){.bugflut{top:12px;left:8px;height:38px;min-width:38px;border-width:2px;box-shadow:none}.bugflut span{width:34px;font-size:22px}@media(hover:hover){.bugflut:hover em{max-width:0;opacity:0;padding:0}}}
 #prepx{display:none}
 @media(max-width:980px){body.prep:not(.nasala):not(.tv) #prepx{display:flex;position:absolute;z-index:5;top:12px;right:10px}body.prep .prepini{display:none}}
 /* ===== celular: menos margem em volta e cartões de conta/ranking que cabem ===== */
@@ -1315,7 +1315,7 @@ html[data-estilo="natal"] .ring svg.lampadas.k2 .lamp{stroke:var(--ac)}
 svg.traco{width:21px;height:21px;display:block;flex:none}
 .toolbar{gap:6px}
 .toolbar .snd{display:flex;align-items:center;justify-content:center;background:rgb(var(--som)/calc(.3*var(--sk)))!important;border:0!important;box-shadow:none!important;border-radius:14px;color:var(--tx);height:44px;transition:background .15s}
-.toolbar .snd:hover{background:rgb(var(--fio)/.14)!important}
+@media(hover:hover){.toolbar .snd:hover{background:rgb(var(--fio)/.14)!important}}
 .toolbar .snd.on{background:var(--ac)!important;color:var(--acs)}
 .toolbar .snd:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 
@@ -1338,13 +1338,13 @@ body.inicio .wrap{max-width:1180px}
 .hm-jogar>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;text-align:left}
 .hm-jogar b{font-size:25px;font-weight:700;letter-spacing:0;text-transform:none}
 .hm-jogar small{font-size:14px;font-weight:500;color:#6b2a12}
-.hm-jogar:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,184,31,.4)!important}
+@media(hover:hover){.hm-jogar:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,184,31,.4)!important}}
 .hm-jogar:active:not(:disabled){transform:translateY(4px);box-shadow:none!important}
 .hm-jogar::after{content:'';position:absolute;top:-20%;bottom:-20%;width:28%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-160%) skewX(-20deg);will-change:transform;animation:hmBrilho 4.5s ease-in-out infinite 1.2s;pointer-events:none}
 @keyframes hmBrilho{0%,70%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(470%) skewX(-20deg)}}
 .hm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:18px!important;border:2px solid rgb(var(--fio)/.2)!important;background:rgb(var(--fio)/.05)!important;
   color:var(--tx)!important;box-shadow:none!important;font:600 16px 'Rubik',sans-serif!important;text-transform:none!important;letter-spacing:0!important}
-.hm-btn:hover:not(:disabled){background:rgb(var(--fio)/.12)!important}
+@media(hover:hover){.hm-btn:hover:not(:disabled){background:rgb(var(--fio)/.12)!important}}
 .hm .joinrow{margin-top:0}
 
 .hm-lado{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -1396,7 +1396,7 @@ html.parado .dsfponto{animation:none}
 }
 @media(min-width:981px){
   body.inicio .toolbar .dsfbar{display:flex;position:relative;background:rgba(47,208,127,.16)!important;box-shadow:inset 0 0 0 1.5px rgba(47,208,127,.55)!important;color:var(--vd)}
-  body.inicio .toolbar .dsfbar:hover{background:rgba(47,208,127,.26)!important}
+  @media(hover:hover){body.inicio .toolbar .dsfbar:hover{background:rgba(47,208,127,.26)!important}}
   body.inicio .toolbar .dsfbar .tbn{font-weight:700}
   .dsfbar .dsfponto{top:-4px;right:-4px;width:12px;height:12px;box-shadow:0 0 0 3px #22040C}
 }
@@ -1412,7 +1412,7 @@ html.parado .dsfponto{animation:none}
 @keyframes hmVivo{from{transform:scale(1);opacity:.7}to{transform:scale(2.8);opacity:0}}
 .hm-vazio{margin:4px 0 2px;font-size:14px;opacity:.85}
 .hm-sala{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px!important;margin-top:6px;border-radius:16px!important;border:0!important;background:rgb(var(--fio)/.06)!important;box-shadow:none!important;color:var(--tx)!important;text-align:left;font-family:'Rubik',sans-serif!important;text-transform:none!important}
-.hm-sala:hover{background:rgb(var(--fio)/.12)!important}
+@media(hover:hover){.hm-sala:hover{background:rgb(var(--fio)/.12)!important}}
 .hm-stxt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .hm-stxt b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hm-stxt small{font-size:12px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1487,7 +1487,7 @@ body.inicio #view-jogo>.card:not(#panel){background:var(--cx)!important;border:0
 .card h2{font-size:22px}
 /* botões leves (Início, Novo jogo, Sair, e os pequenos do painel) */
 #panel .hb,#panel button.small:not(.primary):not(.on):not(.confirma),#scores button.small:not(.primary){background:rgb(var(--fio)/.07)!important;border:2px solid rgb(var(--fio)/.16)!important;box-shadow:none!important;color:var(--tx)!important;text-shadow:none!important}
-#panel .hb:hover,#panel button.small:not(.primary):hover{background:rgb(var(--fio)/.14)!important}
+@media(hover:hover){#panel .hb:hover,#panel button.small:not(.primary):hover{background:rgb(var(--fio)/.14)!important}}
 #panel .hb{font:600 15px 'Rubik',sans-serif!important;min-height:40px;padding:0 14px!important;border-radius:12px!important;letter-spacing:0!important;text-transform:none!important}
 /* a pergunta num cartão claro, fácil de ler */
 #panel .qtext{background:#fff3de;color:#2a0510;text-shadow:none!important;padding:18px 20px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:22px;font-weight:600;line-height:1.32;margin:12px 0 14px}
@@ -1499,7 +1499,7 @@ body.inicio #view-jogo>.card:not(#panel){background:var(--cx)!important;border:0
 .lobacoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px;margin:12px 0 4px}
 .lobac{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;border-radius:18px!important;border:2px solid rgb(var(--fio)/.16)!important;background:rgb(var(--fio)/.05)!important;box-shadow:none!important;color:var(--tx)!important;font:600 14px 'Rubik',sans-serif!important;text-transform:none!important;letter-spacing:0!important;padding:6px!important}
 .lobac.prim{background:#fff3de!important;color:#4a0817!important;border-color:var(--tx)!important;font-weight:700!important}
-.lobac:hover{filter:brightness(1.1)}
+@media(hover:hover){.lobac:hover{filter:brightness(1.1)}}
 .setup-row.lob{background:rgb(var(--fio)/.05);border-radius:16px;padding:6px 10px}
 
 /* celular, sala de espera: a sala vem primeiro e o tabuleiro de prévia vai para baixo */
@@ -1512,7 +1512,7 @@ body.inicio #view-jogo>.card:not(#panel){background:var(--cx)!important;border:0
 .chathead b,.chathead h2{display:flex;align-items:center;gap:9px;font-family:'Rubik',sans-serif!important;font-weight:700!important;font-size:18px!important;color:var(--tx)!important;text-shadow:none!important;letter-spacing:0!important;text-transform:none!important}
 .chathead b svg.traco{color:var(--act);width:20px;height:20px}
 .chathead button.small{width:40px;min-width:40px!important;height:40px!important;padding:0!important;border-radius:12px!important;background:rgb(var(--fio)/.07)!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;font-size:16px!important;display:inline-flex;align-items:center;justify-content:center}
-.chathead button.small:hover{background:rgb(var(--fio)/.15)!important}
+@media(hover:hover){.chathead button.small:hover{background:rgb(var(--fio)/.15)!important}}
 .chathead .row{gap:6px}
 /* abas dentro das janelas: controle segmentado */
 .chatbox .abas{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgb(var(--som)/calc(.3*var(--sk)))}
@@ -1543,7 +1543,7 @@ body.inicio #view-jogo>.card:not(#panel){background:var(--cx)!important;border:0
 
 .hm .joinrow button{background:#fff3de!important;color:var(--acs)!important;border:0!important;box-shadow:none!important;text-shadow:none!important;font:700 15px 'Rubik',sans-serif!important;border-radius:16px!important;text-transform:none!important;letter-spacing:0!important}
 .hm .homecards .hcard{background:var(--cx)!important;border:1px solid rgb(var(--fio)/.08)!important;box-shadow:none!important;border-radius:20px!important;color:var(--tx)!important;text-shadow:none!important}
-.hm .homecards .hcard:hover{background:rgb(var(--fio)/.1)!important}
+@media(hover:hover){.hm .homecards .hcard:hover{background:rgb(var(--fio)/.1)!important}}
 .hm .homecards .hcard .hico{background:color-mix(in srgb,var(--ac) 16%,transparent)!important;color:var(--act)!important}
 .hm .homecards .hcard .hico svg.traco{color:var(--act)}
 
@@ -1571,13 +1571,13 @@ span.eqpill{cursor:default}
 .dsfarqtxt{margin:4px 0 12px;font-size:14px}
 .dsfdias{display:flex;flex-direction:column;gap:8px}
 .dsfdia{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;cursor:pointer;background:rgb(var(--fio)/.06);border:1px solid rgb(var(--fio)/.1);color:var(--tx)}
-.dsfdia:hover:not(:disabled){background:rgb(var(--fio)/.12);transform:none}.dsfdia:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(hover:hover){.dsfdia:hover:not(:disabled){background:rgb(var(--fio)/.12);transform:none}}.dsfdia:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .dsfdn{font:700 16px 'Rubik',sans-serif;color:var(--act)}.dsfdd{font-size:14px;color:var(--tx2)}
 .dsfds{font-size:13.5px;text-align:right}.dsfds b{color:var(--vd)}
 .dsfdia svg.traco{width:18px;height:18px;color:var(--tx2)}
 .dsfarqtag{font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;background:rgb(var(--fio)/.1);color:var(--tx2);margin-left:4px}
 .dsfarqbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;cursor:pointer;background:rgb(var(--fio)/.06);border:1px solid rgb(var(--fio)/.12);color:var(--tx);text-align:left}
-.dsfarqbtn:hover:not(:disabled){background:rgb(var(--fio)/.12);transform:none}.dsfarqbtn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(hover:hover){.dsfarqbtn:hover:not(:disabled){background:rgb(var(--fio)/.12);transform:none}}.dsfarqbtn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .dsfarqbtn>svg.traco:first-child{width:24px;height:24px;color:var(--act);flex:none}.dsfarqbtn>svg.traco:last-child{width:18px;height:18px;margin-left:auto;color:var(--tx2)}
 .dsfarqbtn span{display:flex;flex-direction:column}.dsfarqbtn b{font:700 15px 'Rubik',sans-serif}.dsfarqbtn small{font-size:12.5px;color:var(--tx2)}
 /* modo TV: sem menu nem botões de jogar; letras maiores; QR code para entrar */
@@ -1604,7 +1604,7 @@ body.tv .toolbar,body.tv #bugbtn,body.tv #chatbox,body.tv #chatbtn,body.tv #view
 .tvjog.cheia .tvj{padding:5px 12px} /* mais de 8: a lista inteira ainda cabe na altura da TV */
 .tvinfo{margin-top:16px}
 .hm-tv{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:16px;cursor:pointer;color:var(--tx);background:rgb(var(--fio)/.05);border:1px dashed rgb(var(--fio)/.22)}
-.hm-tv:hover:not(:disabled){background:rgb(var(--fio)/.1);transform:none}.hm-tv:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(hover:hover){.hm-tv:hover:not(:disabled){background:rgb(var(--fio)/.1);transform:none}}.hm-tv:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .hm-tv[disabled]{opacity:.5;cursor:default}
 .hm-tv svg.traco{width:26px;height:26px;flex:none;color:var(--act)}
 .hm-tv span{display:flex;flex-direction:column}.hm-tv b{font:700 15px 'Rubik',sans-serif}.hm-tv small{font-size:12.5px;color:var(--tx2)}
@@ -1644,7 +1644,7 @@ body.svsolo #panel .svsign .qtext.longa{font-size:27px}
 .svdisc .bico{width:52%;height:52%;stroke-width:3.6}
 body.svsolo .pialts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:20px}
 body.svsolo #panel .pialt{min-height:70px;border-radius:24px;padding:8px 16px;font-size:20px;border-color:rgb(var(--fio)/.24);background:var(--cx)}
-body.svsolo #panel .pialt:hover:not(:disabled){background:color-mix(in srgb,var(--cx) 88%,rgb(var(--fio)))}
+@media(hover:hover){body.svsolo #panel .pialt:hover:not(:disabled){background:color-mix(in srgb,var(--cx) 88%,rgb(var(--fio)))}}
 body.svsolo #panel .pialt.sel{border-color:var(--ac);padding:7px 15px;background:color-mix(in srgb,var(--ac) 18%,var(--cx));box-shadow:0 0 22px rgb(var(--acr)/.22)}
 body.svsolo #panel .pialt.certa{background:#2fd07f;color:#06301b;border-color:#a8ffcb;padding:7px 15px}
 body.svsolo #panel .pialt.errada{padding:7px 15px;background:color-mix(in srgb,#b0123a 45%,var(--cx))}
@@ -1852,7 +1852,7 @@ body.svsolo .tjfim .fimcab{text-align:center}
 .qss{display:flex;gap:10px;flex-wrap:wrap;align-items:center;min-height:54px}
 #panel .qsnm{all:unset;box-sizing:border-box;display:flex;align-items:center;min-height:54px;padding:0 20px;border-radius:18px;background:var(--cx);box-shadow:inset 0 0 0 2px rgb(var(--fio)/.22);color:var(--tx);font:600 19px 'Rubik',sans-serif;cursor:pointer}
 #panel .qsnm u{text-decoration:none;color:var(--act)}
-#panel .qsnm:hover{background:rgb(var(--fio)/.14)}
+@media(hover:hover){#panel .qsnm:hover{background:rgb(var(--fio)/.14)}}
 #panel .qsnm.on{box-shadow:inset 0 0 0 3px var(--ac);background:rgb(var(--acr)/.16)}
 #panel .qsnm:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .qsdica{font:500 17px 'Rubik',sans-serif;color:var(--tx2)}
@@ -1945,7 +1945,7 @@ body.svsolo #panel .qs5 .pialt,body.svsolo #panel .qs5 .pialt.sel{padding-left:1
 .pidicas{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #panel .pidica{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 6px;border-radius:16px;border:2px solid rgb(var(--acr)/.35);background:var(--cx);color:var(--act);font:700 13.5px/1.15 'Rubik',sans-serif;text-align:center;cursor:pointer;position:relative}
 #panel .pidica .traco{width:22px;height:22px}
-#panel .pidica:hover:not(:disabled){background:rgb(var(--acr)/.1)}
+@media(hover:hover){#panel .pidica:hover:not(:disabled){background:rgb(var(--acr)/.1)}}
 #panel .pidica:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 #panel .pidica.arma{border-color:var(--ac);background:var(--ac);color:var(--acs)}
 #panel .pidica:disabled{cursor:default;opacity:.5}
@@ -1967,7 +1967,7 @@ body.svsolo #panel .qs5 .pialt,body.svsolo #panel .qs5 .pialt.sel{padding-left:1
 .pipct i>i{border-radius:3px;height:100%;background:var(--ac);transform-origin:0 50%}
 
 :is(#panel,#desafiobox,#duelobox) .pialt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:18px;border:2px solid rgb(var(--fio)/.14);background:var(--cx);color:var(--tx);font:600 17px/1.25 'Rubik',sans-serif;cursor:pointer;overflow-wrap:anywhere;transition:opacity .2s}
-:is(#panel,#desafiobox,#duelobox) .pialt:hover:not(:disabled){background:rgb(var(--fio)/.08)}
+@media(hover:hover){:is(#panel,#desafiobox,#duelobox) .pialt:hover:not(:disabled){background:rgb(var(--fio)/.08)}}
 :is(#panel,#desafiobox,#duelobox) .pialt:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 :is(#panel,#desafiobox,#duelobox) .pialt.sel{border:3px solid var(--ac);background:rgb(var(--acr)/.14);padding:7px 13px}
 :is(#panel,#desafiobox,#duelobox) .pialt:disabled{cursor:default}
@@ -2057,7 +2057,8 @@ body:not(.tv) .pptopo{padding-left:56px} /* o botão de reportar fica no canto *
 /* Sala de espera com a prévia do modo (design/SALA-PREVIA.md): Sobrevivência e Pirâmide mostram o modo no lugar do tabuleiro */
 #previa{display:none}
 body.salaprevia .wrap>.ringwrap{display:none}
-.salagrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cod" "previa" "jogo" "gente" "go";align-items:start}
+.salagrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cod" "gente" "jogo" "previa" "go";align-items:start}
+.salagrid.semprevia{grid-template-areas:"cod" "gente" "jogo" "go"}
 .sg-cod{grid-area:cod;min-width:0}.sg-previa{grid-area:previa;min-width:0}.sg-jogo{grid-area:jogo;min-width:0}.sg-gente{grid-area:gente;min-width:0}.sg-go{grid-area:go;min-width:0}
 .salagrid>div>h2:first-child{margin-top:0!important}
 .salagrid .prepfoot{margin-top:0}
@@ -2107,8 +2108,8 @@ body .pvfx.tres{grid-template-columns:1fr 1fr 1fr}
   body.salaprevia .sg-previa{display:none}
 }
 @media(min-width:641px) and (max-width:980px){ /* tablet em pé: código, prévia, e o jogo ao lado de quem está na sala */
-  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cod cod" "previa previa" "jogo gente" "go go"}
-  .salagrid.semprevia{grid-template-areas:"cod cod" "jogo gente" "go go"}
+  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cod cod" "gente jogo" "previa previa" "go go"}
+  .salagrid.semprevia{grid-template-areas:"cod cod" "gente jogo" "go go"}
 }
 @media(max-width:640px){ /* celular: prévia compacta e o botão de começar preso embaixo */
   .salagrid{gap:14px}
@@ -2118,8 +2119,8 @@ body .pvfx.tres{grid-template-columns:1fr 1fr 1fr}
 }
 @media(max-width:539px) and (max-height:560px){.sg-go{position:static}} /* em pé com o teclado aberto: o Começar não cobre o campo do nome */
 @media(min-width:540px) and (max-width:980px) and (max-height:500px) and (orientation:landscape){ /* celular deitado: prévia à esquerda na altura da tela, o resto rola à direita */
-  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"previa cod" "previa jogo" "previa gente" "previa go"}
-  .salagrid.semprevia{grid-template-areas:"cod jogo" "gente jogo" "go go"}
+  .salagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"previa cod" "previa gente" "previa jogo" "previa go"}
+  .salagrid.semprevia{grid-template-areas:"cod jogo" "gente jogo" "go go";grid-template-rows:auto 1fr auto}
   .sg-previa{position:sticky;top:8px}
   .sg-previa .previa{max-height:calc(100vh - 16px);overflow:hidden}
   .sg-previa .pvdeg{height:max(6px,calc((100vh - 150px) / var(--n) - 3px))}
@@ -2128,12 +2129,11 @@ body .pvfx.tres{grid-template-columns:1fr 1fr 1fr}
 }
 /* Sala: opções em linhas (design/SALA-OPCOES.md). A linha inteira é o botão; a seta só aparece para quem criou a sala */
 button.oplin,button.oplin:hover:not(:disabled),button.oplin:active:not(:disabled){width:100%;flex-wrap:nowrap;text-align:left;cursor:pointer;color:inherit;font:inherit;border:0;box-shadow:none;transform:none;transition:none;background:rgb(var(--fio)/.06)}
-button.oplin:hover:not(:disabled){background:rgb(var(--fio)/.11)}
+@media(hover:hover){button.oplin:hover:not(:disabled){background:rgb(var(--fio)/.11)}}
 button.oplin:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .oplin{flex-wrap:nowrap}
 .oplin .pival{flex:0 1 auto;min-width:0;max-width:55%;text-align:right;overflow-wrap:anywhere}
 .opseta{width:16px;height:16px;flex:none;fill:none;stroke:var(--tx2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.salagrid.semprevia{grid-template-areas:"cod" "jogo" "gente" "go"}
 .gentetit{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
 .gentetit .linkbtn{font-size:14px;color:var(--act);text-decoration:none}
 /* Janelas de escolha: no meio da tela no PC e no tablet; no celular sobem de baixo */
@@ -2144,13 +2144,13 @@ html.escaberta{overflow:hidden}
 .escalca{display:none}
 .esccab{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px 22px;box-shadow:none;flex:none}
 .esccab>div{flex:1;min-width:0;padding-top:5px}
-.escjan .esccab h2{margin:0!important;font:700 21px 'Rubik',sans-serif;color:var(--tx);text-shadow:none;letter-spacing:0}
+.escjan .esccab h2{margin:0!important;font:400 28px/1.1 'Rubik Preta',sans-serif;text-wrap:balance;color:var(--tx);text-shadow:none;letter-spacing:0}
 .esccab p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:var(--tx2)}
 .escmeio{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 22px 6px}
 .escpe{display:flex;justify-content:flex-end;gap:10px;padding:12px 22px 20px}
 /* botões da janela: sem o estilo de botão do site (borda, sombra e pulinho) */
 button.eb,button.eb:hover:not(:disabled),button.eb:active:not(:disabled){background:var(--eb,none);border:var(--ed,0);box-shadow:var(--es,none);color:var(--ec,var(--tx));transform:none;transition:none;font-family:'Rubik',sans-serif;text-shadow:none}
-button.eb:hover:not(:disabled){filter:brightness(1.12)}
+@media(hover:hover){button.eb:hover:not(:disabled){filter:brightness(1.12)}}
 button.eb:disabled{opacity:.45;cursor:default}
 .escjan button:focus-visible,.escjan input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 /* Silenciar, bloquear e reportar (design/telas/ReportarBloquear.png) */
@@ -2249,7 +2249,6 @@ button.criarop.on{--eb:rgb(var(--acr)/.1);--es:inset 0 0 0 2.5px var(--ac)}
 .criarajuda{font-size:13px;line-height:1.4;color:var(--tx2)}
 .criarjan .escpe .escok{flex:1}
 .criarnota{margin:4px 0 0;font-size:13.5px;text-align:center;color:var(--tx2)}
-.escjan .esccab h2.salastit{font:400 30px/1.1 'Rubik Preta',sans-serif}
 .esccab p.salasvivo{display:flex;align-items:center;gap:7px;margin-top:6px}
 .salasvivo i{width:8px;height:8px;border-radius:50%;background:#2FD07F;flex:none;animation:salasPisca 2s ease-in-out infinite}
 @keyframes salasPisca{50%{opacity:.35}}
@@ -2277,7 +2276,7 @@ button.escok.salascria{flex:1;height:58px;border-radius:20px;font-size:18px;disp
 .salascria svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 @media(max-width:640px){
   .escjan.salasjan{height:calc(100vh - 40px);height:calc(100dvh - 40px)}
-  .escjan .esccab h2.salastit{font-size:28px}
+
   .salaav{width:46px;height:46px;font-size:18px;line-height:46px}
   .salanome b{font-size:16.5px}
   .salalot,.salabar{display:none}.salanc{display:inline}
@@ -2547,7 +2546,7 @@ button.dupver{all:unset;cursor:pointer;flex:none;padding:6px 0;font:600 14.500px
 /* o convite do widget (só no app) */
 .widbl>b{font:700 17px/1.2 'Rubik',sans-serif}.widbts{display:flex;align-items:center;gap:18px;margin-top:12px}.widpas{margin:0 0 14px;padding:0 0 0 1.4em;font:500 16px/1.45 'Rubik',sans-serif}.widpas li{margin:0 0 9px;padding-left:4px}.widpas li::marker{font-weight:800;color:var(--act)}
 button.duplb{flex:none;min-height:42px;padding:0 14px;border-radius:15px;--eb:var(--ac);--ec:var(--acs);--es:none;font:700 14.500px 'Rubik',sans-serif}button.duplb:disabled{--eb:rgb(var(--fio)/.12);--ec:var(--tx2);opacity:1}
-.escjan.dupjan .esccab h2{font:400 28px/1.1 'Rubik Preta',sans-serif}.dupjan .dupre{margin:0 0 14px;font-size:15px}
+.dupjan .dupre{margin:0 0 14px;font-size:15px}
 .dupjan .duplin{min-height:66px;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:22px;background:rgb(var(--fio)/.07)}.dupjan .escok{width:100%;margin-top:16px}
 .amgbts .dupn{margin-right:4px;font-size:16px;gap:5px}.amgbts .dupn .dupf{width:17px;height:20px}
 .dsfc-seq .dupf{flex:none;width:18px;height:21px;margin:0 1px}
@@ -2557,13 +2556,12 @@ button.duplb{flex:none;min-height:42px;padding:0 14px;border-radius:15px;--eb:va
 /* ----- missões do dia: a faixa com as três lâmpadas e a janela ----- */
 .mislp{display:block;overflow:visible}.mislp .b{fill:var(--misoff,rgb(var(--fio)/.2))}.mislp .r{fill:rgb(var(--fio)/.34)}.mislp.on .b{fill:#FFC93C}.mislp.on .r{fill:#C97A00}.mislp .c{fill:none;stroke:#7A4300;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
 button.misl{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:24px;--eb:var(--cx);--es:none;--ec:var(--tx);text-align:left}
-button.misl:hover:not(:disabled){--eb:rgb(var(--fio)/.13)}button.misl:focus-visible,.misgo:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(hover:hover){button.misl:hover:not(:disabled){--eb:rgb(var(--fio)/.13)}}button.misl:focus-visible,.misgo:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .mislz{display:flex;gap:5px;flex:none}.mislz .mislp{width:24px;height:30px}
 .mistx{flex:1;min-width:0}.mistx b{display:block;font:700 17px/1.2 'Rubik',sans-serif}.mistx small{display:block;margin-top:2px;font:500 14px/1.3 'Rubik',sans-serif;color:var(--tx2)}
 .misl em{flex:none;font:600 14.500px 'Rubik',sans-serif;color:var(--act)}
 .hmcel button.misl{width:min(100%,340px);margin:0 auto;min-height:52px;padding:8px 18px;gap:12px;border-radius:26px}.hmcel .mislz{gap:3px}.hmcel .mislz .mislp{width:19px;height:24px}.hmcel .mistx small{display:none}.hmcel .mistx b{font-size:16px}
 .dsffim button.misl{margin-top:12px;--eb:rgb(var(--fio)/.09)}.dsffim .mislz{gap:3px}.dsffim .mislz .mislp{width:19px;height:24px}
-.escjan.misjan .esccab h2{font:400 30px/1.1 'Rubik Preta',sans-serif}
 .mislista{display:grid;gap:8px}
 .mislin{display:flex;align-items:center;gap:14px;min-height:76px;box-sizing:border-box;padding:12px 14px;border-radius:22px;background:rgb(var(--fio)/.07)}.mislin>.mislp{flex:none;width:36px;height:45px}
 .mismeio{flex:1;min-width:0}.mismeio b{display:block;font:600 17px/1.25 'Rubik',sans-serif;text-wrap:balance}.mismeio small{display:block;margin-top:4px;font:500 14px 'Rubik',sans-serif;color:var(--tx2)}
@@ -2573,16 +2571,16 @@ button.misgo{flex:none;min-height:46px;padding:0 17px;border-radius:16px;--eb:va
 .mispe{margin:18px 0 10px;font:500 14px/1.45 'Rubik',sans-serif;color:var(--tx2)}.mispe b{color:var(--tx);font-weight:600;white-space:nowrap}
 .misconta{width:100%;margin-top:12px}
 .mispk{--mw:108px;margin:0 auto 12px}
-@media(max-width:640px){.escjan.misjan .esccab h2{font-size:28px}.mispr{grid-template-columns:1fr;gap:14px}.mislin{padding:12px;gap:12px}}
+@media(max-width:640px){.mispr{grid-template-columns:1fr;gap:14px}.mislin{padding:12px;gap:12px}}
 @media(prefers-reduced-motion:no-preference){.misfesta .mislp{animation:misacende .55s cubic-bezier(.3,1.700,.5,1) both}.misfesta .mislin:nth-child(1) .mislp{animation-delay:.25s}.misfesta .mislin:nth-child(2) .mislp{animation-delay:.5s}.misfesta .mislin:nth-child(3) .mislp{animation-delay:.75s}}
 @keyframes misacende{0%{transform:scale(.3) rotate(-18deg);opacity:0}100%{transform:none;opacity:1}}
 /* ----- Treino sozinho (design/TREINO-SOZINHO.md): escolha do tema, a linha até o recorde e o fim. A pergunta usa o letreiro da Sobrevivência ----- */
 .escjan.tnjan{width:min(860px,100%)}
-.escjan.tnjan .esccab h2{font:400 30px/1.1 'Rubik Preta',sans-serif}.tnjan .esccab p{font-size:15.5px;color:var(--tx2)}
+.tnjan .esccab p{font-size:15.5px;color:var(--tx2)}
 .tnl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnl.impar .todos{grid-column:1/-1}
 button.tnt{display:flex;align-items:center;gap:13px;min-height:68px;padding:9px 14px 9px 10px;border-radius:20px;--eb:rgb(var(--fio)/.07);--es:none;--ec:var(--tx);text-align:left;min-width:0}
-button.tnt:hover:not(:disabled){--eb:rgb(var(--fio)/.13)}
-button.tnt.todos{--eb:rgb(var(--acr)/.13);--es:inset 0 0 0 1.5px rgb(var(--acr)/.4)}button.tnt.todos:hover:not(:disabled){--eb:rgb(var(--acr)/.2)}
+@media(hover:hover){button.tnt:hover:not(:disabled){--eb:rgb(var(--fio)/.13)}}
+button.tnt.todos{--eb:rgb(var(--acr)/.13);--es:inset 0 0 0 1.5px rgb(var(--acr)/.4)}@media(hover:hover){button.tnt.todos:hover:not(:disabled){--eb:rgb(var(--acr)/.2)}}
 button.tnt:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .tntd{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}.tntd svg{width:26px;height:26px}
 .tntx{flex:1;min-width:0}.tntx b{display:block;font:600 17px/1.2 'Rubik',sans-serif}.tntx small{display:block;margin-top:2px;font:500 14px 'Rubik',sans-serif;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2638,14 +2636,14 @@ button.tnb2{height:56px;padding:0 26px;border-radius:18px;--eb:var(--cx);--es:in
 @media(min-width:761px) and (max-height:880px){.tncab{margin-top:14px}.tnpos{padding:46px 34px 80px}.tnsem{margin-bottom:54px}.tnnum{font-size:92px}#panel .tnres h2{font-size:32px}}
 @media(max-width:760px){.tnfim{grid-template-columns:minmax(0,1fr);gap:16px}.tnnum{font-size:92px}#panel .tnres h2{font-size:28px;padding:0 6px}.tnres p{font-size:16.5px}
   #panel .tnbts .piconfirma{width:100%!important}button.tnb2{flex:1;padding:0 8px;font-size:16px}}
-@media(max-width:640px){.escjan.tnjan .esccab h2{font-size:28px}.tnl{grid-template-columns:minmax(0,1fr);gap:6px}button.tnt{min-height:62px}.tntd{width:44px;height:44px}
+@media(max-width:640px){.tnl{grid-template-columns:minmax(0,1fr);gap:6px}button.tnt{min-height:62px}.tntd{width:44px;height:44px}
   .tncab{gap:9px;margin-top:8px}.tncel{display:inline}.tnpc,.tncab .badge.svtema{display:none}#panel .tncab h2{font-size:22px;line-height:1.05}.tncab .badge{font-size:12.5px;padding:5px 10px}.tnvid{gap:3px}.tnvid svg{width:25px;height:25px}
   .tnpos{padding:44px 26px 67px}.tnsem{margin:2px 0 50px}.tnm{--t:38px}.tnm.eu{--t:44px}.tnm .tnav{border-width:3px}.tnm b{font-size:20px}.tnm.eu b{font-size:26px}.tnm b small{font-size:14px}
   .tnm span.r{top:calc(50% + 28px);font-size:13px}.tnm.rec span.r{right:-10px;max-width:150px}.tnm.novo span.r{right:-22px}.tnm.alem b{right:-4px}.tnm em{display:none}}
 @media(min-width:641px) and (max-height:480px){.tncab{margin:0 0 30px;min-height:40px}#panel .tncab h2{font-size:24px}.tncel,.tndeit{display:inline}.tnpc,.tncab .badge.svtema,.tnpos,.tnsem{display:none}} /* deitado: a linha vira texto, para o Confirmar caber */
 @media(prefers-reduced-motion:reduce){.tnlin>i,.tnm.eu{transition:none}}
 .cmjan{text-align:center}.cmjan .esccab{position:relative;padding:26px 62px 0;box-shadow:none}.cmjan .escx{position:absolute;right:20px;top:18px}
-.escjan.cmjan .esccab h2{font:400 32px/1.1 'Rubik Preta',sans-serif;color:var(--act);text-shadow:none;text-wrap:balance}
+.escjan.cmjan .esccab h2{color:var(--act);text-shadow:none;text-wrap:balance}
 .cmsub{margin:-6px 0 0;font-size:15.5px;color:var(--tx2)}.cmjan .podio{margin-top:26px}
 .cmesp{position:relative;display:grid;place-items:center;width:128px;height:128px}
 .cmluz{position:absolute;inset:0;width:100%;height:100%}.cmluz>circle{fill:none;stroke:#5c0f22;stroke-width:13}.cmluz g{fill:#FFF3D0;filter:drop-shadow(0 0 3px rgba(255,214,110,.9))}
@@ -2660,7 +2658,7 @@ button.tnb2{height:56px;padding:0 26px;border-radius:18px;--eb:var(--cx);--es:in
 .cmmes{display:flex;align-items:center;gap:16px;padding:16px 4px 14px}.cmmes+.cmmes{border-top:1px solid rgb(var(--fio)/.1)}
 .cmmes small{display:block;font-size:13.5px;color:var(--tx2)}.cmmes .cmtx b{display:block;font:600 18px/1.2 'Rubik',sans-serif;overflow-wrap:anywhere}
 .cmpt{flex:none;font:400 21px 'Rubik Preta',sans-serif;color:var(--act)}.cmpt small{display:inline;font:400 13px 'Rubik',sans-serif}
-@media(max-width:640px){.escjan.cmjan .esccab h2{font-size:28px}.cmjan .pdnome{white-space:normal;line-height:1.15;text-wrap:balance}
+@media(max-width:640px){.cmjan .pdnome{white-space:normal;line-height:1.15;text-wrap:balance}
   .lob .lname{flex-wrap:wrap;row-gap:4px}.lob .lname .lnm{max-width:calc(100% - 64px)}.lob .lname:not(:has(.you)) .lnm{max-width:calc(100% - 30px)}.lob .lname .titulo{order:9}} /* título desce para a linha de baixo: com nome comprido, o nome sumia */
 .podio{display:flex;align-items:flex-end;justify-content:center;gap:10px;max-width:420px;margin:20px auto 0;border-bottom:3px solid rgb(var(--fio)/.18)}
 .pdcol{flex:1 1 0;min-width:0;max-width:130px;display:flex;flex-direction:column;align-items:center}
@@ -2858,8 +2856,8 @@ body.tabjogo #view-jogo>.card:not(#panel):not(#scores){display:none}
 button.rdfb,button.rdtb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;border-radius:24px;-webkit-tap-highlight-color:transparent}
 button.rdfb:disabled,button.rdtb:disabled{cursor:default}
 .rdfb .ficha,.rdtb .rdtema{transition:transform .15s ease-out}
-.rdfb:hover:not(:disabled) .ficha{transform:translateY(-6%) scale(1.06)}.rdfb:active:not(:disabled) .ficha{transform:translateY(4%)}
-.rdtb:hover:not(:disabled) .rdtema{transform:scale(1.06)}
+@media(hover:hover){.rdfb:hover:not(:disabled) .ficha{transform:translateY(-6%) scale(1.06)}}.rdfb:active:not(:disabled) .ficha{transform:translateY(4%)}
+@media(hover:hover){.rdtb:hover:not(:disabled) .rdtema{transform:scale(1.06)}}
 .rdfb:focus-visible .ficha,.rdtb:focus-visible .rdtema{outline:3px solid var(--ac);outline-offset:4px}
 .rdtema{border-radius:50%;flex:none;display:grid;place-items:center;color:var(--tx);background:radial-gradient(70% 70% at 35% 30%,rgba(255,255,255,.28),transparent 60%),var(--t);box-shadow:none}
 .rdtema svg.tsvg,.rdtema svg.traco{width:54%;height:54%;vertical-align:0}
@@ -2867,7 +2865,7 @@ button.rdfb:disabled,button.rdtb:disabled{cursor:default}
 .rdplaca b{font-weight:600}.rdplaca svg.tsvg{flex:none;vertical-align:0}
 .rdplaca i{font-style:normal;border-left:1.5px solid rgba(255,255,255,.45)}
 /* a roda: em tela baixa ela é menor que a coluna, então as medidas (cqw) são dela */
-body.tabjogo .ring{container-type:inline-size}
+:is(body.tabjogo,body.salaespera) .ring{container-type:inline-size}
 .ring svg.rdlamps{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rdl{fill:color-mix(in srgb,var(--k) 70%,var(--tx));opacity:.55;stroke:transparent;stroke-width:1.1;transition:fill .25s,opacity .25s}
 .rdl.on{fill:#FFF3C2;stroke:rgb(var(--acr)/.32);opacity:1}
@@ -2941,7 +2939,7 @@ button.falabtn{width:36px;height:36px;padding:0;border-radius:50%;--eb:var(--jan
 :is(.rdcab p,.rdle) b[style]{color:#fff!important;font-weight:600;text-shadow:none!important}
 body.tabjogo #panel .pialts{margin-top:0;gap:10px}
 body.tabjogo #panel .pialt{min-height:62px;border-radius:20px;font-size:20px;padding:8px 16px;background:var(--cx);border-color:rgb(var(--fio)/.24)}
-body.tabjogo #panel .pialt:hover:not(:disabled){background:color-mix(in srgb,var(--cx) 88%,rgb(var(--fio)))}
+@media(hover:hover){body.tabjogo #panel .pialt:hover:not(:disabled){background:color-mix(in srgb,var(--cx) 88%,rgb(var(--fio)))}}
 body.tabjogo #panel .pialt.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,var(--cx))}
 body.tabjogo #panel .pialt.certa{background:#2FD07F;color:#06301B;border-color:#A8FFCB;padding:7px 15px}
 body.tabjogo #panel .pialt.errada{padding:7px 15px;background:color-mix(in srgb,#B0123A 45%,var(--cx))}
@@ -3241,7 +3239,7 @@ button.eb:is(.hm-at,.tnentra,.dsfc-jogar),button.eb:is(.hm-at,.tnentra,.dsfc-jog
 button.eb:is(.hm-at,.tnentra):active:not(:disabled){transform:translateY(4px);--es:inset 0 0 0 1px rgb(var(--fio)/.07);transition-duration:.04s}
 button.eb.dsfc-jogar:active:not(:disabled){transform:translateY(5px);--es:none;transition-duration:.04s}
 .hm-jogar:active:not(:disabled){transform:translateY(6px)!important;box-shadow:none!important;transition-duration:.04s}
-.hm-sala{transition:transform .16s cubic-bezier(.3,1.9,.5,1),background .15s}.hm-sala:hover:not(:disabled){transform:none}.hm-sala:active:not(:disabled){transform:scale(.975)}
+.hm-sala{transition:transform .16s cubic-bezier(.3,1.9,.5,1),background .15s}@media(hover:hover){.hm-sala:hover:not(:disabled){transform:none}}.hm-sala:active:not(:disabled){transform:scale(.975)}
 .abaico,.hm-atico svg,.tnentra i svg{transition:transform .22s cubic-bezier(.3,2,.5,1)}.nvaba:active .abaico{transform:scale(.8)}
 @media(hover:hover){button:is(.hm-at,.tnentra):hover :is(.hm-atico svg,i svg){transform:scale(1.16) rotate(-8deg)}}
 .dsfc-jogar{position:relative}.dsfc:not(.feito) .dsfc-jogar::after{content:'';position:absolute;inset:-5px -5px -10px;border-radius:26px;border:3px solid #2FD07F;opacity:0;pointer-events:none}
@@ -3570,7 +3568,7 @@ button{background:var(--btn);color:#fff;border:0;border-radius:18px;box-shadow:n
 .mscfala,.ilha,#guia,.ring .sp,.pvfx,.svsign,.svtela,.tjb,.dzbox,.qsc,.pvdeg,.ppdg,.lgmeio,.pialt.errada{--vd:#7FF0B4;--vm:#FF9DB0;--lj:#FFD58A;--az:#A8D8FF}
 .mscfala::before{box-shadow:inset 3px -3px 0 var(--letb)}
 .hm-btn{background:var(--s)!important;color:var(--si)!important;border:0!important}
-.hm-btn:hover:not(:disabled){background:var(--s)!important;filter:brightness(1.08)}
+@media(hover:hover){.hm-btn:hover:not(:disabled){background:var(--s)!important;filter:brightness(1.08)}}
 .hm-jogar{box-shadow:none!important}.hm-jogar small{color:inherit;opacity:.82}
 .hm-rodape,.hm-rodape :is(a,button,span){color:var(--tx)!important}
 body.inicio .toolbar :is(button,.snd):not(.on){background:var(--cx)!important;color:var(--tx)}
@@ -3625,6 +3623,83 @@ button.hm-tv,.hm-tv{background:var(--cx)!important}
 html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,button,span){color:#073A52!important}
 .tchip,.tchip .tnome{color:var(--tx)}.tchip{background:var(--cx);opacity:.7}
 .tchip.on{opacity:1;background:color-mix(in srgb,var(--c) 26%,var(--jan));box-shadow:inset 0 0 0 2.5px var(--c)}
+/* ===================== Revisão do design (01/01/2027) ===================== */
+/* Início no celular: o Pisca grande em cima do letreiro. Em tela baixa continua ao lado, como era */
+@media(max-width:980px) and (min-height:690px) and (orientation:portrait){
+  body.inicio .hmcel .homelogo.mscab{flex-direction:column;align-items:center;gap:13px;margin:0;--mw:clamp(132px,calc(34vh / var(--z,1) - 76px),230px)}
+  body.inicio .hmcel .hm-palco:has(.homenatal) .homelogo.mscab{--mw:clamp(120px,calc(34vh / var(--z,1) - 108px),210px)}
+  .hmcel .mscab .mscfala{margin:0;padding:14px 28px 16px;text-align:center}
+  .hmcel .mscfala::before{left:50%;top:-8px;margin:0 0 0 -9px;transform:rotate(135deg)}
+  .hmcel .mscfala .mscnome{font-size:clamp(38px,11.4vw,58px)}
+  body.inientra .hm.hmcel .mscfala{transform-origin:50% 0}
+}
+@media(max-width:980px) and (min-height:690px) and (max-height:779px) and (orientation:portrait){ /* no app são quatro botões: só cabe em pé com mais altura */
+  body.inicio .hmcel .hm-palco:has(.celtreino) .homelogo.mscab{flex-direction:row;align-items:flex-end;gap:18px;margin:0 0 -6px;--mw:clamp(100px,28vw,150px)}
+  .hmcel .hm-palco:has(.celtreino) .mscfala{text-align:left;padding:13px 16px 15px;margin-bottom:10px}
+  .hmcel .hm-palco:has(.celtreino) .mscfala::before{left:-11px;top:50%;margin:-10px 0 0;transform:rotate(45deg)}
+  .hmcel .hm-palco:has(.celtreino) .mscfala .mscnome{font-size:clamp(32px,9.4vw,60px)}
+  body.inientra .hm.hmcel .hm-palco:has(.celtreino) .mscfala{transform-origin:0 62%}
+}
+@media(max-width:980px) and (min-height:780px) and (orientation:portrait){
+  body.inicio .hmcel .hm-palco:has(.celtreino) .homelogo.mscab{--mw:clamp(104px,calc(34vh / var(--z,1) - 148px),200px)}
+  body.inicio .hmcel .hm-palco:has(.celtreino):has(.homenatal) .homelogo.mscab{--mw:clamp(96px,calc(34vh / var(--z,1) - 174px),180px)}
+}
+/* Sala: quem está nela no começo, nome e cor na própria linha e o Começar sempre à vista */
+.sg-cod .muted{margin:0 0 12px;font-size:15px}
+.sg-gente .gentetit,.sg-jogo>h2{margin:0 0 8px}
+.sg-gente .gentetit{flex-wrap:nowrap;align-items:center}
+.sg-gente .gentetit h2,.sg-jogo>h2{margin:0;font-size:20px}.sg-jogo>h2{margin-bottom:8px}
+.sg-gente .gentetit .linkbtn{flex:none;min-height:44px;padding:0 4px}
+.sg-gente .lob .eumuda{flex:none;min-width:54px;min-height:44px;margin:-7px 0 -7px auto;padding:0 2px;text-align:right;color:var(--act);text-decoration:none;font-size:15px}
+.sg-gente .lob .swatch.vazio{width:26px;height:26px;min-height:0;padding:0}
+.eubox{margin:-2px 0 10px;padding:14px 16px 16px;border-radius:18px;background:rgb(var(--fio)/.06)}
+.eubox label,.eulb{display:block;margin:0 0 6px;font:600 15px/1.25 'Rubik',sans-serif}
+.eubox input{width:100%;box-sizing:border-box;min-height:48px}.eulb{margin-top:14px}
+.eubox .palette{margin:0;padding:0;border:0;background:none;gap:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));justify-items:center}
+.eubox .palette .swatch{width:38px;height:38px;min-height:0;padding:0}
+.sg-jogo button.tvdica{margin:10px 0 0}
+.tipojogo button{min-height:44px}
+.salagrid .sg-go{position:sticky;bottom:0;z-index:2;margin:0 -6px;padding:26px 6px 12px;border-top:0;text-align:center;background:linear-gradient(180deg,transparent 0,var(--jan) 26px)}
+.sg-go .primary{min-height:54px;min-width:min(340px,100%);font-size:19px}
+.sg-go .muted{margin:0 0 8px;text-align:center}.sg-go .primary+.muted,.sg-go button.pronto+.muted{margin:8px 0 0}
+.sg-go button.pronto{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin:0;padding:8px 16px}
+.sg-go button.pronto .bico{width:26px;height:26px}.sg-go button.pronto small{margin-top:1px;font:500 13px/1.2 'Rubik',sans-serif;opacity:1}
+@media(min-width:981px){ /* no PC a prévia fica no lado grande */
+  .salagrid,.salagrid.semprevia{grid-template-areas:"cod" "gente" "jogo" "go"}
+  .sg-previa{display:none}
+}
+@media(max-width:640px){
+  .pvfx{grid-template-columns:repeat(4,auto)}.pvfx div{padding:8px 11px}.pvfx b{text-align:center}
+}
+@media(max-width:980px) and (max-height:560px){.salagrid .sg-go{position:static;margin:0;padding:0;background:none}} /* deitado ou com o teclado aberto: não cobre o campo do nome */
+@media(max-width:640px),(max-width:980px) and (max-height:500px){.sg-previa .pvpalco,.sg-previa .pvgente{display:none}} /* a lista de quem está já aparece ao lado */
+/* Pirâmide no celular: só o que importa em cima da pergunta */
+@media(max-width:760px){
+  .pitrilhal span:nth-child(2){visibility:hidden}
+  .pilin .pirod,.pilin .pimesmo{display:none}
+  .pij{--mw:66px}.pilin{min-height:88px;padding:0 70px 16px 84px}
+  .pilin .pifalta b{font-size:19px}.pilin .pifalta span{font-size:15px}
+}
+@media(max-width:760px) and (max-height:740px){
+  .pij{--mw:50px}.pilin{min-height:62px;padding:0 66px 14px 66px}.pilin .pifalta b{font-size:17px}.pilin .pifalta span{font-size:14px}
+}
+/* Tabuleiro no PC: sua vez, bancadas e o "Ordem e cores" no mesmo eixo */
+@media(min-width:981px){
+  body.rodameio:not(.tv) #panel{text-align:center}
+  body.rodameio:not(.tv) .rdcab{justify-content:center;text-align:left}
+  body.rodameio:not(.tv) .rdcab .rdtit{flex:0 1 auto}
+  body.rodameio:not(.tv) #panel .msg{max-width:400px;margin-left:auto;margin-right:auto;text-wrap:balance}
+  body.rodameio:not(.tv) .rdordem{justify-content:center;margin-top:14px}
+}
+/* Consertos */
+.rkcta button{flex:none;min-height:50px}
+.expbtn svg{display:block;width:18px;height:18px}
+#toast{z-index:95} /* por cima das janelas: antes ficava escondido atrás delas */
+@media(max-width:980px){ /* em cima no celular: embaixo ele cobria o botão principal */
+  body #toast,body.inicio #toast{top:calc(14px + env(safe-area-inset-top));bottom:auto;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;transform:translateX(-50%) translateY(-20px)}
+  body.nasala #toast{top:calc(70px + env(safe-area-inset-top))}
+  body #toast.show,body.inicio #toast.show{transform:translateX(-50%)}
+}
 </style>
 </head>
 <body>
@@ -3725,7 +3800,7 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
         <li><b>⚔️ Duelo:</b> em Amigos, desafie um amigo para 10 perguntas de múltipla escolha, 15 segundos cada, nos temas que você escolher. Você joga primeiro e ele tem 3 dias para responder as mesmas. Empatou nos acertos, ganha quem foi mais rápido. Não vale ranking.</li>
         <li><b>🎄 Natal:</b> em dezembro tem tema de Natal, e quem jogar 5 partidas online com conta ganha o título <span class="titulo tn8">🎄 Natal 2026</span>.</li>
         <li>As perguntas que já saíram não voltam a cair. Quando um tema acaba, o jogo pergunta se pode repetir.</li>
-        <li>Pergunta errada? Use ⚑ Reportar pergunta. Problema no site? Use o botão <b>!</b> no canto da tela.</li>
+        <li>Pergunta errada? Use Reportar pergunta. Problema no site? Use o botão <b>!</b> no canto da tela.</li>
       </ul></details>
     </div>
     </div>
@@ -3746,7 +3821,7 @@ html[data-estilo=praia] .hm-rodape,html[data-estilo=praia] .hm-rodape :is(a,butt
 <div id="amigosbox" class="chatbox modal amigosbox folha" style="display:none" role="dialog" aria-modal="true" aria-labelledby="amigostit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><button type="button" class="eb escx" id="amigosvolta" style="display:none" aria-label="Voltar para Amigos" onclick="amigoVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div><h2 id="amigostit">Amigos</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="amigosFecha()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="amigoscorpo" class="escmeio"></div></div>
 <div id="duelobox" class="chatbox modal desafiobox duelobox" style="display:none"><div class="chathead"><b id="duelotit">⚔️ Duelos</b><button class="small" aria-label="Fechar" title="Fechar" onclick="dueloFecha()">✕</button></div><div id="duelocorpo" class="histcorpo"></div></div>
 <div id="convite" class="convite" style="display:none" role="alert"></div>
-<div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">📤 Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
+<div id="painelbox" class="chatbox modal largo painelbox" style="display:none"><div class="chathead"><b>🛠 Painel</b><div class="row"><button class="small" id="revisaobtn" title="Mandar os reportes abertos para o Claude revisar" onclick="painelRevisao()">Revisão</button><button class="small" title="Atualizar" onclick="painelCarrega()">↻</button><button class="small" aria-label="Fechar" title="Fechar" onclick="painelFecha()">✕</button></div></div><div id="painelcorpo" class="histcorpo"></div></div>
 <div id="cfgbox" class="chatbox modal folha cfgbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cfgtit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="cfgtit">Configurações</h2></div><button type="button" class="eb escx" aria-label="Fechar" onclick="modalFecha('cfgbox')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cfgabas" class="abas" role="group" aria-label="Parte das configurações"></div><div id="cfgcorpo" class="escmeio"></div></div>
 <div id="bugbox" class="chatbox histbox bugbox" style="display:none"><div class="chathead"><b>🐞 Reportar um problema</b><button class="small" aria-label="Fechar" title="Fechar" onclick="bugFecha()">✕</button></div><div id="bugcorpo" class="histcorpo"></div></div>
 <div id="titsbox" class="chatbox modal folha titsbox" style="display:none" role="dialog" aria-modal="true" aria-labelledby="titstit"><div class="escalca" aria-hidden="true" onpointerdown="escArrasta(event)"></div><div class="esccab"><div><h2 id="titstit">Títulos</h2><p>Aparece ao lado do seu nome no jogo.</p></div><button type="button" class="eb escx" aria-label="Voltar para a conta" onclick="contaVolta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="titfiltro"><input id="titbusca" type="search" autocomplete="off" placeholder="Procurar um título" aria-label="Procurar um título" oninput="TITS.q=this.value;titPinta()"><div id="titchips" role="group" aria-label="Raridade"></div></div><div id="titlista" class="escmeio"></div></div>
@@ -4214,11 +4289,11 @@ function restoreLocalGame(){
   gameReady=true;
   if(ok&&!PENDING_ROOM)toast('♻ Partida retomada de onde parou'); // chegando por link de sala, o jogo deste aparelho não aparece
 }
-function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4000)}
+function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=String(msg).replace(/^[\p{Extended_Pictographic}\u2190-\u21ff\ufe0f\u200d\s]+/u,'');t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4000)}
 function undoBtn(){
   if(!UNDO.length)return '';
   const l=UNDO[UNDO.length-1].label;
-  return `<button title="Desfazer: ${esc(l)}" onclick="desfazerClick()">↩ Desfazer</button>`;
+  return `<button title="Desfazer: ${esc(l)}" onclick="desfazerClick()">Desfazer</button>`;
 }
 
 let G={phase:'setup',sv:false,so:null,equipes:false,nEq:2,times:{},timesL:[],count:4,fichas:5,names:['Jogador 1','Jogador 2','Jogador 3','Jogador 4','Jogador 5','Jogador 6','Jogador 7','Jogador 8','Jogador 9','Jogador 10'],colors:[...PCOLORS],selThemes:[...ORDER],size:'normal',level:'misto',seen:[],modo:'bonus',publica:false};
@@ -5158,8 +5233,8 @@ function dsfFimHtml(){
 
 function reportHtml(){
   if(!G.qid||G.qt==='F')return '';
-  if(isReported())return `<p class="muted" style="margin-top:8px">⚑ Pergunta reportada. Obrigado!</p>`;
-  if(!G.reportOpen)return `<div class="reprow"><button class="small" onclick="G.reportOpen=true;render()">⚑ Reportar pergunta</button></div>`;
+  if(isReported())return `<p class="muted" style="margin-top:8px">Pergunta reportada. Obrigado!</p>`;
+  if(!G.reportOpen)return `<div class="reprow"><button class="small" onclick="G.reportOpen=true;render()">Reportar pergunta</button></div>`;
   const atual=nivelAtual();
   return `<div class="report"><b>O que tem de errado?</b><div class="motivos">${MOTIVOS.map((m,i)=>`<label><input type="radio" name="motivo" value="${i}" ${i===0?'checked':''} onchange="motivoMudou()"> ${m}</label>`).join('')}</div><div id="repnivel" style="display:none;margin-top:6px"><b>Qual seria o nível certo?</b>${atual&&LEVELS[atual]?` <span class="muted">(hoje está como ${LEVELS[atual]})</span>`:''}<div class="motivos niveis">${[1,2,3,4].map(n=>`<label><input type="radio" name="nivelcerto" value="${n}" ${n===atual?'disabled':''}> ${LEVELS[n]}</label>`).join('')}</div></div><textarea id="repnota" aria-label="Comentário sobre a pergunta" maxlength="400" placeholder="Comentário (opcional): por exemplo, qual seria a resposta certa"></textarea><div class="row" style="margin-top:6px"><button class="small primary" onclick="sendReport()">Enviar</button><button class="small" onclick="G.reportOpen=false;render()">Cancelar</button></div></div>`;
 }
@@ -6058,7 +6133,7 @@ function qePreviaHtml(ps){ // o exemplo não está entre as respostas do jogo
 // alcançou (piso), os acertos (ac) e o tempo somado das respostas (tm, desempate no limite de rodadas). Quem está no mesmo nível
 // responde a mesma pergunta; cada nível ocupado ganha a sua (G.so.qs, k = nível). G.so.qid é o id da rodada (as respostas vão com ele).
 // Quem entra no meio (aceito por quem criou) tem "desde": joga a partir dessa rodada, no nível 1.
-var PI_COR={1:'#1E8A4C',2:'#B88A00',3:'#C4510F',4:'#B0123A'},PI_TOPO='#FFC93C',PI_SEL={};
+var PI_COR={1:'#1A7D44',2:'#9A6700',3:'#C4510F',4:'#B0123A'},PI_TOPO='#FFC93C',PI_SEL={};
 function piCfg(){ // opções da sala, com as mesmas regras do servidor (api/_piramide.js)
   const n=+G.piN,k=G.piCp==null||G.piCp===''?NaN:+G.piCp;
   return {N:Number.isInteger(n)&&n>=6&&n<=25?n:15,K:[3,5,0].includes(k)?k:3,T:[15,20,30].includes(+G.piT)?+G.piT:20,L:[20,40,60].includes(+G.piLim)?+G.piLim:40,D:G.piDi===0||G.piDi===false?0:1};
@@ -6628,8 +6703,8 @@ function nm(p){return p?`<b style="color:${p.color}">${esc(p.name)}</b>`:'algué
 function turnTitle(p,semFoto){const fd=respDe(p),f=!semFoto&&online()&&fotoDe(fd)?bolinha(fotoDe(fd),p.color,'tfoto'):'',nome=`<span style="color:${p.color}">${esc(p.name)}</span>`;
   if(Array.isArray(p.membros)){const m=membroVez(p),r=m?`<small class="eqresp">${online()&&m.dev===MYDEV?'Você responde pelo time':'Responde: <b>'+esc(m.name)+'</b>'}${online()&&myIdx()===G.cur&&chatAbaTem()?' · <button type="button" class="eqchat" onclick="chatTime()">chat do time</button>':''}</small>`:'';return `${f}${online()&&myIdx()===G.cur?'Vez do seu time, '+nome+'!':'Vez do '+nome}${r}`}
   return online()&&myIdx()===G.cur?`${f}Sua vez, ${nome}!`:`${f}Vez de ${nome}`}
-function waitHtml(role,acao){const p=role==='reader'?G.players[readerIdx()]:G.players[G.cur];return `<p class="wait">⏳ Aguardando ${nmVez(p)} ${acao}…</p>`}
-function waitThemeHtml(){const p=G.players[G.cur];return p.pos===FINAL?`<p class="wait">⏳ ${Array.isArray(p.membros)?'Os outros times escolhem o tema da pergunta final do '+nm(p):'Os outros jogadores escolhem o tema da pergunta final de '+nm(p)}.</p>`:waitHtml('cur','escolher o tema')}
+function waitHtml(role,acao){const p=role==='reader'?G.players[readerIdx()]:G.players[G.cur];return `<p class="wait">Aguardando ${nmVez(p)} ${acao}…</p>`}
+function waitThemeHtml(){const p=G.players[G.cur];return p.pos===FINAL?`<p class="wait">${Array.isArray(p.membros)?'Os outros times escolhem o tema da pergunta final do '+nm(p):'Os outros jogadores escolhem o tema da pergunta final de '+nm(p)}.</p>`:waitHtml('cur','escolher o tema')}
 // ----- títulos das conquistas ao lado do nome -----
 const NIVEIS_TIT=['Bronze','Prata','Ouro','Platina','Diamante','Grão-mestre','Exclusivo do dono','Exclusivo de evento','Só de quem testou o app','Pódio do mês','Campeão do mês'];
 function limpaTitulos(t){const o={};Object.entries(t||{}).slice(0,40).forEach(([d,x])=>{if(!sId(d)||!x||typeof x!=='object')return;const v={};if(typeof x.x==='string'){v.x=x.x.slice(0,40);v.n=Math.max(1,Math.min(11,+x.n||1))}const f=fotoUrl(x.f);if(f)v.f=f;if(x.k)v.k=1;if(v.x||v.f||v.k)o[d]=v});return o}
@@ -6934,7 +7009,7 @@ function resultBtns(){
   if(can('next'))h+=`<button class="primary" onclick="nextTurn()">${emEquipes()?'Próximo time':'Próximo jogador'}</button>`;
   if(UNDO.length)h+=`<button onclick="desfazerClick()">Clicou errado? Desfazer</button>`;
   h+='</div>';
-  if(!can('next'))h+=`<p class="wait">⏳ ${nm(G.players[G.cur])} ou ${nm(G.players[readerIdx()])} passa a vez.</p>`;
+  if(!can('next'))h+=`<p class="wait">${nm(G.players[G.cur])} ou ${nm(G.players[readerIdx()])} passa a vez.</p>`;
   return h;
 }
 const ICON_CASA='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.8 12 3.8l8.5 7"/><path d="M5.8 9.4V19a1.2 1.2 0 0 0 1.2 1.2h3.4v-5.4h3.2v5.4H17a1.2 1.2 0 0 0 1.2-1.2V9.4"/></svg>';
@@ -7701,7 +7776,7 @@ function bugInfo(){
     som:!!(SFX&&SFX.on),conectado:typeof CONNECTED==='undefined'?null:CONNECTED,erros:ERROS.slice(-8),quando:new Date().toISOString()};
 }
 function bugHtml(){
-  return `<p class="muted" style="margin-top:0">Achou algo errado no site? Conte aqui que a gente corrige. <b>Pergunta com resposta errada</b> se reporta pelo botão <b>⚑ Reportar pergunta</b>, que aparece depois da resposta.</p>
+  return `<p class="muted" style="margin-top:0">Achou algo errado no site? Conte aqui que a gente corrige. <b>Pergunta com resposta errada</b> se reporta pelo botão <b>Reportar pergunta</b>, que aparece depois da resposta.</p>
   <div class="bugtipos">${BUG_TIPOS.map(([k,l])=>`<button class="small${BUG.tipo===k?' on':''}" onclick="BUG.tipo='${k}';bugRender()">${l}</button>`).join('')}</div>
   <textarea id="bugtexto" aria-label="O que aconteceu" maxlength="1500" placeholder="O que você estava fazendo e o que aconteceu?" oninput="BUG.texto=this.value">${esc(BUG.texto)}</textarea>
   <label class="bugtec"><input type="checkbox" ${BUG.tecnico?'checked':''} onchange="BUG.tecnico=this.checked"> Mandar junto informações técnicas (tamanho da tela, navegador, em que parte do jogo você estava e erros do site).</label>
@@ -8348,8 +8423,8 @@ function dueloJogoHtml(msg){
   h+=`<div class="dsfq"><div class="dsfbadges"><span class="badge" style="background:${tema.c}">${ic(q.t)} ${esc(tema.n)}</span>${LEVELS[q.nv]?` <span class="badge" style="background:${LVCOLOR[q.nv]}">${LEVELS[q.nv]}</span>`:''}</div>`;
   if(!r)h+=`<div class="dltempo" role="timer"><div class="dlbar"><i style="animation-duration:${Math.round(resta)}ms"></i></div><b id="dlseg">${Math.ceil(resta/1000)}</b></div>`;
   h+=`<div class="qtext">${esc(q.q)}</div>${r?altsHtml(q.o,{certa:r.c,minha:r.o,fn:'dueloMarca'}):dueloAltsHtml(q)}`;
-  if(r)h+=`<p class="msg dsfmsg commsc">${piscaDisco(r.ok)}<span>${r.ok?'<b>Acertou!</b>':r.tempo||r.o<0?'Acabou o tempo. Era <b>'+esc(q.o[r.c])+'</b>.':'Não foi dessa vez. Era <b>'+esc(q.o[r.c])+'</b>.'}</span></p><div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloProxima()">${r.fim?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
-  if(msg)h+=msg+'<div class="row" style="justify-content:center"><button class="small" onclick="dueloPergunta()">↻ Tentar de novo</button></div>';
+  if(r)h+=`<p class="msg dsfmsg commsc">${piscaDisco(r.ok)}<span>${r.ok?'<b>Acertou!</b>':r.tempo||r.o<0?'Acabou o tempo. Era <b>'+esc(q.o[r.c])+'</b>.':'Não foi dessa vez. Era <b>'+esc(q.o[r.c])+'</b>.'}</span></p><div class="row" style="justify-content:center"><button class="primary" ${DUELO.ocupado?'disabled':''} onclick="dueloProxima()">${r.fim?'Ver resultado':'Próxima'}</button></div>`;
+  if(msg)h+=msg+'<div class="row" style="justify-content:center"><button class="small" onclick="dueloPergunta()">Tentar de novo</button></div>';
   return h+'</div>';
 }
 function dueloFimHtml(msg){
@@ -8692,7 +8767,7 @@ async function painelRevisao(){
     toast(`📤 Enviado para revisão: ${r.bugs} bug${r.bugs===1?'':'s'}, ${r.perguntas} pergunta${r.perguntas===1?'':'s'} e ${r.erros} erro${r.erros===1?'':'s'}${r.aplicadas?` · ${r.aplicadas} aprovado${r.aplicadas===1?'':'s'} marcado${r.aplicadas===1?'':'s'} como resolvido${r.aplicadas===1?'':'s'}`:''}.${r.backup?(r.backup.erro?' Cópia de segurança falhou: '+r.backup.erro:' Cópia de segurança em dia.'):''}`);
     if(r.aplicadas)painelCarrega()}
   catch(e){toast('Não consegui mandar para revisão: '+e.message)}
-  if(b){b.disabled=false;b.textContent='📤 Revisão'}
+  if(b){b.disabled=false;b.textContent='Revisão'}
 }
 function painelHtml(){
   const d=PAINEL.dados,abertos=k=>d?(d[k]||[]).filter(x=>!x.resolvido).length:0;
@@ -8707,7 +8782,7 @@ function painelHtml(){
   if(!lista.length)return h+idd+`<p class="pvazio">${PAINEL.aba==='pessoas'?'Ninguém reportado em aberto. 🎉':PAINEL.aba==='bugs'?'Nenhum bug em aberto. 🎉':'Nenhuma pergunta reportada em aberto. 🎉'}</p>`;
   return h+idd+lista.map(PAINEL.aba==='pessoas'?pessoaItemHtml:PAINEL.aba==='bugs'?bugItemHtml:repItemHtml).join('');
 }
-function painelBtn(lista,x){const id=String(x._id||'').replace(/[^-A-Za-z0-9_]/g,'');return `<div class="row"><button class="small" onclick="painelResolve('${lista}','${id}',${!x.resolvido})">${x.resolvido?'↩ Reabrir':'✔ Resolvido'}</button></div>`}
+function painelBtn(lista,x){const id=String(x._id||'').replace(/[^-A-Za-z0-9_]/g,'');return `<div class="row"><button class="small" onclick="painelResolve('${lista}','${id}',${!x.resolvido})">${x.resolvido?'Reabrir':'Resolvido'}</button></div>`}
 // contas que abriram o app (api/_app.js)
 function appPainelHtml(a){
   const dia=x=>x?x.split('-').reverse().slice(0,2).join('/'):'';
@@ -8749,7 +8824,7 @@ function errosPainelHtml(l){
   return h+l.map(x=>{const id=String(x._id||'').replace(/[^0-9a-f]/g,''),extra=[x.acao&&'ação '+x.acao,x.modo,x.fase&&'fase '+x.fase,x.nav,x.tela].filter(Boolean).join(' · ');
     return `<div class="pitem"><div class="phead"><b>${x.origem==='servidor'?'Servidor':'Tela'} · ${+x.vezes||1}×</b><span>última ${quandoTxt(x.ultimo)}</span>${x.onde?`<span>${esc(x.onde)}</span>`:''}<span>versão ${esc(String(x.versao||'?').slice(0,7))}</span></div>
   <div class="ptexto">${esc(x.msg||'')}</div>${extra?`<div class="ptexto muted">${esc(extra)}</div>`:''}
-  <div class="row"><button class="small" onclick="erroApaga('${id}')">✔ Resolvido (apagar)</button></div></div>`}).join('');
+  <div class="row"><button class="small" onclick="erroApaga('${id}')">Resolvido (apagar)</button></div></div>`}).join('');
 }
 async function erroApaga(id){
   const l=PAINEL.dados&&PAINEL.dados.erros;if(!l)return;const i=l.findIndex(x=>x._id===id);if(i<0)return;
@@ -9168,31 +9243,32 @@ function lobbyChanged(){
 }
 
 // ----- sala de espera -----
+function euMudaHtml(me,usadas){ // abre embaixo da sua linha: pelo "Mudar" ou sozinho, enquanto faltar o nome ou a cor
+  const nome=(me.nome||'').trim();
+  return `<div class="eubox"><label for="meunome">Seu nome</label><input id="meunome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Digite para entrar na partida" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()">
+  ${nome||me.cor?`<span class="eulb">Sua cor</span><div class="palette">${PALETA.map(([c,n])=>{const tomada=usadas.includes(c);return `<button type="button" class="swatch${c===me.cor?' on':''}${tomada?' taken':''}" style="background:${c}" title="${n}${tomada?' (já escolhida)':''}" aria-label="${n}${tomada?' (já escolhida)':''}" ${tomada?'disabled':''} onclick="setMyColor('${c}')"></button>`}).join('')}</div>`:''}</div>`;
+}
 function lobbyOrder(){const ord=(G.ordem||[]).filter(d=>LOBBY[d]);Object.keys(LOBBY).forEach(d=>{if(!ord.includes(d))ord.push(d)});return ord}
 function lobbyHtml(){
-  const link=location.origin+location.pathname+'?sala='+ROOM;
   const ord=lobbyOrder();
-  const me=LOBBY[MYDEV]||{};
+  const me=LOBBY[MYDEV]||{},semEu=!(me.nome||'').trim()||!me.cor,mudo=semEu||G.pickColor==='me'; // nome e cor se mudam na própria linha
   const usadas=ord.filter(d=>d!==MYDEV).map(d=>LOBBY[d].cor).filter(Boolean);
   let h=`<div class="salagrid${G.sv?'':' semprevia'}"><div class="sg-cod">${!G.publica&&senhaDe(ROOM)?`<p class="lobsenha">Senha da sala: <b>${esc(senhaDe(ROOM))}</b></p>`:''}
-  <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código para quem vai jogar.'} Cada um entra pelo próprio celular.${amHost()&&G.publica?' <b>🌍 A sala também aparece em Salas para qualquer pessoa entrar.</b>':''}</p>
-  ${amHost()?`<button type="button" class="oplin tvdica" onclick="infoAbre('tv')" aria-haspopup="dialog">${ICO.tv}<span><b>Tem TV?</b><small>Veja como mostrar o jogo nela</small></span>${ICO.seta}</button>`:''}<div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button>${NOAPP?'':`<button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button>`}<button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
-  </div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="sg-gente"><h2 style="margin-top:16px">Você</h2>
-  <div class="setup-row"><button class="swatch${me.cor?'':' vazio'}" style="background:${me.cor||'#3a4054'}" title="Escolher a cor" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()"></button><input id="meunome" aria-label="Seu nome" autocomplete="nickname" value="${esc(me.nome||'')}" maxlength="16" placeholder="Seu nome" onchange="setMyName(this.value)" onkeydown="if(event.key==='Enter')this.blur()"></div>
-  ${G.pickColor==='me'||(!me.cor&&(me.nome||'').trim())?`<div class="pal-wrap"><span class="muted">Escolha sua cor:</span><div class="palette">${PALETA.map(([c,n])=>{const tomada=usadas.includes(c);return `<button class="swatch${c===me.cor?' on':''}${tomada?' taken':''}" style="background:${c}" title="${n}${tomada?' (já escolhida)':''}" ${tomada?'disabled':''} onclick="setMyColor('${c}')"></button>`}).join('')}</div></div>`:''}
-  ${!(me.nome||'').trim()?'<p class="note2" style="background:#3a2a12;color:#ffd79a">Digite seu nome para entrar na partida.</p>':''}
-  <div class="gentetit"><h2 style="margin-top:16px">${G.sv?'Jogadores':'Na sala, na ordem de jogar'} <span class="muted">(${ord.length})</span></h2>${amHost()&&!G.sv&&ord.length>1?'<button type="button" class="linkbtn" onclick="shuffleLobby()">Sortear a ordem</button>':''}</div><div class="plist">`;
+  <p class="muted">${!G.publica&&senhaDe(ROOM)?'Mande o link (ele já leva a senha) ou o código e a senha.':'Mande o link ou o código.'} Cada um joga no próprio celular.</p>
+  <div class="lobacoes"><button class="lobac prim" onclick="shareRoom()">${ICO.compartilhar}Compartilhar</button>${NOAPP?'':`<button class="lobac" onclick="copyText(linkSala(),'📋 Link copiado')">${ICO.link}Copiar link</button>`}<button class="lobac" onclick="chamarAbre()">${ICO.chamar}Chamar amigos</button></div>
+  </div><div class="sg-gente">
+  <div class="gentetit"><h2>Quem está na sala <span class="muted">(${ord.length})</span></h2>${amHost()&&!G.sv&&ord.length>1?'<button type="button" class="linkbtn" onclick="shuffleLobby()">Sortear a ordem</button>':''}</div><div class="plist">`;
   const eqL=G.equipes&&!G.sv,tl=eqL?timesLobby():{};
-  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${coroaNome(TITULOS[d])}${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.microfone}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${d!==MYDEV?rbBotao(d):''}</div>`});
+  ord.forEach((d,i)=>{const l=LOBBY[d]||{};h+=`<div class="setup-row lob${l.on===false?' offline':''}${NOVOS[d]?' novo':''}" data-idx="${i}">${amHost()?`<span class="grip" role="button" tabindex="0" title="${gripTit()}" aria-label="Mudar a ordem (setas para cima e para baixo)" onpointerdown="dragRow(event,'lobby')" onkeydown="gripTecla(event,'lobby')">⠿</span>`:''}<span class="ordem">${i+1}º</span>${bolinha(fotoDe(d),l.cor||'#3a4054','swatch')}<span class="lname"><span class="lnm">${esc((l.nome||'').trim()||'(sem nome)')}</span>${coroaNome(TITULOS[d])}${tituloChip(TITULOS[d])}${d===MYDEV?' <span class="you">você</span>':''}${d===HOST?`<span class="host lico" title="Criou a sala" role="img" aria-label="criou a sala">${ICO.microfone}</span>`:l.pronto?`<span class="pronto lico" title="Pronto" role="img" aria-label="pronto">${ICO.ok}</span>`:`<span class="espera lico" title="Confirmando" role="img" aria-label="confirmando">${ICO.ampulheta}</span>`}${l.on===false?' <span class="off">offline</span>':''}</span>${eqL?pillTime(tl[d],amHost()?`trocaTime('${d}')`:''):''}${amigoSalaBt(d)}${d!==MYDEV?rbBotao(d):semEu?'':`<button type="button" class="linkbtn eumuda" aria-expanded="${mudo}" aria-label="${mudo?'Fechar':'Mudar seu nome e sua cor'}" onclick="G.pickColor=G.pickColor==='me'?null:'me';render()">${mudo?'Pronto':'Mudar'}</button>`}</div>${d===MYDEV&&mudo?euMudaHtml(me,usadas):''}`});
   h+='</div>'+(eqL?resumoTimesHtml(false):'');
   if(amHost()){
     const semNome=ord.some(d=>!(LOBBY[d].nome||'').trim());
-    h+=`${ord.length>1&&!G.equipes&&!G.sv?'<p class="muted" style="margin:-2px 0 4px">Quem está em 1º começa.</p>':''}</div><div class="sg-jogo">${tipoJogoHtml()}${opcoesHtml(true)}</div><div class="prepfoot sg-go">${G.selThemes.length<3&&!(G.sv&&G.qe)?POUCOS_TEMAS_SALA:''}${semNome?'<p class="muted">Quem ficar sem nome entra como "Jogador" com o número da vez.</p>':''}
-    ${ord.length>=2&&faltaPronto().length?`<p class="muted">⏳ Esperando confirmar: <b>${faltaPronto().map(d=>esc(nomeLobby(d))).join(', ')}</b></p>`:''}
+    h+=`${ord.length>1&&!G.equipes&&!G.sv?'<p class="muted" style="margin:-2px 0 4px">Quem está em 1º começa.</p>':''}</div><div class="sg-jogo">${tipoJogoHtml()}${opcoesHtml(true)}<button type="button" class="oplin tvdica" onclick="infoAbre('tv')" aria-haspopup="dialog">${ICO.tv}<span><b>Tem TV?</b><small>Veja como mostrar o jogo nela</small></span>${ICO.seta}</button></div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="prepfoot sg-go">${G.selThemes.length<3&&!(G.sv&&G.qe)?POUCOS_TEMAS_SALA:''}${semNome?'<p class="muted">Quem ficar sem nome entra como "Jogador" com o número da vez.</p>':''}
+    ${ord.length>=2&&faltaPronto().length?`<p class="muted">Falta confirmar: <b>${faltaPronto().map(d=>esc(nomeLobby(d))).join(', ')}</b></p>`:''}
     <button class="primary" ${Q&&(G.selThemes.length>=3||(G.sv&&G.qe))&&ord.length>=2&&ord.length<=MAXJ&&!faltaPronto().length&&(!G.equipes||G.sv||timesProntos())&&!SV_COMECANDO?'':'disabled'} onclick="lobbyStart()">${SV_COMECANDO?'Começando…':G.sv&&G.pi?'Começar a Pirâmide':'Começar'}</button>${G.sv&&(G.pi||G.tj||G.qe)&&ord.length>=2&&ord.length<=MAXJ?'<p class="muted">Começa com quem estiver conectado.</p>':''}${ord.length<2?'<p class="muted">Precisa de pelo menos 2 jogadores na sala.</p>':ord.length>MAXJ?`<p class="muted">No máximo ${MAXJ} jogadores.</p>`:''}</div></div>`;
   }else{
     const hn=HOST&&LOBBY[HOST]&&(LOBBY[HOST].nome||'').trim()?esc(LOBBY[HOST].nome):'quem criou a sala';
-    h+=`</div><div class="sg-jogo"><h2 style="margin-top:16px">Jogo</h2>${opcoesHtml(false)}</div><div class="sg-go">${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">✅ Você está pronto! <small>toque para desfazer</small></button><p class="wait">⏳ Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">✋ Estou pronto!</button><p class="muted" style="text-align:center">A partida só começa quando todo mundo confirmar.</p>`}</div></div>`;
+    h+=`</div><div class="sg-jogo"><h2>A partida</h2>${opcoesHtml(false)}</div>${G.sv?`<div class="sg-previa">${previaHtml()}</div>`:''}<div class="sg-go">${me.pronto?`<button class="pronto on" onclick="marcaPronto(false)">${BICO_OK}<span>Você está pronto!<small>Toque para desfazer</small></span></button><p class="muted">Aguardando ${hn} começar a partida…</p>`:`<button class="pronto" onclick="marcaPronto(true)">Estou pronto!</button><p class="muted">A partida só começa quando todo mundo confirmar.</p>`}</div></div>`;
   }
   return h;
 }
@@ -9220,7 +9296,7 @@ function marcaPronto(v){if(!NET||!ROOM)return;if(LOBBY[MYDEV])LOBBY[MYDEV].pront
 function nomeLobby(d){const l=LOBBY[d]||{};return (l.nome||'').trim()||'Sem nome'}
 function lobbyStart(){
   if(!amHost())return;
-  const fp=faltaPronto();if(fp.length){toast('⏳ Falta confirmar: '+fp.map(nomeLobby).join(', '));return}
+  const fp=faltaPronto();if(fp.length){toast('Falta confirmar: '+fp.map(nomeLobby).join(', '));return}
   const n=lobbyOrder().length;
   if(n<2){toast('Precisa de pelo menos 2 jogadores');return}
   if(n>MAXJ){toast('No máximo '+MAXJ+' jogadores');return}
@@ -9356,7 +9432,7 @@ function podeExpulsar(){return online()&&G.players&&G.players.length>=3&&myIdx()
 function expulsarBtn(p){
   if(!podeExpulsar()||!p.dev||devsDe(p).includes(MYDEV))return '';
   const conf=EXP_CONF===p.dev;
-  return ` <button class="small expbtn${conf?' conf':''}" title="Pedir para tirar ${esc(p.name)} da partida" onclick="event.stopPropagation();pedirExpulsar('${p.dev}')">${conf?'Tirar da partida?':'🚫'}</button>`;
+  return ` <button class="small expbtn${conf?' conf':''}" title="Pedir para tirar ${esc(p.name)} da partida" onclick="event.stopPropagation();pedirExpulsar('${p.dev}')">${conf?'Tirar da partida?':TRACO('<path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M5.700 5.700l12.600 12.600"/>')}</button>`;
 }
 function pedirExpulsar(dev){
   if(!podeExpulsar())return;
@@ -9403,10 +9479,10 @@ setInterval(()=>{if(G.expulsar)confereExpulsar();const el=document.getElementByI
 function expulsarHtml(){
   const ex=G.expulsar;if(!ex||!online())return '';
   const c=contaExpulsar(),meu=VOTES[MYDEV+'_x'],mv=meu&&meu.k==='x:'+ex.id?meu.v:null;
-  let h=`<div class="dzbox exbox"><div class="dztit">🚫 <b>${esc(exNome(ex.dev,ex.nome))}</b> quer tirar <b>${esc(exNome(ex.alvo,ex.nomeAlvo))}</b> da partida <span class="muted" id="extempo">${Math.max(0,Math.ceil((ex.ate-agora())/1000))} s</span></div>`;
+  let h=`<div class="dzbox exbox"><div class="dztit"><b>${esc(exNome(ex.dev,ex.nome))}</b> quer tirar <b>${esc(exNome(ex.alvo,ex.nomeAlvo))}</b> da partida <span class="muted" id="extempo">${Math.max(0,Math.ceil((ex.ate-agora())/1000))} s</span></div>`;
   if(ex.dev===MYDEV)h+=`<p class="muted">Esperando a turma votar… precisa da maioria.</p><div class="row"><button class="small" onclick="G.expulsar=null;render()">Cancelar pedido</button></div>`;
   else if(alvoSouEu(ex))h+=`<p class="muted">A turma está votando se você sai. ${chatLivre()?'Se estiver aí, mande uma mensagem no chat 💬.':'Se estiver aí, continue jogando.'}</p>`;
-  else if(myIdx()>=0)h+=`<div class="row votos"><button class="bad${mv===true?' on':''}" onclick="votoExpulsar(true)">🚫 Tirar</button><button class="ok${mv===false?' on':''}" onclick="votoExpulsar(false)">✋ Deixa jogar</button></div>`;
+  else if(myIdx()>=0)h+=`<div class="row votos"><button class="bad${mv===true?' on':''}" onclick="votoExpulsar(true)">Tirar</button><button class="ok${mv===false?' on':''}" onclick="votoExpulsar(false)">Deixa jogar</button></div>`;
   h+=`<p class="muted">Votos para tirar: ${c.sim} de ${c.n} (precisa de mais da metade)${c.falta.length?' · falta: '+c.falta.map(p=>esc(p.name)).join(', '):''}</p></div>`;
   return h;
 }
@@ -9444,21 +9520,21 @@ function recusaEntrada(d){if(!amHost()||!NET)return;marcaPedido(d,{quer:0,rec:Da
 function entradaHtml(){
   if(!online()||!G.players||TV)return '';
   let h='';
-  if(amHost())pedidosEntrada().forEach(d=>{h+=`<div class="dzbox enbox"><div class="dztit">✋ <b>${esc(nomeLobby(d))}</b> quer entrar na partida</div><div class="row votos"><button class="ok" onclick="aceitaEntrada('${d}')">✔ Aceitar</button><button class="bad" onclick="recusaEntrada('${d}')">✘ Recusar</button></div></div>`});
-  if(myIdx()<0&&emPartida()&&svFase()&&G.so&&(G.so.tj||G.so.qe)&&G.so.n>=G.so.N)h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div><p class="muted">Esta é a última ${G.so.qe?'rodada':'pergunta'}. Você joga na próxima partida.</p></div>`;
+  if(amHost())pedidosEntrada().forEach(d=>{h+=`<div class="dzbox enbox"><div class="dztit"><b>${esc(nomeLobby(d))}</b> quer entrar na partida</div><div class="row votos"><button class="ok" onclick="aceitaEntrada('${d}')">Aceitar</button><button class="bad" onclick="recusaEntrada('${d}')">✘ Recusar</button></div></div>`});
+  if(myIdx()<0&&emPartida()&&svFase()&&G.so&&(G.so.tj||G.so.qe)&&G.so.n>=G.so.N)h+=`<div class="dzbox enbox"><div class="dztit">Você está assistindo esta partida.</div><p class="muted">Esta é a última ${G.so.qe?'rodada':'pergunta'}. Você joga na próxima partida.</p></div>`;
   else if(myIdx()<0&&emPartida()){
     const l=LOBBY[MYDEV]||{};
-    h+=`<div class="dzbox enbox"><div class="dztit">👀 Você está assistindo esta partida.</div>${l.quer?`<p class="muted">Pedido enviado. Esperando quem criou a sala aceitar…</p><button class="small" onclick="desistirEntrar()">Desistir</button>`:`<p class="muted">Quer jogar também? ${svFase()?(G.so&&G.so.tj?'Você entra na próxima pergunta, começando com 0.':G.so&&G.so.qe?'Você entra na próxima rodada, começando com 0.':'Você entra na próxima rodada, no nível 1.'):'Você começa na casa INÍCIO e joga depois do último da roda.'}</p><button class="primary" onclick="querEntrar()">✋ Pedir para entrar</button>`}</div>`;
+    h+=`<div class="dzbox enbox"><div class="dztit">Você está assistindo esta partida.</div>${l.quer?`<p class="muted">Pedido enviado. Esperando quem criou a sala aceitar…</p><button class="small" onclick="desistirEntrar()">Desistir</button>`:`<p class="muted">Quer jogar também? ${svFase()?(G.so&&G.so.tj?'Você entra na próxima pergunta, começando com 0.':G.so&&G.so.qe?'Você entra na próxima rodada, começando com 0.':'Você entra na próxima rodada, no nível 1.'):'Você começa na casa INÍCIO e joga depois do último da roda.'}</p><button class="primary" onclick="querEntrar()">Pedir para entrar</button>`}</div>`;
   }
   return h;
 }
 function desfazerHtml(){
   const dz=G.desfazer;if(!dz||!online())return '';
   const c=contaDesfazer(),meu=VOTES[MYDEV+'_u'],mv=meu&&meu.k==='u:'+dz.id?meu.v:null;
-  let h=`<div class="dzbox"><div class="dztit">↩ <b>${esc(dz.nome)}</b> quer desfazer: <b>${esc(dz.label)}</b> <span class="muted" id="dztempo">${Math.max(0,Math.ceil((dz.ate-agora())/1000))} s</span></div>`;
+  let h=`<div class="dzbox"><div class="dztit"><b>${esc(dz.nome)}</b> quer desfazer: <b>${esc(dz.label)}</b> <span class="muted" id="dztempo">${Math.max(0,Math.ceil((dz.ate-agora())/1000))} s</span></div>`;
   if(dz.dev===MYDEV)h+=`<p class="muted">Esperando a turma votar… precisa da maioria.</p><div class="row"><button class="small" onclick="G.desfazer=null;render()">Cancelar pedido</button></div>`;
-  else if(myIdx()>=0)h+=`<div class="row votos"><button class="ok${mv===true?' on':''}" onclick="votoDesfazer(true)">✔ Pode desfazer</button><button class="bad${mv===false?' on':''}" onclick="votoDesfazer(false)">✘ Deixa como está</button></div>`;
-  h+=`<p class="muted">Votos: ✔ ${c.sim} · ✘ ${c.nao} de ${c.n}${c.falta.length?' · falta: '+c.falta.map(p=>esc(p.name)).join(', '):''}</p></div>`;
+  else if(myIdx()>=0)h+=`<div class="row votos"><button class="ok${mv===true?' on':''}" onclick="votoDesfazer(true)">Pode desfazer</button><button class="bad${mv===false?' on':''}" onclick="votoDesfazer(false)">Deixa como está</button></div>`;
+  h+=`<p class="muted">Votos: ${c.sim} sim e ${c.nao} não, de ${c.n}${c.falta.length?' · falta: '+c.falta.map(p=>esc(p.name)).join(', '):''}</p></div>`;
   return h;
 }
 function eleitores(){ // os outros jogadores conectados (ou que já votaram)
@@ -9550,7 +9626,7 @@ function vtHtml(){
   const c=vtConta(),p=G.players[G.cur],me=myIdx(),eleitor=me>=0&&me!==G.cur,mv=VOTES[MYDEV+'_t'],meu=mv&&mv.k===c.k?mv.t:null;
   const seg=Math.max(0,Math.ceil((G.vt.ate-agora())/1000));
   const txt=eleitor?(meu?`Seu voto: <b>${T[meu].n}</b>. Dá para trocar até a votação fechar.`:`Vote no tema da pergunta final de ${nm(p)}. Ganha o mais votado.`):me===G.cur?'Os outros jogadores estão votando no tema da sua pergunta final.':`Os outros jogadores estão votando no tema da pergunta final de ${nm(p)}.`;
-  let h=`<p class="msg"><b>Última casa!</b> ${txt} <span class="muted">⏳ <span id="vttempo">${seg}</span> s</span></p>`;
+  let h=`<p class="msg"><b>Última casa!</b> ${txt} <span class="muted"><span id="vttempo">${seg}</span> s</span></p>`;
   h+=`<div class="opts optsgrade vtopts">${c.ops.map(k=>`<button style="background:${T[k].c}" class="${meu===k?'on':''}" ${eleitor?'':'disabled'} onclick="votoTema('${k}')"><span class="tic">${ic(k)}</span> ${T[k].n}${c.cont[k]?`<span class="vtn">${c.cont[k]}</span>`:''}</button>`).join('')}</div>`;
   h+=`<p class="muted">🗳️ ${c.n} de ${c.total} ${c.total===1?'voto':'votos'}${c.falta.length?' · falta: '+c.falta.map(x=>esc(x.name)).join(', '):''}</p>`;
   return h;
@@ -9595,7 +9671,7 @@ function respHtml(){
   let h=respBox()+abaTxt(false)+`<div class="answer"><div class="muted">Resposta oficial</div>${esc(respostaTxt()??'carregando…')}</div>`+palpitesHtml();
   if(eu>=0&&eu!==G.cur)h+=`<p class="muted">${meu===null?'Vale a resposta de '+nm(p)+'?':'Seu voto (dá para mudar até fechar):'}</p><div class="row votos"><button class="ok${meu===true?' on':''}" onclick="votar(true)">${BICO_OK}Vale</button><button class="bad${meu===false?' on':''}" onclick="votar(false)">${BICO_X}Não vale</button></div>`;
   else if(eu===G.cur)h+=`<p class="wait">🗳️ A turma está decidindo se a sua resposta vale…</p>`;
-  h+=`<p class="muted">Votos: ✔ ${c.sim} · ✘ ${c.nao} de ${c.n}${c.falta.length?' · falta: '+c.falta.map(x=>esc(x.name)).join(', '):''}${G.resp.ate?` · ⏳ <span id="votempo">${Math.max(0,Math.ceil((G.resp.ate-agora())/1000))}</span> s`:''}</p>`;
+  h+=`<p class="muted">Votos: ${c.sim} sim e ${c.nao} não, de ${c.n}${c.falta.length?' · falta: '+c.falta.map(x=>esc(x.name)).join(', '):''}${G.resp.ate?` · <span id="votempo">${Math.max(0,Math.ceil((G.resp.ate-agora())/1000))}</span> s`:''}</p>`;
   if(false)h+=`<div class="row"><span class="muted" style="align-self:center">🎮 Decidir agora:</span><button class="small ok" onclick="forcarVoto(true)">${BICO_OK}Vale</button><button class="small bad" onclick="forcarVoto(false)">${BICO_X}Não vale</button></div>`;
   return h;
 }
