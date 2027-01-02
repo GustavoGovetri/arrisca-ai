@@ -5135,7 +5135,11 @@ async function fimImagem(venc){
   imgRodape(x,'Jogue com a gente:');
   return c;
 }
-const imgBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+// o toBlob espera o aparelho ficar livre; com o Pisca animado na tela, num celular lento, passa dos 5 s e o navegador não deixa mais abrir a janela de mandar. Depois de 0,6 s a imagem sai na hora
+const imgBlob=c=>new Promise(r=>{
+  let foi=false;const p=b=>{if(!foi){foi=true;r(b)}};c.toBlob(p,'image/png');
+  setTimeout(()=>{if(foi)return;try{const s=atob(c.toDataURL('image/png').split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);p(new Blob([a],{type:'image/png'}))}catch(e){}},600);
+});
 async function imgCopia(blob,texto){ // computador que não abre a janela de mandar (Firefox): a imagem e o texto vão juntos para colar na conversa
   if(NOAPP||!blob||typeof ClipboardItem!=='function'||!(navigator.clipboard&&navigator.clipboard.write)||!matchMedia('(hover:hover) and (pointer:fine)').matches)return false;
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob,'text/plain':new Blob([texto],{type:'text/plain'})})])}catch(e){return false}
