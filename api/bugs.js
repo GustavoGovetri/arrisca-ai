@@ -1,6 +1,7 @@
 // Recebe os avisos de problema ("Reportar bug") do Arrisca Aí (função da Vercel).
 //   POST /api/bugs   {tipo, texto, nome, info}
 //   POST /api/bugs?acao=reporte   {t, id, q, a, motivo, nota, quando, nivelAtual, nivelCerto, aparelho, sala, quem}
+//   GET  /api/bugs?acao=numeros   quantos reportes de jogador vieram por mês e o que foi decidido, sem nomes (página /denuncias/)
 //   POST /api/bugs?acao=erro      {msg, onde, modo, fase, nav, tela, v}   erro que aconteceu sozinho na tela (vai agrupado para /erros)
 // Guarda em /bugs (e os reportes de pergunta em /reportes) no Firebase, que só esta função escreve e ninguém de fora lê.
 // Para ler: console do Firebase → Realtime Database → Dados → bugs.
@@ -71,6 +72,10 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     if (DEV && req.query && req.query.acao === 'lista') return res.status(200).json({ bugs: MEM });
+    if (req.method === 'GET' && req.query && req.query.acao === 'numeros') {
+      try { const meses = await require('./_pessoas').numeros(); res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600'); return res.status(200).json({ meses }) }
+      catch (e) { return res.status(e.status || 500).json({ erro: 'Não consegui ler agora.' }) }
+    }
     return res.status(405).json({ erro: 'Use POST' });
   }
   let body = req.body;

@@ -61,7 +61,7 @@ async function quemE(req, bloqueada) {
   if (!m) throw erro('Entre na sua conta.');
   const u = await verifica(m[1].trim());
   if (u.provedor === 'anonymous') throw erro('Entre na sua conta.');
-  if (!bloqueada && await require('./_pessoas').contaFora(u.uid)) throw Object.assign(new Error('Esta conta foi bloqueada por desrespeitar os termos de uso. Dúvidas: contato.arriscaai@gmail.com'), { status: 403, bloqueada: true });
+  if (!bloqueada && await require('./_pessoas').contaFora(u.uid)) throw Object.assign(new Error('Esta conta foi bloqueada por desrespeitar os termos de uso. Acha que foi engano? Peça para rever: contato.arriscaai@gmail.com'), { status: 403, bloqueada: true });
   return u;
 }
 

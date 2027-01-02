@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reportes de jogador – Arrisca Aí</title>
+<meta name="description" content="Como reportar alguém no Arrisca Aí, o que acontece depois e quantos reportes o jogo recebeu em cada mês.">
+<meta name="theme-color" content="#8e1530">
+<link rel="icon" href="/icones/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/paginas.css">
+<script src="/app-trava.js"></script>
+</head>
+<body>
+<header class="topo"><a class="marca" href="/"><img src="/icones/simbolo.svg?v=3" alt="">Arrisca Aí</a><a class="jogar" href="/">Voltar ao jogo</a></header>
+<main>
+<h1>Reportes de jogador</h1>
+<p class="data">Atualizados em 2 de janeiro de 2027</p>
+<p>Alguém xingou, ameaçou ou usou um nome ou uma foto que não pode? Conte para quem cuida do jogo. As regras estão nos <a href="/termos/">Termos de uso</a>.</p>
+
+<h2>Como reportar</h2>
+<ol>
+<li>No chat ou na lista da sala, toque nos três pontos ao lado da pessoa.</li>
+<li>Toque em <b>Reportar</b> e escolha o que aconteceu. Dá para bloquear a pessoa ao mesmo tempo.</li>
+</ol>
+<p>Ninguém na sala fica sabendo, nem quem foi reportado. Perigo de verdade, como uma ameaça séria, é caso de polícia: ligue 190.</p>
+
+<h2>O que acontece depois</h2>
+<p>Quem cuida do jogo lê o reporte e as últimas mensagens da pessoa na sala. Se ela passou do limite, pode ficar sem chat por 7 dias, perder o nome e a foto ou ter a conta e o aparelho bloqueados.</p>
+<p>Se você estava na sua conta quando reportou, a resposta aparece nela, na aba <b>Privacidade</b>: se tomamos uma atitude ou se não achamos nada contra os termos.</p>
+
+<h2>Se o castigo foi para você</h2>
+<p>Acha que foi engano? Escreva para <a href="mailto:contato.arriscaai@gmail.com?subject=Rever%20castigo">contato.arriscaai@gmail.com</a> com o seu nome no jogo, o seu ID e o que aconteceu. Uma pessoa lê o pedido e, se o castigo estiver errado, desfaz.</p>
+
+<h2>Reportes por mês</h2>
+<p>Só os números, sem nome de ninguém. A conta é refeita uma vez por dia.</p>
+<div id="numeros" aria-live="polite"><p class="tempo">Carregando…</p></div>
+<noscript><p class="tempo">Para ver os números, ligue o JavaScript do navegador.</p></noscript>
+
+<h2>Contato</h2>
+<p><a href="mailto:contato.arriscaai@gmail.com">contato.arriscaai@gmail.com</a></p>
+</main>
+<script>
+(async function(){
+  var el=document.getElementById('numeros'),diz=function(t){el.innerHTML='';var p=document.createElement('p');p.className='tempo';p.textContent=t;el.appendChild(p)};
+  try{
+    var r=await fetch('/api/bugs?acao=numeros');if(!r.ok)throw 0;
+    var l=(await r.json()).meses||[];if(!l.length)return diz('Os primeiros números aparecem aqui amanhã.');
+    var nome=function(m){var t=new Date(m+'-15T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'});return t[0].toUpperCase()+t.slice(1)};
+    el.innerHTML='<table class="numeros"><thead><tr><th scope="col">Mês</th><th scope="col">Recebidos</th><th scope="col">Com atitude</th><th scope="col">Nada contra os termos</th><th scope="col">Esperando</th></tr></thead><tbody>'
+      +l.map(function(x){var r=+x.r||0,a=+x.a||0,n=+x.n||0;return '<tr><th scope="row">'+nome(String(x.m).replace(/[^0-9-]/g,''))+'</th><td data-l="Recebidos">'+r+'</td><td data-l="Com atitude">'+a+'</td><td data-l="Nada contra os termos">'+n+'</td><td data-l="Esperando">'+Math.max(0,r-a-n)+'</td></tr>'}).join('')+'</tbody></table>';
+  }catch(e){diz('Não consegui carregar os números agora. Tente de novo daqui a pouco.')}
+})();
+</script>
+</body>
+</html>

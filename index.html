@@ -2169,7 +2169,7 @@ button.rbnao{width:100%;height:46px;font-weight:600;font-size:16px;--ec:var(--tx
 .rbregras li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:16.5px;line-height:1.4}
 .rbregras svg{width:32px;height:32px;box-sizing:border-box;color:var(--vd);padding:6px;border-radius:50%;background:rgba(47,208,127,.14)}
 .rbregras + .rbnota{margin-top:18px}
-.rbsou{margin-top:18px}.rbsou .flintx span{font-size:14px;font-weight:400;line-height:1.35;color:var(--tx2)}.ctcuida{margin:2px 0 12px;text-align:right}.pidade{margin:0 0 14px;font-size:14px;line-height:1.4}.pidade label{display:block;margin-bottom:6px}.pidade input{width:130px}
+.rbsou{margin-top:18px}.rbsou .flintx span{font-size:14px;font-weight:400;line-height:1.35;color:var(--tx2)}.ctcuida{margin:2px 0 12px;text-align:right}.ctrep{list-style:none;margin:0;padding:0}.ctrep li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid rgb(var(--fio)/.14);font-size:15px}.ctrep b{font-weight:600}.ctrep span{color:var(--tx2);font-variant-numeric:tabular-nums}.ctrep+.ctdica a{color:var(--act)}.ctrep small{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--tx2)}.pidade{margin:0 0 14px;font-size:14px;line-height:1.4}.pidade label{display:block;margin-bottom:6px}.pidade input{width:130px}
 /* Painel: aba Pessoas */
 #painelcorpo .abas button{padding:0 9px;min-width:0;flex:1 1 auto;font-size:14px!important;white-space:normal;line-height:1.25;min-height:50px}
 @media(max-width:520px){#painelcorpo .abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#painelcorpo .abas button{min-height:44px}} /* seis abas não cabem numa linha no celular */
@@ -7944,7 +7944,7 @@ function contaInicia(){
     CONTA.user=u;CONTA.saiu=!u;CONTA.admin=false;if(u)dsfDono(u.uid);if(!u||u.uid!==antes){CONTA.idade=null;CONTA.perfil=null;CONTA.dados=null;CONTA.resumo=null;CONTA_HIST.ok=false;BAR.lista=null;BAR.ed=null;BAR.erro=''}
     if(u){
       try{const de=nomeDono(),meu=!de||de===u.uid; // o nome que está aqui é de outra conta: a conta nova não nasce com ele
-        const j=await contaApi('POST',{acao:'entrar',nome:meu?myName():'',cor:meu?myColor():'',app:await appVersao()});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null;if(j.alpha)setTimeout(()=>toast('Você ganhou o título 🧪 Alpha Tester. Obrigado por testar o app!'),2600);if(j.podio)setTimeout(()=>campGanhei(j.podio),j.alpha?6000:1800)}
+        const j=await contaApi('POST',{acao:'entrar',nome:meu?myName():'',cor:meu?myColor():'',app:await appVersao()});contaAplica(j.perfil);CONTA.admin=!!j.admin;CONTA.idade=j.idade||null;CONTA.reportou=j.reportou||[];reportouAvisa(j.alpha||j.podio?9000:2600);if(j.alpha)setTimeout(()=>toast('Você ganhou o título 🧪 Alpha Tester. Obrigado por testar o app!'),2600);if(j.podio)setTimeout(()=>campGanhei(j.podio),j.alpha?6000:1800)}
       catch(e){console.warn(e);CONTA_UI.erro=(e.bloqueada?'':'Você entrou, mas não consegui carregar o perfil agora: ')+e.message}
       contaResumo();contaHistInicia();(ROOM?tituloSala():Promise.resolve()).then(()=>amigosCarrega(true)).then(amigoLinkAbre).then(notifLinkAbre).then(dueloLinkAbre).then(painelLinkAbre).then(respLinkAbre);dsfConta().catch(e=>console.warn(e)).then(()=>SOLO_AP?SOLO_AP.junta():soloDemoConta()).catch(e=>console.warn(e));
       CONTA_UI.aba='entrar'; // quando sair, a janela volta na aba Entrar
@@ -8060,7 +8060,7 @@ const emailCurto=e=>{const [a,b]=String(e||'').split('@');return b?a.slice(0,2)+
 function privacidadeHtml(p){
   const e=p.esconde||{},como=e.on?(e.visto?'sempre <b>Offline</b>, mesmo jogando':'<b>Visto hoje</b>, mesmo jogando. Os minutos não aparecem'):`<b>Online agora</b> e, depois que você sai, ${e.visto?'<b>Offline</b>':'<b>Visto há 5 min</b>'}`;
   return `<h4 class="ctsub">O que seus amigos veem</h4>`+chaveHtml(!e.on,'Quando estou online','Inclui a sala em que você está',"privTroca('on')",'pv-on')+chaveHtml(!e.visto,'Quando fui visto por último','Há quanto tempo você saiu do jogo',"privTroca('visto')",'pv-visto')
-    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá. Escondendo quando foi visto, eles também não veem se você já fez o Desafio de hoje.</p>${chatContaHtml()}<h4 class="ctsub">Como você entra</h4><p class="ctdica">${CONTA.user&&CONTA.user.provedor==='google.com'?'Conta Google':'E-mail e senha'}: ${esc(emailCurto(CONTA.user&&CONTA.user.email))}</p>`;
+    +`<p class="ctdica" role="status">Seus amigos veem: ${como}.</p>${contaMsgs()}<p class="fnota">Só seus amigos veem isso. Convites e desafios continuam chegando, e quem está na mesma sala vê você lá. Escondendo quando foi visto, eles também não veem se você já fez o Desafio de hoje.</p>${chatContaHtml()}${reportouHtml()}<h4 class="ctsub">Como você entra</h4><p class="ctdica">${CONTA.user&&CONTA.user.provedor==='google.com'?'Conta Google':'E-mail e senha'}: ${esc(emailCurto(CONTA.user&&CONTA.user.email))}</p>`;
 }
 async function privTroca(k){ // muda na hora; se não der para guardar, volta como estava
   const p=CONTA.perfil;if(!p||CONTA_UI.priv)return;
@@ -9838,7 +9838,7 @@ function rbReportaHtml(){
   return rbCab('Reportar '+RB.nome,'Ninguém na sala fica sabendo.')+`<div class="escmeio"><div class="rbmot" role="radiogroup" aria-label="O que aconteceu">${RB_MOTIVOS.map(([k,t])=>`<button type="button" class="eb rbm${RB.motivo===k?' on':''}" role="radio" aria-checked="${RB.motivo===k}" data-f="${k}" onclick="RB.motivo='${k}';RB.erro='';rbRender()"><i></i>${t}</button>`).join('')}</div>
   <textarea class="rbtxt" maxlength="300" aria-label="Quer contar mais? (opcional)" placeholder="Quer contar mais? (opcional)" oninput="RB.nota=this.value">${esc(RB.nota)}</textarea>
   ${bloqueado(RB.d)?'':chaveHtml(RB.bloq,'Bloquear '+esc(RB.nome)+' também','','RB.bloq=!RB.bloq;rbRender()','b')}
-  <p class="rbnota">Vão junto as últimas mensagens dessa pessoa na sala.</p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
+  <p class="rbnota">Vão junto as últimas mensagens dessa pessoa na sala.${CONTA.user?' A resposta aparece na sua conta, em Privacidade.':''}</p>${RB.erro?`<div class="contaerro" role="alert">${esc(RB.erro)}</div>`:''}</div>
   <div class="rbpe"><button type="button" class="eb rbok" data-f="ok" ${RB.ocupado?'disabled':''} onclick="rbEnvia()">${RB.ocupado?'Enviando…':'Enviar'}</button></div>`;
 }
 // linha no chat com o "desfazer" (ou um aviso na tela, se o chat está fechado)
@@ -9959,6 +9959,16 @@ function chatContaHtml(){
   if(l.length)h+=`<h4 class="ctsub">Contas que você cuida</h4>`+l.map(x=>{const id=idAm(x.id);return chaveHtml(x.chat,'Chat de '+esc(x.nome),x.chat?'Pode ler e escrever no chat das salas':'Fechado',`respTroca('${id}',${!x.chat})`,'ch-'+id)+`<div class="ctcuida"><button type="button" class="linkbtn" onclick="respSai('${id}')">${CONTA_UI.sai===id?'Toque de novo: o chat fecha':'Deixar de cuidar'}</button></div>`}).join('');
   return h;
 }
+// o que aconteceu com as pessoas que esta conta reportou (api/_pessoas.js): diz se algo foi feito, nunca o quê
+const REP_ST={aberto:'Esperando quem cuida do jogo olhar',acao:'Olhamos e tomamos uma atitude',nada:'Olhamos e não achamos nada contra os termos'};
+function reportouHtml(){
+  const l=CONTA.reportou||[];if(!l.length)return '';
+  return `<h4 class="ctsub">Pessoas que você reportou</h4><ul class="ctrep">${l.map(x=>`<li><b>${esc(x.m)}</b><span>${new Date(x.q).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><small>${REP_ST[x.st]||REP_ST.aberto}</small></li>`).join('')}</ul><p class="ctdica">Ninguém fica sabendo que foi você. Some em 90 dias. <a href="/denuncias/" target="_blank" rel="noopener">Como funcionam os reportes</a></p>`;
+}
+function reportouAvisa(ms){ // resposta que a pessoa ainda não viu
+  const n=(CONTA.reportou||[]).filter(x=>x.novo&&REP_ST[x.st]);if(!n.length)return;
+  setTimeout(()=>{if(CONTA.user)toast(n.length>1?'Olhamos os seus reportes. A resposta está na sua conta, em Privacidade.':n[0].st==='acao'?'Olhamos o seu reporte e tomamos uma atitude. Obrigado por avisar.':'Olhamos o seu reporte e não achamos nada contra os termos. Se quiser, bloqueie a pessoa.')},ms);
+}
 async function respMuda(id,o){if(CONTA_UI.priv)return;CONTA_UI.priv=true;CONTA_UI.erro='';try{CONTA.idade=(await contaApi('POST',Object.assign({acao:'resp-cuida',id},o))).idade}catch(e){CONTA_UI.erro='Não consegui mudar: '+e.message}CONTA_UI.priv=false;contaRender()}
 function respTroca(id,chat){return respMuda(id,{chat})}
 function respSai(id){if(CONTA_UI.sai!==id){CONTA_UI.sai=id;contaRender();setTimeout(()=>{if(CONTA_UI.sai===id){CONTA_UI.sai='';contaRender()}},4000);return}CONTA_UI.sai='';return respMuda(id,{sai:true})}
@@ -10006,7 +10016,7 @@ function chatPinta(){
   const ci=document.getElementById('chatin');if(ci){ci.placeholder=aba==='time'?'Só o seu time vê':'Escreva uma mensagem';ci.maxLength=aba==='time'?100:200;ci.setAttribute('aria-label',aba==='time'?'Mensagem para o seu time':'Mensagem para a sala')}
   const mb=document.getElementById('chatmudobtn');if(mb){mb.classList.toggle('on',CHAT_MUDOS_VER);if(!mb.firstElementChild)mb.innerHTML=ICO.amigos}
   const sv=SEM_CHAT>Date.now(),cs=document.getElementById('chatsem');if(bx)bx.classList.toggle('semvoz',sv);
-  if(cs){cs.style.display=sv&&!CHAT_MUDOS_VER?'':'none';if(sv)cs.textContent='Você está sem chat'+(SEM_CHAT-Date.now()>366*864e5?'':' até '+new Date(SEM_CHAT).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))+' por desrespeitar o combinado. Dúvidas: contato.arriscaai@gmail.com'}
+  if(cs){cs.style.display=sv&&!CHAT_MUDOS_VER?'':'none';if(sv)cs.textContent='Você está sem chat'+(SEM_CHAT-Date.now()>366*864e5?'':' até '+new Date(SEM_CHAT).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))+' por desrespeitar o combinado. Acha que foi engano? Peça para rever: contato.arriscaai@gmail.com'}
   if(CHAT_MUDOS_VER){el.innerHTML=chatMudosHtml();return}
   const vis=CHAT.filter(m=>!mudo(m.dev)&&chatDaAba(m));
   const av=CHAT_AVISO&&aba==='sala'?CHAT_AVISO:null,k=av?vis.filter(m=>m.ts<=av.ts).length:0;

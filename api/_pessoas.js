@@ -1,6 +1,8 @@
 // Reportar, bloquear e punir jogador (as perguntas e os bugs têm o caminho deles, em bugs.js).
 //   denuncias/<id>                       reporte de uma pessoa: motivo, quem é, as últimas mensagens dela na sala. Some em 90 dias
 //   usuarios/<uid>/bloqueados/<uid>      quem esta conta bloqueou (quem joga sem conta guarda só no aparelho)
+//   usuarios/<uid>/reportou/<id>         o que aconteceu com o que esta conta reportou: {m: motivo, q: quando, st: aberto|acao|nada, novo}. Some em 90 dias
+//   srv/numeros/<ano-mês>                quantos reportes vieram no mês e o que foi decidido, sem nome de ninguém (página /denuncias/)
 //   srv/castigos/c/<uid>, .../d/<aparelho>   {chat: sem chat até quando, fora: quando foi bloqueado}, posto pelo dono no Painel
 //   srv/semchat/<sala>/<aparelho>        sem chat até quando: as regras do banco leem daqui (o chat vai direto do aparelho para o banco)
 const crypto = require('crypto');
@@ -24,7 +26,7 @@ async function castigos() {
 const de = (c, tipo, id) => (id && c[tipo] && c[tipo][id]) || {};
 async function contaFora(uid) { return !!de(await castigos(), 'c', uid).fora }
 async function aparelhoEntra(dev) { // recusa quem o dono bloqueou
-  if (de(await castigos(), 'd', dev).fora) throw falha(403, 'Este aparelho foi bloqueado das salas online por desrespeitar os termos de uso. Dúvidas: ' + CONTATO);
+  if (de(await castigos(), 'd', dev).fora) throw falha(403, 'Este aparelho foi bloqueado das salas online por desrespeitar os termos de uso. Acha que foi engano? Peça para rever: ' + CONTATO);
 }
 async function semChat(dev, uid) { // até quando está sem chat (0: pode falar)
   const c = await castigos(), ate = Math.max(+de(c, 'd', dev).chat || 0, +de(c, 'c', uid).chat || 0);
@@ -82,6 +84,7 @@ async function reporta(sala, quem, body, chave) {
     alvo: { dev: alvo, uid, nome, id: (perfil && perfil.id) || null, foto: motivo === 'nome' ? fotoMini(perfil && perfil.mini) : null },
     de: { dev: quem, uid: eu }
   });
+  if (eu) await grava('PUT', 'usuarios/' + eu + '/reportou/' + id, { m: motivo, q: quando, st: 'aberto' });
   await avisaDono('srv/avisodenuncia', reportado(MOTIVOS[motivo], 'na sala ' + sala), agora).catch(e => console.warn('aviso do reporte:', e.message));
   return { ok: true };
 }
@@ -91,6 +94,7 @@ async function reportaNome(eu, alvo) {
   if (!perfil) return;
   const id = 'd' + quando.slice(0, 10).replace(/-/g, '') + crypto.createHash('sha256').update(['duelo', eu, alvo].join('|')).digest('hex').slice(0, 16);
   await grava('PUT', 'denuncias/' + id, { motivo: 'nome', quando, sala: 'duelo', alvo: { uid: alvo, nome: txt(perfil.nome || 'Jogador', 16), id: perfil.id || null }, de: { uid: eu } });
+  await grava('PUT', 'usuarios/' + eu + '/reportou/' + id, { m: 'nome', q: quando, st: 'aberto' });
   await avisaDono('srv/avisodenuncia', reportado(MOTIVOS.nome, 'num duelo'), agora).catch(e => console.warn('aviso do reporte:', e.message));
 }
 const reportado = (motivo, onde) => ({ titulo: 'Alguém foi reportado', corpo: motivo + ', ' + onde + '. Toque para ver no Painel.', url: '/?painel=pessoas', tag: 'reporte' });
@@ -119,7 +123,45 @@ async function pega(id) {
   if (!d || !d.alvo) throw falha(404, 'Esse reporte não existe mais.');
   return d;
 }
-async function resolve(id, sim) { await pega(id); await grava('PATCH', 'denuncias/' + id, { resolvido: !!sim }) }
+async function resolve(id, sim) { await pega(id); await grava('PATCH', 'denuncias/' + id, { resolvido: !!sim }); await conta(id) }
+
+// ---------------------------------------------------------------- resposta para quem reportou
+// diz só se algo foi feito, nunca o quê. Quem reportou sem conta não tem onde ver
+const agiu = d => !!(d.limpo || Object.values(d.feito || {}).some(Boolean)), como = d => !d.resolvido ? 'aberto' : agiu(d) ? 'acao' : 'nada';
+async function conta(id) {
+  const d = await pega(id), uid = d.de && d.de.uid;
+  if (!UID_RE.test(uid || '')) return;
+  const cam = 'usuarios/' + uid + '/reportou/' + id, [perfil, antes] = await Promise.all([ler('usuarios/' + uid + '/perfil'), ler(cam)]), st = como(d);
+  if (!perfil || ((antes && antes.st) || 'aberto') === st) return; // conta apagada não volta a existir por causa disto
+  await grava('PUT', cam, Object.assign({ m: d.motivo, q: d.quando, st }, st === 'aberto' ? {} : { novo: true }));
+}
+// ao entrar na conta: a lista para a aba Privacidade e o que ela ainda não viu. Tira os que passaram de 90 dias
+async function retorno(uid, agora = Date.now()) {
+  const base = 'usuarios/' + uid + '/reportou/', mapa = {}, l = [];
+  for (const [id, x] of Object.entries((await ler(base.slice(0, -1))) || {})) {
+    if (!DEN_RE.test(id) || !x || !(agora - Date.parse(x.q) < DIAS * 864e5)) { mapa[base + id] = null; continue }
+    if (x.novo) mapa[base + id + '/novo'] = null;
+    l.push(Object.assign({ m: MOTIVOS[x.m] || MOTIVOS.outra, q: x.q, st: x.st }, x.novo ? { novo: true } : {}));
+  }
+  if (Object.keys(mapa).length) await gravaVarios(mapa);
+  return l.sort((a, b) => b.q.localeCompare(a.q)).slice(0, 20);
+}
+
+// ---------------------------------------------------------------- números para todo mundo ver (sem nomes)
+// refaz este mês e o anterior; os mais velhos ficam como estavam, porque os reportes deles já começaram a sumir
+async function contaNumeros(agora = Date.now()) {
+  const d = new Date(agora), mes = n => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - n, 1)).toISOString().slice(0, 7), mapa = {};
+  const todas = Object.values((await ler('denuncias', 'orderBy=' + encodeURIComponent('"$key"') + '&startAt=' + encodeURIComponent('"d' + mes(1).replace('-', '') + '"'))) || {});
+  for (const m of [mes(0), mes(1)]) {
+    const l = todas.filter(x => x && x.alvo && String(x.quando).slice(0, 7) === m), q = st => l.filter(x => como(x) === st).length;
+    mapa['srv/numeros/' + m] = { r: l.length, a: q('acao'), n: q('nada') };
+  }
+  await gravaVarios(mapa);
+  return mapa;
+}
+async function numeros() {
+  return Object.entries((await ler('srv/numeros')) || {}).filter(([m, x]) => /^\d{4}-\d\d$/.test(m) && x).map(([m, x]) => ({ m, r: +x.r || 0, a: +x.a || 0, n: +x.n || 0 })).sort((a, b) => b.m.localeCompare(a.m)).slice(0, 24);
+}
 // o castigo acabou, mas a conta de menor sem liberação continua sem chat (sem conta, a tela confere de novo ao abrir)
 const semIdade = async uid => uid && !(await require('./_idade').pode(uid)).chat ? Date.now() + SEMPRE : null;
 // tipo: 'chat' (7 dias sem chat), 'fora' (não entra mais na conta nem nas salas por esse aparelho) ou 'nome' (apaga nome e foto; não tem volta)
@@ -141,8 +183,10 @@ async function castiga(body) {
     if (jog) { mapa['salas/' + d.sala + '/jogadores/' + a.dev + '/nome'] = 'Jogador'; mapa['salas/' + d.sala + '/titulos/' + a.dev + '/f'] = null }
     mapa['denuncias/' + body.id + '/limpo'] = true;
   } else throw falha(400, 'Ação desconhecida.');
+  mapa['denuncias/' + body.id + '/feito/' + body.tipo] = volta ? null : true;
   await gravaVarios(mapa);
   CAST = null;
+  await conta(body.id); // reporte já resolvido: quem reportou vê a decisão nova
   if (a.uid && body.tipo !== 'nome') await require('./_idade').naSala(a.uid); // vale também na sala em que a pessoa está agora
 }
 
@@ -172,4 +216,4 @@ async function limpa(agora = Date.now()) {
   return { reportes, castigos: Object.keys(mapa).length - reportes };
 }
 
-module.exports = { avisaDono, MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, reportaNome, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };
+module.exports = { retorno, contaNumeros, numeros, avisaDono, MOTIVOS, contaFora, aparelhoEntra, semChatAgora, reporta, reportaNome, painel, resolve, castiga, bloqueou, bloqueia, desbloqueia, limpa };

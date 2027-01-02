@@ -73,7 +73,8 @@ async function entrar(u, body, req) {
       if (!p.titulo) { p = Object.assign({}, p, { titulo: 'ev-camp' + podio.mes }); await gravaVarios(mapaPerfil(u.uid, p, await ler('usuarios/' + u.uid + '/stats'))) }
     }
   } catch (e) { console.warn('campeao:', e.message) }
-  return Object.assign({ perfil: perfilPublico(p, u), admin: ehAdmin(u), idade: await IDADE.estado(u.uid) }, ganhou ? { alpha: true } : {}, podio ? { podio } : {});
+  const [idade, reportou] = await Promise.all([IDADE.estado(u.uid), PES.retorno(u.uid).catch(e => { console.warn('reportou:', e.message); return [] })]);
+  return Object.assign({ perfil: perfilPublico(p, u), admin: ehAdmin(u), idade, reportou }, ganhou ? { alpha: true } : {}, podio ? { podio } : {});
 }
 
 // perfil novo e, junto, a linha da conta no ranking da semana e do mês atuais (nome, cor, título e foto aparecem lá)
